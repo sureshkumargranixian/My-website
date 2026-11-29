@@ -13,7 +13,7 @@ Premium is restraint plus precision, not decoration. Every screen should have:
 
 1. **One clear focal point** per section – a heading, a key message, one primary button.
 2. **Generous, consistent spacing** on an 8px rhythm. Sections breathe: `clamp(56px, 9vw, 104px)` vertical padding.
-3. **Strong type hierarchy** – one family, **Archivo**, at two widths: headings 800 weight, extra-wide (`font-stretch: 118%`), sentence case, tight leading; body at normal width, 17px, line-height 1.6, max ~64 characters per line.
+3. **Strong type hierarchy** – **Bricolage Grotesque** headings (800, tight -0.03em tracking, sentence case, tight leading) with **Manrope** body, 17px, line-height 1.6, max ~64 characters per line.
 4. **Few colours, used with intent** – brand plum for structure and primary actions, gold for highlights and the single most important call to action, cream and white for surfaces. No extra hues.
 5. **Soft, layered, modern** – rounded shapes, gradients, glass and tinted depth; left-aligned layout sharing one 1320px left edge with the logo.
 6. **Real content** – genuine photos and facts. Never fake statistics, reviews, awards, years or guarantees. Use clearly marked placeholders instead.
@@ -40,7 +40,7 @@ The owner rejected flat, square, "2010-style" boxes. Keep the site trendy, warm 
 - **Sections**: cream sections and plum bands are inset, rounded floating panels; "Why choose us" is a bento grid (featured tiles 2×2).
 - **Cards**: inset rounded image inside the card, lift 6px + image zoom on hover, gold border glow.
 - **Motion**: staggered scroll reveals (`.reveal` + `--i`, animation with `backwards` fill so hover still works), hover depth, button glow, brand marquee, pulsing status dot. Always disabled under `prefers-reduced-motion`.
-- **Type**: Archivo; headings extra-wide 800; sentence case; no all-caps labels above headings.
+- **Type**: Bricolage Grotesque headings 800 + Manrope body; sentence case; small uppercase kicker pills only on showcase sections.
 - **Flow**: home order = hero → how ordering works → categories → why us → start-small promo → Tamil Nadu map → full product index → brands → closing CTA. Keep placements; restyle rather than reorder unless asked.
 
 ## Things that make sites look cheap – avoid

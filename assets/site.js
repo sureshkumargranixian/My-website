@@ -453,6 +453,51 @@
           h('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Add ' + p.name + ' to enquiry cart', title: 'Add to enquiry cart', onclick: () => addAndToast(productCartItem(p), 1) }, icon('plus')))));
   }
 
+  // Premium tags: a hanging velvet price tag (offers) and a gold award seal (best sellers)
+  let tagN = 0;
+  const esc = t => String(t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  function offerTag(text) {
+    const n = ++tagN;
+    const big = text ? esc(text.toUpperCase()) : 'OFFER';
+    const el = h('span', { class: 'mc-tag offer-tag', role: 'img', 'aria-label': text ? 'Offer: ' + text : 'Special offer' });
+    el.innerHTML = `<svg viewBox="0 0 96 150" aria-hidden="true"><defs>
+      <linearGradient id="tv${n}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C8243A"/><stop offset=".55" stop-color="#8E1230"/><stop offset="1" stop-color="#5A0C24"/></linearGradient>
+      <linearGradient id="tg${n}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".3" stop-color="#F2C75C"/><stop offset=".6" stop-color="#B8862B"/><stop offset="1" stop-color="#F9E29A"/></linearGradient>
+      <linearGradient id="ts${n}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <clipPath id="tc${n}"><path d="M48 22 L86 44 V138 a8 8 0 0 1-8 8 H18 a8 8 0 0 1-8-8 V44 Z"/></clipPath></defs>
+      <path d="M48 2 C40 10 42 22 48 30" fill="none" stroke="url(#tg${n})" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M48 22 L86 44 V138 a8 8 0 0 1-8 8 H18 a8 8 0 0 1-8-8 V44 Z" fill="url(#tv${n})"/>
+      <g clip-path="url(#tc${n})"><rect class="tag-shine" x="-60" y="0" width="40" height="150" fill="url(#ts${n})" transform="skewX(-20)"/></g>
+      <path d="M48 28 L81 47 V136 a5 5 0 0 1-5 5 H20 a5 5 0 0 1-5-5 V47 Z" fill="none" stroke="url(#tg${n})" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+      <circle cx="48" cy="44" r="6" fill="#FBF8F3" stroke="url(#tg${n})" stroke-width="2"/>
+      <text x="48" y="74" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-size="10" font-weight="800" letter-spacing="2.5" fill="url(#tg${n})">SPECIAL</text>
+      <text x="48" y="${big.length > 6 ? 104 : 106}" text-anchor="middle" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="${big.length >= 7 ? 13.5 : big.length === 6 ? 15.5 : big.length === 5 ? 18 : 22}" font-weight="800" fill="url(#tg${n})">${big}</text>
+      <path d="M26 118 h44" stroke="url(#tg${n})" stroke-width="1.2"/>
+      <text x="48" y="132" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-size="7.5" font-weight="800" letter-spacing="1.8" fill="#F9E29A">LIMITED</text></svg>`;
+    return el;
+  }
+  function bestSeal() {
+    const n = ++tagN;
+    const pts = [];
+    for (let i = 0; i < 48; i++) { const r = i % 2 ? 44 : 49, a = (i / 48) * Math.PI * 2; pts.push((50 + r * Math.cos(a)).toFixed(1) + ',' + (50 + r * Math.sin(a)).toFixed(1)); }
+    const star = [];
+    for (let i = 0; i < 10; i++) { const r = i % 2 ? 6 : 14, a = -Math.PI / 2 + (i / 10) * Math.PI * 2; star.push((50 + r * Math.cos(a)).toFixed(1) + ',' + (50 + r * Math.sin(a)).toFixed(1)); }
+    const el = h('span', { class: 'mc-tag best-seal', role: 'img', 'aria-label': 'Best seller' });
+    el.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><defs>
+      <linearGradient id="sg${n}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".28" stop-color="#F2C75C"/><stop offset=".55" stop-color="#B8862B"/><stop offset=".8" stop-color="#F6D77E"/><stop offset="1" stop-color="#C9962F"/></linearGradient>
+      <radialGradient id="sp${n}" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#6B2D5F"/><stop offset="1" stop-color="#2A1430"/></radialGradient>
+      <path id="sc${n}" d="M50 50 m-27 0 a27 27 0 1 1 54 0 a27 27 0 1 1 -54 0"/>
+      <linearGradient id="ss${n}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <clipPath id="sk${n}"><polygon points="${pts.join(' ')}"/></clipPath></defs>
+      <polygon points="${pts.join(' ')}" fill="url(#sg${n})"/>
+      <circle cx="50" cy="50" r="38" fill="url(#sp${n})" stroke="url(#sg${n})" stroke-width="2"/>
+      <circle cx="50" cy="50" r="34" fill="none" stroke="url(#sg${n})" stroke-width=".8" stroke-dasharray="1.5 2"/>
+      <text font-family="Manrope, system-ui, sans-serif" font-size="7.6" font-weight="800" fill="url(#sg${n})"><textPath href="#sc${n}" startOffset="0" textLength="166" lengthAdjust="spacing">BEST SELLER ★ BEST SELLER ★ </textPath></text>
+      <polygon points="${star.join(' ')}" fill="url(#sg${n})"/>
+      <g clip-path="url(#sk${n})"><rect class="seal-shine" x="-70" y="0" width="34" height="100" fill="url(#ss${n})" transform="skewX(-20)"/></g></svg>`;
+    return el;
+  }
+
   // Swipeable side-by-side "match card" carousel for Offers and Best Sellers
   function carousel(kind, heading, intro, list, href) {
     if (!list.length) return null;
@@ -462,9 +507,9 @@
       const img = p.image || cat?.image;
       const link = '#/products/' + encodeURIComponent(p.id);
       track.append(h('article', { class: 'mc-card', role: 'listitem' },
+        kind === 'offer' ? offerTag(p.offer && p.offer.length <= 10 ? p.offer : '') : bestSeal(),
         h('a', { class: 'mc-photo', href: link, 'aria-label': p.name },
           img ? h('img', { src: img, alt: p.name + (p.brand ? ' – ' + p.brand : ''), loading: 'lazy' }) : icon('box', 'icon'),
-          h('span', { class: 'mc-ribbon ' + kind }, kind === 'offer' ? [icon('tag'), (p.offer && p.offer.length <= 18 ? p.offer.toUpperCase() : 'OFFER')] : [icon('star'), 'BEST SELLER']),
           h('span', { class: 'mc-shade' }),
           h('span', { class: 'mc-info' },
             p.brand && h('span', { class: 'mc-brand' }, p.brand),
@@ -510,7 +555,7 @@
     auto();
     return h('section', { class: 'ab-section mc-section ' + kind }, h('div', { class: 'ab-wrap' },
       h('div', { class: 'sec-head' },
-        h('div', {}, h('h2', {}, kind === 'offer' ? '🔥 ' : '⭐ ', heading), intro && h('p', { class: 'sec-intro' }, intro)),
+        h('div', {}, h('p', { class: 'mc-kicker' }, icon(kind === 'offer' ? 'tag' : 'star'), kind === 'offer' ? 'Limited period' : 'Customer favourites'), h('h2', {}, heading), intro && h('p', { class: 'sec-intro' }, intro)),
         h('div', { class: 'mc-head-actions' }, prev, next, viewAll(href))),
       h('div', { class: 'mc-viewport' }, track)));
   }

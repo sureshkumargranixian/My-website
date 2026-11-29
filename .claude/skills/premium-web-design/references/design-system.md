@@ -20,7 +20,7 @@ Rules: gold text is only allowed on plum or as `--gold-ink` on light backgrounds
 
 ## Type
 
-- One family: **Archivo** (variable, width 62–125). Headings: weight 800, `font-stretch: 118%`, `letter-spacing: -0.015em`, line-height ~1.04, sentence case. Body: weight 400, normal width, 17px, line-height 1.6. Buttons, labels and h3: weight 700, normal width.
+- Two families: **Bricolage Grotesque** (headings, buttons, brand; weight 800, `letter-spacing: -0.03em`, line-height ~1.08, sentence case) and **Manrope** (body 400–700, 17px, line-height 1.6). Metallic gold text uses the animated `foil` gradient; showcase panels (Offers / Best Sellers) are dark aurora panels with conic gold card frames, a hanging velvet offer tag and a gold best-seller seal (SVG, from `offerTag()` / `bestSeal()` in site.js). Background: warm paper, drifting aurora glows, 4–5% film grain on `.decor::after`. Shadows are layered (`--sh-soft`, `--sh-lift`).
 - Added neutral: `--steel` #5F6770 for rules and secondary text; `--ink` #26171F for body text.
 - Fluid sizes – always `clamp()`:
   - Display (hero h1): `clamp(2.1rem, 6.4vw, 3.9rem)`
