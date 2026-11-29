@@ -10,7 +10,7 @@ const CONTENT_PATH = 'content.json';
 const UPLOAD_DIR = 'assets/uploads';
 const MAX_IMAGE_WIDTH = 2400; // uploaded images are resized to at most this width
 
-const { TAB_IDS, normalize, h, slug } = window.SiteDefaults;
+const { TAB_IDS, normalize, h, slug, seoInfo } = window.SiteDefaults;
 
 const RATIOS = [
   ['21:9', '21:9 – extra wide'], ['3:1', '3:1 – banner'], ['2:1', '2:1 – wide'],
@@ -105,11 +105,12 @@ function drawPreviews() {
 }
 
 // ---------- Admin tabs ----------
-const pageIds = () => ['site', ...content.tabOrder, 'publish'];
+const pageIds = () => ['site', ...content.tabOrder, 'seo', 'publish'];
 
 function pageLabel(id) {
   if (id === 'site') return 'Site & top';
   if (id === 'publish') return 'Publish';
+  if (id === 'seo') return 'SEO';
   const t = content.tabs[id];
   return (t.label || id) + (t.enabled ? '' : ' (off)');
 }
@@ -134,7 +135,7 @@ function renderPage(id) {
   previews = [];
   const main = $('page');
   main.innerHTML = '';
-  const build = { site: sitePage, publish: publishPage }[id] || tabPage;
+  const build = { site: sitePage, publish: publishPage, seo: seoPage }[id] || tabPage;
   main.append(...[build(id)].flat().filter(Boolean));
   renderTabsBar();
   drawPreviews();
@@ -907,6 +908,219 @@ const tabContent = {
 
 function tabPage(id) {
   return [tabSettings(id), ...tabContent[id](content.tabs[id])];
+}
+
+// ---------- Page: SEO ----------
+const norm = s => String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
+const stem = w => (w.length > 3 ? w.replace(/ies$/, 'y').replace(/([^s])s$/, '$1') : w);
+function lev(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return 2;
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+// Does text contain every word of the keyword (allowing plurals and small spelling slips)?
+function kwMatch(keyword, text) {
+  const words = norm(text).split(' ').map(stem);
+  const join = words.join('');
+  return norm(keyword).split(' ').map(stem).every(k => words.some(w => w === k || (k.length > 4 && lev(w, k) <= 1)) || (k.length > 3 && join.includes(k)));
+}
+
+function seoEntities() {
+  const P = content.tabs.products;
+  const out = [];
+  P.categories.forEach(cat => {
+    const ci = { ...cat, id: cat.id || slug(cat.name), subcategories: cat.subcategories || [] };
+    out.push({ kind: 'Category', name: cat.name, make: () => seoInfo(content, 'cat', ci) });
+    ci.subcategories.forEach(sub => out.push({ kind: 'Product type', name: sub, parent: cat.name, make: () => seoInfo(content, 'sub', { cat: ci, sub }) }));
+  });
+  content.tabs.companies.items.filter(b => b.name).forEach(b => {
+    const subs = (b.categories || []).flatMap(id => (P.categories.find(x => (x.id || slug(x.name)) === id) || {}).subcategories || []);
+    out.push({ kind: 'Brand', name: b.name, alsoMatch: subs.map(sub => b.name + ' ' + sub), make: () => seoInfo(content, 'brand', { ...b, categories: b.categories || [] }) });
+  });
+  ['home', 'products', 'about', 'contact'].filter(id => content.tabs[id].enabled).forEach(id =>
+    out.push({ kind: 'Page', name: content.tabs[id].label, tabOnly: true, make: () => seoInfo(content, 'tab', id) }));
+  P.items.filter(p => p.name).forEach(p => {
+    const pi = { ...p, id: p.id || slug([p.name, p.model].filter(Boolean).join(' ')) };
+    out.push({ kind: 'Product', name: [p.name, p.brand, p.model, p.subcategory].filter(Boolean).join(' '), label: p.name, make: () => seoInfo(content, 'product', pi), product: p });
+  });
+  out.forEach(e => { e.info = e.make(); });
+  return out;
+}
+
+function siteText() {
+  const T = content.tabs;
+  return [T.home.title, T.home.subtitle, T.home.description, T.about.who.body, T.products.intro, ...T.products.categories.map(x => x.description),
+    ...content.faq.map(f => f.q + ' ' + f.a), content.ticker.items.map(x => x.text).join(' ')].join(' ');
+}
+
+function seoPage() {
+  const seo = content.seo;
+  const ents = seoEntities();
+  const liveUrl = path => (/^https?:\/\//.test(seo.siteUrl) ? seo.siteUrl.replace(/\/?$/, '/') : '../') + path;
+  const text = siteText();
+  const rows = seo.keywords.map(k => {
+    // 1) a page named after the keyword  2) a page whose title/description covers it  3) only in page text
+    let pagesFor = ents.filter(e => !e.tabOnly && (kwMatch(k, e.name) || (e.alsoMatch || []).some(x => kwMatch(k, x))));
+    let status = pagesFor.length ? 'page' : '';
+    if (!status) {
+      pagesFor = ents.filter(e => kwMatch(k, e.info.title + ' ' + e.info.description + ' ' + e.info.h1));
+      status = pagesFor.length ? 'covered' : kwMatch(k, text) ? 'text' : 'missing';
+    }
+    return { k, status, pagesFor };
+  });
+  const covered = rows.filter(r => r.status === 'page' || r.status === 'covered').length;
+  const P = content.tabs.products;
+  const prodChecks = P.items.filter(p => p.name).map(p => {
+    const miss = [];
+    if (!p.image) miss.push('photo');
+    if (!p.brand) miss.push('brand');
+    if (!p.model) miss.push('model number');
+    if ((p.description || '').length < 80) miss.push('description (80+ characters)');
+    if ((p.specs || []).filter(x => x.label && x.value).length < 2) miss.push('2+ specifications');
+    if (!p.subcategory) miss.push('product type');
+    return { p, miss };
+  });
+  const complete = prodChecks.filter(x => !x.miss.length).length;
+  const pill = (cls, t) => h('span', { class: 'seo-pill ' + cls }, t);
+
+  // Keyword table
+  const kwTable = h('div', { class: 'seo-table-wrap' }, h('table', { class: 'seo-table' },
+    h('thead', {}, h('tr', {}, h('th', {}, 'Keyword'), h('th', {}, 'Status'), h('th', {}, 'Pages for this keyword / next step'))),
+    h('tbody', {}, rows.map(r => h('tr', {},
+      h('td', {}, h('strong', {}, r.k)),
+      h('td', {}, r.status === 'page' ? pill('ok', 'Has its own page') : r.status === 'covered' ? pill('ok', 'In page titles') : r.status === 'text' ? pill('warn', 'Only mentioned') : pill('bad', 'Missing')),
+      h('td', {}, r.pagesFor.length
+        ? r.pagesFor.slice(0, 4).map(e => h('div', { class: 'seo-link' }, h('small', {}, e.kind + ': '), h('a', { href: liveUrl(e.info.path), target: '_blank', rel: 'noopener' }, e.label || e.name)))
+        : h('span', { class: 'hint' }, r.status === 'text'
+          ? 'Add it as a product type (Products → Categories) or add products with this name.'
+          : 'Not on the site yet. Add it as a product type or product, or as a brand if it is a brand you supply.')))))));
+
+  // Item list for SEO preparation (product types and products)
+  const prep = h('div', { class: 'seo-prep' }, P.categories.map(cat => {
+    const ci = { ...cat, id: cat.id || slug(cat.name), subcategories: cat.subcategories || [] };
+    const items = P.items.filter(p => p.category === ci.id);
+    return h('details', { class: 'seo-cat', open: false },
+      h('summary', {}, h('strong', {}, cat.name || '(unnamed)'), ' ', h('small', {}, `${ci.subcategories.length} product types · ${items.length} products`)),
+      h('table', { class: 'seo-table' },
+        h('thead', {}, h('tr', {}, h('th', {}, 'Product type (own page)'), h('th', {}, 'Products'), h('th', {}, 'To prepare'))),
+        h('tbody', {}, ci.subcategories.map(sub => {
+          const list = items.filter(p => p.subcategory === sub);
+          const noPhoto = list.filter(p => !p.image).length;
+          const todo = [];
+          if (!list.length) todo.push('Add real products: name, brand, model number, photo, 2–3 specifications, sizes');
+          if (noPhoto) todo.push(`${noPhoto} product photo(s) missing`);
+          return h('tr', {},
+            h('td', {}, h('a', { href: liveUrl(seoInfo(content, 'sub', { cat: ci, sub }).path), target: '_blank', rel: 'noopener' }, sub)),
+            h('td', {}, list.length ? list.map(p => h('div', {}, p.name)) : h('span', { class: 'hint' }, 'none yet')),
+            h('td', {}, todo.length ? todo.map(t => h('div', { class: 'seo-todo' }, '☐ ' + t)) : pill('ok', 'Ready')));
+        }))));
+  }));
+
+  const prodTable = prodChecks.length ? h('div', { class: 'seo-table-wrap' }, h('table', { class: 'seo-table' },
+    h('thead', {}, h('tr', {}, h('th', {}, 'Product'), h('th', {}, 'Google preview'), h('th', {}, 'Missing'))),
+    h('tbody', {}, prodChecks.map(({ p, miss }) => {
+      const info = seoInfo(content, 'product', { ...p, id: p.id || slug([p.name, p.model].filter(Boolean).join(' ')) });
+      return h('tr', {},
+        h('td', {}, h('strong', {}, p.name), h('div', { class: 'hint' }, [p.brand, p.model].filter(Boolean).join(' · '))),
+        h('td', {}, snippet(info)),
+        h('td', {}, miss.length ? miss.map(m => h('div', { class: 'seo-todo' }, '☐ ' + m)) : pill('ok', 'Complete')));
+    })))) : h('p', { class: 'status-box warn' }, 'No products added yet. Products with photos, brand, model and specifications are the biggest boost for search – start with the product types in the list above.');
+
+  // Title & description overrides
+  const overrides = h('div', {}, ents.filter(e => e.kind !== 'Product' && !e.tabOnly).map(e => {
+    const key = e.info.key;
+    const o = seo.pages[key] || (seo.pages[key] = {});
+    const prev = h('div');
+    const draw = () => { prev.innerHTML = ''; prev.append(snippet(e.make())); };
+    draw();
+    return h('details', { class: 'seo-cat' },
+      h('summary', {}, h('small', {}, e.kind + ' '), h('strong', {}, e.name), o.title || o.description ? ' ✎' : ''),
+      prev,
+      field(o, 'title', { label: `Page title (${e.info.autoTitle.length} characters automatically)`, placeholder: e.info.autoTitle, onChange: draw }),
+      field(o, 'description', { type: 'textarea', rows: 2, label: 'Description', placeholder: e.info.autoDescription, onChange: draw }),
+      e.kind !== 'Category' && field(o, 'intro', { type: 'textarea', rows: 3, label: 'Page text (optional – replaces the automatic text)', placeholder: e.info.intro }),
+      hint('Leave empty to use the automatic text, which already includes the keyword, "wholesale", Avinashi and Tamil Nadu.'));
+  }));
+
+  return [
+    card('SEO overview',
+      h('div', { class: 'seo-stats' },
+        stat(`${covered}/${rows.length}`, 'keywords covered by a page'),
+        stat(String(ents.filter(e => !e.tabOnly).length + 8), 'pages for Google'),
+        stat(`${complete}/${prodChecks.length}`, 'products complete'),
+        stat(String(content.tabs.companies.items.filter(b => b.name && !b.logo).length), 'brands without logo')),
+      hint('Every category, product type, product and brand is published as its own page with its own title, description and text, and listed in sitemap.xml. Rankings take time (usually weeks) and depend on Google – no website can be guaranteed first position, but complete, genuine product information and a Google Business Profile help the most.')),
+    card('Setup',
+      field(seo, 'siteUrl', { type: 'url', label: 'Website address', placeholder: 'https://www.yourdomain.com/', hint: 'Used for Google links and the sitemap. Change this if you connect your own domain (recommended, e.g. srivelmurugantraders.in).' }),
+      field(seo, 'areas', { label: 'Towns to mention on product pages', hint: 'Places you supply, written as "across Tamil Nadu – Tiruppur, Coimbatore, Erode and more".' }),
+      grid('two',
+        field(seo, 'googleVerification', { label: 'Google Search Console verification code', placeholder: 'from the HTML tag method', hint: 'Search Console → Add property → HTML tag → copy only the content="…" value.' }),
+        field(seo, 'bingVerification', { label: 'Bing Webmaster verification code (optional)' })),
+      h('ol', { class: 'seo-steps' },
+        h('li', {}, 'In GitHub: Settings → Pages → Source: "GitHub Actions". The pages are rebuilt automatically every time you publish.'),
+        h('li', {}, 'In Google Search Console, add your website, then submit the sitemap: ', h('code', {}, (seo.siteUrl || 'https://…/') + 'sitemap.xml')),
+        h('li', {}, 'Create or claim your free Google Business Profile for "Sri Velmurugan Traders, Avinashi" with your website link – this is the strongest signal for local searches like "hardware wholesale near me".'),
+        h('li', {}, 'Ask happy customers for Google reviews, and add real product photos.'))),
+    card('Keyword plan',
+      hint('One keyword per line. The table shows whether each keyword already has its own page on the site.'),
+      field(seo, 'keywords', { type: 'lines', rows: 8, label: 'Target keywords', onChange: () => {} }),
+      h('div', { class: 'row' }, h('button', { type: 'button', class: 'secondary', onclick: () => renderPage('seo') }, 'Re-check keywords')),
+      kwTable),
+    card('Item list for SEO preparation',
+      hint('Based on your product types and products. Open a category to see what to prepare for each product type page.'),
+      prep,
+      sub('Product pages'),
+      prodTable,
+      h('div', { class: 'row' }, h('button', { type: 'button', class: 'secondary', onclick: () => renderPage('products') }, 'Open Products tab'),
+        h('button', { type: 'button', class: 'secondary', onclick: () => downloadSeoCsv(rows, prodChecks) }, 'Download SEO item list (CSV)'))),
+    card('Page titles & descriptions',
+      hint('Each page already has an automatic title and description built from its keyword. You can change any of them here.'),
+      overrides),
+  ];
+}
+
+function stat(n, label) { return h('div', { class: 'seo-stat' }, h('strong', {}, n), h('span', {}, label)); }
+
+function snippet(info) {
+  const url = (/^https?:\/\//.test(content.seo.siteUrl) ? content.seo.siteUrl.replace(/\/?$/, '/') : '') + info.path;
+  return h('div', { class: 'serp' },
+    h('div', { class: 'serp-url' }, url),
+    h('div', { class: 'serp-title' + (info.title.length > 65 ? ' long' : '') }, info.title),
+    h('div', { class: 'serp-desc' }, info.description.slice(0, 160) + (info.description.length > 160 ? '…' : '')),
+    h('div', { class: 'serp-meta' }, `Title ${info.title.length}/65 · Description ${info.description.length}/160`));
+}
+
+function downloadSeoCsv(rows, prodChecks) {
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const base = /^https?:\/\//.test(content.seo.siteUrl) ? content.seo.siteUrl.replace(/\/?$/, '/') : '';
+  const lines = [['Type', 'Name', 'Category', 'Product type', 'Brand', 'Model', 'Page address', 'Title', 'Description', 'Missing / to prepare'].map(q).join(',')];
+  const P = content.tabs.products;
+  P.categories.forEach(cat => {
+    const ci = { ...cat, id: cat.id || slug(cat.name), subcategories: cat.subcategories || [] };
+    const i = seoInfo(content, 'cat', ci);
+    lines.push(['Category', cat.name, cat.name, '', '', '', base + i.path, i.title, i.description, ''].map(q).join(','));
+    ci.subcategories.forEach(sub => {
+      const si = seoInfo(content, 'sub', { cat: ci, sub });
+      const n = P.items.filter(p => p.category === ci.id && p.subcategory === sub).length;
+      lines.push(['Product type', sub, cat.name, sub, '', '', base + si.path, si.title, si.description, n ? '' : 'Add products (name, brand, model, photo, specifications)'].map(q).join(','));
+    });
+  });
+  prodChecks.forEach(({ p, miss }) => {
+    const i = seoInfo(content, 'product', { ...p, id: p.id || slug([p.name, p.model].filter(Boolean).join(' ')) });
+    lines.push(['Product', p.name, P.categories.find(x => (x.id || slug(x.name)) === p.category)?.name, p.subcategory, p.brand, p.model, base + i.path, i.title, i.description, miss.join('; ')].map(q).join(','));
+  });
+  content.tabs.companies.items.filter(b => b.name).forEach(b => {
+    const i = seoInfo(content, 'brand', { ...b, categories: b.categories || [] });
+    lines.push(['Brand', b.name, '', '', b.name, '', base + i.path, i.title, i.description, [!b.logo && 'official logo', !(b.categories || []).length && 'product categories'].filter(Boolean).join('; ')].map(q).join(','));
+  });
+  rows.forEach(r => lines.push(['Keyword', r.k, '', '', '', '', r.pagesFor[0] ? base + r.pagesFor[0].info.path : '', '', '', r.status === 'page' ? '' : 'Needs its own page'].map(q).join(',')));
+  const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = h('a', { href: URL.createObjectURL(blob), download: 'seo-item-list.csv' });
+  a.click();
+  URL.revokeObjectURL(a.href);
 }
 
 // ---------- Page: Publish ----------

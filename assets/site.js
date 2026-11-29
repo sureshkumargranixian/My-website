@@ -1,6 +1,6 @@
 // Renders the public site from content.json.
 (function () {
-  const { normalize, safeLink, h, slug } = window.SiteDefaults;
+  const { normalize, safeLink, h, slug, seoInfo, routeToPath } = window.SiteDefaults;
   const $ = id => document.getElementById(id);
   let c;
   let destroySlider = () => {};
@@ -26,8 +26,10 @@
   const products = () => c.tabs.products.items;
   const bgStyle = img => (img ? `background-image:url("${encodeURI(img).replace(/"/g, '%22')}")` : null);
 
+  // On a pre-built page (e.g. /products/hand-tools/) the build sets window.SITE_ROUTE.
   function route() {
-    const [path, query] = location.hash.replace(/^#\/?/, '').split('?');
+    const raw = location.hash || (window.SITE_ROUTE ? '#/' + window.SITE_ROUTE : '');
+    const [path, query] = raw.replace(/^#\/?/, '').split('?');
     const [id, ...rest] = path.split('/').filter(Boolean).map(decodeURIComponent);
     const tabs = enabledTabs();
     return { id: tabs.includes(id) ? id : tabs[0], rest, params: new URLSearchParams(query || '') };
@@ -431,8 +433,8 @@
           [[c.tabs[enabledTabs()[0]]?.label || 'Home', '#/'], ...(crumbs || [[t.label]])].map(([label, href], i, a) => [
             href && i < a.length - 1 ? h('a', { href }, label) : h('span', {}, label),
             i < a.length - 1 && h('span', { 'aria-hidden': 'true', class: 'sep' }, ' / ')])),
-        h('h1', {}, t.title || t.label),
-        pre(t.intro, 'lead'))),
+        h('h1', {}, pageMeta?.h1 || t.title || t.label),
+        pre(pageMeta?.intro || t.intro, 'lead'))),
       h('div', { class: 'page' }, body));
   }
 
@@ -453,6 +455,14 @@
         out.push(h('section', { class: 'ab-section' }, h('div', { class: 'ab-wrap' },
           sectionHead('What we supply', t.categories.heading, t.categories.intro, viewAll('#/products', 'All products')),
           h('div', { class: 'cat-grid' }, cats().map(categoryCard)))));
+      }
+
+      if (tabOn('products') && cats().some(x => x.subcategories.length)) {
+        out.push(h('section', { class: 'ab-section range' }, h('div', { class: 'ab-wrap' },
+          sectionHead('Our full range', 'Products We Supply Wholesale', 'Tap a product type to see what we have and send an enquiry.'),
+          h('div', { class: 'range-grid' }, cats().filter(x => x.subcategories.length).map(x => h('div', { class: 'range-col reveal' },
+            h('h3', {}, h('a', { href: '#/products?cat=' + x.id }, x.name)),
+            h('ul', {}, x.subcategories.map(sname => h('li', {}, h('a', { href: `#/products?cat=${x.id}&sub=${encodeURIComponent(sname)}` }, sname))))))))));
       }
 
       if (t.why.show && t.why.cards.length) {
@@ -599,19 +609,16 @@
       if (cat) {
         crumbs.push([cat.name, '#/products?cat=' + cat.id]);
         if (sub) crumbs.push([sub]);
-        pageMeta = {
-          title: `${sub ? sub + ' – ' : ''}${cat.name} Wholesale Supplier in Tamil Nadu | ${c.siteName}`,
-          description: `${cat.name}${sub ? ' – ' + sub : ''} wholesale from ${c.siteName}, Avinashi. ${cat.description} Small quantity orders welcome.`.slice(0, 300),
-        };
+        pageMeta = sub ? seoInfo(c, 'sub', { cat, sub }) : seoInfo(c, 'cat', cat);
         body.push(h('div', { class: 'cat-head' },
-          cat.image && h('img', { src: cat.image, alt: '', class: 'cat-head-img' }),
-          h('div', {}, h('h2', {}, cat.name), cat.description && h('p', {}, cat.description))),
+          cat.image && h('img', { src: cat.image, alt: cat.name + ' – wholesale', class: 'cat-head-img' }),
+          h('div', {}, h('h2', {}, sub || cat.name), h('p', {}, sub ? `${cat.name} · ${list.length ? list.length + ' product' + (list.length > 1 ? 's' : '') : 'Enquire for availability'}` : cat.description))),
           cat.subcategories.length && h('div', { class: 'chip-row filters', role: 'group', 'aria-label': 'Subcategories' },
             h('a', { class: 'chip' + (sub ? '' : ' active'), href: '#/products?cat=' + cat.id }, 'All'),
             cat.subcategories.map(s => h('a', { class: 'chip' + (s === sub ? ' active' : ''), href: `#/products?cat=${cat.id}&sub=${encodeURIComponent(s)}` }, s))));
       } else if (filtering) {
         crumbs.push([q ? `Search: “${q}”` : brand ? brand : show === 'new' ? 'New arrivals' : 'Special offers']);
-        if (brand) pageMeta = { title: `${brand} Products – Wholesale | ${c.siteName}`, description: `${brand} products available from ${c.siteName}, Avinashi, Tamil Nadu. Small quantity orders welcome.` };
+        if (brand) pageMeta = seoInfo(c, 'brand', c.tabs.companies.items.find(b => b.name.toLowerCase() === brand.toLowerCase()) || { name: brand, categories: [] });
       }
 
       if (!filtering) {
@@ -874,10 +881,7 @@
     const specs = p.specs.filter(s => s && s.label && s.value);
     const related = products().filter(x => x.category === p.category && x.id !== p.id).slice(0, 4);
 
-    pageMeta = {
-      title: `${p.name}${p.model ? ' ' + p.model : ''}${p.brand ? ' – ' + p.brand : ''} | Wholesale | ${c.siteName}`,
-      description: (p.description || `${p.name} ${p.brand} ${p.model}`.trim() + ` – available wholesale from ${c.siteName}, Avinashi, Tamil Nadu.`).slice(0, 300),
-    };
+    pageMeta = seoInfo(c, 'product', p);
     const ld = { '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.description || undefined, category: cat?.name };
     if (p.brand) ld.brand = { '@type': 'Brand', name: p.brand };
     if (p.model) ld.model = p.model, ld.mpn = p.model;
@@ -1199,13 +1203,27 @@
   }
 
   let defaultDescription = '';
-  function setMeta(id) {
+  function setMeta(id, rest, params) {
     const t = id && c.tabs[id];
     const title = pageMeta?.title || (!t ? c.siteName : (t.seoTitle || (id === enabledTabs()[0] ? c.siteName : `${t.label} – ${c.siteName}`)));
     document.title = title;
-    let m = document.querySelector('meta[name="description"]');
-    if (!m) { m = h('meta', { name: 'description' }); document.head.append(m); }
-    m.setAttribute('content', pageMeta?.description || (t && t.metaDescription) || defaultDescription);
+    const meta = (attr, name, value) => {
+      let m = document.head.querySelector(`meta[${attr}="${name}"]`);
+      if (!m) { m = h('meta', {}); m.setAttribute(attr, name); document.head.append(m); }
+      m.setAttribute('content', value);
+    };
+    const desc = pageMeta?.description || (t && t.metaDescription) || defaultDescription;
+    meta('name', 'description', desc);
+    meta('property', 'og:title', title);
+    meta('property', 'og:description', desc);
+    const base = String(c.seo.siteUrl || '').trim();
+    if (/^https?:\/\//.test(base) && id) {
+      const url = base.replace(/\/?$/, '/') + routeToPath(c, id, rest, params);
+      let link = document.head.querySelector('link[rel="canonical"]');
+      if (!link) { link = h('link', { rel: 'canonical' }); document.head.append(link); }
+      link.href = url;
+      meta('property', 'og:url', url);
+    }
   }
 
   function setSchema(slot, data) {
@@ -1255,7 +1273,7 @@
       return;
     }
     main.append(...[pages[id](c.tabs[id], params, rest)].flat().filter(Boolean));
-    setMeta(id);
+    setMeta(id, rest, params);
     reveal(main);
     updateCartBadges();
     if (scroll) window.scrollTo({ top: 0 });

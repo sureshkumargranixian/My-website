@@ -20,7 +20,7 @@
         "newTab": false
       },
       {
-        "text": "Machineries · Hand Tools · Power Tools · Abrasives · Rollers · Paint",
+        "text": "Power Tools · Hand Tools · Abrasives · Rollers · Paint · Adhesives · Hardware",
         "link": "#/products",
         "newTab": false
       },
@@ -85,7 +85,7 @@
       "label": "Home",
       "enabled": true,
       "seoTitle": "Sri Velmurugan Traders – Tools & Hardware Wholesale Distributor, Avinashi, Tamil Nadu",
-      "metaDescription": "Wholesale supplier of machineries, hand tools, power tools, abrasives, rollers and paint in Avinashi, serving hardware shops, dealers and distributors across Tamil Nadu. Small quantity orders welcome.",
+      "metaDescription": "Wholesale power tools, hand tools, spanners, cutting pliers, drill bits, cutting wheels, paint rollers, paints, silicone and plumbing items from Avinashi to shops across Tamil Nadu. Small orders welcome.",
       "eyebrow": "Wholesale trading & distribution · Avinashi, Tamil Nadu",
       "title": "Your Trusted Partner in Tools & Hardware Distribution.",
       "subtitle": "Machineries, Hand Tools, Power Tools, Abrasives, Rollers and Paint – Wholesale Supply Across Tamil Nadu.",
@@ -111,7 +111,7 @@
       "categories": {
         "show": true,
         "heading": "Our Product Categories",
-        "intro": "Six product categories for hardware shops, workshops, dealers and distributors."
+        "intro": "Power tools, hand tools, abrasives, rollers, paint, adhesives, plumbing and hardware – all from our warehouse in Avinashi."
       },
       "why": {
         "show": true,
@@ -337,9 +337,9 @@
       "label": "Products",
       "enabled": true,
       "title": "Our Products",
-      "intro": "Machineries, hand tools, power tools, abrasives, rollers and paint for retailers, hardware shops, dealers and distributors. Small quantity orders are welcome – add items to your enquiry cart and request a quote.",
-      "seoTitle": "Wholesale Tools & Hardware Products – Machineries, Hand Tools, Power Tools | Sri Velmurugan Traders",
-      "metaDescription": "Browse wholesale machineries, hand tools, power tools, abrasives, rollers and paint from Sri Velmurugan Traders, Avinashi. Request prices for multiple products in one enquiry.",
+      "intro": "Power tools, hand tools, abrasives, paint rollers, paints, adhesives, plumbing items and hardware – wholesale for retailers, hardware shops, dealers and distributors across Tamil Nadu. Small quantity orders are welcome.",
+      "seoTitle": "Tools & Hardware Wholesale – Power Tools, Hand Tools, Paint, Rollers | Sri Velmurugan Traders",
+      "metaDescription": "Wholesale power tools, hand tools, spanners, cutting pliers, drill bits, cutting wheels, flap discs, paint rollers, emulsion, enamel, distemper, silicone, PVC paste and more from Avinashi, Tamil Nadu.",
       "categories": [
         {
           "id": "machineries",
@@ -351,60 +351,105 @@
         {
           "id": "hand-tools",
           "name": "Hand Tools",
-          "description": "Everyday hand tools for workshops, hardware shops and site work.",
+          "description": "Spanners, screwdrivers, pliers, cutters, testers, measuring tapes, hand saws and putty blades for workshops, hardware shops and site work.",
           "image": "assets/categories/hand-tools.svg",
           "subcategories": [
             "Spanners",
-            "Pliers",
-            "Hammers",
+            "T Spanners",
+            "Allen Key Sets",
             "Screwdrivers",
-            "Cutting Tools",
-            "Measuring Tools"
+            "Cutting Pliers",
+            "Wire Cutters",
+            "Testers",
+            "Measuring Tapes",
+            "Hand Saws",
+            "Putty Blades",
+            "Hammers"
           ]
         },
         {
           "id": "power-tools",
           "name": "Power Tools",
-          "description": "Electric power tools for drilling, grinding, cutting and fastening.",
+          "description": "Drill machines, battery (cordless) machines, breakers, grinders, wall cutters, wood cutters and drill bits.",
           "image": "assets/categories/power-tools.svg",
           "subcategories": [
-            "Drills",
+            "Drill Machines",
+            "Battery Machines",
+            "Breaker Machines",
             "Angle Grinders",
             "Cutting Machines",
-            "Impact Tools"
+            "Wall Cutters",
+            "Wood Cutters",
+            "Drill Bits"
           ]
         },
         {
           "id": "abrasives",
           "name": "Abrasives",
-          "description": "Wheels, discs and sanding products for cutting, grinding and finishing.",
+          "description": "Cutting wheels, flap discs, grinding wheels and emery sheets for cutting, grinding and finishing.",
           "image": "assets/categories/abrasives.svg",
           "subcategories": [
             "Cutting Wheels",
-            "Grinding Wheels",
             "Flap Discs",
-            "Sanding Products"
+            "Grinding Wheels",
+            "Emery Sheets"
           ]
         },
         {
           "id": "rollers",
           "name": "Rollers",
-          "description": "Paint rollers, roller covers and accessories for painting work.",
+          "description": "Paint rollers, dry rolls, roller covers, roller maskers, paint trays and extension sticks for painting work.",
           "image": "assets/categories/rollers.svg",
           "subcategories": [
             "Paint Rollers",
+            "Dry Rolls",
             "Roller Covers",
-            "Roller Accessories"
+            "Roller Maskers",
+            "Paint Trays",
+            "Extension Sticks"
           ]
         },
         {
           "id": "paint",
           "name": "Paint",
-          "description": "Paint products and painting accessories.",
+          "description": "Emulsion, enamel, distemper, spray paints, gold and water gold paints, putty and masking tapes.",
           "image": "assets/categories/paint.svg",
           "subcategories": [
-            "Paints",
-            "Painting Accessories"
+            "Emulsion Paints",
+            "Enamel Paints",
+            "Distemper",
+            "Spray Paints",
+            "Gold Paints",
+            "Water Gold Paints",
+            "Putty & Putty Mixtures",
+            "Masking Tapes"
+          ]
+        },
+        {
+          "id": "adhesives-plumbing",
+          "name": "Adhesives, Sealants & Plumbing",
+          "description": "Silicone guns, silicone paste, PVC and CPVC paste, Teflon tape and wood adhesives.",
+          "image": "assets/categories/adhesives-plumbing.svg",
+          "subcategories": [
+            "Silicone Guns",
+            "Silicone Paste",
+            "PVC Paste",
+            "CPVC Paste",
+            "Teflon Tape",
+            "Wood Adhesives"
+          ]
+        },
+        {
+          "id": "hardware-cleaning",
+          "name": "Hardware & Cleaning",
+          "description": "Locks, steel nails, tiles cleaners, sink cleaners and drain cleaners.",
+          "image": "assets/categories/hardware-cleaning.svg",
+          "subcategories": [
+            "Locks",
+            "Steel Nails",
+            "Tiles Cleaners",
+            "Sink Cleaners",
+            "Drain Cleaners"
           ]
         }
       ],
@@ -414,10 +459,103 @@
       "label": "Brands",
       "enabled": true,
       "title": "Brands We Deal In",
-      "intro": "Brands available from Sri Velmurugan Traders. Explore products by brand or ask us about a brand you need.",
+      "intro": "Brands available from Sri Velmurugan Traders, Avinashi. Explore products by brand or ask us about a brand you need.",
       "seoTitle": "Brands | Sri Velmurugan Traders, Avinashi",
       "metaDescription": "Tool and hardware brands available wholesale from Sri Velmurugan Traders, Avinashi, Tamil Nadu.",
-      "items": []
+      "items": [
+        {
+          "name": "Bosch",
+          "logo": "",
+          "description": "",
+          "categories": [
+            "power-tools"
+          ],
+          "link": "",
+          "newTab": true
+        },
+        {
+          "name": "Norton",
+          "logo": "",
+          "description": "",
+          "categories": [
+            "abrasives"
+          ],
+          "link": "",
+          "newTab": true
+        },
+        {
+          "name": "CUMI",
+          "logo": "",
+          "description": "",
+          "categories": [
+            "abrasives"
+          ],
+          "link": "",
+          "newTab": true
+        },
+        {
+          "name": "Freemans",
+          "logo": "",
+          "description": "",
+          "categories": [],
+          "link": "",
+          "newTab": true
+        },
+        {
+          "name": "Venus",
+          "logo": "",
+          "description": "",
+          "categories": [],
+          "link": "",
+          "newTab": true
+        },
+        {
+          "name": "Ajax",
+          "logo": "",
+          "description": "",
+          "categories": [],
+          "link": "",
+          "newTab": true
+        },
+        {
+          "name": "King Kobra",
+          "logo": "",
+          "description": "",
+          "categories": [
+            "hardware-cleaning"
+          ],
+          "link": "",
+          "newTab": true
+        },
+        {
+          "name": "Starckee",
+          "logo": "",
+          "description": "",
+          "categories": [
+            "rollers"
+          ],
+          "link": "",
+          "newTab": true
+        },
+        {
+          "name": "Polymac",
+          "logo": "",
+          "description": "",
+          "categories": [],
+          "link": "",
+          "newTab": true
+        },
+        {
+          "name": "Jivanjor",
+          "logo": "",
+          "description": "",
+          "categories": [
+            "adhesives-plumbing"
+          ],
+          "link": "",
+          "newTab": true
+        }
+      ]
     },
     "enquire": {
       "label": "Request Quote",
@@ -768,5 +906,71 @@
       "q": "How do I contact your sales team?",
       "a": "Call or WhatsApp us, or send the enquiry form on our Contact Us page. You can also send a quote request from the Enquiry Cart."
     }
-  ]
+  ],
+  "seo": {
+    "siteUrl": "https://sureshkumargranixian.github.io/My-website/",
+    "googleVerification": "",
+    "bingVerification": "",
+    "areas": "Tiruppur, Coimbatore, Erode",
+    "keywords": [
+      "Power Tools",
+      "Hand Tools",
+      "Spanner",
+      "Cutting Plier",
+      "Wire Cutter",
+      "Tester",
+      "Measuring Tape",
+      "Paint",
+      "Paint Roller",
+      "Putty Blade",
+      "Drill Bits",
+      "Hand Saw",
+      "Emery Sheet",
+      "Wall Cutter",
+      "Wood Cutter",
+      "Masking Tape",
+      "Roller Masker",
+      "Tiles Cleaner",
+      "Enamel",
+      "Emulsion",
+      "Distemper",
+      "Paint Tray",
+      "Extension Stick",
+      "Flap Disc",
+      "Cutting Wheel",
+      "Spray Paint",
+      "Silicone Gun",
+      "Silicone Paste",
+      "Lock",
+      "Drill Machine",
+      "Breaker Machine",
+      "Battery Machine",
+      "Bosch",
+      "Norton",
+      "Freemans",
+      "Venus",
+      "CUMI",
+      "Ajax",
+      "King Kobra Steel Nail",
+      "Starckee Dry Rolls",
+      "Polymac",
+      "Putty Mixture",
+      "Jivanjor",
+      "PVC Paste",
+      "Teflon Tape",
+      "CPVC Paste",
+      "Sink Cleaner",
+      "Drain Cleaner",
+      "Allen Key Set",
+      "Screwdriver",
+      "T Spanner",
+      "Gold Paint",
+      "Water Gold Paint",
+      "Hardware Wholesale Tamil Nadu",
+      "Hardware Distributor Avinashi",
+      "Tools Wholesale Tiruppur",
+      "Tools Wholesale Coimbatore"
+    ],
+    "pages": {}
+  }
 }

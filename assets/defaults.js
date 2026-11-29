@@ -14,6 +14,7 @@ window.SiteDefaults = (function () {
     footerLocation: 'Avinashi, Tamil Nadu',
     catalogPdf: '',
     faq: [],
+    seo: { siteUrl: '', googleVerification: '', bingVerification: '', keywords: [], areas: 'Tiruppur, Coimbatore, Erode', pages: {} },
     ticker: { enabled: true, speed: 60, background: '#1d2433', textColor: '#ffffff', items: [] },
     slider: {
       enabled: true, showOn: 'home', interval: 5,
@@ -149,10 +150,13 @@ window.SiteDefaults = (function () {
       footerLocation: c.footerLocation ?? d.footerLocation,
       catalogPdf: c.catalogPdf || '',
       faq: arr(c.faq).filter(x => x && typeof x === 'object'),
+      seo: { ...d.seo, ...obj(c.seo) },
       ticker: { ...d.ticker, ...obj(c.ticker) },
       slider: { ...d.slider, ...obj(c.slider) },
       tabs: {},
     };
+    out.seo.keywords = arr(out.seo.keywords).filter(Boolean);
+    out.seo.pages = obj(out.seo.pages);
     out.ticker.items = arr(out.ticker.items);
     out.slider.slides = arr(out.slider.slides);
 
@@ -216,6 +220,71 @@ window.SiteDefaults = (function () {
     return out;
   }
 
+  // ---------- SEO: clean page addresses, titles and descriptions ----------
+  const TAB_PATHS = { home: '', about: 'about/', products: 'products/', companies: 'brands/', distributor: 'new-distributor/', gallery: 'gallery/', contact: 'contact/', enquire: 'request-quote/' };
+  const clip = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/[\s,.;–-]+\S*$/, '') + '…');
+  const lc = s => String(s || '').toLowerCase();
+
+  // kind: 'tab' (x = tab id), 'cat' (x = category), 'sub' (x = { cat, sub }), 'brand' (x = brand), 'product' (x = product)
+  function seoInfo(c, kind, x) {
+    const site = c.siteName;
+    const areas = (c.seo && c.seo.areas) || '';
+    const reach = areas ? `across Tamil Nadu – ${areas} and more` : 'across Tamil Nadu';
+    const P = c.tabs.products;
+    let key, path, title, description, h1, intro;
+    if (kind === 'tab') {
+      const t = c.tabs[x];
+      key = 'tab:' + x; path = TAB_PATHS[x] ?? x + '/';
+      title = t.seoTitle || (x === 'home' ? site : `${t.label} | ${site}`);
+      description = t.metaDescription || '';
+      h1 = t.title || t.label; intro = t.intro || '';
+    } else if (kind === 'cat') {
+      const brands = [...new Set(P.items.filter(p => p.category === x.id && p.brand).map(p => p.brand))];
+      key = 'cat:' + x.id; path = `products/${x.id}/`;
+      title = `${x.name} Wholesale Supplier in Tamil Nadu | ${site}`;
+      description = `${x.name} wholesale from ${site}, Avinashi${x.subcategories.length ? ': ' + x.subcategories.slice(0, 6).join(', ').toLowerCase() : ''}${brands.length ? '. Brands: ' + brands.slice(0, 5).join(', ') : ''}. Supply to shops, dealers and distributors ${reach}. Small orders welcome.`;
+      h1 = `${x.name} – Wholesale Supplier`;
+      intro = `${x.description ? x.description + ' ' : ''}${site} supplies ${lc(x.name)} wholesale from our warehouse in Avinashi to hardware shops, dealers and distributors ${reach}. Small quantity orders are welcome and new distributors are supported.`;
+    } else if (kind === 'sub') {
+      const { cat, sub } = x;
+      const items = P.items.filter(p => p.category === cat.id && p.subcategory === sub);
+      const brands = [...new Set(items.map(p => p.brand).filter(Boolean))];
+      key = `sub:${cat.id}/${slug(sub)}`; path = `products/${cat.id}/${slug(sub)}/`;
+      title = `${sub} Wholesale Supplier in Tamil Nadu | ${site}`;
+      if (title.length > 70) title = `${sub} Wholesale – Tamil Nadu | ${site}`;
+      description = `Buy ${lc(sub)} wholesale from ${site}, Avinashi${brands.length ? ' – ' + brands.slice(0, 4).join(', ') : ''}. Supply to hardware shops, dealers and distributors ${reach}. Small quantity orders welcome.`;
+      h1 = `${sub} – Wholesale Supplier in Tamil Nadu`;
+      intro = `Looking for ${lc(sub)} at wholesale? ${site} supplies ${lc(sub)}${brands.length ? ' from brands such as ' + brands.join(', ') : ''} from our warehouse in Avinashi to retailers, hardware shops, dealers and distributors ${reach}. You don't have to buy in bulk – small quantity orders are welcome. Add the items you need to your enquiry cart or call us for prices.`;
+    } else if (kind === 'brand') {
+      const cats = (x.categories || []).map(id => P.categories.find(k => k.id === id)).filter(Boolean).map(k => k.name);
+      key = 'brand:' + slug(x.name); path = `brands/${slug(x.name)}/`;
+      title = `${x.name} Products Wholesale in Tamil Nadu | ${site}`;
+      description = `${x.name}${cats.length ? ' ' + cats.join(', ').toLowerCase() : ' products'} available wholesale from ${site}, Avinashi. Supply ${reach}. Small quantity orders welcome.`;
+      h1 = `${x.name} Products – Wholesale`;
+      intro = `${x.description ? x.description + ' ' : ''}Enquire with ${site}, Avinashi, for ${x.name} products${cats.length ? ' – ' + cats.join(', ').toLowerCase() : ''}. We supply retailers, hardware shops, dealers and distributors ${reach}.`;
+    } else {
+      const cat = P.categories.find(k => k.id === x.category);
+      key = 'product:' + x.id; path = `product/${x.id}/`;
+      title = `${x.name}${x.model ? ' ' + x.model : ''}${x.brand ? ' – ' + x.brand : ''} | Wholesale | ${site}`;
+      description = x.description || `${x.name}${x.brand ? ' by ' + x.brand : ''}${x.model ? ', model ' + x.model : ''} – available wholesale from ${site}, Avinashi. ${cat ? cat.name + '. ' : ''}Supply ${reach}. Small quantity orders welcome.`;
+      h1 = x.name; intro = x.description || '';
+    }
+    const o = (c.seo && c.seo.pages && c.seo.pages[key]) || {};
+    return { key, path, title: o.title || title, description: clip(o.description || description, 300), h1, intro: o.intro || intro, autoTitle: title, autoDescription: description };
+  }
+
+  // Where a hash route (#/products?cat=x&sub=y) lives as a real page.
+  function routeToPath(c, id, rest, params) {
+    if (id === 'products' && rest && rest[0]) return `product/${rest[0]}/`;
+    if (id === 'products' && params) {
+      const cat = c.tabs.products.categories.find(k => k.id === params.get('cat'));
+      if (cat && params.get('sub')) return `products/${cat.id}/${slug(params.get('sub'))}/`;
+      if (cat) return `products/${cat.id}/`;
+      if (params.get('brand')) return `brands/${slug(params.get('brand'))}/`;
+    }
+    return TAB_PATHS[id] ?? '';
+  }
+
   function safeLink(url) {
     url = String(url || '').trim();
     if (!url) return '';
@@ -242,5 +311,5 @@ window.SiteDefaults = (function () {
     return e;
   }
 
-  return { TAB_IDS, defaults, normalize, safeLink, h, slug };
+  return { TAB_IDS, TAB_PATHS, defaults, normalize, safeLink, h, slug, seoInfo, routeToPath };
 })();
