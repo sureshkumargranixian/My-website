@@ -301,7 +301,7 @@ function ratioField(obj, key, o) {
 }
 
 // Repeating list (images, offers, products…) with add / move / delete.
-function listEditor(arr, { name, fields, blank, only, summary, isOpen, onToggle }) {
+function listEditor(arr, { name, fields, blank, only, summary, isOpen, onToggle, max }) {
   const wrap = h('div');
   function render() {
     wrap.innerHTML = '';
@@ -335,6 +335,7 @@ function listEditor(arr, { name, fields, blank, only, summary, isOpen, onToggle 
         fields(item, i, arr)));
     });
     if (!arr.length || (only && !arr.some(only))) wrap.append(hint(`No ${name.toLowerCase()}s ${arr.length ? 'match the filters' : 'yet'}.`));
+    if (max && arr.length >= max) { wrap.append(hint(`Maximum ${max} reached.`)); return; }
     wrap.append(h('div', { class: 'row' }, h('button', {
       type: 'button', class: 'secondary',
       onclick: () => {
@@ -728,17 +729,28 @@ const tabContent = {
           h('span', { class: 'prod-sum-text' },
             h('strong', {}, p.name || 'New product'),
             h('small', {}, [p.brand || 'No brand', catName(p.category), p.subcategory, p.model && 'Model ' + p.model].filter(Boolean).join(' · '))),
-          (!p.image || !p.brand || !p.model) && h('span', { class: 'seo-pill warn' }, 'Incomplete')),
+          !p.image ? h('span', { class: 'seo-pill bad' }, 'Main photo needed')
+            : (!p.brand || !p.model) && h('span', { class: 'seo-pill warn' }, 'Incomplete'),
+          p.image && h('small', { class: 'photo-count' }, `${1 + (p.images || []).filter(g => g.image).length}/4 photos`)),
         blank: () => ({ id: '', name: '', category: f.cat || (t.categories[0] ? catId(t.categories[0]) : ''), subcategory: '', brand: f.brand && f.brand !== '-' ? f.brand : '', model: '', description: '', specs: [], variants: '', image: '', isNew: false, isFeatured: false, offer: '' }),
         fields: p => [
           h('div', { class: 'slide-item' },
-            field(p, 'image', { type: 'image', label: 'Product photo', maxWidth: 1200, contain: true }),
+            h('div', {},
+              field(p, 'image', { type: 'image', label: 'Main photo * (required)', maxWidth: 1600, contain: true }),
+              !p.image && h('p', { class: 'status-box warn', style: 'margin-top:6px' }, 'A main photo is required before this product can be published.')),
             h('div', {},
               field(p, 'name', { label: 'Product name *', placeholder: 'e.g. Cordless Drill Machine 13 mm' }),
               grid('two', brandSelect(p), field(p, 'model', { label: 'Model number' })),
               grid('two',
                 field(p, 'category', { type: 'select', label: 'Category *', options: catOptions(), onChange: () => { p.subcategory = ''; drawProducts(); } }),
                 subSelect(p)))),
+          sub('More photos (optional, up to 3)'),
+          hint('Other angles, the packing, or the product in use. Shown as a gallery on the product page.'),
+          listEditor(p.images || (p.images = []), {
+            name: 'Photo', max: 3,
+            blank: () => ({ image: '' }),
+            fields: g => field(g, 'image', { type: 'image', label: 'Photo', maxWidth: 1600, contain: true }),
+          }),
           field(p, 'description', { type: 'textarea', rows: 3, label: 'Description' }),
           sub('Technical specifications'),
           listEditor(p.specs, {
@@ -1297,7 +1309,10 @@ function problems() {
   const out = [];
   if (!content.tabOrder.some(id => content.tabs[id].enabled)) out.push('Turn on at least one tab.');
   content.slider.slides.forEach((s, i) => { if (!s.image) out.push(`Slider image ${i + 1} has no picture.`); });
-  content.tabs.products.items.forEach((p, i) => { if (!p.name) out.push(`Product ${i + 1} has no name.`); });
+  content.tabs.products.items.forEach((p, i) => {
+    if (!p.name) out.push(`Product ${i + 1} has no name.`);
+    else if (!p.image) out.push(`"${p.name}" needs a main photo.`);
+  });
   content.tabs.products.categories.forEach((x, i) => { if (!x.name) out.push(`Category ${i + 1} has no name.`); });
   return out;
 }

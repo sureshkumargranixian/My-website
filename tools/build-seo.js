@@ -205,14 +205,15 @@ if (on('products')) {
     const ld = { '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.description || info.description, category: cat?.name, url: abs(info.path) };
     if (p.brand) ld.brand = { '@type': 'Brand', name: p.brand };
     if (p.model) { ld.model = p.model; ld.mpn = p.model; }
-    if (p.image) ld.image = abs(p.image);
+    const pics = [p.image, ...(p.images || []).map(g => g.image)].filter(Boolean);
+    if (pics.length) ld.image = pics.map(abs);
     const trail = [['Home', './'], ['Products', 'products/']];
     if (cat) trail.push([cat.name, `products/${cat.id}/`]);
     if (cat && p.subcategory) trail.push([p.subcategory, subPath(cat, p.subcategory)]);
     writePage({
       path: info.path, route: `products/${p.id}`, title: info.title, description: info.description, priority: 0.7, image: p.image || cat?.image,
       ld: [ld, breadcrumbLd(trail.map(([n, h]) => [n, h === './' ? '' : h]).concat([[p.name, info.path]]))],
-      body: crumbs([...trail, [p.name]]) + `<h1>${esc(p.name)}</h1>${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name + (p.brand ? ' – ' + p.brand : ''))}" width="400">` : ''}
+      body: crumbs([...trail, [p.name]]) + `<h1>${esc(p.name)}</h1>${pics.map((src, i) => `<img src="${esc(src)}" alt="${esc(p.name + (p.brand ? ' – ' + p.brand : '') + (i ? ' – photo ' + (i + 1) : ''))}" width="400" loading="lazy">`).join('')}
         <p>${p.brand ? `Brand: <a href="brands/${slug(p.brand)}/">${esc(p.brand)}</a>` : ''}${p.model ? ` · Model: ${esc(p.model)}` : ''}</p>${paras(p.description)}
         ${specs.length ? `<h2>Specifications</h2><table>${specs.map(s => `<tr><th>${esc(s.label)}</th><td>${esc(s.value)}</td></tr>`).join('')}</table>` : ''}
         ${p.variants ? `<h2>Available variants</h2>${list(String(p.variants).split(/\n|,/).map(v => v.trim()).filter(Boolean).map(v => `<li>${esc(v)}</li>`))}` : ''}

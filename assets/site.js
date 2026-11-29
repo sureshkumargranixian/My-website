@@ -438,6 +438,7 @@
     return h('article', { class: 'prod-card reveal' },
       h('a', { class: 'prod-media', href: '#/products/' + encodeURIComponent(p.id), tabIndex: -1, 'aria-hidden': 'true' },
         img ? h('img', { src: img, alt: '', loading: 'lazy', class: p.image ? '' : 'fallback' }) : icon('box', 'icon'),
+        p.image && p.images.find(g => g.image) && h('img', { src: p.images.find(g => g.image).image, alt: '', loading: 'lazy', class: 'alt-img' }),
         h('span', { class: 'prod-badges' },
           p.isNew && h('span', { class: 'pbadge new' }, 'New'),
           p.offer && h('span', { class: 'pbadge offer' }, 'Offer'))),
@@ -1068,7 +1069,8 @@
     const ld = { '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.description || undefined, category: cat?.name };
     if (p.brand) ld.brand = { '@type': 'Brand', name: p.brand };
     if (p.model) ld.model = p.model, ld.mpn = p.model;
-    if (p.image) ld.image = new URL(p.image, location.href).href;
+    const allPics = [p.image, ...p.images.map(g => g.image)].filter(Boolean);
+    if (allPics.length) ld.image = allPics.map(x => new URL(x, location.href).href);
     setSchema('page', ld);
 
     const crumbs = [[t.label, '#/products']];
@@ -1081,9 +1083,7 @@
       h('div', { class: 'page pd-page' },
         h('nav', { class: 'crumb dark', 'aria-label': 'Breadcrumb' }, [['Home', '#/'], ...crumbs].map(([l, href], i, a) => [href && i < a.length - 1 ? h('a', { href }, l) : h('span', {}, l), i < a.length - 1 && h('span', { class: 'sep', 'aria-hidden': 'true' }, ' / ')])),
         h('div', { class: 'pd-grid' },
-          h('div', { class: 'pd-media' },
-            img ? h('img', { src: img, alt: p.name + (p.brand ? ' – ' + p.brand : ''), class: p.image ? '' : 'fallback' }) : icon('box', 'icon'),
-            !p.image && h('span', { class: 'pd-photo-note' }, 'Product photo coming soon')),
+          productGallery(p, img),
           h('div', { class: 'pd-info' },
             h('p', { class: 'prod-brand' }, p.brand || placeholder('Brand to be updated')),
             h('h1', {}, p.name),
@@ -1106,6 +1106,37 @@
             : h('p', { class: 'muted' }, 'Specifications will be added soon. Ask us for full details.'),
           variants.length > 0 && [h('h3', {}, 'Available variants'), h('ul', { class: 'chip-row' }, variants.map(v => h('li', { class: 'chip static' }, v)))]),
         related.length > 0 && h('section', { class: 'cat-section' }, h('div', { class: 'sec-head' }, h('h2', {}, 'More in ' + (cat?.name || 'this category'))), h('div', { class: 'prod-grid' }, related.map(productCard)))));
+  }
+
+  // Product photo gallery: main photo + up to 3 more, thumbnails, full-screen viewer
+  function productGallery(p, fallback) {
+    const pics = [p.image, ...p.images.map(g => g.image)].filter(Boolean);
+    const alt = p.name + (p.brand ? ' – ' + p.brand : '');
+    if (!pics.length) {
+      return h('div', { class: 'pd-gallery' }, h('div', { class: 'pd-media' },
+        fallback ? h('img', { src: fallback, alt, class: 'fallback' }) : icon('box', 'icon'),
+        h('span', { class: 'pd-photo-note' }, 'Product photo coming soon')));
+    }
+    let cur = 0;
+    const main = h('img', { src: pics[0], alt: alt + ' – photo 1' });
+    const thumbs = pics.length > 1 && h('div', { class: 'pd-thumbs', role: 'tablist', 'aria-label': 'Product photos' }, pics.map((src, i) =>
+      h('button', { type: 'button', role: 'tab', class: 'pd-thumb', 'aria-selected': String(i === 0), 'aria-label': `Photo ${i + 1} of ${pics.length}`, onclick: () => show(i) },
+        h('img', { src, alt: '', loading: 'lazy' }))));
+    function show(i) {
+      cur = (i + pics.length) % pics.length;
+      main.classList.remove('swap'); void main.offsetWidth; main.classList.add('swap');
+      main.src = pics[cur]; main.alt = `${alt} – photo ${cur + 1}`;
+      if (thumbs) [...thumbs.children].forEach((t, k) => t.setAttribute('aria-selected', String(k === cur)));
+    }
+    const frame = h('button', { type: 'button', class: 'pd-media zoomable', 'aria-label': 'View photo full screen',
+      onclick: () => openLightbox(pics.map((image, k) => ({ image, caption: `${p.name} – photo ${k + 1} of ${pics.length}` })), cur) }, main,
+      pics.length > 1 && h('span', { class: 'pd-count' }, icon('image'), String(pics.length)));
+    // swipe between photos on touch screens
+    let x0 = null;
+    frame.addEventListener('pointerdown', e => { x0 = e.clientX; });
+    frame.addEventListener('pointerup', e => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) { e.preventDefault(); show(cur + (e.clientX < x0 ? 1 : -1)); frame.dataset.swiped = '1'; } x0 = null; });
+    frame.addEventListener('click', e => { if (frame.dataset.swiped) { e.stopImmediatePropagation(); delete frame.dataset.swiped; } }, true);
+    return h('div', { class: 'pd-gallery' }, frame, thumbs);
   }
 
   // ---------- Printable catalogue (Save as PDF) ----------

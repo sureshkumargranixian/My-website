@@ -192,7 +192,9 @@ window.SiteDefaults = (function () {
       return {
         id, name: x.name, category: x.category || '', subcategory: x.subcategory || '', brand: x.brand || '',
         model: x.model || '', description: x.description || '', specs: arr(x.specs), variants: x.variants || '',
-        image: x.image || '', isNew: !!x.isNew, isFeatured: !!x.isFeatured, offer: x.offer || '',
+        image: x.image || '',
+        images: arr(x.images).map(g => (typeof g === 'string' ? { image: g } : g)).filter(g => g && typeof g === 'object').slice(0, 3),
+        isNew: !!x.isNew, isFeatured: !!x.isFeatured, offer: x.offer || '',
       };
     });
 
