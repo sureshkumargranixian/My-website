@@ -2390,3 +2390,6 @@ body.admin .brand-docs-admin { margin-top: 14px; padding: 12px; border-radius: 1
 .brand-card .doc-txt strong, .all-docs-brand .doc-txt strong { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .brand-card .doc-row { padding: 7px; gap: 9px; }
 .brand-card .doc-ico { width: 30px; height: 36px; }
+.ft-admin { display: inline-flex; align-items: center; gap: 4px; color: rgba(255, 255, 255, .6) !important; text-decoration: underline; text-underline-offset: 3px; }
+.ft-admin .icon svg { width: 13px; height: 13px; }
+.ft-admin:hover { color: #FFE6A0 !important; }

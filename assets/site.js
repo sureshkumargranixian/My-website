@@ -52,6 +52,7 @@
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
     verified: '<path d="M12 2.5l2.4 1.8 3-.2.9 2.9 2.4 1.8-1 2.8 1 2.8-2.4 1.8-.9 2.9-3-.2L12 21.5l-2.4-1.8-3 .2-.9-2.9-2.4-1.8 1-2.8-1-2.8 2.4-1.8.9-2.9 3 .2z"/><path d="m8.6 12 2.3 2.3 4.5-4.6"/>',
+    padlock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
     rupee: '<path d="M7 4h10M7 8.5h10M7 4h3.5a4.5 4.5 0 0 1 0 9H7l7.5 7"/>',
     calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
     arrow: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
@@ -182,8 +183,7 @@
           contactLines.length ? h('ul', { class: 'ft-contact' }, contactLines) : null)),
       c.trust.onFooter && trustTags('footer'),
       h('div', { class: 'ft-bottom' },
-        h('span', {}, `© ${new Date().getFullYear()} ${c.siteName}. All rights reserved.`),
-        h('a', { href: 'admin/' }, 'Admin')));
+        h('span', {}, `© ${new Date().getFullYear()} ${c.siteName}. All rights reserved. · `, h('a', { class: 'ft-admin', href: 'admin/' }, icon('padlock'), 'Admin login'))));
   }
 
   // Sticky quick-contact bar on phones (Call · WhatsApp · Cart · Quote)
