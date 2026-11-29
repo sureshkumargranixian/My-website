@@ -505,7 +505,7 @@ body.site { background: #fff; color: var(--text); }
 .site .site-header { background: rgba(255, 255, 255, .96); backdrop-filter: saturate(1.4) blur(8px); border-bottom: 1px solid var(--line); box-shadow: 0 2px 14px rgba(69, 40, 63, .05); }
 .site .nav-inner { padding-top: 10px; padding-bottom: 10px; }
 .site .brand { color: var(--plum); font-weight: 800; gap: 12px; }
-.site .brand img { height: 44px; width: 44px; border-radius: 12px; }
+.site .brand img { height: 44px; width: auto; max-width: 180px; border-radius: 0; object-fit: contain; }
 .site .nav-links a { color: var(--text); font-weight: 600; position: relative; border-radius: 999px; padding: 10px 14px; }
 .site .nav-links a:hover { background: var(--cream); color: var(--plum); }
 .site .nav-links a[aria-current="page"] { background: transparent; color: var(--plum); }
@@ -627,7 +627,7 @@ body.site { background: #fff; color: var(--text); }
 }
 @media (min-width: 700px) { .ft-inner { grid-template-columns: 1.4fr 1fr 1.2fr; } }
 .ft-logo { display: inline-flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font-family: var(--font-head); font-weight: 800; font-size: 1.2rem; }
-.ft-logo img { width: 44px; height: 44px; border-radius: 12px; }
+.ft-logo img { height: 44px; width: auto; max-width: 180px; border-radius: 0; object-fit: contain; }
 .ft-brand p { margin: 14px 0 0; color: var(--gold); font-weight: 600; max-width: 320px; }
 .ft-col h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--gold); margin: 6px 0 14px; }
 .ft-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
@@ -809,3 +809,9 @@ body.admin .topbar strong { color: var(--accent); }
   body.admin .status-box.ok { background: #16351f; color: #9be3ae; }
   body.admin .status-box.warn { background: #3a2e10; color: #ffd775; }
 }
+
+/* Logos always keep their own shape: never cropped, stretched or rounded. */
+.logo-box img, .logo-strip img, .brand img, .ft-logo img {
+  width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 0;
+}
+.site .brand img, .ft-logo img { height: 44px; max-width: 180px; }
