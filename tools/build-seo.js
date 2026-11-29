@@ -16,7 +16,7 @@ const vm = require('vm');
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.resolve(ROOT, process.argv[2] || '_site');
-const SKIP = new Set(['.git', '.github', 'tools', 'node_modules', '_site', path.basename(OUT)]);
+const SKIP = new Set(['.git', '.github', '.claude', 'tools', 'node_modules', '_site', path.basename(OUT)]);
 
 // Load the shared content logic used by the site itself.
 const sandbox = { window: {} };
