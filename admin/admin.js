@@ -499,6 +499,25 @@ function shareCard() {
     preview);
 }
 
+// GSTIN with a live format + check-digit test
+function gstField(t) {
+  const note = h('p', { class: 'hint' });
+  const check = v => {
+    v = String(v || '').trim().toUpperCase();
+    if (!v) { note.textContent = 'Shown in the footer, on the Contact page and in the printable catalogue.'; note.className = 'hint'; return; }
+    const cs = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    let ok = /^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(v);
+    if (ok) { let tot = 0; for (let i = 0; i < 14; i++) { const x = cs.indexOf(v[i]) * (i % 2 ? 2 : 1); tot += Math.floor(x / 36) + (x % 36); } ok = cs[(36 - (tot % 36)) % 36] === v[14]; }
+    note.textContent = ok ? '✓ Valid GSTIN' + (v.startsWith('33') ? ' (Tamil Nadu)' : '') : 'This does not look like a valid GSTIN – please check it.';
+    note.className = 'hint ' + (ok ? 'gst-ok' : 'gst-bad');
+  };
+  const id = nextId();
+  const input = h('input', { id, value: t.gst || '', placeholder: '33XXXXX0000X1Z0', maxLength: 15, autocapitalize: 'characters', style: 'text-transform:uppercase',
+    oninput: e => { t.gst = e.target.value.trim().toUpperCase(); check(t.gst); changed(); } });
+  check(t.gst);
+  return h('div', { class: 'field' }, h('label', { htmlFor: id }, 'GST number (GSTIN)'), input, note);
+}
+
 function fileField(obj, key, o) {
   const status = h('p', { class: 'hint' });
   const show = () => {
@@ -1190,6 +1209,13 @@ const tabContent = {
           field(t, 'hours', { type: 'textarea', rows: 2, label: 'Working hours', placeholder: 'Mon – Sat: 9:00 AM – 7:00 PM' })),
         field(t, 'openingHours', { label: 'Working hours for Google (code)', placeholder: 'Mo-Sa 09:30-18:00', hint: 'Same hours in Google\'s short format: days Mo Tu We Th Fr Sa Su, 24-hour times. Example: Mo-Sa 09:30-18:00' }),
         field(t, 'address', { type: 'textarea', rows: 3, label: 'Warehouse address', hint: 'Used for the map and "Get directions" too.' }),
+        grid('two',
+          gstField(t),
+          field(t, 'established', { label: 'Business started in (year)', placeholder: 'e.g. 2019', hint: 'Shown as "Since 2019" on the home page and footer.' })),
+        grid('two',
+          field(t, 'owner', { label: 'Proprietor / owner name', placeholder: 'e.g. S. Kumar' }),
+          field(t, 'ownerTitle', { label: 'Title', placeholder: 'Proprietor' })),
+        field(t, 'showOwner', { type: 'checkbox', label: 'Show the proprietor\'s name on the About page' }),
         field(t, 'showMap', { type: 'checkbox', label: 'Show a Google map' }),
         field(t, 'mapUrl', { label: 'Google Maps embed link (optional)', placeholder: 'https://www.google.com/maps/embed?pb=…', hint: 'For an exact pin: Google Maps → Share → Embed a map → copy only the link inside src="…". Empty = map of the address.' })),
       card('1. Top banner',

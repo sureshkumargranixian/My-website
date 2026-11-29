@@ -2292,3 +2292,16 @@ body.admin .prompt-box .hint { margin-bottom: 12px; }
 .tn-badge-b { font: 600 9.5px var(--font-body); fill: #fff; }
 .tn-pin { filter: drop-shadow(0 4px 6px rgba(42, 24, 38, .45)); }
 .site .ct-map { padding: clamp(8px, 2vw, 16px); background: linear-gradient(180deg, #fff, #FBF6EC); }
+
+/* Business details: since-year, GSTIN, proprietor signature */
+.hero-pill .since { margin-left: 8px; padding-left: 10px; border-left: 1px solid rgba(69, 40, 63, .2); color: #8A6A1F; font-weight: 800; }
+.site-footer .gst { letter-spacing: .04em; color: #fff; font-weight: 700; }
+.owner-sign { display: flex; align-items: center; gap: 14px; margin-top: 26px; padding: 14px 20px 14px 14px; border-radius: 999px; width: fit-content; max-width: 100%;
+  background: linear-gradient(135deg, #fff, #FBF6EC); border: 1px solid rgba(232, 184, 74, .45); box-shadow: var(--sh-soft); }
+.owner-mono { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--g-plum); color: #F3D27C;
+  font: 800 1.3rem var(--font-head); box-shadow: inset 0 0 0 2px rgba(243, 210, 124, .5); }
+.site .owner-sign p { margin: 0 !important; }
+.owner-name { font: 800 1.12rem/1.2 var(--font-head); color: var(--plum); letter-spacing: -.01em; }
+.owner-role { font-size: .88rem; color: var(--muted, #6b5a66); }
+body.admin .gst-ok { color: #1E7B45; font-weight: 700; }
+body.admin .gst-bad { color: #B42318; font-weight: 700; }

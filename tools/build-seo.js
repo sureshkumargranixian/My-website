@@ -59,7 +59,7 @@ const trust = `<ul><li>Small quantity orders welcome</li><li>New distributors su
 const contactBlock = () => {
   const lines = [ct.phone && `Phone: <a href="tel:${esc(ct.phone.replace(/[^\d+]/g, ''))}">${esc(ct.phone)}</a>`,
     ct.whatsapp && `WhatsApp: ${esc(ct.whatsapp)}`, ct.email && `Email: <a href="mailto:${esc(ct.email)}">${esc(ct.email)}</a>`,
-    `Address: ${esc(ct.address || 'Avinashi, Tamil Nadu')}`].filter(Boolean);
+    `Address: ${esc(ct.address || 'Avinashi, Tamil Nadu')}`, ct.gst && `GSTIN: ${esc(ct.gst)}`, ct.established && `Serving since ${esc(ct.established)}`].filter(Boolean);
   return `<section><h2>Contact ${esc(c.siteName)}</h2><p>${lines.join('<br>')}</p><p><a href="request-quote/">Request a quote</a> · <a href="contact/">Contact us</a>${on('distributor') ? ' · <a href="new-distributor/">Become a distributor</a>' : ''}</p></section>`;
 };
 const rangeBlock = () => `<section><h2>Products we supply wholesale</h2>${cats.map(k =>
@@ -76,6 +76,9 @@ const orgLd = () => {
   if (ct.phone) d.telephone = ct.phone;
   if (ct.email) d.email = ct.email;
   if (ct.openingHours) d.openingHours = ct.openingHours;
+  if (ct.gst) d.taxID = ct.gst;
+  if (ct.established) d.foundingDate = String(ct.established);
+  if (ct.owner) d.founder = { '@type': 'Person', name: ct.owner };
   if (c.logoFull || c.logo) d.logo = abs(c.logoFull || c.logo);
   if (brands.length) d.brand = brands.map(b => ({ '@type': 'Brand', name: b.name }));
   return d;

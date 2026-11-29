@@ -50,6 +50,7 @@
     mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/>',
     chat: '<path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.5a8.4 8.4 0 1 1 15.4-4.4z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
     arrow: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
     users: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.2" cy="9" r="2.5"/><path d="M16.5 14.1c2.6.3 4.5 2.4 4.5 5"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>',
@@ -152,6 +153,7 @@
       wa && h('li', {}, icon('chat'), h('a', { href: 'https://wa.me/' + wa, target: '_blank', rel: 'noopener' }, 'WhatsApp ' + ct.whatsapp)),
       ct.email && h('li', {}, icon('mail'), h('a', { href: 'mailto:' + ct.email }, ct.email)),
       ct.hours && h('li', {}, icon('clock'), h('span', { class: 'pre' }, ct.hours)),
+      ct.gst && h('li', {}, icon('receipt'), h('span', {}, 'GSTIN: ', h('strong', { class: 'gst' }, ct.gst))),
     ].filter(Boolean);
     const f = $('footer');
     f.innerHTML = '';
@@ -162,7 +164,7 @@
             ? h('a', { class: 'ft-logo-full', href: '#/', 'aria-label': c.siteName + ' – home' }, h('img', { src: c.logoFull, alt: c.siteName + ' logo', loading: 'lazy' }))
             : h('a', { class: 'ft-logo', href: '#/' }, c.logo && h('img', { src: c.logo, alt: '' }), h('span', {}, c.siteName)),
           h('p', { class: 'ft-name' }, c.siteName),
-          c.footerSubtitle && h('p', { class: 'ft-sub' }, c.footerSubtitle),
+          c.footerSubtitle && h('p', { class: 'ft-sub' }, c.footerSubtitle + (ct.established ? ' · Since ' + ct.established : '')),
           c.footerLocation && h('p', { class: 'ft-sub' }, icon('pin'), c.footerLocation),
           c.footerText && h('p', { class: 'ft-tag' }, c.footerText)),
         h('nav', { class: 'ft-col', 'aria-label': 'Quick links' },
@@ -471,6 +473,17 @@
     return { '@type': 'PostalAddress', streetAddress: street || undefined, addressLocality: 'Avinashi', addressRegion: 'Tamil Nadu', postalCode: pin ? pin.replace(/\s/g, '') : undefined, addressCountry: 'IN' };
   };
 
+  // Proprietor's signature block (About page)
+  function ownerSign() {
+    const ct = c.tabs.contact;
+    if (!ct.owner || !ct.showOwner) return null;
+    return h('div', { class: 'owner-sign reveal' },
+      h('span', { class: 'owner-mono', 'aria-hidden': 'true' }, String(ct.owner).replace(/^[A-Z]\.\s*/i, '').trim().charAt(0).toUpperCase()),
+      h('div', {},
+        h('p', { class: 'owner-name' }, ct.owner),
+        h('p', { class: 'owner-role' }, [ct.ownerTitle, c.siteName].filter(Boolean).join(', ') + (ct.established ? ' · Since ' + ct.established : ''))));
+  }
+
   // ---------- Share a product (link chosen in the admin panel) ----------
   function shareLink(p) {
     const S = c.share;
@@ -766,7 +779,7 @@
       const pics = (t.heroImages || []).filter(x => x.image).slice(0, 3);
       out.push(h('section', { class: 'home-intro' }, h('div', { class: 'ab-wrap hero-grid' + (pics.length ? '' : ' no-media') },
         h('div', { class: 'hero-copy' },
-          t.eyebrow && h('p', { class: 'hero-pill reveal' }, h('span', { class: 'dot', 'aria-hidden': 'true' }), t.eyebrow),
+          t.eyebrow && h('p', { class: 'hero-pill reveal' }, h('span', { class: 'dot', 'aria-hidden': 'true' }), t.eyebrow, c.tabs.contact.established && h('span', { class: 'since' }, 'Since ' + c.tabs.contact.established)),
           h('h1', { class: 'split-words', 'aria-label': t.title || c.siteName },
             String(t.title || c.siteName).split(/\s+/).map((w, i) => [h('span', { class: 'w', 'aria-hidden': 'true', style: `--wi:${i}` }, h('span', {}, w)), ' '])),
           t.subtitle && h('p', { class: 'home-lead reveal' }, t.subtitle),
@@ -879,7 +892,8 @@
             h('h2', {}, who.heading),
             paragraphs(who.body).map(p => p.startsWith('!')
               ? h('p', { class: 'ab-callout' }, icon('star', 'icon'), h('span', {}, p.slice(1).trim()))
-              : h('p', {}, p))),
+              : h('p', {}, p)),
+            ownerSign()),
           who.image && h('figure', { class: 'ab-photo reveal' },
             h('img', { src: who.image, alt: who.imageAlt || '', loading: 'lazy' }),
             who.caption && h('figcaption', {}, icon('pin', 'icon'), who.caption)))));
@@ -1199,7 +1213,8 @@
           ['mail', 'Email', ct.email, ct.email && 'mailto:' + ct.email, 'Send an email'],
           ['warehouse', 'Warehouse address', ct.address, mapsLink, 'Get directions'],
           ['clock', 'Working hours', ct.hours, '', ''],
-        ];
+          ct.gst && ['receipt', 'GST number (GSTIN)', ct.gst, '', ''],
+        ].filter(Boolean);
         let mapSrc = '';
         if (ct.showMap) {
           mapSrc = /^https:\/\/(www\.)?google\.[a-z.]+\/maps\/embed/i.test(ct.mapUrl) ? ct.mapUrl
@@ -1365,7 +1380,8 @@
         h('div', {},
           h('h1', {}, c.siteName + ' – Product Catalogue'),
           h('p', {}, [c.footerSubtitle, c.footerLocation].filter(Boolean).join(', ')),
-          h('p', {}, [ct.phone && 'Phone: ' + ct.phone, ct.whatsapp && 'WhatsApp: ' + ct.whatsapp, ct.email].filter(Boolean).join(', ')))),
+          h('p', {}, [ct.phone && 'Phone: ' + ct.phone, ct.whatsapp && 'WhatsApp: ' + ct.whatsapp, ct.email].filter(Boolean).join(', ')),
+          ct.gst && h('p', {}, 'GSTIN: ' + ct.gst + (ct.established ? ' · Since ' + ct.established : '')))),
       cats().map(x => {
         const list = products().filter(p => p.category === x.id);
         return h('section', { class: 'pc-cat' },
@@ -1906,6 +1922,9 @@
     if (ct.phone) data.telephone = ct.phone;
     if (ct.email) data.email = ct.email;
     if (ct.openingHours) data.openingHours = ct.openingHours;
+    if (ct.gst) data.taxID = ct.gst;
+    if (ct.established) data.foundingDate = String(ct.established);
+    if (ct.owner) data.founder = { '@type': 'Person', name: ct.owner };
     if (c.logoFull || c.logo) data.logo = new URL(c.logoFull || c.logo, location.href).href;
     setSchema('business', data);
   }

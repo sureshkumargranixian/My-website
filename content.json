@@ -954,7 +954,12 @@
         "askNumber": "Thank you! Please share your mobile number so our team can contact you.",
         "doneText": "WhatsApp has opened with your message. Please press Send there – our team will get back to you."
       },
-      "openingHours": "Mo-Sa 09:30-18:00"
+      "openingHours": "Mo-Sa 09:30-18:00",
+      "gst": "33EZHPS2762F1Z7",
+      "established": "2019",
+      "owner": "S. Surreshkumar",
+      "ownerTitle": "Proprietor",
+      "showOwner": true
     },
     "distributor": {
       "label": "New Distributor",
