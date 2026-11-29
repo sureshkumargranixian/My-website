@@ -59,6 +59,27 @@ window.SiteDefaults = (function () {
       contact: {
         label: 'Contact us', enabled: true, title: 'Contact us', intro: '',
         address: '', phone: '', email: '', whatsapp: '', hours: '', showMap: true, mapUrl: '',
+        seoTitle: '', metaDescription: '',
+        hero: { show: true, subheading: '', description: '', image: '', button1Text: 'Contact Us', button2Text: 'Become a Distributor', button2Type: 0 },
+        form: {
+          show: true, heading: 'How Can We Help You?', intro: '', buttonText: 'Send Enquiry',
+          successTitle: 'Thank you! We have received your enquiry.',
+          successMessage: 'Our team will contact you soon on the mobile number you shared.',
+          types: [],
+          fields: [
+            { key: 'name', label: 'Full Name', show: true, required: true },
+            { key: 'mobile', label: 'Mobile Number', show: true, required: true },
+            { key: 'business', label: 'Business / Shop Name', show: true, required: false },
+            { key: 'city', label: 'District / City', show: true, required: true },
+            { key: 'type', label: 'Enquiry Type', show: true, required: true },
+            { key: 'products', label: 'Product Requirements', show: true, required: false },
+            { key: 'message', label: 'Additional Message', show: true, required: false },
+          ],
+        },
+        promo: { show: true, heading: '', body: '', highlight: '', buttonText: '', buttonType: 3, image: '' },
+        coverage: { show: true, heading: '', body: '' },
+        info: { show: true, heading: 'Contact Information', intro: '' },
+        cta: { show: true, heading: '', body: '', buttonText: '' },
       },
     },
   });
@@ -93,6 +114,11 @@ window.SiteDefaults = (function () {
     out.tabs.home.highlights = arr(out.tabs.home.highlights);
     out.tabs.home.cta = { ...d.tabs.home.cta, ...(out.tabs.home.cta || {}) };
     out.tabs.enquire.sidePoints = arr(out.tabs.enquire.sidePoints);
+    const ct = out.tabs.contact, dct = d.tabs.contact;
+    for (const k of ['hero', 'form', 'promo', 'coverage', 'info', 'cta']) ct[k] = { ...dct[k], ...(ct[k] || {}) };
+    ct.form.types = arr(ct.form.types);
+    const savedCf = arr((c.tabs?.contact?.form || {}).fields);
+    ct.form.fields = dct.form.fields.map(f => ({ ...f, ...(savedCf.find(x => x && x.key === f.key) || {}), key: f.key }));
     const ab = out.tabs.about, dab = d.tabs.about;
     for (const k of ['hero', 'who', 'why', 'infra', 'philosophy', 'cta']) ab[k] = { ...dab[k], ...(ab[k] || {}) };
     ab.hero.badges = arr(ab.hero.badges);

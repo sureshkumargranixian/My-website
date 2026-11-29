@@ -299,7 +299,7 @@
 
         if (t.method === 'whatsapp' && digits(t.whatsapp)) {
           const url = `https://wa.me/${digits(t.whatsapp)}?text=${encodeURIComponent(text)}`;
-          if (!window.open(url, '_blank', 'noopener')) location.href = url;
+          openExternal(url);
           show('WhatsApp has opened with your enquiry. Please press Send there.');
         } else if (t.method === 'email' && t.email) {
           location.href = `mailto:${t.email}?subject=${encodeURIComponent('Enquiry from website')}&body=${encodeURIComponent(text)}`;
@@ -339,30 +339,286 @@
       return page(t, h('div', { class: 'enquire-layout' + (side ? '' : ' single') }, form, side));
     },
 
-    contact(t) {
+    contact(t, params) {
+      const { hero, form: cf, promo, coverage, info, cta } = t;
       const wa = digits(t.whatsapp);
-      const info = [
-        ['Address', t.address, null, 'pin'],
-        ['Phone', t.phone, t.phone && 'tel:' + t.phone.replace(/[^\d+]/g, ''), 'phone'],
-        ['Email', t.email, t.email && 'mailto:' + t.email, 'mail'],
-        ['WhatsApp', t.whatsapp, wa && 'https://wa.me/' + wa, 'chat'],
-        ['Opening hours', t.hours, null, 'clock'],
-      ].filter(([, v]) => v);
+      const tel = t.phone ? 'tel:' + t.phone.replace(/[^\d+]/g, '') : '';
+      const waUrl = wa ? 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Hello Sri Velmurugan Traders, I would like to enquire about your products.') : '';
+      const quick = cls => [
+        tel && h('a', { class: 'btn ' + (cls || 'gold') + ' lg', href: tel }, icon('phone'), 'Call Now'),
+        waUrl && h('a', { class: 'btn wa lg', href: waUrl, target: '_blank', rel: 'noopener' }, icon('chat'), 'WhatsApp Us'),
+      ];
+      const toForm = (text, typeIndex, cls) => text && h('a', {
+        class: 'btn ' + cls, href: `#/contact?form=1${typeIndex !== '' && typeIndex != null ? '&type=' + typeIndex : ''}`,
+        onclick: e => { e.preventDefault(); goToForm(typeIndex); },
+      }, text);
+      const out = [];
 
-      let mapSrc = '';
-      if (t.showMap) {
-        if (/^https:\/\/(www\.)?google\.[a-z.]+\/maps\/embed/i.test(t.mapUrl)) mapSrc = t.mapUrl;
-        else if (t.address) mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(t.address)}&output=embed`;
+      // 1. Hero
+      if (hero.show) {
+        out.push(h('section', { class: 'ab-hero ct-hero', style: hero.image ? `background-image:url("${encodeURI(hero.image).replace(/"/g, '%22')}")` : null },
+          h('div', { class: 'ab-wrap ab-hero-inner' },
+            h('p', { class: 'ct-kicker reveal' }, icon('pin'), 'Avinashi, Tamil Nadu'),
+            h('h1', { class: 'reveal' }, t.title),
+            hero.subheading && h('p', { class: 'ct-sub reveal' }, hero.subheading),
+            hero.description && h('p', { class: 'ab-lead reveal' }, hero.description),
+            h('div', { class: 'btn-row reveal' },
+              toForm(hero.button1Text, '', 'gold lg'),
+              toForm(hero.button2Text, hero.button2Type, 'outline-light lg')),
+            (tel || waUrl) && h('div', { class: 'btn-row ct-quick reveal' }, quick('outline-light')))));
       }
-      return page(t,
-        info.length && h('div', { class: 'info-grid' }, info.map(([label, value, href, ic]) =>
-          h('div', { class: 'card info' }, icon(ic, 'icon round'), h('h2', {}, label),
-            href ? h('a', { href, target: label === 'WhatsApp' ? '_blank' : null, rel: 'noopener' }, value) : pre(value)))),
-        mapSrc && h('div', { class: 'map' }, h('iframe', {
-          src: mapSrc, title: 'Map', loading: 'lazy', referrerPolicy: 'no-referrer-when-downgrade', allowFullscreen: true,
-        })));
+
+      // 2. Enquiry form
+      if (cf.show) out.push(h('section', { class: 'ab-section ab-cream', id: 'enquiry' }, h('div', { class: 'ab-wrap ct-form-wrap' },
+        h('div', { class: 'ct-form-intro reveal' },
+          h('p', { class: 'ab-eyebrow' }, 'Business enquiry'),
+          h('h2', {}, cf.heading),
+          cf.intro && h('p', {}, cf.intro),
+          h('ul', { class: 'ct-points' },
+            [['box', 'Small quantity orders welcome'], ['sprout', 'New distributors welcome'], ['truck', 'Supply across Tamil Nadu']]
+              .map(([ic, tx]) => h('li', {}, icon(ic, 'icon round'), h('span', {}, tx)))),
+          (tel || waUrl) && h('div', { class: 'ct-alt' }, h('p', {}, 'Prefer to talk? Reach us directly:'), h('div', { class: 'btn-row left' }, quick()))),
+        contactForm(cf, params))));
+
+      // 3. New distributor promotion
+      if (promo.show) {
+        const chips = String(promo.highlight || '').split('|').map(x => x.trim()).filter(Boolean);
+        const chipIcons = ['box', 'sprout', 'handshake', 'star'];
+        out.push(h('section', { class: 'ab-section' }, h('div', { class: 'ab-wrap' }, h('div', { class: 'ct-promo reveal' },
+          h('div', { class: 'ct-promo-text' },
+            h('span', { class: 'ab-tag static' }, 'New distributors'),
+            h('h2', {}, promo.heading),
+            paragraphs(promo.body).map(p => h('p', {}, p)),
+            chips.length && h('ul', { class: 'ct-chips' }, chips.map((x, i) => h('li', {}, icon(chipIcons[i % 4]), x))),
+            toForm(promo.buttonText, promo.buttonType, 'gold lg')),
+          promo.image && h('div', { class: 'ct-promo-art' }, h('img', { src: promo.image, alt: '', loading: 'lazy' }))))));
+      }
+
+      // 4. Tamil Nadu coverage map
+      if (coverage.show) out.push(h('section', { class: 'ab-section ab-cream' }, h('div', { class: 'ab-wrap ab-two ct-coverage' },
+        h('div', { class: 'ab-text reveal' },
+          h('p', { class: 'ab-eyebrow' }, 'Our reach'),
+          h('h2', {}, coverage.heading),
+          paragraphs(coverage.body).map(p => h('p', {}, p)),
+          h('ul', { class: 'ct-legend' },
+            h('li', {}, h('span', { class: 'dot gold' }), 'Our warehouse – Avinashi'),
+            h('li', {}, h('span', { class: 'dot plum' }), 'Goods transport arranged across Tamil Nadu'))),
+        h('figure', { class: 'ct-map reveal' }, tnMap(), h('figcaption', { class: 'sr-only' }, 'Map of Tamil Nadu with our warehouse in Avinashi highlighted')))));
+
+      // 5. Contact information
+      if (info.show) {
+        const ph = 'Coming soon';
+        const mapQ = t.address || 'Avinashi, Tamil Nadu';
+        const mapsLink = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mapQ);
+        const cards = [
+          ['phone', 'Phone', t.phone, tel, tel && 'Call now'],
+          ['chat', 'WhatsApp', t.whatsapp, wa && 'https://wa.me/' + wa, wa && 'Chat on WhatsApp'],
+          ['mail', 'Email', t.email, t.email && 'mailto:' + t.email, t.email && 'Send an email'],
+          ['warehouse', 'Warehouse address', t.address, mapsLink, 'Get directions'],
+          ['clock', 'Working hours', t.hours, '', ''],
+        ];
+        let mapSrc = '';
+        if (t.showMap) {
+          if (/^https:\/\/(www\.)?google\.[a-z.]+\/maps\/embed/i.test(t.mapUrl)) mapSrc = t.mapUrl;
+          else mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(mapQ)}&output=embed`;
+        }
+        out.push(h('section', { class: 'ab-section', id: 'contact-info' }, h('div', { class: 'ab-wrap' },
+          h('p', { class: 'ab-eyebrow center' }, 'Get in touch'),
+          h('h2', { class: 'center reveal' }, info.heading),
+          info.intro && h('p', { class: 'center ab-narrow reveal' }, info.intro),
+          h('div', { class: 'ct-cards' }, cards.map(([ic, label, value, href, action]) =>
+            h('div', { class: 'ct-card reveal' + (value ? '' : ' pending') },
+              icon(ic, 'icon round'),
+              h('h3', {}, label),
+              value ? h('p', { class: 'pre ct-value' }, value) : h('p', { class: 'ct-value placeholder' }, ph),
+              value && href && h('a', { class: 'text-link', href, target: /^https/.test(href) ? '_blank' : null, rel: 'noopener' }, action, icon('arrow'))))),
+          mapSrc && h('div', { class: 'ct-mapframe reveal' },
+            h('iframe', { src: mapSrc, title: 'Google Map – ' + mapQ, loading: 'lazy', referrerPolicy: 'no-referrer-when-downgrade', allowFullscreen: true }),
+            h('a', { class: 'btn gold', href: mapsLink, target: '_blank', rel: 'noopener' }, icon('pin'), 'Open in Google Maps')))));
+      }
+
+      // 6. Final call to action
+      if (cta.show) out.push(h('section', { class: 'ab-philosophy home-cta' }, h('div', { class: 'ab-wrap ab-narrow center' },
+        h('h2', { class: 'reveal' }, cta.heading),
+        paragraphs(cta.body).map(p => h('p', { class: 'reveal' }, p)),
+        h('div', { class: 'btn-row reveal' }, toForm(cta.buttonText, '', 'gold lg'), quick('outline-light')))));
+
+      // Sticky quick actions on phones
+      out.push(h('nav', { class: 'ct-actionbar', 'aria-label': 'Quick contact' },
+        tel && h('a', { href: tel }, icon('phone'), 'Call'),
+        waUrl && h('a', { href: waUrl, target: '_blank', rel: 'noopener' }, icon('chat'), 'WhatsApp'),
+        h('a', { href: '#/contact?form=1', onclick: e => { e.preventDefault(); goToForm(''); } }, icon('mail'), 'Enquire')));
+
+      if (params.get('form')) setTimeout(() => goToForm(params.get('type') ?? ''), 60);
+      return h('div', { class: 'about contact' }, out);
     },
   };
+
+
+  // ---------- Contact page helpers ----------
+  const TN_MAP = {
+    w: 470, h: 590,
+    outline: 'M440.0 25.0 L415.0 25.0 L395.0 35.0 L365.0 47.0 L345.0 60.0 L320.0 70.0 L295.0 80.0 L270.0 85.0 L250.0 98.0 L230.0 108.0 L205.0 98.0 L180.0 108.0 L165.0 125.0 L155.0 155.0 L172.0 175.0 L185.0 185.0 L160.0 200.0 L135.0 205.0 L110.0 215.0 L85.0 205.0 L60.0 210.0 L35.0 230.0 L45.0 255.0 L65.0 275.0 L85.0 290.0 L95.0 315.0 L110.0 340.0 L130.0 360.0 L135.0 385.0 L130.0 415.0 L125.0 445.0 L125.0 475.0 L135.0 505.0 L140.0 535.0 L155.0 560.0 L165.0 572.0 L185.0 565.0 L210.0 545.0 L225.0 505.0 L245.0 475.0 L285.0 460.0 L325.0 455.0 L315.0 435.0 L330.0 400.0 L345.0 355.0 L395.0 350.0 L395.0 305.0 L395.0 265.0 L390.0 225.0 L390.0 195.0 L400.0 170.0 L420.0 135.0 L435.0 100.0 L440.0 70.0 L442.0 45.0 Z',
+    avinashi: [137.0, 261.0],
+    cities: [['Chennai', 437.0, 72.0], ['Coimbatore', 106.0, 278.0], ['Salem', 225.0, 214.0], ['Tiruchirappalli', 279.0, 300.0], ['Madurai', 222.0, 387.0], ['Tirunelveli', 180.0, 509.0], ['Vellore', 323.0, 88.0]],
+  };
+
+  function tnMap() {
+    const NS = 'http://www.w3.org/2000/svg';
+    const [ax, ay] = TN_MAP.avinashi;
+    let s = `<svg viewBox="0 0 ${TN_MAP.w} ${TN_MAP.h}" role="img" aria-label="Map of Tamil Nadu with our Avinashi warehouse highlighted">`;
+    s += `<defs><pattern id="tnDots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#45283F" fill-opacity=".12"/></pattern></defs>`;
+    s += `<path d="${TN_MAP.outline}" fill="#ffffff" stroke="#45283F" stroke-width="2.5" stroke-linejoin="round"/>`;
+    s += `<path d="${TN_MAP.outline}" fill="url(#tnDots)"/>`;
+    TN_MAP.cities.forEach(([, x, y], i) => {
+      const mx = (ax + x) / 2 + (y - ay) * 0.12, my = (ay + y) / 2 - (x - ax) * 0.12;
+      s += `<path class="route" style="animation-delay:${i * 0.25}s" d="M${ax} ${ay} Q${mx} ${my} ${x} ${y}" fill="none" stroke="#E8B84A" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>`;
+    });
+    TN_MAP.cities.forEach(([name, x, y]) => {
+      const left = x > TN_MAP.w - 90;
+      s += `<circle cx="${x}" cy="${y}" r="5" fill="#45283F"/><text x="${left ? x - 9 : x + 9}" y="${y + 4}" text-anchor="${left ? 'end' : 'start'}" font-size="13" font-weight="600" fill="#5E4F5A" font-family="Inter, system-ui, sans-serif">${name}</text>`;
+    });
+    s += `<circle class="pulse" cx="${ax}" cy="${ay}" r="14" fill="#E8B84A" fill-opacity=".35"/>`;
+    s += `<path d="M${ax} ${ay} c-12 -14 -18 -22 -18 -32 a18 18 0 1 1 36 0 c0 10 -6 18 -18 32z" fill="#45283F" stroke="#E8B84A" stroke-width="2.5"/><circle cx="${ax}" cy="${ay - 32}" r="7" fill="#E8B84A"/>`;
+    s += `<g transform="translate(${ax - 70} ${ay - 92})"><rect width="140" height="40" rx="20" fill="#45283F"/><text x="70" y="17" text-anchor="middle" font-size="13" font-weight="800" fill="#E8B84A" font-family="Plus Jakarta Sans, system-ui, sans-serif">AVINASHI</text><text x="70" y="31" text-anchor="middle" font-size="10.5" fill="#fff" font-family="Inter, system-ui, sans-serif">Our warehouse</text></g>`;
+    s += '</svg>';
+    const wrap = h('div', { class: 'tn-map' });
+    wrap.innerHTML = s;
+    return wrap;
+  }
+
+  function goToForm(typeIndex) {
+    const sec = $('enquiry');
+    if (!sec) return;
+    const sel = sec.querySelector('select[name="type"]');
+    if (sel && typeIndex !== '' && typeIndex != null && sel.options[+typeIndex + 1]) sel.selectedIndex = +typeIndex + 1;
+    sec.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    const first = sec.querySelector('input, select, textarea');
+    if (first) setTimeout(() => first.focus({ preventScroll: true }), 500);
+  }
+
+  // Opens WhatsApp in a new tab; falls back to the same tab if pop-ups are blocked.
+  function openExternal(url) {
+    const w = window.open(url, '_blank');
+    if (w) w.opener = null; else location.href = url;
+  }
+
+  const MOBILE_RE = /^(?:\+?91[\s-]?|0)?[6-9]\d{9}$/;
+
+  function contactForm(cf, params) {
+    const fields = cf.fields.filter(f => f.show);
+    const types = cf.types.map(x => (typeof x === 'string' ? x : x.label)).filter(Boolean);
+    const status = h('div', { class: 'form-status', role: 'status', 'aria-live': 'polite' });
+    const form = h('form', { class: 'ct-form reveal', id: 'contact-form', novalidate: true },
+      h('div', { class: 'form-grid' }, fields.map(f => {
+        const id = 'cf-' + f.key;
+        const req = f.required ? { required: true, 'aria-required': 'true' } : {};
+        let input;
+        if (f.key === 'type') {
+          input = h('select', { id, name: 'type', ...req }, h('option', { value: '' }, 'Please choose…'), types.map(x => h('option', { value: x }, x)));
+        } else if (f.key === 'products' || f.key === 'message') {
+          input = h('textarea', { id, name: f.key, rows: f.key === 'products' ? 3 : 4, ...req,
+            placeholder: f.key === 'products' ? 'Product names and approximate quantity (small quantities are welcome)' : 'Anything else you would like us to know' });
+        } else if (f.key === 'mobile') {
+          input = h('input', { id, name: 'mobile', type: 'tel', inputMode: 'tel', autocomplete: 'tel', placeholder: '10-digit mobile number', ...req });
+        } else {
+          const ac = { name: 'name', business: 'organization', city: 'address-level2' }[f.key];
+          input = h('input', { id, name: f.key, type: 'text', autocomplete: ac || 'off', ...req });
+        }
+        return h('div', { class: 'field' + (['type', 'products', 'message'].includes(f.key) ? ' full' : '') },
+          h('label', { htmlFor: id }, f.label, f.required ? h('span', { class: 'req', 'aria-hidden': 'true' }, ' *') : h('span', { class: 'opt' }, ' (optional)')),
+          input,
+          h('p', { class: 'field-error', id: id + '-err' }));
+      })),
+      h('button', { type: 'submit', class: 'submit-btn' }, icon('arrow'), cf.buttonText || 'Send Enquiry'),
+      h('p', { class: 'form-note' }, 'We use your details only to reply to your enquiry.'),
+      status);
+    if (params && params.get('type') && form.elements.type) {
+      const i = +params.get('type');
+      if (form.elements.type.options[i + 1]) form.elements.type.selectedIndex = i + 1;
+    }
+
+    const err = (el, m) => {
+      const p = form.querySelector('#' + el.id + '-err');
+      if (p) p.textContent = m || '';
+      el.toggleAttribute('aria-invalid', !!m);
+      if (m) el.setAttribute('aria-describedby', el.id + '-err'); else el.removeAttribute('aria-describedby');
+      el.closest('.field').classList.toggle('invalid', !!m);
+    };
+    const check = el => {
+      const v = el.value.trim();
+      const f = fields.find(x => x.key === el.name);
+      if (f && f.required && !v) return err(el, el.tagName === 'SELECT' ? 'Please choose an option.' : `Please enter your ${f.label.toLowerCase()}.`), false;
+      if (el.name === 'mobile' && v && !MOBILE_RE.test(v.replace(/[\s-]/g, ''))) return err(el, 'Please enter a valid 10-digit mobile number.'), false;
+      err(el, '');
+      return true;
+    };
+    form.addEventListener('blur', e => { if (e.target.name) check(e.target); }, true);
+    form.addEventListener('input', e => { if (e.target.closest('.invalid')) check(e.target); });
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const els = [...form.querySelectorAll('input, select, textarea')];
+      const bad = els.filter(el => !check(el));
+      if (bad.length) { bad[0].focus(); status.className = 'form-status error'; status.textContent = 'Please check the highlighted fields.'; return; }
+      const data = {};
+      fields.forEach(f => { const v = form.elements[f.key].value.trim(); if (v) data[f.label] = v; });
+      const text = 'New business enquiry from website\n\n' + Object.entries(data).map(([k, v]) => `${k}: ${v}`).join('\n');
+      const btn = form.querySelector('.submit-btn');
+      btn.disabled = true;
+      status.className = 'form-status';
+      status.textContent = 'Sending…';
+      const result = await deliverEnquiry(data, text);
+      btn.disabled = false;
+      if (result === 'sent') {
+        const name = data[fields.find(f => f.key === 'name')?.label] || '';
+        form.replaceWith(h('div', { class: 'ct-success', tabIndex: -1 },
+          icon('check', 'icon round big'),
+          h('h3', {}, cf.successTitle),
+          h('p', {}, (name ? name.split(' ')[0] + ', ' : '') + cf.successMessage),
+          h('button', { type: 'button', class: 'btn outline', onclick: () => render(false) }, 'Send another enquiry')));
+        document.querySelector('.ct-success').focus();
+      } else if (result === 'handoff') {
+        status.className = 'form-status ok';
+        status.textContent = c.tabs.enquire.method === 'whatsapp'
+          ? 'WhatsApp has opened with your enquiry. Please press Send in WhatsApp to complete it.'
+          : 'Your email app has opened with your enquiry. Please press Send to complete it.';
+      } else if (result === 'error') {
+        status.className = 'form-status error';
+        status.textContent = 'Sorry, your enquiry could not be sent right now. Please try again in a moment.';
+      } else {
+        status.className = 'form-status error';
+        status.textContent = 'Online enquiries are being set up. Please contact us directly for now.';
+      }
+    });
+    return h('div', { class: 'ct-form-card' }, form);
+  }
+
+  // Sends an enquiry using the delivery settings in the Enquire tab.
+  // Returns 'sent' (delivered), 'handoff' (WhatsApp/email app opened), 'error' or 'unset'.
+  async function deliverEnquiry(data, text) {
+    const e = c.tabs.enquire;
+    if (e.method === 'form' && /^https:\/\//i.test(e.formUrl)) {
+      try {
+        const res = await fetch(e.formUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ ...data, _subject: 'New business enquiry – ' + c.siteName }),
+        });
+        return res.ok ? 'sent' : 'error';
+      } catch { return 'error'; }
+    }
+    if (e.method === 'whatsapp' && digits(e.whatsapp)) {
+      const url = `https://wa.me/${digits(e.whatsapp)}?text=${encodeURIComponent(text)}`;
+      openExternal(url);
+      return 'handoff';
+    }
+    if (e.method === 'email' && e.email) {
+      location.href = `mailto:${e.email}?subject=${encodeURIComponent('Business enquiry from website')}&body=${encodeURIComponent(text)}`;
+      return 'handoff';
+    }
+    return 'unset';
+  }
 
   // Gallery: click a photo to see it larger.
   function setupLightbox(pics) {
@@ -457,6 +713,24 @@
     if (scroll) window.scrollTo({ top: 0 });
   }
 
+  // Structured data for search engines (only details the admin has entered).
+  function addBusinessSchema() {
+    const ct = c.tabs.contact;
+    const data = {
+      '@context': 'https://schema.org', '@type': 'LocalBusiness', name: c.siteName,
+      description: 'Wholesale trading and distribution across Tamil Nadu.',
+      address: { '@type': 'PostalAddress', streetAddress: ct.address || undefined, addressLocality: 'Avinashi', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
+      areaServed: 'Tamil Nadu',
+    };
+    if (ct.phone) data.telephone = ct.phone;
+    if (ct.email) data.email = ct.email;
+    if (c.logo) data.logo = new URL(c.logo, location.href).href;
+    const s = document.createElement('script');
+    s.type = 'application/ld+json';
+    s.textContent = JSON.stringify(data);
+    document.head.append(s);
+  }
+
   async function start() {
     defaultDescription = document.querySelector('meta[name="description"]')?.getAttribute('content') || '';
     try {
@@ -464,6 +738,7 @@
     } catch {
       c = normalize({});
     }
+    addBusinessSchema();
     SiteTicker($('ticker'), c.ticker);
     renderHeader();
     render(false);

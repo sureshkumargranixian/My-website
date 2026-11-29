@@ -352,7 +352,7 @@
     "contact": {
       "label": "Contact us",
       "enabled": true,
-      "title": "Contact us",
+      "title": "Let's Grow Together!",
       "intro": "We'd love to hear from you. Reach out for product enquiries, small orders or distribution support.",
       "address": "Avinashi, Tamil Nadu",
       "phone": "",
@@ -360,7 +360,102 @@
       "whatsapp": "",
       "hours": "",
       "showMap": true,
-      "mapUrl": ""
+      "mapUrl": "",
+      "seoTitle": "Contact Sri Velmurugan Traders | Wholesale Distributor in Avinashi, Tamil Nadu",
+      "metaDescription": "Contact Sri Velmurugan Traders, Avinashi – wholesale trading and distribution across Tamil Nadu. Small quantity orders welcome. New distributors and retailers, send your enquiry today.",
+      "hero": {
+        "show": true,
+        "subheading": "Looking for a Reliable Wholesale Partner?",
+        "description": "Whether you are an established distributor or just starting your business, we are here to support you. Small quantity orders are welcome.",
+        "image": "assets/about/packing.svg",
+        "button1Text": "Contact Us",
+        "button2Text": "Become a Distributor",
+        "button2Type": 0
+      },
+      "form": {
+        "show": true,
+        "heading": "How Can We Help You?",
+        "intro": "Fill in a few details and we will get back to you. It only takes a minute.",
+        "buttonText": "Send Enquiry",
+        "successTitle": "Thank you! We have received your enquiry.",
+        "successMessage": "we will contact you soon on the mobile number you shared. Let's grow together!",
+        "types": [
+          "I want to become a distributor.",
+          "I am an existing retailer / dealer.",
+          "I want to purchase products.",
+          "I am starting a new business.",
+          "General business enquiry."
+        ],
+        "fields": [
+          {
+            "key": "name",
+            "label": "Full Name",
+            "show": true,
+            "required": true
+          },
+          {
+            "key": "mobile",
+            "label": "Mobile Number",
+            "show": true,
+            "required": true
+          },
+          {
+            "key": "business",
+            "label": "Business / Shop Name",
+            "show": true,
+            "required": false
+          },
+          {
+            "key": "city",
+            "label": "District / City",
+            "show": true,
+            "required": true
+          },
+          {
+            "key": "type",
+            "label": "Enquiry Type",
+            "show": true,
+            "required": true
+          },
+          {
+            "key": "products",
+            "label": "Product Requirements",
+            "show": true,
+            "required": false
+          },
+          {
+            "key": "message",
+            "label": "Additional Message",
+            "show": true,
+            "required": false
+          }
+        ]
+      },
+      "promo": {
+        "show": true,
+        "heading": "A Big Dream Can Start With a Small Order.",
+        "body": "Every successful business has a beginning. You don't have to start big. We welcome small quantity orders and support new distributors as they build their businesses.",
+        "highlight": "Small Orders Welcome | New Distributors Welcome | Let's Grow Together.",
+        "buttonText": "Start Your Business Journey",
+        "buttonType": 3,
+        "image": "assets/contact/start-small.svg"
+      },
+      "coverage": {
+        "show": true,
+        "heading": "From Avinashi to Businesses Across Tamil Nadu.",
+        "body": "Our warehouse in Avinashi serves as our distribution base. We arrange goods transportation to customers throughout Tamil Nadu."
+      },
+      "info": {
+        "show": true,
+        "heading": "Contact Information",
+        "intro": "Call, WhatsApp or visit us. We are happy to help."
+      },
+      "cta": {
+        "show": true,
+        "heading": "Your Growth Is Our Commitment.",
+        "body": "Whether you are a new distributor or an established business, we look forward to building a strong business relationship with you.",
+        "buttonText": "Contact Sri Velmurugan Traders"
+      }
     }
   }
 }
