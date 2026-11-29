@@ -2,7 +2,7 @@
   "siteName": "Sri Velmurugan Traders",
   "logo": "assets/brand/logo-mark.png",
   "logoFull": "assets/brand/logo-full.jpg",
-  "footerText": "Your Business. Your Growth. Our Commitment.",
+  "footerText": "Your Growth Is Our Commitment.",
   "ticker": {
     "enabled": true,
     "speed": 60,
@@ -10,22 +10,27 @@
     "textColor": "#F7E7BE",
     "items": [
       {
-        "text": "Small quantity orders welcome",
+        "text": "We welcome small orders",
         "link": "#/enquire",
         "newTab": false
       },
       {
-        "text": "New distributors supported",
-        "link": "#/about",
+        "text": "We support new distributors",
+        "link": "#/distributor",
         "newTab": false
       },
       {
-        "text": "Goods transport arranged across Tamil Nadu from our Avinashi warehouse",
+        "text": "Machineries · Hand Tools · Power Tools · Abrasives · Rollers · Paint",
+        "link": "#/products",
+        "newTab": false
+      },
+      {
+        "text": "Goods transport arranged across Tamil Nadu from Avinashi",
         "link": "",
         "newTab": false
       },
       {
-        "text": "Enquire now →",
+        "text": "Request a quote →",
         "link": "#/enquire",
         "newTab": false
       }
@@ -57,7 +62,7 @@
       },
       {
         "image": "assets/about/packing.svg",
-        "link": "#/enquire",
+        "link": "#/products",
         "newTab": false,
         "alt": "Packing and dispatch of orders",
         "duration": ""
@@ -70,60 +75,142 @@
     "about",
     "products",
     "companies",
-    "enquire",
-    "contact"
+    "distributor",
+    "gallery",
+    "contact",
+    "enquire"
   ],
   "tabs": {
     "home": {
       "label": "Home",
       "enabled": true,
-      "title": "Wholesale Distribution That Grows With You",
-      "subtitle": "Small orders welcome. New distributors supported. Goods transport arranged across Tamil Nadu from our warehouse in Avinashi.",
-      "aboutTitle": "Welcome to Sri Velmurugan Traders",
-      "about": "Sri Velmurugan Traders is a wholesale trading and distribution company based in Avinashi, Tamil Nadu. We are committed to making product sourcing simple, convenient and reliable for businesses across Tamil Nadu.\n\nWe believe that every business, whether big or small, deserves the right support and opportunity to grow.",
-      "sections": [],
+      "seoTitle": "Sri Velmurugan Traders – Tools & Hardware Wholesale Distributor, Avinashi, Tamil Nadu",
+      "metaDescription": "Wholesale supplier of machineries, hand tools, power tools, abrasives, rollers and paint in Avinashi, serving hardware shops, dealers and distributors across Tamil Nadu. Small quantity orders welcome.",
       "eyebrow": "Wholesale trading & distribution · Avinashi, Tamil Nadu",
-      "buttonText": "Enquire Now",
-      "buttonLink": "#/enquire",
-      "button2Text": "About Us",
-      "button2Link": "#/about",
+      "title": "Your Trusted Partner in Tools & Hardware Distribution.",
+      "subtitle": "Machineries, Hand Tools, Power Tools, Abrasives, Rollers and Paint – Wholesale Supply Across Tamil Nadu.",
+      "description": "From our warehouse in Avinashi, we support retailers, dealers and distributors with dependable product supply. Whether you are an established business or just starting out, we welcome you.",
+      "buttonText": "Explore Products",
+      "buttonLink": "#/products",
+      "button2Text": "Become a Distributor",
+      "button2Link": "#/distributor",
       "highlights": [
         {
           "icon": "box",
-          "text": "Small quantity orders welcome"
+          "text": "Small Quantity Orders Welcome"
         },
         {
           "icon": "sprout",
-          "text": "Support for new distributors"
+          "text": "Supporting New Distributors"
         },
         {
           "icon": "truck",
-          "text": "Supply across Tamil Nadu"
+          "text": "Supply Across Tamil Nadu"
         }
       ],
-      "aboutLinkText": "Read more about us",
-      "showProducts": true,
-      "productsHeading": "Our products",
-      "productCount": 6,
-      "showCompanies": true,
-      "companiesHeading": "Companies we deal with",
+      "categories": {
+        "show": true,
+        "heading": "Our Product Categories",
+        "intro": "Six product categories for hardware shops, workshops, dealers and distributors."
+      },
+      "why": {
+        "show": true,
+        "heading": "Why Businesses Choose Sri Velmurugan Traders",
+        "cards": [
+          {
+            "icon": "box",
+            "featured": true,
+            "title": "Small Quantity Orders",
+            "text": "We welcome smaller orders and support businesses of different sizes."
+          },
+          {
+            "icon": "sprout",
+            "featured": true,
+            "title": "New Distributor Support",
+            "text": "We encourage and support entrepreneurs starting their distribution journey."
+          },
+          {
+            "icon": "truck",
+            "featured": false,
+            "title": "Tamil Nadu-wide Supply",
+            "text": "We arrange goods transportation to customers throughout Tamil Nadu."
+          },
+          {
+            "icon": "warehouse",
+            "featured": false,
+            "title": "Avinashi Warehouse",
+            "text": "Our warehouse serves as our base for stock management and dispatch."
+          },
+          {
+            "icon": "shield",
+            "featured": false,
+            "title": "Commitment You Can Trust",
+            "text": "We believe in making realistic commitments and fulfilling our promises."
+          },
+          {
+            "icon": "handshake",
+            "featured": false,
+            "title": "Long-term Relationships",
+            "text": "We believe in building business relationships based on trust and mutual growth."
+          }
+        ]
+      },
+      "promo": {
+        "show": true,
+        "heading": "Start Small. Dream Big. Grow With Us.",
+        "body": "Starting a distribution business? You don't have to start big. We understand the challenges of a new business and welcome small quantity orders.\n\nWe want to support your journey and grow together.",
+        "highlight": "Small Orders Welcome | New Distributors Welcome | Let's Grow Together",
+        "buttonText": "Become a Distributor",
+        "buttonLink": "#/distributor",
+        "image": "assets/contact/start-small.svg"
+      },
+      "coverage": {
+        "show": true,
+        "heading": "From Avinashi to Businesses Across Tamil Nadu.",
+        "body": "Our warehouse in Avinashi serves as our operational base. Through transport services, we arrange goods dispatch to customers across Tamil Nadu."
+      },
+      "brands": {
+        "show": true,
+        "heading": "Brands You Can Trust",
+        "intro": ""
+      },
+      "featured": {
+        "show": true,
+        "heading": "Featured Products",
+        "count": 8
+      },
+      "newArrivals": {
+        "show": true,
+        "heading": "New Arrivals"
+      },
+      "offers": {
+        "show": true,
+        "heading": "Special Offers"
+      },
+      "testimonials": {
+        "show": true,
+        "heading": "What Our Customers Say",
+        "intro": "",
+        "googleUrl": "",
+        "items": []
+      },
       "cta": {
         "show": true,
-        "heading": "Let's Grow Together!",
-        "text": "Whether you are an established distributor or just starting your business, Sri Velmurugan Traders is here to support you.",
-        "buttonText": "Enquire Now",
-        "buttonLink": "#/enquire"
+        "heading": "Your Business. Your Growth. Our Commitment.",
+        "text": "Whether you are an established retailer or just starting your distribution business, we welcome you to Sri Velmurugan Traders.\n\nLet's build a successful business relationship.",
+        "buttonText": "Contact Us",
+        "buttonLink": "#/contact"
       }
     },
     "about": {
-      "label": "About us",
+      "label": "About Us",
       "enabled": true,
       "title": "Your Growth Is Our Commitment.",
-      "seoTitle": "About Us | Sri Velmurugan Traders – Wholesale Distributor in Avinashi, Tamil Nadu",
-      "metaDescription": "Sri Velmurugan Traders is a wholesale trading and distribution company in Avinashi, Tamil Nadu. Small quantity orders welcome, new distributors supported, goods transport arranged across Tamil Nadu.",
+      "seoTitle": "About Us | Sri Velmurugan Traders – Wholesale Tools & Hardware, Avinashi",
+      "metaDescription": "Sri Velmurugan Traders is a wholesale trading and distribution company in Avinashi, Tamil Nadu, supplying machineries, tools, abrasives, rollers and paint. Small orders welcome; new distributors supported.",
       "hero": {
         "show": true,
-        "subheading": "Reliable Wholesale Distribution | Small Orders Welcome | Supporting Businesses Across Tamil Nadu.",
+        "subheading": "Wholesale Trading & Distribution | Small Orders Welcome | Supporting Businesses Across Tamil Nadu",
         "description": "At Sri Velmurugan Traders, we believe every business deserves an opportunity to grow. Whether you are an established distributor or just starting your business, we are here to support you.",
         "buttonText": "Contact Us",
         "buttonLink": "#/contact",
@@ -131,22 +218,22 @@
         "badges": [
           {
             "icon": "box",
-            "text": "Small quantity orders welcome"
+            "text": "We welcome small orders"
           },
           {
             "icon": "sprout",
-            "text": "New distributors supported"
+            "text": "We support new distributors"
           },
           {
-            "icon": "truck",
-            "text": "From Avinashi to all of Tamil Nadu"
+            "icon": "handshake",
+            "text": "We believe in growing together"
           }
         ]
       },
       "who": {
         "show": true,
         "heading": "Welcome to Sri Velmurugan Traders!",
-        "body": "Sri Velmurugan Traders is a wholesale trading and distribution company based in Avinashi, Tamil Nadu. We are committed to making product sourcing simple, convenient and reliable for businesses across Tamil Nadu.\n\nWe believe that every business, whether big or small, deserves the right support and opportunity to grow.\n\nWith our warehouse in Avinashi, we arrange goods transportation to customers throughout Tamil Nadu, helping businesses access the products they need, wherever they are.\n\n! What makes us different is our approach to business. We welcome orders of smaller quantities and proudly support new distributors who are taking their first steps in the wholesale business.\n\nWe don't believe that you need to be a big business to work with us. Every customer matters, every order matters and every business relationship is valuable to us.\n\nWe believe in making commitments we can fulfil, standing by our word and building relationships based on trust.\n\nOur goal is simple – to support your business today and grow together tomorrow.",
+        "body": "Sri Velmurugan Traders is a wholesale trading and distribution company based in Avinashi, Tamil Nadu. We are committed to making product sourcing simple, convenient and reliable for businesses across Tamil Nadu.\n\nWe believe that every business, whether big or small, deserves the right support and opportunity to grow.\n\nWith our warehouse in Avinashi, we arrange goods transportation to customers throughout Tamil Nadu.\n\n! What makes us different is our approach to business. We welcome smaller quantity orders and proudly support new distributors who are taking their first steps in the wholesale business.\n\nWe don't believe that you need to be a big business to work with us. Every customer matters, every order matters and every business relationship is valuable to us.\n\nWe believe in making commitments we can fulfil, standing by our word and building relationships based on trust.\n\nOur goal is simple – to support your business today and grow together tomorrow.",
         "image": "assets/about/exterior.svg",
         "imageAlt": "Sri Velmurugan Traders warehouse in Avinashi",
         "caption": "Our warehouse in Avinashi"
@@ -158,39 +245,45 @@
           {
             "icon": "box",
             "featured": true,
-            "title": "Small Orders Welcome",
-            "text": "You don't have to purchase in bulk to do business with us. We support small quantity orders to help businesses manage their purchases comfortably."
+            "title": "Small Quantity Orders",
+            "text": "We welcome smaller orders and support businesses of different sizes."
           },
           {
             "icon": "sprout",
             "featured": true,
-            "title": "Supporting New Distributors",
-            "text": "Starting a new distribution business? We understand the challenges of getting started. We are happy to support new distributors as they build and expand their businesses."
+            "title": "New Distributor Support",
+            "text": "We encourage and support entrepreneurs starting their distribution journey."
           },
           {
             "icon": "truck",
             "featured": false,
-            "title": "Supply Across Tamil Nadu",
-            "text": "With our warehouse located in Avinashi, we arrange goods transportation to customers across Tamil Nadu."
+            "title": "Tamil Nadu-wide Supply",
+            "text": "We arrange goods transportation to customers throughout Tamil Nadu."
+          },
+          {
+            "icon": "warehouse",
+            "featured": false,
+            "title": "Avinashi Warehouse",
+            "text": "Our warehouse serves as our base for stock management and dispatch."
           },
           {
             "icon": "shield",
             "featured": false,
             "title": "Commitment You Can Trust",
-            "text": "We believe in making realistic commitments and fulfilling our promises. Your trust is important to us."
+            "text": "We believe in making realistic commitments and fulfilling our promises."
           },
           {
             "icon": "handshake",
             "featured": false,
-            "title": "Long-Term Business Relationships",
-            "text": "We focus on building lasting relationships rather than just completing transactions. Your growth is part of our journey."
+            "title": "Long-term Relationships",
+            "text": "We believe in building business relationships based on trust and mutual growth."
           }
         ]
       },
       "infra": {
         "show": true,
-        "heading": "From Avinashi to Businesses Across Tamil Nadu",
-        "body": "Our warehouse in Avinashi serves as our operational base for managing stock and coordinating customer orders.\n\nThrough transport services, we arrange goods dispatch to different parts of Tamil Nadu, helping our customers receive their supplies conveniently.",
+        "heading": "Our Warehouse in Avinashi",
+        "body": "Our warehouse in Avinashi serves as our operational base for managing stock and coordinating customer orders.",
         "gallery": [
           {
             "image": "assets/about/warehouse.svg",
@@ -214,7 +307,7 @@
         "show": true,
         "heading": "Every Big Business Starts Small.",
         "body": "We believe every successful business has a beginning.\n\nA small distributor today can become a successful business tomorrow. We want to be a part of that journey by offering the support, flexibility and commitment that growing businesses need.\n\nWe value every customer, respect every order and believe in growing through trust.",
-        "highlight": "You Start Small. We Support You. Let's Grow Together!"
+        "highlight": "Every Big Business Starts Small. We Support You. Let's Grow Together."
       },
       "cta": {
         "show": true,
@@ -222,160 +315,184 @@
         "body": "Looking for a dependable wholesale trading partner?\n\nWhether you are an established distributor or just starting your business, Sri Velmurugan Traders is here to support you.",
         "tagline": "Your Business. Your Growth. Our Commitment.",
         "buttonText": "Contact Us for Business Enquiries",
-        "buttonLink": "#/enquire"
+        "buttonLink": "#/contact"
+      },
+      "mission": {
+        "show": true,
+        "heading": "Our Mission",
+        "text": "To make sourcing of machineries, tools, abrasives, rollers and paint simple, convenient and reliable for businesses across Tamil Nadu – and to give small and new businesses the flexibility of smaller quantity orders."
+      },
+      "vision": {
+        "show": true,
+        "heading": "Our Vision",
+        "text": "To be a wholesale partner that businesses of every size can depend on, and to grow together with our customers through trust and long-term relationships."
+      },
+      "network": {
+        "show": true,
+        "heading": "Our Distribution Network",
+        "body": "From our warehouse in Avinashi, we arrange goods dispatch through transport services to customers in different parts of Tamil Nadu, helping them receive their supplies conveniently."
       }
     },
     "products": {
       "label": "Products",
       "enabled": true,
-      "title": "Our products",
-      "intro": "Browse our range. Small quantity orders are welcome – tap Enquire to ask about any product.",
-      "enquireButton": true,
-      "items": [
+      "title": "Our Products",
+      "intro": "Machineries, hand tools, power tools, abrasives, rollers and paint for retailers, hardware shops, dealers and distributors. Small quantity orders are welcome – add items to your enquiry cart and request a quote.",
+      "seoTitle": "Wholesale Tools & Hardware Products – Machineries, Hand Tools, Power Tools | Sri Velmurugan Traders",
+      "metaDescription": "Browse wholesale machineries, hand tools, power tools, abrasives, rollers and paint from Sri Velmurugan Traders, Avinashi. Request prices for multiple products in one enquiry.",
+      "categories": [
         {
+          "id": "machineries",
           "name": "Machineries",
-          "price": "",
-          "description": "Enquire about our range of machineries. Small quantity orders are welcome.",
-          "image": "assets/samples/product-1.svg",
-          "link": "",
-          "newTab": false
+          "description": "Workshop and industrial machinery for businesses and workshops. Ask us about the machines you need.",
+          "image": "assets/categories/machineries.svg",
+          "subcategories": []
         },
         {
+          "id": "hand-tools",
           "name": "Hand Tools",
-          "price": "",
-          "description": "Enquire about our range of hand tools. Small quantity orders are welcome.",
-          "image": "assets/samples/product-2.svg",
-          "link": "",
-          "newTab": false
+          "description": "Everyday hand tools for workshops, hardware shops and site work.",
+          "image": "assets/categories/hand-tools.svg",
+          "subcategories": [
+            "Spanners",
+            "Pliers",
+            "Hammers",
+            "Screwdrivers",
+            "Cutting Tools",
+            "Measuring Tools"
+          ]
         },
         {
+          "id": "power-tools",
           "name": "Power Tools",
-          "price": "",
-          "description": "Enquire about our range of power tools. Small quantity orders are welcome.",
-          "image": "assets/samples/product-3.svg",
-          "link": "",
-          "newTab": false
+          "description": "Electric power tools for drilling, grinding, cutting and fastening.",
+          "image": "assets/categories/power-tools.svg",
+          "subcategories": [
+            "Drills",
+            "Angle Grinders",
+            "Cutting Machines",
+            "Impact Tools"
+          ]
         },
         {
+          "id": "abrasives",
           "name": "Abrasives",
-          "price": "",
-          "description": "Enquire about our range of abrasives. Small quantity orders are welcome.",
-          "image": "assets/samples/product-1.svg",
-          "link": "",
-          "newTab": false
+          "description": "Wheels, discs and sanding products for cutting, grinding and finishing.",
+          "image": "assets/categories/abrasives.svg",
+          "subcategories": [
+            "Cutting Wheels",
+            "Grinding Wheels",
+            "Flap Discs",
+            "Sanding Products"
+          ]
         },
         {
+          "id": "rollers",
           "name": "Rollers",
-          "price": "",
-          "description": "Enquire about our range of rollers. Small quantity orders are welcome.",
-          "image": "assets/samples/product-2.svg",
-          "link": "",
-          "newTab": false
+          "description": "Paint rollers, roller covers and accessories for painting work.",
+          "image": "assets/categories/rollers.svg",
+          "subcategories": [
+            "Paint Rollers",
+            "Roller Covers",
+            "Roller Accessories"
+          ]
         },
         {
+          "id": "paint",
           "name": "Paint",
-          "price": "",
-          "description": "Enquire about our range of paint. Small quantity orders are welcome.",
-          "image": "assets/samples/product-3.svg",
-          "link": "",
-          "newTab": false
+          "description": "Paint products and painting accessories.",
+          "image": "assets/categories/paint.svg",
+          "subcategories": [
+            "Paints",
+            "Painting Accessories"
+          ]
         }
-      ]
+      ],
+      "items": []
     },
     "companies": {
-      "label": "Companies we deal",
+      "label": "Brands",
       "enabled": true,
-      "title": "Companies we deal with",
-      "intro": "We work with these companies to bring their products to businesses across Tamil Nadu.",
-      "items": [
-        {
-          "name": "Company A",
-          "description": "",
-          "logo": "assets/samples/company-1.svg",
-          "link": "",
-          "newTab": true
-        },
-        {
-          "name": "Company B",
-          "description": "",
-          "logo": "assets/samples/company-2.svg",
-          "link": "",
-          "newTab": true
-        },
-        {
-          "name": "Company C",
-          "description": "",
-          "logo": "assets/samples/company-3.svg",
-          "link": "",
-          "newTab": true
-        }
-      ]
+      "title": "Brands We Deal In",
+      "intro": "Brands available from Sri Velmurugan Traders. Explore products by brand or ask us about a brand you need.",
+      "seoTitle": "Brands | Sri Velmurugan Traders, Avinashi",
+      "metaDescription": "Tool and hardware brands available wholesale from Sri Velmurugan Traders, Avinashi, Tamil Nadu.",
+      "items": []
     },
     "enquire": {
-      "label": "Enquire now",
+      "label": "Request Quote",
       "enabled": true,
-      "title": "Enquire now",
-      "intro": "Tell us what you need. Small quantity orders and first-time distributors are always welcome.",
+      "title": "Enquiry Cart",
+      "intro": "Add all the products you need with quantities and send them in one enquiry. No online payment – we will get back to you with prices.",
+      "seoTitle": "Request a Quote – Wholesale Enquiry Cart | Sri Velmurugan Traders",
+      "metaDescription": "Request wholesale prices for multiple tools and hardware products in one enquiry. Small quantity orders welcome.",
       "method": "email",
       "email": "",
       "whatsapp": "",
       "formUrl": "",
-      "buttonText": "Send enquiry",
-      "successMessage": "Thank you! We will get back to you soon.",
+      "buttonText": "Send Enquiry",
+      "successTitle": "Thank you! We have received your enquiry.",
+      "successMessage": "we will contact you soon with prices and availability.",
+      "sideHeading": "",
+      "sidePoints": [
+        {
+          "icon": "box",
+          "text": "Small quantity orders welcome"
+        },
+        {
+          "icon": "sprout",
+          "text": "New distributors supported"
+        },
+        {
+          "icon": "truck",
+          "text": "Transport arranged across Tamil Nadu"
+        },
+        {
+          "icon": "shield",
+          "text": "No online payment needed"
+        }
+      ],
       "fields": [
         {
           "key": "name",
-          "label": "Your name",
+          "label": "Customer Name",
           "show": true,
           "required": true
         },
         {
-          "key": "phone",
-          "label": "Phone number",
+          "key": "mobile",
+          "label": "Mobile Number",
           "show": true,
           "required": true
         },
         {
-          "key": "email",
-          "label": "Email",
+          "key": "business",
+          "label": "Business Name",
           "show": true,
           "required": false
         },
         {
-          "key": "product",
-          "label": "Product",
+          "key": "district",
+          "label": "District",
+          "show": true,
+          "required": true
+        },
+        {
+          "key": "location",
+          "label": "Delivery Location",
           "show": true,
           "required": false
         },
         {
           "key": "message",
-          "label": "Message",
+          "label": "Additional Message",
           "show": true,
           "required": false
-        }
-      ],
-      "sideHeading": "Why businesses work with us",
-      "sidePoints": [
-        {
-          "icon": "box",
-          "text": "Small quantity orders welcome – no need to buy in bulk"
-        },
-        {
-          "icon": "sprout",
-          "text": "Support for new distributors starting their business"
-        },
-        {
-          "icon": "truck",
-          "text": "Goods transport arranged across Tamil Nadu"
-        },
-        {
-          "icon": "shield",
-          "text": "Realistic commitments we can fulfil"
         }
       ]
     },
     "contact": {
-      "label": "Contact us",
+      "label": "Contact Us",
       "enabled": true,
       "title": "Let's Grow Together!",
       "intro": "We'd love to hear from you. Reach out for product enquiries, small orders or distribution support.",
@@ -395,7 +512,7 @@
         "image": "assets/about/packing.svg",
         "button1Text": "Contact Us",
         "button2Text": "Become a Distributor",
-        "button2Type": 0
+        "button2Link": "#/distributor"
       },
       "form": {
         "show": true,
@@ -405,16 +522,16 @@
         "successTitle": "Thank you! We have received your enquiry.",
         "successMessage": "we will contact you soon on the mobile number you shared. Let's grow together!",
         "types": [
-          "I want to become a distributor.",
-          "I am an existing retailer / dealer.",
-          "I want to purchase products.",
-          "I am starting a new business.",
-          "General business enquiry."
+          "Become a Distributor",
+          "Wholesale Purchase",
+          "Retailer / Dealer Enquiry",
+          "Product Enquiry",
+          "General Business Enquiry"
         ],
         "fields": [
           {
             "key": "name",
-            "label": "Full Name",
+            "label": "Name",
             "show": true,
             "required": true
           },
@@ -426,13 +543,13 @@
           },
           {
             "key": "business",
-            "label": "Business / Shop Name",
+            "label": "Business Name",
             "show": true,
             "required": false
           },
           {
             "key": "city",
-            "label": "District / City",
+            "label": "District",
             "show": true,
             "required": true
           },
@@ -450,7 +567,7 @@
           },
           {
             "key": "message",
-            "label": "Additional Message",
+            "label": "Message",
             "show": true,
             "required": false
           }
@@ -462,8 +579,8 @@
         "body": "Every successful business has a beginning. You don't have to start big. We welcome small quantity orders and support new distributors as they build their businesses.",
         "highlight": "Small Orders Welcome | New Distributors Welcome | Let's Grow Together.",
         "buttonText": "Start Your Business Journey",
-        "buttonType": 3,
-        "image": "assets/contact/start-small.svg"
+        "image": "assets/contact/start-small.svg",
+        "buttonLink": "#/distributor"
       },
       "coverage": {
         "show": true,
@@ -480,7 +597,176 @@
         "heading": "Your Growth Is Our Commitment.",
         "body": "Whether you are a new distributor or an established business, we look forward to building a strong business relationship with you.",
         "buttonText": "Contact Sri Velmurugan Traders"
+      },
+      "faq": {
+        "show": true,
+        "heading": "Frequently Asked Questions"
       }
+    },
+    "distributor": {
+      "label": "New Distributor",
+      "enabled": true,
+      "title": "Every Big Business Starts Small.",
+      "subheading": "We Welcome and Support New Distributors.",
+      "image": "assets/about/warehouse.svg",
+      "seoTitle": "Become a Distributor – Start Small | Sri Velmurugan Traders, Tamil Nadu",
+      "metaDescription": "Start your tools and hardware distribution business with Sri Velmurugan Traders, Avinashi. Small quantity orders welcome; new distributors supported across Tamil Nadu.",
+      "body": "Want to start your own distribution business?\n\nWe understand that starting a business requires the right products, a dependable supplier and the flexibility to grow at your own pace.\n\nAt Sri Velmurugan Traders, we welcome new distributors and support small businesses through smaller quantity orders.\n\nYou don't have to begin with a large investment in stock to start building your business.\n\nOur aim is to create long-term business relationships and grow together.",
+      "benefits": [
+        {
+          "icon": "box",
+          "text": "Small quantity orders welcome."
+        },
+        {
+          "icon": "sprout",
+          "text": "Support for newly started distributors."
+        },
+        {
+          "icon": "grid",
+          "text": "Multiple product categories."
+        },
+        {
+          "icon": "truck",
+          "text": "Transportation arrangements across Tamil Nadu."
+        },
+        {
+          "icon": "handshake",
+          "text": "Long-term business relationships."
+        }
+      ],
+      "ctaText": "Start Your Distribution Journey",
+      "steps": {
+        "show": true,
+        "heading": "How to Get Started",
+        "items": [
+          {
+            "title": "Send your details",
+            "text": "Fill in the distributor registration form below with your business details and the product categories you are interested in."
+          },
+          {
+            "title": "Talk to our team",
+            "text": "Our team will contact you to understand your requirements."
+          },
+          {
+            "title": "Start small and grow",
+            "text": "Begin with the quantities that suit your business and grow at your own pace."
+          }
+        ]
+      },
+      "form": {
+        "heading": "Distributor Registration",
+        "intro": "Tell us a little about your business. Existing and new businesses are both welcome.",
+        "buttonText": "Submit Distributor Enquiry",
+        "successTitle": "Thank you! We have received your distributor enquiry.",
+        "successMessage": "our team will contact you soon on the mobile number you shared. Let's grow together!",
+        "fields": [
+          {
+            "key": "name",
+            "label": "Name",
+            "show": true,
+            "required": true
+          },
+          {
+            "key": "mobile",
+            "label": "Mobile Number",
+            "show": true,
+            "required": true
+          },
+          {
+            "key": "business",
+            "label": "Business Name",
+            "show": true,
+            "required": false
+          },
+          {
+            "key": "district",
+            "label": "District",
+            "show": true,
+            "required": true
+          },
+          {
+            "key": "address",
+            "label": "Business Address",
+            "show": true,
+            "required": false
+          },
+          {
+            "key": "stage",
+            "label": "Existing Business or New Business",
+            "show": true,
+            "required": true
+          },
+          {
+            "key": "categories",
+            "label": "Interested Product Categories",
+            "show": true,
+            "required": false
+          },
+          {
+            "key": "requirements",
+            "label": "Additional Requirements",
+            "show": true,
+            "required": false
+          }
+        ]
+      }
+    },
+    "gallery": {
+      "label": "Gallery",
+      "enabled": true,
+      "title": "Gallery",
+      "intro": "A look at our warehouse, stock, packing and dispatch. Real photos of our business will be added here.",
+      "seoTitle": "Gallery | Sri Velmurugan Traders, Avinashi",
+      "metaDescription": "Photos of Sri Velmurugan Traders' warehouse, stock, packing and dispatch in Avinashi, Tamil Nadu.",
+      "categories": [
+        "Our Warehouse",
+        "Products and Stock",
+        "Goods Packing",
+        "Dispatch and Transportation",
+        "Business Activities"
+      ],
+      "photos": []
     }
-  }
+  },
+  "footerSubtitle": "Wholesale Trading & Distribution",
+  "footerLocation": "Avinashi, Tamil Nadu",
+  "catalogPdf": "",
+  "faq": [
+    {
+      "q": "Where is Sri Velmurugan Traders located?",
+      "a": "We are located in Avinashi, Tamil Nadu. Our warehouse in Avinashi is our base for stock management and dispatch."
+    },
+    {
+      "q": "Do you supply products outside Avinashi?",
+      "a": "Yes. We supply customers throughout Tamil Nadu."
+    },
+    {
+      "q": "Do you arrange transport throughout Tamil Nadu?",
+      "a": "Yes. We arrange goods transportation to customers throughout Tamil Nadu through transport services. Share your location with your enquiry and we will discuss dispatch for your order."
+    },
+    {
+      "q": "Do you accept small quantity orders?",
+      "a": "Yes. Small quantity orders are welcome. You don't have to buy in bulk to do business with us."
+    },
+    {
+      "q": "Can a newly started distributor purchase from you?",
+      "a": "Yes. We welcome newly started distributors and support them as they build their business. Visit our New Distributor page to get started."
+    },
+    {
+      "q": "How can I enquire about wholesale prices?",
+      "a": "Send us an enquiry with the products and quantities you need – using the Enquiry Cart, the contact form, a phone call or WhatsApp. We will get back to you with prices."
+    },
+    {
+      "q": "How can I enquire about multiple products?",
+      "a": "Add each product to the Enquiry Cart with the quantity you need. You can also type in items that are not listed. Then send everything in one enquiry."
+    },
+    {
+      "q": "How can I become a distributor?",
+      "a": "Fill in the Distributor Registration form on our New Distributor page. Our team will contact you to understand your requirements."
+    },
+    {
+      "q": "How do I contact your sales team?",
+      "a": "Call or WhatsApp us, or send the enquiry form on our Contact Us page. You can also send a quote request from the Enquiry Cart."
+    }
+  ]
 }

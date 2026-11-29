@@ -1,84 +1,36 @@
 // Renders the public site from content.json.
 (function () {
-  const { normalize, safeLink, h } = window.SiteDefaults;
+  const { normalize, safeLink, h, slug } = window.SiteDefaults;
   const $ = id => document.getElementById(id);
   let c;
   let destroySlider = () => {};
+  let pageMeta = null; // { title, description } set by a page for product/category views
 
+  // ---------- Small helpers ----------
   const pre = (text, cls = '') => (text ? h('p', { class: 'pre ' + cls }, text) : null);
   const digits = s => String(s || '').replace(/[^\d]/g, '');
+  const telHref = s => 'tel:' + String(s || '').replace(/[^\d+]/g, '');
   const linkAttrs = (url, newTab) => {
     const href = safeLink(url);
     return href ? { href, target: newTab ? '_blank' : null, rel: newTab ? 'noopener noreferrer' : null } : null;
   };
   const enabledTabs = () => c.tabOrder.filter(id => c.tabs[id].enabled);
+  const navTabs = () => enabledTabs().filter(id => id !== 'enquire');
+  const tabOn = id => c.tabs[id] && c.tabs[id].enabled;
+  const paragraphs = text => String(text || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+  const btn = (text, href, cls) => text && h('a', { class: 'btn ' + cls, href: safeLink(href) || '#/contact' }, text);
+  const waNumber = () => digits(c.tabs.contact.whatsapp) || (c.tabs.enquire.method === 'whatsapp' ? digits(c.tabs.enquire.whatsapp) : '');
+  const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cats = () => c.tabs.products.categories;
+  const catById = id => cats().find(x => x.id === id);
+  const products = () => c.tabs.products.items;
+  const bgStyle = img => (img ? `background-image:url("${encodeURI(img).replace(/"/g, '%22')}")` : null);
 
   function route() {
-    const [id, query] = location.hash.replace(/^#\/?/, '').split('?');
+    const [path, query] = location.hash.replace(/^#\/?/, '').split('?');
+    const [id, ...rest] = path.split('/').filter(Boolean).map(decodeURIComponent);
     const tabs = enabledTabs();
-    return { id: tabs.includes(id) ? id : tabs[0], params: new URLSearchParams(query || '') };
-  }
-
-  // ---------- Header & footer ----------
-  function renderHeader() {
-    const brand = $('brand');
-    brand.innerHTML = '';
-    if (c.logo) brand.append(h('img', { src: c.logo, alt: '', width: 52, height: 52 }));
-    brand.append(h('span', {}, c.siteName));
-
-    const nav = $('navLinks');
-    nav.innerHTML = '';
-    enabledTabs().forEach(id => {
-      nav.append(h('li', {}, h('a', { href: '#/' + id, 'data-tab': id, class: id === 'enquire' ? 'nav-cta' : null }, c.tabs[id].label)));
-    });
-    $('navToggle').hidden = enabledTabs().length < 2;
-    renderFooter();
-    renderFloat();
-  }
-
-  function renderFooter() {
-    const ct = c.tabs.contact;
-    const wa = digits(ct.whatsapp);
-    const contactLines = [
-      ct.address && h('li', {}, icon('pin'), h('span', { class: 'pre' }, ct.address)),
-      ct.phone && h('li', {}, icon('phone'), h('a', { href: 'tel:' + ct.phone.replace(/[^\d+]/g, '') }, ct.phone)),
-      ct.email && h('li', {}, icon('mail'), h('a', { href: 'mailto:' + ct.email }, ct.email)),
-      wa && h('li', {}, icon('chat'), h('a', { href: 'https://wa.me/' + wa, target: '_blank', rel: 'noopener' }, 'WhatsApp ' + ct.whatsapp)),
-    ].filter(Boolean);
-    const f = $('footer');
-    f.innerHTML = '';
-    f.append(
-      h('div', { class: 'ft-inner' },
-        h('div', { class: 'ft-brand' },
-          c.logoFull
-            ? h('a', { class: 'ft-logo-full', href: '#/', 'aria-label': c.siteName + ' – home' }, h('img', { src: c.logoFull, alt: c.siteName + ' logo', loading: 'lazy' }))
-            : h('a', { class: 'ft-logo', href: '#/' }, c.logo && h('img', { src: c.logo, alt: '' }), h('span', {}, c.siteName)),
-          c.footerText && h('p', {}, c.footerText)),
-        h('nav', { class: 'ft-col', 'aria-label': 'Footer' },
-          h('h2', {}, 'Quick links'),
-          h('ul', {}, enabledTabs().map(id => h('li', {}, h('a', { href: '#/' + id }, c.tabs[id].label))))),
-        ct.enabled && contactLines.length && h('div', { class: 'ft-col' },
-          h('h2', {}, c.tabs.contact.label),
-          h('ul', { class: 'ft-contact' }, contactLines))),
-      h('div', { class: 'ft-bottom' },
-        h('span', {}, `© ${new Date().getFullYear()} ${c.siteName}. All rights reserved.`),
-        h('a', { href: 'admin/' }, 'Admin')));
-  }
-
-  // Floating WhatsApp button (only when a number is set)
-  function renderFloat() {
-    const wa = digits(c.tabs.contact.whatsapp);
-    let b = $('waFloat');
-    if (!wa) { if (b) b.remove(); return; }
-    if (!b) { b = h('a', { id: 'waFloat', class: 'wa-float', target: '_blank', rel: 'noopener', 'aria-label': 'Chat on WhatsApp' }); document.body.append(b); }
-    b.href = 'https://wa.me/' + wa;
-    b.innerHTML = '';
-    b.append(icon('chat'));
-  }
-
-  function setMenu(open) {
-    $('siteHeader').classList.toggle('open', open);
-    $('navToggle').setAttribute('aria-expanded', String(open));
+    return { id: tabs.includes(id) ? id : tabs[0], rest, params: new URLSearchParams(query || '') };
   }
 
   // ---------- Icons (line icons, 24×24) ----------
@@ -98,36 +50,459 @@
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     arrow: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
     users: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.2" cy="9" r="2.5"/><path d="M16.5 14.1c2.6.3 4.5 2.4 4.5 5"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>',
+    list: '<rect x="5" y="3.5" width="14" height="18" rx="2.2"/><path d="M9 3.5h6v3H9z"/><path d="M8.5 11h7M8.5 15h5"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    minus: '<path d="M5 12h14"/>',
+    trash: '<path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 13h9l1-13"/>',
+    x: '<path d="M6 6l12 12M18 6 6 18"/>',
+    download: '<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>',
+    tag: '<path d="M3.5 12.5V4.5h8l9 9-8 8-9-9z"/><circle cx="8" cy="8.5" r="1.4"/>',
+    quote: '<path d="M7 7h4v6c0 2.5-1.5 4-4 4"/><path d="M14 7h4v6c0 2.5-1.5 4-4 4"/>',
+    image: '<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-8 8.5"/>',
+    grid: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+    google: '<path d="M20 12.2c0-.6-.1-1.2-.2-1.7H12v3.3h4.5a3.9 3.9 0 0 1-1.7 2.5v2.1h2.7c1.6-1.5 2.5-3.6 2.5-6.2z"/><path d="M12 20.5c2.3 0 4.2-.8 5.5-2.1l-2.7-2.1c-.7.5-1.7.8-2.8.8-2.2 0-4-1.5-4.7-3.4H4.5v2.2A8.5 8.5 0 0 0 12 20.5z"/><path d="M7.3 13.7a5 5 0 0 1 0-3.4V8.1H4.5a8.5 8.5 0 0 0 0 7.8z"/><path d="M12 6.9c1.2 0 2.3.4 3.2 1.2l2.4-2.4A8.5 8.5 0 0 0 4.5 8.1l2.8 2.2C8 8.4 9.8 6.9 12 6.9z"/>',
   };
   function icon(name, cls = 'icon') {
     const span = h('span', { class: cls, 'aria-hidden': 'true' });
     span.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] || ICONS.check}</svg>`;
     return span;
   }
-  const paragraphs = text => String(text || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
-  const btn = (text, href, cls) => text && h('a', { class: 'btn ' + cls, href: safeLink(href) || '#/contact' }, text);
+
+  // ---------- Enquiry cart (kept in this visitor's browser) ----------
+  const CART_KEY = 'svt-enquiry-cart';
+  let cart = [];
+  const loadCart = () => { try { cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]').filter(x => x && x.name); } catch { cart = []; } };
+  const saveCart = () => { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch {} updateCartBadges(); };
+  const cartCount = () => cart.length;
+  function cartAdd(item, qty = 1) {
+    const key = item.key || slug(item.name + ' ' + (item.detail || ''));
+    const found = cart.find(x => x.key === key);
+    if (found) found.qty = Math.max(1, (+found.qty || 1) + (+qty || 1));
+    else cart.push({ key, name: item.name, detail: item.detail || '', url: item.url || '', qty: Math.max(1, +qty || 1) });
+    saveCart();
+  }
+  function updateCartBadges() {
+    document.querySelectorAll('[data-cart-count]').forEach(el => {
+      el.textContent = cartCount();
+      el.hidden = !cartCount();
+    });
+  }
+  function productCartItem(p, variant) {
+    return {
+      key: 'p-' + p.id + (variant ? '-' + slug(variant) : ''),
+      name: p.name,
+      detail: [p.brand, p.model && 'Model ' + p.model, variant].filter(Boolean).join(' · '),
+      url: '#/products/' + encodeURIComponent(p.id),
+    };
+  }
+  function addAndToast(item, qty, goToCart) {
+    cartAdd(item, qty);
+    if (goToCart) { location.hash = '#/enquire'; return; }
+    toast(`Added “${item.name}” to your enquiry cart`, { text: 'View cart', href: '#/enquire' });
+  }
+
+  let toastTimer;
+  function toast(message, action) {
+    let t = $('toast');
+    if (!t) { t = h('div', { id: 'toast', class: 'toast', role: 'status', 'aria-live': 'polite' }); document.body.append(t); }
+    t.innerHTML = '';
+    t.append(icon('check'), h('span', {}, message), action && h('a', { href: action.href, class: 'toast-action' }, action.text));
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+  }
+
+  // ---------- Header, footer, sticky contact ----------
+  function renderHeader() {
+    const brand = $('brand');
+    brand.innerHTML = '';
+    if (c.logo) brand.append(h('img', { src: c.logo, alt: '', width: 52, height: 52 }));
+    brand.append(h('span', {}, c.siteName));
+
+    const nav = $('navLinks');
+    nav.innerHTML = '';
+    navTabs().forEach(id => nav.append(h('li', {}, h('a', { href: '#/' + id, 'data-tab': id }, c.tabs[id].label))));
+    $('navToggle').hidden = navTabs().length < 2;
+
+    const actions = $('headerActions');
+    actions.innerHTML = '';
+    const ct = c.tabs.contact;
+    actions.append(
+      h('button', { type: 'button', class: 'hdr-icon', 'aria-label': 'Search products', onclick: openSearch }, icon('search')),
+      tabOn('enquire') && h('a', { class: 'hdr-icon', href: '#/enquire', 'aria-label': 'Enquiry cart' }, icon('list'), h('span', { class: 'badge', 'data-cart-count': '' })),
+      ct.phone && h('a', { class: 'hdr-call', href: telHref(ct.phone) }, icon('phone'), h('span', {}, ct.phone)),
+      tabOn('enquire') && h('a', { class: 'btn hdr-quote', href: '#/enquire', 'data-tab': 'enquire' }, c.tabs.enquire.label));
+    renderFooter();
+    renderMobileBar();
+    renderFloat();
+    updateCartBadges();
+  }
+
+  function renderFooter() {
+    const ct = c.tabs.contact;
+    const wa = digits(ct.whatsapp);
+    const contactLines = [
+      ct.address && h('li', {}, icon('pin'), h('span', { class: 'pre' }, ct.address)),
+      ct.phone && h('li', {}, icon('phone'), h('a', { href: telHref(ct.phone) }, ct.phone)),
+      wa && h('li', {}, icon('chat'), h('a', { href: 'https://wa.me/' + wa, target: '_blank', rel: 'noopener' }, 'WhatsApp ' + ct.whatsapp)),
+      ct.email && h('li', {}, icon('mail'), h('a', { href: 'mailto:' + ct.email }, ct.email)),
+      ct.hours && h('li', {}, icon('clock'), h('span', { class: 'pre' }, ct.hours)),
+    ].filter(Boolean);
+    const f = $('footer');
+    f.innerHTML = '';
+    f.append(
+      h('div', { class: 'ft-inner' },
+        h('div', { class: 'ft-brand' },
+          c.logoFull
+            ? h('a', { class: 'ft-logo-full', href: '#/', 'aria-label': c.siteName + ' – home' }, h('img', { src: c.logoFull, alt: c.siteName + ' logo', loading: 'lazy' }))
+            : h('a', { class: 'ft-logo', href: '#/' }, c.logo && h('img', { src: c.logo, alt: '' }), h('span', {}, c.siteName)),
+          h('p', { class: 'ft-name' }, c.siteName),
+          c.footerSubtitle && h('p', { class: 'ft-sub' }, c.footerSubtitle),
+          c.footerLocation && h('p', { class: 'ft-sub' }, icon('pin'), c.footerLocation),
+          c.footerText && h('p', { class: 'ft-tag' }, c.footerText)),
+        h('nav', { class: 'ft-col', 'aria-label': 'Quick links' },
+          h('h2', {}, 'Quick links'),
+          h('ul', {}, navTabs().map(id => h('li', {}, h('a', { href: '#/' + id }, c.tabs[id].label))),
+            tabOn('enquire') && h('li', {}, h('a', { href: '#/enquire' }, c.tabs.enquire.label)))),
+        tabOn('products') && cats().length && h('nav', { class: 'ft-col', 'aria-label': 'Product categories' },
+          h('h2', {}, 'Product categories'),
+          h('ul', {}, cats().map(x => h('li', {}, h('a', { href: '#/products?cat=' + x.id }, x.name))))),
+        h('div', { class: 'ft-col' },
+          h('h2', {}, 'Contact'),
+          contactLines.length ? h('ul', { class: 'ft-contact' }, contactLines) : null)),
+      h('div', { class: 'ft-bottom' },
+        h('span', {}, `© ${new Date().getFullYear()} ${c.siteName}. All rights reserved.`),
+        h('a', { href: 'admin/' }, 'Admin')));
+  }
+
+  // Sticky quick-contact bar on phones (Call · WhatsApp · Cart · Quote)
+  function renderMobileBar() {
+    let bar = $('mobileBar');
+    if (!bar) { bar = h('nav', { id: 'mobileBar', class: 'mobile-bar', 'aria-label': 'Quick contact' }); document.body.append(bar); }
+    const ct = c.tabs.contact;
+    const wa = waNumber();
+    bar.innerHTML = '';
+    bar.append(
+      ct.phone && h('a', { href: telHref(ct.phone) }, icon('phone'), 'Call'),
+      wa && h('a', { href: 'https://wa.me/' + wa + '?text=' + encodeURIComponent(`Hello ${c.siteName}, I would like to enquire about your products.`), target: '_blank', rel: 'noopener' }, icon('chat'), 'WhatsApp'),
+      tabOn('enquire') && h('a', { href: '#/enquire', class: 'mb-cart' }, h('span', { class: 'mb-ico' }, icon('list'), h('span', { class: 'badge', 'data-cart-count': '' })), 'Cart'),
+      tabOn('enquire')
+        ? h('a', { href: '#/enquire', class: 'mb-quote' }, icon('quote'), 'Get Quote')
+        : h('a', { href: '#/contact' }, icon('mail'), 'Contact'));
+  }
+
+  // Floating WhatsApp button on larger screens (phones use the bar above)
+  function renderFloat() {
+    const wa = waNumber();
+    let b = $('waFloat');
+    if (!wa) { if (b) b.remove(); return; }
+    if (!b) { b = h('a', { id: 'waFloat', class: 'wa-float', target: '_blank', rel: 'noopener', 'aria-label': 'Chat on WhatsApp' }); document.body.append(b); }
+    b.href = 'https://wa.me/' + wa;
+    b.innerHTML = '';
+    b.append(icon('chat'));
+  }
+
+  function setMenu(open) {
+    $('siteHeader').classList.toggle('open', open);
+    $('navToggle').setAttribute('aria-expanded', String(open));
+  }
+
+  // ---------- Search ----------
+  function searchIndex(q) {
+    q = q.trim().toLowerCase();
+    if (!q) return [];
+    const terms = q.split(/\s+/);
+    const hit = text => terms.every(t => text.toLowerCase().includes(t));
+    const out = [];
+    cats().forEach(x => {
+      if (hit(x.name + ' ' + x.description)) out.push({ type: 'Category', title: x.name, sub: x.description, href: '#/products?cat=' + x.id });
+      x.subcategories.forEach(s => { if (hit(s + ' ' + x.name)) out.push({ type: 'Category', title: s, sub: x.name, href: `#/products?cat=${x.id}&sub=${encodeURIComponent(s)}` }); });
+    });
+    products().forEach(p => {
+      if (hit([p.name, p.brand, p.model, p.description, p.subcategory, catById(p.category)?.name].join(' ')))
+        out.push({ type: 'Product', title: p.name, sub: [p.brand, p.model].filter(Boolean).join(' · '), href: '#/products/' + encodeURIComponent(p.id), image: p.image });
+    });
+    if (tabOn('companies')) c.tabs.companies.items.forEach(b => {
+      if (b.name && hit(b.name + ' ' + b.description)) out.push({ type: 'Brand', title: b.name, sub: 'View products', href: '#/products?brand=' + encodeURIComponent(b.name), image: b.logo });
+    });
+    return out.slice(0, 30);
+  }
+
+  function openSearch() {
+    let dlg = $('searchDlg');
+    if (!dlg) {
+      const input = h('input', { type: 'search', id: 'searchInput', placeholder: 'Search products, categories or brands…', autocomplete: 'off', 'aria-label': 'Search' });
+      const results = h('div', { class: 'search-results', id: 'searchResults', role: 'list' });
+      const form = h('form', { class: 'search-bar', role: 'search' }, icon('search'), input,
+        h('button', { type: 'button', class: 'search-close', 'aria-label': 'Close search', onclick: () => dlg.close() }, icon('x')));
+      dlg = h('dialog', { id: 'searchDlg', class: 'search-dlg', 'aria-label': 'Search' }, form, results);
+      const draw = () => {
+        const list = searchIndex(input.value);
+        results.innerHTML = '';
+        if (!input.value.trim()) {
+          results.append(h('p', { class: 'search-hint' }, 'Popular categories'),
+            h('div', { class: 'chip-row' }, cats().map(x => h('a', { class: 'chip', href: '#/products?cat=' + x.id, onclick: () => dlg.close() }, x.name))));
+          return;
+        }
+        if (!list.length) {
+          results.append(h('div', { class: 'search-empty' },
+            h('p', {}, `No results for “${input.value.trim()}”.`),
+            h('p', { class: 'muted' }, 'We may still be able to supply it – just ask.'),
+            tabOn('enquire') && h('button', {
+              type: 'button', class: 'btn gold',
+              onclick: () => { cartAdd({ name: input.value.trim(), detail: 'Searched item' }); dlg.close(); location.hash = '#/enquire'; },
+            }, icon('plus'), `Enquire about “${input.value.trim()}”`)));
+          return;
+        }
+        list.forEach(r => results.append(h('a', { class: 'search-item', href: r.href, role: 'listitem', onclick: () => dlg.close() },
+          r.image ? h('img', { src: r.image, alt: '', loading: 'lazy' }) : h('span', { class: 'search-ico' }, icon(r.type === 'Brand' ? 'tag' : r.type === 'Category' ? 'grid' : 'box')),
+          h('span', { class: 'search-text' }, h('strong', {}, r.title), r.sub && h('small', {}, r.sub)),
+          h('span', { class: 'search-type' }, r.type))));
+      };
+      input.addEventListener('input', draw);
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const q = input.value.trim();
+        if (q) { dlg.close(); location.hash = '#/products?q=' + encodeURIComponent(q); }
+      });
+      dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+      document.body.append(dlg);
+      draw();
+    }
+    dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', '');
+    $('searchInput').focus();
+    $('searchInput').select();
+  }
+
+  // ---------- Reusable blocks ----------
+  function sectionHead(eyebrow, heading, intro, link) {
+    return h('div', { class: 'sec-head reveal' + (link ? '' : ' center') },
+      h('div', {}, eyebrow && h('p', { class: 'ab-eyebrow' }, eyebrow), h('h2', {}, heading), intro && h('p', { class: 'sec-intro' }, intro)),
+      link);
+  }
+  const viewAll = (href, text = 'View all') => h('a', { class: 'text-link', href }, text, icon('arrow'));
+
+  function promise(items) {
+    const list = items.filter(x => x.text);
+    return list.length ? h('div', { class: 'ab-wrap' }, h('ul', { class: 'ab-promise reveal' },
+      list.map(b => h('li', {}, icon(b.icon, 'icon round'), h('span', {}, b.text))))) : null;
+  }
+
+  function cardsGrid(cards, cls = '') {
+    return h('div', { class: 'ab-cards ' + cls }, cards.filter(x => x.title).map(x =>
+      h('article', { class: 'ab-card reveal' + (x.featured ? ' featured' : '') },
+        x.featured && h('span', { class: 'ab-tag' }, 'Highlight'),
+        icon(x.icon, 'icon round'),
+        h('h3', {}, x.title),
+        x.text && h('p', {}, x.text))));
+  }
+
+  function categoryCard(x) {
+    const count = products().filter(p => p.category === x.id).length;
+    return h('article', { class: 'cat-card reveal' },
+      h('a', { class: 'cat-media', href: '#/products?cat=' + x.id, tabIndex: -1, 'aria-hidden': 'true' },
+        x.image ? h('img', { src: x.image, alt: '', loading: 'lazy' }) : icon('box', 'icon')),
+      h('div', { class: 'cat-body' },
+        h('h3', {}, h('a', { href: '#/products?cat=' + x.id }, x.name)),
+        x.description && h('p', {}, x.description),
+        x.subcategories.length && h('ul', { class: 'cat-subs' }, x.subcategories.slice(0, 5).map(s => h('li', {}, s)),
+          x.subcategories.length > 5 && h('li', {}, `+${x.subcategories.length - 5} more`)),
+        h('div', { class: 'cat-foot' },
+          h('a', { class: 'btn', href: '#/products?cat=' + x.id }, 'Explore Products', icon('arrow')),
+          count > 0 && h('span', { class: 'cat-count' }, `${count} product${count > 1 ? 's' : ''}`))));
+  }
+
+  function productCard(p) {
+    const cat = catById(p.category);
+    const img = p.image || cat?.image;
+    return h('article', { class: 'prod-card reveal' },
+      h('a', { class: 'prod-media', href: '#/products/' + encodeURIComponent(p.id), tabIndex: -1, 'aria-hidden': 'true' },
+        img ? h('img', { src: img, alt: '', loading: 'lazy', class: p.image ? '' : 'fallback' }) : icon('box', 'icon'),
+        h('span', { class: 'prod-badges' },
+          p.isNew && h('span', { class: 'pbadge new' }, 'New'),
+          p.offer && h('span', { class: 'pbadge offer' }, 'Offer'))),
+      h('div', { class: 'prod-body' },
+        p.brand && h('p', { class: 'prod-brand' }, p.brand),
+        h('h3', {}, h('a', { href: '#/products/' + encodeURIComponent(p.id) }, p.name)),
+        p.model && h('p', { class: 'prod-model' }, 'Model: ' + p.model),
+        p.offer && h('p', { class: 'prod-offer' }, icon('tag'), p.offer),
+        tabOn('enquire') && h('div', { class: 'prod-actions' },
+          h('button', { type: 'button', class: 'btn gold sm', onclick: () => addAndToast(productCartItem(p), 1, true) }, 'Enquire for Price'),
+          h('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Add ' + p.name + ' to enquiry cart', title: 'Add to enquiry cart', onclick: () => addAndToast(productCartItem(p), 1) }, icon('plus')))));
+  }
+
+  function productRail(eyebrow, heading, list, href) {
+    return list.length ? h('section', { class: 'ab-section' }, h('div', { class: 'ab-wrap' },
+      sectionHead(eyebrow, heading, '', href && viewAll(href)),
+      h('div', { class: 'prod-grid' }, list.map(productCard)))) : null;
+  }
+
+  function brandCard(b, compact) {
+    const bCats = b.categories.map(catById).filter(Boolean);
+    const count = products().filter(p => p.brand && p.brand.toLowerCase() === b.name.toLowerCase()).length;
+    const link = linkAttrs(b.link, b.newTab);
+    return h('article', { class: 'brand-card reveal' },
+      h('div', { class: 'brand-logo' }, b.logo ? h('img', { src: b.logo, alt: b.name + ' logo', loading: 'lazy' }) : h('span', {}, b.name)),
+      h('div', { class: 'brand-body' },
+        h('h3', {}, b.name),
+        !compact && b.description && h('p', {}, b.description),
+        bCats.length && h('ul', { class: 'chip-row' }, bCats.map(x => h('li', {}, h('a', { class: 'chip', href: '#/products?cat=' + x.id }, x.name)))),
+        !compact && count > 0 && h('p', { class: 'muted' }, `${count} product${count > 1 ? 's' : ''} listed`),
+        h('div', { class: 'brand-actions' },
+          h('a', { class: 'btn sm', href: '#/products?brand=' + encodeURIComponent(b.name) }, 'Explore Products'),
+          !compact && h('a', { class: 'btn outline sm', href: '#/contact?form=1&type=3&products=' + encodeURIComponent(b.name + ' products') }, 'Enquire'),
+          !compact && link && h('a', { class: 'text-link', ...link }, 'Brand website', icon('arrow')))));
+  }
+
+  function mapSection(eyebrow, heading, body, cream = true) {
+    return h('section', { class: 'ab-section' + (cream ? ' ab-cream' : '') }, h('div', { class: 'ab-wrap ab-two ct-coverage' },
+      h('div', { class: 'ab-text reveal' },
+        h('p', { class: 'ab-eyebrow' }, eyebrow),
+        h('h2', {}, heading),
+        paragraphs(body).map(p => h('p', {}, p)),
+        h('ul', { class: 'ct-legend' },
+          h('li', {}, h('span', { class: 'dot gold' }), 'Our warehouse – Avinashi'),
+          h('li', {}, h('span', { class: 'dot plum' }), 'Goods transport arranged across Tamil Nadu'))),
+      h('figure', { class: 'ct-map reveal' }, tnMap(), h('figcaption', { class: 'sr-only' }, 'Map of Tamil Nadu with our warehouse in Avinashi highlighted'))));
+  }
+
+  function promoBlock(p, tag = 'New distributors') {
+    const chips = String(p.highlight || '').split('|').map(x => x.trim()).filter(Boolean);
+    const chipIcons = ['box', 'sprout', 'handshake', 'star'];
+    return h('section', { class: 'ab-section' }, h('div', { class: 'ab-wrap' }, h('div', { class: 'ct-promo reveal' },
+      h('div', { class: 'ct-promo-text' },
+        h('span', { class: 'ab-tag static' }, tag),
+        h('h2', {}, p.heading),
+        paragraphs(p.body).map(x => h('p', {}, x)),
+        chips.length && h('ul', { class: 'ct-chips' }, chips.map((x, i) => h('li', {}, icon(chipIcons[i % 4]), x))),
+        btn(p.buttonText, p.buttonLink, 'gold lg')),
+      p.image && h('div', { class: 'ct-promo-art' }, h('img', { src: p.image, alt: '', loading: 'lazy' })))));
+  }
+
+  function ctaBand(heading, body, buttons) {
+    return h('section', { class: 'ab-philosophy home-cta' }, h('div', { class: 'ab-wrap ab-narrow center' },
+      h('h2', { class: 'reveal' }, heading),
+      paragraphs(body).map(p => h('p', { class: 'reveal' }, p)),
+      h('div', { class: 'btn-row reveal' }, buttons)));
+  }
+
+  function quickContact(cls) {
+    const ct = c.tabs.contact;
+    const wa = waNumber();
+    return [
+      ct.phone && h('a', { class: 'btn ' + (cls || 'gold') + ' lg', href: telHref(ct.phone) }, icon('phone'), 'Call Now'),
+      wa && h('a', { class: 'btn wa lg', href: 'https://wa.me/' + wa + '?text=' + encodeURIComponent(`Hello ${c.siteName}, I would like to enquire about your products.`), target: '_blank', rel: 'noopener' }, icon('chat'), 'WhatsApp Us'),
+    ];
+  }
+
+  function faqBlock(heading, items) {
+    const list = items.filter(x => x.q && x.a);
+    if (!list.length) return null;
+    setSchema('faq', {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: list.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
+    });
+    return h('section', { class: 'ab-section', id: 'faq' }, h('div', { class: 'ab-wrap faq-wrap' },
+      sectionHead('Questions & answers', heading),
+      h('div', { class: 'faq-list' }, list.map((x, i) => h('details', { class: 'faq reveal', open: i === 0 },
+        h('summary', {}, h('span', {}, x.q), icon('plus', 'icon faq-ico')),
+        h('div', { class: 'faq-a' }, paragraphs(x.a).map(p => h('p', {}, p))))))));
+  }
+
+  function hero(t, { kicker, sub, desc, image, buttons, extra }) {
+    const parts = String(sub || '').split('|').map(x => x.trim()).filter(Boolean);
+    return h('section', { class: 'ab-hero', style: bgStyle(image) },
+      h('div', { class: 'ab-wrap ab-hero-inner' },
+        kicker && h('p', { class: 'ct-kicker reveal' }, icon('pin'), kicker),
+        h('h1', { class: 'reveal' }, t),
+        parts.length > 1
+          ? h('p', { class: 'ab-sub reveal' }, parts.map((x, i) => [i ? h('span', { class: 'sep', 'aria-hidden': 'true' }, '•') : null, h('span', {}, x)]))
+          : sub && h('p', { class: 'ct-sub reveal' }, sub),
+        desc && h('p', { class: 'ab-lead reveal' }, desc),
+        buttons && h('div', { class: 'btn-row reveal' }, buttons),
+        extra));
+  }
+
+  function page(t, crumbs, ...body) {
+    return h('div', { class: 'brand-page' },
+      h('header', { class: 'page-head' }, h('div', { class: 'page-head-inner' },
+        h('nav', { class: 'crumb', 'aria-label': 'Breadcrumb' },
+          [[c.tabs[enabledTabs()[0]]?.label || 'Home', '#/'], ...(crumbs || [[t.label]])].map(([label, href], i, a) => [
+            href && i < a.length - 1 ? h('a', { href }, label) : h('span', {}, label),
+            i < a.length - 1 && h('span', { 'aria-hidden': 'true', class: 'sep' }, ' / ')])),
+        h('h1', {}, t.title || t.label),
+        pre(t.intro, 'lead'))),
+      h('div', { class: 'page' }, body));
+  }
 
   // ---------- Pages ----------
   const pages = {
-    about(t) {
-      const { hero, who, why, infra, philosophy: ph, cta } = t;
+    // HOME
+    home(t) {
       const out = [];
+      out.push(h('section', { class: 'home-intro' }, h('div', { class: 'ab-wrap center' },
+        t.eyebrow && h('p', { class: 'ab-eyebrow center reveal' }, t.eyebrow),
+        h('h1', { class: 'reveal' }, t.title || c.siteName),
+        t.subtitle && h('p', { class: 'home-lead reveal' }, t.subtitle),
+        t.description && h('p', { class: 'home-sub reveal' }, t.description),
+        h('div', { class: 'btn-row reveal' }, btn(t.buttonText, t.buttonLink, 'gold lg'), btn(t.button2Text, t.button2Link, 'outline lg')))));
+      out.push(promise(t.highlights));
 
-      if (hero.show) {
-        const parts = String(hero.subheading || '').split('|').map(x => x.trim()).filter(Boolean);
-        out.push(h('section', { class: 'ab-hero', style: hero.image ? `background-image:url("${encodeURI(hero.image).replace(/"/g, '%22')}")` : null },
-          h('div', { class: 'ab-wrap ab-hero-inner' },
-            h('h1', { class: 'reveal' }, t.title),
-            parts.length && h('p', { class: 'ab-sub reveal' }, parts.map((x, i) => [i ? h('span', { class: 'sep', 'aria-hidden': 'true' }, '•') : null, h('span', {}, x)])),
-            hero.description && h('p', { class: 'ab-lead reveal' }, hero.description),
-            h('div', { class: 'reveal' }, btn(hero.buttonText, hero.buttonLink, 'gold lg')))));
-        const badges = hero.badges.filter(b => b.text);
-        if (badges.length) {
-          out.push(h('div', { class: 'ab-wrap' }, h('ul', { class: 'ab-promise reveal' },
-            badges.map(b => h('li', {}, icon(b.icon, 'icon round'), h('span', {}, b.text))))));
-        }
+      if (t.categories.show && tabOn('products') && cats().length) {
+        out.push(h('section', { class: 'ab-section' }, h('div', { class: 'ab-wrap' },
+          sectionHead('What we supply', t.categories.heading, t.categories.intro, viewAll('#/products', 'All products')),
+          h('div', { class: 'cat-grid' }, cats().map(categoryCard)))));
       }
 
+      if (t.why.show && t.why.cards.length) {
+        out.push(h('section', { class: 'ab-section ab-cream' }, h('div', { class: 'ab-wrap' },
+          sectionHead('Why choose us', t.why.heading),
+          cardsGrid(t.why.cards, 'six'))));
+      }
+
+      if (t.promo.show && t.promo.heading) out.push(promoBlock(t.promo));
+      if (t.coverage.show && t.coverage.heading) out.push(mapSection('Our reach', t.coverage.heading, t.coverage.body));
+
+      const brands = c.tabs.companies.items.filter(b => b.name);
+      if (t.brands.show && tabOn('companies') && brands.length) {
+        out.push(h('section', { class: 'ab-section' }, h('div', { class: 'ab-wrap' },
+          sectionHead('Our brands', t.brands.heading, t.brands.intro, viewAll('#/companies', 'All brands')),
+          h('div', { class: 'brand-grid compact' }, brands.slice(0, 8).map(b => brandCard(b, true))))));
+      }
+
+      if (tabOn('products')) {
+        const featured = products().filter(p => p.isFeatured).slice(0, Math.max(1, +t.featured.count || 8));
+        if (t.featured.show) out.push(productRail('From our catalogue', t.featured.heading, featured, '#/products'));
+        if (t.newArrivals.show) out.push(productRail('Just added', t.newArrivals.heading, products().filter(p => p.isNew).slice(0, 8), '#/products?show=new'));
+        if (t.offers.show) out.push(productRail('Limited period', t.offers.heading, products().filter(p => p.offer).slice(0, 8), '#/products?show=offers'));
+      }
+
+      const tm = t.testimonials;
+      const reviews = tm.items.filter(x => x.text && x.name && x.permitted);
+      if (tm.show && (reviews.length || tm.googleUrl)) {
+        out.push(h('section', { class: 'ab-section ab-cream' }, h('div', { class: 'ab-wrap' },
+          sectionHead('Customer feedback', tm.heading, tm.intro),
+          reviews.length && h('div', { class: 'review-grid' }, reviews.map(r => h('figure', { class: 'review reveal' },
+            icon('quote', 'icon review-q'),
+            h('blockquote', {}, r.text),
+            h('figcaption', {}, h('strong', {}, r.name), [r.business, r.location].filter(Boolean).join(', ') && h('span', {}, [r.business, r.location].filter(Boolean).join(', ')))))),
+          tm.googleUrl && h('div', { class: 'center', style: 'margin-top:28px' },
+            h('a', { class: 'btn outline lg', href: safeLink(tm.googleUrl), target: '_blank', rel: 'noopener' }, icon('google'), 'Read our Google reviews')))));
+      }
+
+      if (t.cta.show && t.cta.heading) out.push(ctaBand(t.cta.heading, t.cta.text, [btn(t.cta.buttonText, t.cta.buttonLink, 'gold lg'), quickContact('outline-light')]));
+      return h('div', { class: 'about home' }, out);
+    },
+
+    // ABOUT US
+    about(t) {
+      const { hero: hr, who, mission, vision, why, infra, network, philosophy: ph, cta } = t;
+      const out = [];
+      if (hr.show) {
+        out.push(hero(t.title, { sub: hr.subheading, desc: hr.description, image: hr.image, buttons: btn(hr.buttonText, hr.buttonLink, 'gold lg') }));
+        out.push(promise(hr.badges));
+      }
       if (who.show) {
         out.push(h('section', { class: 'ab-section' }, h('div', { class: 'ab-wrap ab-two' },
           h('div', { class: 'ab-text reveal' },
@@ -140,338 +515,633 @@
             h('img', { src: who.image, alt: who.imageAlt || '', loading: 'lazy' }),
             who.caption && h('figcaption', {}, icon('pin', 'icon'), who.caption)))));
       }
-
-      if (why.show && why.cards.length) {
-        out.push(h('section', { class: 'ab-section ab-cream' }, h('div', { class: 'ab-wrap' },
-          h('p', { class: 'ab-eyebrow center' }, 'Why choose us'),
-          h('h2', { class: 'center reveal' }, why.heading),
-          h('div', { class: 'ab-cards' }, why.cards.filter(c => c.title).map(c =>
-            h('article', { class: 'ab-card reveal' + (c.featured ? ' featured' : '') },
-              c.featured && h('span', { class: 'ab-tag' }, 'Highlight'),
-              icon(c.icon, 'icon round'),
-              h('h3', {}, c.title),
-              c.text && h('p', {}, c.text)))))));
+      if ((mission.show && mission.text) || (vision.show && vision.text)) {
+        out.push(h('section', { class: 'ab-section ab-cream mv' }, h('div', { class: 'ab-wrap mv-grid' },
+          mission.show && mission.text && h('article', { class: 'mv-card reveal' }, icon('handshake', 'icon round'), h('h2', {}, mission.heading), paragraphs(mission.text).map(p => h('p', {}, p))),
+          vision.show && vision.text && h('article', { class: 'mv-card dark reveal' }, icon('star', 'icon round'), h('h2', {}, vision.heading), paragraphs(vision.text).map(p => h('p', {}, p))))));
       }
-
+      if (why.show && why.cards.length) {
+        out.push(h('section', { class: 'ab-section' }, h('div', { class: 'ab-wrap' },
+          sectionHead('Why choose us', why.heading), cardsGrid(why.cards))));
+      }
       if (infra.show) {
         const pics = infra.gallery.filter(g => g.image);
-        out.push(h('section', { class: 'ab-section' }, h('div', { class: 'ab-wrap' },
-          h('p', { class: 'ab-eyebrow center' }, 'Our infrastructure'),
-          h('h2', { class: 'center reveal' }, infra.heading),
-          h('div', { class: 'ab-narrow reveal' }, paragraphs(infra.body).map(p => h('p', {}, p))),
+        out.push(h('section', { class: 'ab-section ab-cream' }, h('div', { class: 'ab-wrap' },
+          sectionHead('Our warehouse', infra.heading),
+          h('div', { class: 'ab-narrow reveal center-text' }, paragraphs(infra.body).map(p => h('p', {}, p))),
           pics.length && h('div', { class: 'ab-gallery' }, pics.map((g, i) =>
-            h('button', { type: 'button', class: 'ab-tile reveal', 'data-i': i, 'aria-label': 'View larger: ' + (g.caption || 'photo') },
+            h('button', { type: 'button', class: 'ab-tile reveal', 'aria-label': 'View larger: ' + (g.caption || 'photo'), onclick: () => openLightbox(pics, i) },
               h('img', { src: g.image, alt: g.caption || '', loading: 'lazy' }),
               g.caption && h('span', { class: 'ab-cap' }, g.caption)))))));
-        if (pics.length) queueMicrotask(() => setupLightbox(pics));
       }
-
+      if (network.show && network.heading) out.push(mapSection('Our distribution network', network.heading, network.body, false));
       if (ph.show) {
         out.push(h('section', { class: 'ab-philosophy' }, h('div', { class: 'ab-wrap ab-narrow center' },
           h('h2', { class: 'reveal' }, ph.heading),
           paragraphs(ph.body).map(p => h('p', { class: 'reveal' }, p)),
           ph.highlight && h('p', { class: 'ab-highlight reveal' }, ph.highlight))));
       }
-
       if (cta.show) {
         out.push(h('section', { class: 'ab-section' }, h('div', { class: 'ab-wrap' },
           h('div', { class: 'ab-cta reveal' },
             h('h2', {}, cta.heading),
             paragraphs(cta.body).map(p => h('p', {}, p)),
             cta.tagline && h('p', { class: 'ab-tagline' }, cta.tagline),
-            btn(cta.buttonText, cta.buttonLink, 'gold lg')))));
+            h('div', { class: 'btn-row' }, btn(cta.buttonText, cta.buttonLink, 'gold lg'), tabOn('distributor') && btn('Become a Distributor', '#/distributor', 'outline lg'))))));
       }
       return h('div', { class: 'about' }, out);
     },
 
-    home(t) {
-      const tabOn = id => c.tabs[id].enabled;
-      const products = c.tabs.products.items.filter(p => p.name || p.image).slice(0, Math.max(1, +t.productCount || 3));
-      const companies = c.tabs.companies.items.filter(x => x.name || x.logo);
-      const highlights = t.highlights.filter(x => x.text);
-      const out = [];
+    // PRODUCTS (catalogue, category, search, product detail, printable catalogue)
+    products(t, params, rest) {
+      if (rest[0]) return productDetail(t, rest[0]);
+      if (params.get('print')) return printCatalogue(t);
 
-      out.push(h('section', { class: 'home-intro' }, h('div', { class: 'ab-wrap center' },
-        t.eyebrow && h('p', { class: 'ab-eyebrow center reveal' }, t.eyebrow),
-        h('h1', { class: 'reveal' }, t.title || c.siteName),
-        t.subtitle && h('p', { class: 'home-sub reveal' }, t.subtitle),
-        (t.buttonText || t.button2Text) && h('div', { class: 'btn-row reveal' },
-          btn(t.buttonText, t.buttonLink, 'gold lg'), btn(t.button2Text, t.button2Link, 'outline lg')))));
+      const cat = catById(params.get('cat'));
+      const sub = params.get('sub') || '';
+      const brand = params.get('brand') || '';
+      const q = (params.get('q') || '').trim();
+      const show = params.get('show') || '';
+      const filtering = cat || brand || q || show;
 
-      if (highlights.length) {
-        out.push(h('div', { class: 'ab-wrap' }, h('ul', { class: 'ab-promise home-promise reveal' },
-          highlights.map(b => h('li', {}, icon(b.icon, 'icon round'), h('span', {}, b.text))))));
+      const brands = [...new Set([...products().map(p => p.brand), ...c.tabs.companies.items.map(b => b.name)].filter(Boolean))].sort();
+      let list = products();
+      if (cat) list = list.filter(p => p.category === cat.id);
+      if (sub) list = list.filter(p => p.subcategory === sub);
+      if (brand) list = list.filter(p => p.brand.toLowerCase() === brand.toLowerCase());
+      if (show === 'new') list = list.filter(p => p.isNew);
+      if (show === 'offers') list = list.filter(p => p.offer);
+      if (q) { const terms = q.toLowerCase().split(/\s+/); list = list.filter(p => terms.every(x => [p.name, p.brand, p.model, p.description, p.subcategory, catById(p.category)?.name].join(' ').toLowerCase().includes(x))); }
+
+      const setParam = (k, v) => {
+        const p = new URLSearchParams(params);
+        if (v) p.set(k, v); else p.delete(k);
+        if (k === 'cat') p.delete('sub');
+        const s = p.toString();
+        location.hash = '#/products' + (s ? '?' + s : '');
+      };
+      const searchInput = h('input', { type: 'search', value: q, placeholder: 'Search by product, brand or model', 'aria-label': 'Search products' });
+      const toolbar = h('form', { class: 'catalog-bar', role: 'search', onsubmit: e => { e.preventDefault(); setParam('q', searchInput.value.trim()); } },
+        h('div', { class: 'cb-search' }, icon('search'), searchInput),
+        h('select', { 'aria-label': 'Category', onchange: e => setParam('cat', e.target.value) },
+          h('option', { value: '' }, 'All categories'), cats().map(x => h('option', { value: x.id, selected: cat?.id === x.id }, x.name))),
+        h('select', { 'aria-label': 'Brand', onchange: e => setParam('brand', e.target.value) },
+          h('option', { value: '' }, 'All brands'), brands.map(b => h('option', { value: b, selected: b.toLowerCase() === brand.toLowerCase() }, b))),
+        h('button', { type: 'submit', class: 'btn' }, 'Search'));
+
+      const catalogBtn = c.catalogPdf
+        ? h('a', { class: 'btn outline', href: c.catalogPdf, download: 'Sri-Velmurugan-Traders-Catalogue.pdf' }, icon('download'), 'Download Catalogue (PDF)')
+        : h('a', { class: 'btn outline', href: '#/products?print=1' }, icon('download'), 'Download Catalogue');
+
+      const body = [toolbar];
+      const crumbs = [[t.label, '#/products']];
+
+      if (cat) {
+        crumbs.push([cat.name, '#/products?cat=' + cat.id]);
+        if (sub) crumbs.push([sub]);
+        pageMeta = {
+          title: `${sub ? sub + ' – ' : ''}${cat.name} Wholesale Supplier in Tamil Nadu | ${c.siteName}`,
+          description: `${cat.name}${sub ? ' – ' + sub : ''} wholesale from ${c.siteName}, Avinashi. ${cat.description} Small quantity orders welcome.`.slice(0, 300),
+        };
+        body.push(h('div', { class: 'cat-head' },
+          cat.image && h('img', { src: cat.image, alt: '', class: 'cat-head-img' }),
+          h('div', {}, h('h2', {}, cat.name), cat.description && h('p', {}, cat.description))),
+          cat.subcategories.length && h('div', { class: 'chip-row filters', role: 'group', 'aria-label': 'Subcategories' },
+            h('a', { class: 'chip' + (sub ? '' : ' active'), href: '#/products?cat=' + cat.id }, 'All'),
+            cat.subcategories.map(s => h('a', { class: 'chip' + (s === sub ? ' active' : ''), href: `#/products?cat=${cat.id}&sub=${encodeURIComponent(s)}` }, s))));
+      } else if (filtering) {
+        crumbs.push([q ? `Search: “${q}”` : brand ? brand : show === 'new' ? 'New arrivals' : 'Special offers']);
+        if (brand) pageMeta = { title: `${brand} Products – Wholesale | ${c.siteName}`, description: `${brand} products available from ${c.siteName}, Avinashi, Tamil Nadu. Small quantity orders welcome.` };
       }
 
-      if (t.about || t.sections.length) {
-        out.push(h('section', { class: 'ab-section' }, h('div', { class: 'ab-wrap' },
-          t.about && h('div', { class: 'home-about reveal' },
-            t.aboutTitle && h('h2', {}, t.aboutTitle),
-            paragraphs(t.about).map(p => h('p', {}, p)),
-            tabOn('about') && t.aboutLinkText && h('a', { class: 'text-link', href: '#/about' }, t.aboutLinkText, icon('arrow'))),
-          t.sections.length && h('div', { class: 'home-sections' }, t.sections.map(s =>
-            h('section', { class: 'ab-card reveal' }, s.title && h('h3', {}, s.title), pre(s.body)))))));
+      if (!filtering) {
+        body.push(h('section', { class: 'cat-section' },
+          h('div', { class: 'sec-head' }, h('div', {}, h('h2', {}, 'Browse by category')), catalogBtn),
+          h('div', { class: 'cat-grid' }, cats().map(categoryCard))));
+        if (list.length) body.push(h('section', { class: 'cat-section' }, h('div', { class: 'sec-head' }, h('h2', {}, 'All products')), h('div', { class: 'prod-grid' }, list.map(productCard))));
+      } else if (list.length) {
+        body.push(h('p', { class: 'result-count' }, `${list.length} product${list.length > 1 ? 's' : ''}`), h('div', { class: 'prod-grid' }, list.map(productCard)));
+      } else {
+        // Nothing listed yet: let visitors enquire about the category / item directly.
+        const what = sub || cat?.name || brand || q || 'this item';
+        body.push(h('div', { class: 'empty-state' },
+          icon('box', 'icon round big'),
+          h('h2', {}, cat ? `${what}: product list coming soon` : `No products found for “${what}”`),
+          h('p', {}, 'We are adding our products to the website. You can still ask us about them – tell us what you need and the quantity. Small quantity orders are welcome.'),
+          tabOn('enquire') && h('div', { class: 'btn-row' },
+            h('button', { type: 'button', class: 'btn gold lg', onclick: () => addAndToast({ name: what, detail: cat && sub ? cat.name : cat ? 'Category enquiry' : '' }, 1, true) }, icon('plus'), `Enquire about ${what}`)),
+          cat && !sub && cat.subcategories.length && tabOn('enquire') && h('div', { class: 'sub-enquire' },
+            h('h3', {}, 'Or add specific items to your enquiry'),
+            h('div', { class: 'sub-grid' }, cat.subcategories.map(s => h('div', { class: 'sub-item' },
+              h('span', {}, s),
+              h('button', { type: 'button', class: 'icon-btn', 'aria-label': `Add ${s} to enquiry cart`, onclick: () => addAndToast({ name: s, detail: cat.name }, 1) }, icon('plus'))))))));
       }
-
-      if (t.showProducts && tabOn('products') && products.length) {
-        out.push(h('section', { class: 'ab-section ab-cream' }, h('div', { class: 'ab-wrap' },
-          h('div', { class: 'sec-head reveal' },
-            h('h2', {}, t.productsHeading || c.tabs.products.label),
-            h('a', { class: 'text-link', href: '#/products' }, 'View all', icon('arrow'))),
-          h('div', { class: 'cards' }, products.map(productCard)))));
-      }
-
-      if (t.showCompanies && tabOn('companies') && companies.length) {
-        out.push(h('section', { class: 'ab-section' }, h('div', { class: 'ab-wrap' },
-          h('div', { class: 'sec-head reveal' },
-            h('h2', {}, t.companiesHeading || c.tabs.companies.label),
-            h('a', { class: 'text-link', href: '#/companies' }, 'View all', icon('arrow'))),
-          h('ul', { class: 'logo-strip reveal' }, companies.map(x => h('li', { title: x.name || '' },
-            x.logo ? h('img', { src: x.logo, alt: x.name || '', loading: 'lazy' }) : h('span', {}, x.name)))))));
-      }
-
-      if (t.cta.show && t.cta.heading) {
-        out.push(h('section', { class: 'ab-philosophy home-cta' }, h('div', { class: 'ab-wrap ab-narrow center' },
-          h('h2', { class: 'reveal' }, t.cta.heading),
-          t.cta.text && h('p', { class: 'reveal' }, t.cta.text),
-          h('div', { class: 'reveal' }, btn(t.cta.buttonText, t.cta.buttonLink, 'gold lg')))));
-      }
-      return h('div', { class: 'about home' }, out);
+      return page(t, crumbs, body);
     },
 
-    products(t) {
-      const items = t.items.filter(p => p.name || p.image);
-      return page(t,
-        items.length
-          ? h('div', { class: 'cards' }, items.map(productCard))
-          : h('p', { class: 'muted' }, 'Products will be listed here soon.'));
-    },
-
+    // BRANDS
     companies(t) {
-      const items = t.items.filter(x => x.name || x.logo);
-      return page(t,
+      const items = t.items.filter(b => b.name);
+      return page(t, null,
         items.length
-          ? h('div', { class: 'cards' }, items.map(x => {
-              const link = linkAttrs(x.link, x.newTab);
-              return h('article', { class: 'item-card' },
-                x.logo && h('div', { class: 'logo-box' }, h('img', { src: x.logo, alt: x.name ? x.name + ' logo' : '', loading: 'lazy' })),
-                h('div', { class: 'item-body' },
-                  x.name && h('h2', {}, x.name),
-                  pre(x.description),
-                  link && h('div', { class: 'item-actions' }, h('a', { class: 'btn secondary', ...link }, 'Visit website'))));
-            }))
-          : h('p', { class: 'muted' }, 'Coming soon.'));
+          ? h('div', { class: 'brand-grid' }, items.map(b => brandCard(b, false)))
+          : h('div', { class: 'empty-state' },
+              icon('tag', 'icon round big'),
+              h('h2', {}, 'Our brand list is being updated'),
+              h('p', {}, 'Looking for a particular brand? Ask us – we will let you know if we can supply it.'),
+              h('div', { class: 'btn-row' }, h('a', { class: 'btn gold lg', href: '#/contact?form=1&type=3' }, 'Ask about a brand'), quickContact('outline'))));
     },
 
-    enquire(t, params) {
-      const msg = h('p', { class: 'msg', role: 'status' });
-      const products = c.tabs.products.items.map(p => p.name).filter(Boolean);
-      const fields = t.fields.filter(f => f.show);
+    // NEW DISTRIBUTOR
+    distributor(t) {
+      const out = [];
+      const toForm = text => h('a', { class: 'btn gold lg', href: '#/distributor?form=1', onclick: e => { e.preventDefault(); scrollToId('dist-form'); } }, text);
+      out.push(hero(t.title, { sub: t.subheading, image: t.image, buttons: [toForm(t.ctaText), quickContact('outline-light')] }));
+      out.push(h('section', { class: 'ab-section' }, h('div', { class: 'ab-wrap ab-two dist-intro' },
+        h('div', { class: 'ab-text reveal' },
+          h('p', { class: 'ab-eyebrow' }, 'Start your distribution business'),
+          paragraphs(t.body).map((p, i) => i === 0 ? h('h2', {}, p) : h('p', {}, p))),
+        t.benefits.length && h('div', { class: 'benefit-card reveal' },
+          h('h3', {}, 'What we offer new distributors'),
+          h('ul', { class: 'tick-list dark' }, t.benefits.filter(x => x.text).map(x => h('li', {}, icon(x.icon || 'check'), h('span', {}, x.text)))),
+          toForm(t.ctaText)))));
+      if (t.steps.show && t.steps.items.length) {
+        out.push(h('section', { class: 'ab-section ab-cream' }, h('div', { class: 'ab-wrap' },
+          sectionHead('Simple steps', t.steps.heading),
+          h('ol', { class: 'steps' }, t.steps.items.filter(x => x.title).map((x, i) => h('li', { class: 'step reveal' },
+            h('span', { class: 'step-no' }, String(i + 1)), h('h3', {}, x.title), x.text && h('p', {}, x.text)))))));
+      }
+      const f = t.form;
+      out.push(h('section', { class: 'ab-section', id: 'dist-form' }, h('div', { class: 'ab-wrap ct-form-wrap' },
+        h('div', { class: 'ct-form-intro reveal' },
+          h('p', { class: 'ab-eyebrow' }, 'Distributor registration'),
+          h('h2', {}, f.heading),
+          f.intro && h('p', {}, f.intro),
+          h('div', { class: 'ct-alt' }, h('div', { class: 'btn-row left' }, quickContact()))),
+        enquiryForm({
+          id: 'df', fields: f.fields, buttonText: f.buttonText, successTitle: f.successTitle, successMessage: f.successMessage,
+          subject: 'New distributor enquiry',
+          inputs: {
+            name: { autocomplete: 'name' }, mobile: { type: 'mobile' }, business: { autocomplete: 'organization' },
+            district: { autocomplete: 'address-level2' }, address: { type: 'textarea', rows: 2, full: true, autocomplete: 'street-address' },
+            stage: { type: 'radio', options: ['Existing Business', 'New Business'], full: true },
+            categories: { type: 'checks', options: cats().map(x => x.name), full: true },
+            requirements: { type: 'textarea', rows: 3, full: true, placeholder: 'Products, quantities or any support you need' },
+          },
+        }))));
+      return h('div', { class: 'about distributor' }, out);
+    },
 
-      const form = h('form', { class: 'card enquiry-form' },
-        h('div', { class: 'form-grid' }, fields.map(f => {
-          const id = 'enq-' + f.key;
-          let input;
-          if (f.key === 'message') {
-            input = h('textarea', { id, name: f.key, required: f.required, rows: 5 });
-          } else if (f.key === 'product' && products.length) {
-            input = h('select', { id, name: f.key, required: f.required },
-              h('option', { value: '' }, 'Select…'),
-              products.map(n => h('option', { value: n }, n)),
-              h('option', { value: 'Other' }, 'Other'));
-          } else {
-            const type = { email: 'email', phone: 'tel' }[f.key] || 'text';
-            const auto = { name: 'name', email: 'email', phone: 'tel' }[f.key];
-            input = h('input', { id, name: f.key, type, required: f.required, autocomplete: auto || 'off' });
-          }
-          if (f.key === 'product' && params.get('product')) input.value = params.get('product');
-          return h('div', { class: 'field' + (f.key === 'message' ? ' full' : '') },
-            h('label', { htmlFor: id }, f.label + (f.required ? ' *' : '')), input);
-        })),
-        h('div', { class: 'row' }, h('button', { type: 'submit' }, t.buttonText || 'Send')),
-        msg);
+    // GALLERY
+    gallery(t, params) {
+      const photos = t.photos.filter(p => p.image);
+      const catsList = t.categories;
+      const active = params.get('cat') || '';
+      const shown = active ? photos.filter(p => p.category === active) : photos;
+      const filters = catsList.length > 0 && h('div', { class: 'chip-row filters', role: 'group', 'aria-label': 'Gallery categories' },
+        h('a', { class: 'chip' + (active ? '' : ' active'), href: '#/gallery' }, 'All'),
+        catsList.map(x => h('a', { class: 'chip' + (x === active ? ' active' : ''), href: '#/gallery?cat=' + encodeURIComponent(x) }, x)));
+      const emptyCats = (active ? [active] : catsList).filter(x => !photos.some(p => p.category === x));
+      return page(t, null,
+        filters,
+        shown.length > 0 && h('div', { class: 'gal-grid' }, shown.map((p, i) => h('button', { type: 'button', class: 'gal-tile reveal', 'aria-label': 'View larger: ' + (p.caption || p.category || 'photo'), onclick: () => openLightbox(shown, i) },
+          h('img', { src: p.image, alt: p.caption || p.category || '', loading: 'lazy' }),
+          (p.caption || p.category) && h('span', { class: 'ab-cap' }, p.caption || p.category)))),
+        emptyCats.length > 0 && h('div', { class: 'gal-empty-grid' }, emptyCats.map(x => h('div', { class: 'gal-empty reveal' },
+          icon('image', 'icon round'), h('h3', {}, x), h('p', {}, 'Photos coming soon.')))));
+    },
 
-      form.addEventListener('submit', async e => {
-        e.preventDefault();
-        const data = {};
-        fields.forEach(f => { data[f.label] = form.elements[f.key].value.trim(); });
-        const text = 'New enquiry from website\n\n' +
-          Object.entries(data).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n');
-        const show = (m, err) => { msg.textContent = m; msg.className = 'msg' + (err ? ' error' : ''); };
-
-        if (t.method === 'whatsapp' && digits(t.whatsapp)) {
-          const url = `https://wa.me/${digits(t.whatsapp)}?text=${encodeURIComponent(text)}`;
-          openExternal(url);
-          show('WhatsApp has opened with your enquiry. Please press Send there.');
-        } else if (t.method === 'email' && t.email) {
-          location.href = `mailto:${t.email}?subject=${encodeURIComponent('Enquiry from website')}&body=${encodeURIComponent(text)}`;
-          show('Your email app has opened with your enquiry. Please press Send there.');
-        } else if (t.method === 'form' && /^https:\/\//i.test(t.formUrl)) {
-          const btn = form.querySelector('button[type=submit]');
-          btn.disabled = true;
-          show('Sending…');
-          try {
-            const res = await fetch(t.formUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-              body: JSON.stringify(data),
-            });
-            if (!res.ok) throw new Error();
-            form.reset();
-            show(t.successMessage || 'Thank you!');
-          } catch {
-            show('Sorry, your enquiry could not be sent. Please try again or contact us directly.', true);
-          } finally {
-            btn.disabled = false;
-          }
+    // ENQUIRY CART / REQUEST A QUOTE
+    enquire(t) {
+      const list = h('div', { class: 'cart-list' });
+      const drawList = () => {
+        list.innerHTML = '';
+        if (!cart.length) {
+          list.append(h('div', { class: 'cart-empty' },
+            icon('list', 'icon round big'),
+            h('h3', {}, 'Your enquiry cart is empty'),
+            h('p', {}, 'Add products from our catalogue, or type the items you need below.'),
+            tabOn('products') && h('a', { class: 'btn', href: '#/products' }, 'Browse products')));
         } else {
-          show('Enquiries are not set up yet. Please contact us directly.', true);
+          list.append(h('ul', { class: 'cart-items' }, cart.map((it, i) => {
+            const qty = h('input', { type: 'number', min: 1, value: it.qty, 'aria-label': 'Quantity for ' + it.name, inputMode: 'numeric',
+              onchange: e => { it.qty = Math.max(1, Math.round(+e.target.value) || 1); e.target.value = it.qty; saveCart(); } });
+            return h('li', { class: 'cart-item' },
+              h('div', { class: 'ci-text' },
+                it.url ? h('a', { href: it.url }, h('strong', {}, it.name)) : h('strong', {}, it.name),
+                it.detail && h('small', {}, it.detail)),
+              h('div', { class: 'qty' },
+                h('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Decrease', onclick: () => { it.qty = Math.max(1, it.qty - 1); qty.value = it.qty; saveCart(); } }, icon('minus')),
+                qty,
+                h('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Increase', onclick: () => { it.qty = +it.qty + 1; qty.value = it.qty; saveCart(); } }, icon('plus'))),
+              h('button', { type: 'button', class: 'icon-btn danger', 'aria-label': 'Remove ' + it.name, onclick: () => { cart.splice(i, 1); saveCart(); drawList(); } }, icon('trash')));
+          })),
+          h('button', { type: 'button', class: 'text-btn', onclick: () => { if (confirm('Remove all items from your enquiry cart?')) { cart = []; saveCart(); drawList(); } } }, 'Clear cart'));
         }
+        const name = h('input', { placeholder: 'Product name / item you need', 'aria-label': 'Product name' });
+        const qty = h('input', { type: 'number', min: 1, value: 1, 'aria-label': 'Quantity', inputMode: 'numeric' });
+        list.append(h('form', { class: 'cart-add', onsubmit: e => {
+          e.preventDefault();
+          if (!name.value.trim()) { name.focus(); return; }
+          cartAdd({ name: name.value.trim(), detail: 'Added by customer' }, +qty.value || 1);
+          drawList();
+          list.querySelector('.cart-add input').focus();
+        } },
+          h('label', { class: 'cart-add-label' }, 'Add an item'),
+          h('div', { class: 'cart-add-row' }, name, qty, h('button', { type: 'submit', class: 'btn sm' }, icon('plus'), 'Add'))));
+      };
+      drawList();
+
+      const itemsText = () => cart.map((it, i) => `${i + 1}. ${it.name}${it.detail ? ' (' + it.detail + ')' : ''} – Qty ${it.qty}`).join('\n');
+      const form = enquiryForm({
+        id: 'qf', fields: t.fields, buttonText: t.buttonText, successTitle: t.successTitle, successMessage: t.successMessage,
+        subject: 'New wholesale enquiry (cart)',
+        inputs: {
+          name: { autocomplete: 'name' }, mobile: { type: 'mobile' }, business: { autocomplete: 'organization' },
+          district: { autocomplete: 'address-level2' }, location: { autocomplete: 'address-level2', placeholder: 'Town / area for delivery' },
+          message: { type: 'textarea', rows: 3, full: true },
+        },
+        before: () => cart.length ? '' : 'Please add at least one product to your enquiry cart.',
+        extra: () => ({ 'Product List': itemsText() }),
+        whatsapp: true,
+        onSent: () => { cart = []; saveCart(); drawList(); },
       });
-      const ct = c.tabs.contact;
-      const wa = digits(ct.whatsapp);
+
       const points = t.sidePoints.filter(x => x.text);
-      const side = (t.sideHeading || points.length || ct.phone || wa) && h('aside', { class: 'side-panel' },
-        t.sideHeading && h('h2', {}, t.sideHeading),
-        points.length && h('ul', { class: 'tick-list' }, points.map(x => h('li', {}, icon(x.icon || 'check'), h('span', {}, x.text)))),
-        (ct.phone || wa) && h('div', { class: 'side-contact' },
-          h('p', {}, 'Prefer to talk?'),
-          ct.phone && h('a', { class: 'btn gold', href: 'tel:' + ct.phone.replace(/[^\d+]/g, '') }, icon('phone'), 'Call ' + ct.phone),
-          wa && h('a', { class: 'btn outline-light', href: 'https://wa.me/' + wa, target: '_blank', rel: 'noopener' }, icon('chat'), 'WhatsApp us')));
-      return page(t, h('div', { class: 'enquire-layout' + (side ? '' : ' single') }, form, side));
+      return page(t, null, h('div', { class: 'cart-layout' },
+        h('section', { class: 'cart-panel', 'aria-label': 'Products in your enquiry' }, h('h2', {}, 'Products & quantities'), list),
+        h('section', { class: 'cart-form' },
+          h('h2', {}, 'Your details'),
+          form,
+          points.length > 0 && h('ul', { class: 'tick-list cart-points' }, points.map(x => h('li', {}, icon(x.icon || 'check'), h('span', {}, x.text)))))));
     },
 
+    // CONTACT US
     contact(t, params) {
-      const { hero, form: cf, promo, coverage, info, cta } = t;
-      const wa = digits(t.whatsapp);
-      const tel = t.phone ? 'tel:' + t.phone.replace(/[^\d+]/g, '') : '';
-      const waUrl = wa ? 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Hello Sri Velmurugan Traders, I would like to enquire about your products.') : '';
-      const quick = cls => [
-        tel && h('a', { class: 'btn ' + (cls || 'gold') + ' lg', href: tel }, icon('phone'), 'Call Now'),
-        waUrl && h('a', { class: 'btn wa lg', href: waUrl, target: '_blank', rel: 'noopener' }, icon('chat'), 'WhatsApp Us'),
-      ];
-      const toForm = (text, typeIndex, cls) => text && h('a', {
-        class: 'btn ' + cls, href: `#/contact?form=1${typeIndex !== '' && typeIndex != null ? '&type=' + typeIndex : ''}`,
-        onclick: e => { e.preventDefault(); goToForm(typeIndex); },
+      const { hero: hr, form: cf, promo, coverage, info, faq, cta } = t;
+      const ct = t;
+      const toForm = (text, cls) => text && h('a', {
+        class: 'btn ' + cls, href: '#/contact?form=1',
+        onclick: e => { e.preventDefault(); scrollToId('enquiry'); },
       }, text);
       const out = [];
 
-      // 1. Hero
-      if (hero.show) {
-        out.push(h('section', { class: 'ab-hero ct-hero', style: hero.image ? `background-image:url("${encodeURI(hero.image).replace(/"/g, '%22')}")` : null },
-          h('div', { class: 'ab-wrap ab-hero-inner' },
-            h('p', { class: 'ct-kicker reveal' }, icon('pin'), 'Avinashi, Tamil Nadu'),
-            h('h1', { class: 'reveal' }, t.title),
-            hero.subheading && h('p', { class: 'ct-sub reveal' }, hero.subheading),
-            hero.description && h('p', { class: 'ab-lead reveal' }, hero.description),
-            h('div', { class: 'btn-row reveal' },
-              toForm(hero.button1Text, '', 'gold lg'),
-              toForm(hero.button2Text, hero.button2Type, 'outline-light lg')),
-            (tel || waUrl) && h('div', { class: 'btn-row ct-quick reveal' }, quick('outline-light')))));
+      if (hr.show) out.push(hero(t.title, {
+        kicker: 'Avinashi, Tamil Nadu', sub: hr.subheading, desc: hr.description, image: hr.image,
+        buttons: [toForm(hr.button1Text, 'gold lg'), btn(hr.button2Text, hr.button2Link, 'outline-light lg')],
+        extra: (ct.phone || waNumber()) && h('div', { class: 'btn-row ct-quick reveal' }, quickContact('outline-light')),
+      }));
+
+      if (cf.show) {
+        const types = cf.types.map(x => (typeof x === 'string' ? x : x.label)).filter(Boolean);
+        out.push(h('section', { class: 'ab-section ab-cream', id: 'enquiry' }, h('div', { class: 'ab-wrap ct-form-wrap' },
+          h('div', { class: 'ct-form-intro reveal' },
+            h('p', { class: 'ab-eyebrow' }, 'Business enquiry'),
+            h('h2', {}, cf.heading),
+            cf.intro && h('p', {}, cf.intro),
+            h('ul', { class: 'ct-points' },
+              [['box', 'Small quantity orders welcome'], ['sprout', 'New distributors welcome'], ['truck', 'Supply across Tamil Nadu']]
+                .map(([ic, tx]) => h('li', {}, icon(ic, 'icon round'), h('span', {}, tx)))),
+            (ct.phone || waNumber()) && h('div', { class: 'ct-alt' }, h('p', {}, 'Prefer to talk? Reach us directly:'), h('div', { class: 'btn-row left' }, quickContact()))),
+          enquiryForm({
+            id: 'cf', fields: cf.fields, buttonText: cf.buttonText, successTitle: cf.successTitle, successMessage: cf.successMessage,
+            subject: 'New business enquiry',
+            inputs: {
+              name: { autocomplete: 'name' }, mobile: { type: 'mobile' }, business: { autocomplete: 'organization' },
+              city: { autocomplete: 'address-level2' },
+              type: { type: 'select', options: types, full: true, value: params.get('type') != null ? types[+params.get('type')] : '' },
+              products: { type: 'textarea', rows: 3, full: true, value: params.get('products') || '', placeholder: 'Product names and approximate quantity (small quantities are welcome)' },
+              message: { type: 'textarea', rows: 4, full: true, placeholder: 'Anything else you would like us to know' },
+            },
+          }))));
       }
 
-      // 2. Enquiry form
-      if (cf.show) out.push(h('section', { class: 'ab-section ab-cream', id: 'enquiry' }, h('div', { class: 'ab-wrap ct-form-wrap' },
-        h('div', { class: 'ct-form-intro reveal' },
-          h('p', { class: 'ab-eyebrow' }, 'Business enquiry'),
-          h('h2', {}, cf.heading),
-          cf.intro && h('p', {}, cf.intro),
-          h('ul', { class: 'ct-points' },
-            [['box', 'Small quantity orders welcome'], ['sprout', 'New distributors welcome'], ['truck', 'Supply across Tamil Nadu']]
-              .map(([ic, tx]) => h('li', {}, icon(ic, 'icon round'), h('span', {}, tx)))),
-          (tel || waUrl) && h('div', { class: 'ct-alt' }, h('p', {}, 'Prefer to talk? Reach us directly:'), h('div', { class: 'btn-row left' }, quick()))),
-        contactForm(cf, params))));
+      if (promo.show && promo.heading) out.push(promoBlock(promo));
+      if (coverage.show && coverage.heading) out.push(mapSection('Our reach', coverage.heading, coverage.body));
 
-      // 3. New distributor promotion
-      if (promo.show) {
-        const chips = String(promo.highlight || '').split('|').map(x => x.trim()).filter(Boolean);
-        const chipIcons = ['box', 'sprout', 'handshake', 'star'];
-        out.push(h('section', { class: 'ab-section' }, h('div', { class: 'ab-wrap' }, h('div', { class: 'ct-promo reveal' },
-          h('div', { class: 'ct-promo-text' },
-            h('span', { class: 'ab-tag static' }, 'New distributors'),
-            h('h2', {}, promo.heading),
-            paragraphs(promo.body).map(p => h('p', {}, p)),
-            chips.length && h('ul', { class: 'ct-chips' }, chips.map((x, i) => h('li', {}, icon(chipIcons[i % 4]), x))),
-            toForm(promo.buttonText, promo.buttonType, 'gold lg')),
-          promo.image && h('div', { class: 'ct-promo-art' }, h('img', { src: promo.image, alt: '', loading: 'lazy' }))))));
-      }
-
-      // 4. Tamil Nadu coverage map
-      if (coverage.show) out.push(h('section', { class: 'ab-section ab-cream' }, h('div', { class: 'ab-wrap ab-two ct-coverage' },
-        h('div', { class: 'ab-text reveal' },
-          h('p', { class: 'ab-eyebrow' }, 'Our reach'),
-          h('h2', {}, coverage.heading),
-          paragraphs(coverage.body).map(p => h('p', {}, p)),
-          h('ul', { class: 'ct-legend' },
-            h('li', {}, h('span', { class: 'dot gold' }), 'Our warehouse – Avinashi'),
-            h('li', {}, h('span', { class: 'dot plum' }), 'Goods transport arranged across Tamil Nadu'))),
-        h('figure', { class: 'ct-map reveal' }, tnMap(), h('figcaption', { class: 'sr-only' }, 'Map of Tamil Nadu with our warehouse in Avinashi highlighted')))));
-
-      // 5. Contact information
       if (info.show) {
-        const ph = 'Coming soon';
-        const mapQ = t.address || 'Avinashi, Tamil Nadu';
+        const mapQ = ct.address || 'Avinashi, Tamil Nadu';
         const mapsLink = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mapQ);
+        const wa = digits(ct.whatsapp);
         const cards = [
-          ['phone', 'Phone', t.phone, tel, tel && 'Call now'],
-          ['chat', 'WhatsApp', t.whatsapp, wa && 'https://wa.me/' + wa, wa && 'Chat on WhatsApp'],
-          ['mail', 'Email', t.email, t.email && 'mailto:' + t.email, t.email && 'Send an email'],
-          ['warehouse', 'Warehouse address', t.address, mapsLink, 'Get directions'],
-          ['clock', 'Working hours', t.hours, '', ''],
+          ['phone', 'Phone', ct.phone, ct.phone && telHref(ct.phone), 'Call now'],
+          ['chat', 'WhatsApp', ct.whatsapp, wa && 'https://wa.me/' + wa, 'Chat on WhatsApp'],
+          ['mail', 'Email', ct.email, ct.email && 'mailto:' + ct.email, 'Send an email'],
+          ['warehouse', 'Warehouse address', ct.address, mapsLink, 'Get directions'],
+          ['clock', 'Working hours', ct.hours, '', ''],
         ];
         let mapSrc = '';
-        if (t.showMap) {
-          if (/^https:\/\/(www\.)?google\.[a-z.]+\/maps\/embed/i.test(t.mapUrl)) mapSrc = t.mapUrl;
-          else mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(mapQ)}&output=embed`;
+        if (ct.showMap) {
+          mapSrc = /^https:\/\/(www\.)?google\.[a-z.]+\/maps\/embed/i.test(ct.mapUrl) ? ct.mapUrl
+            : `https://www.google.com/maps?q=${encodeURIComponent(mapQ)}&output=embed`;
         }
         out.push(h('section', { class: 'ab-section', id: 'contact-info' }, h('div', { class: 'ab-wrap' },
-          h('p', { class: 'ab-eyebrow center' }, 'Get in touch'),
-          h('h2', { class: 'center reveal' }, info.heading),
-          info.intro && h('p', { class: 'center ab-narrow reveal' }, info.intro),
+          sectionHead('Get in touch', info.heading, info.intro),
           h('div', { class: 'ct-cards' }, cards.map(([ic, label, value, href, action]) =>
             h('div', { class: 'ct-card reveal' + (value ? '' : ' pending') },
               icon(ic, 'icon round'),
               h('h3', {}, label),
-              value ? h('p', { class: 'pre ct-value' }, value) : h('p', { class: 'ct-value placeholder' }, ph),
+              value ? h('p', { class: 'pre ct-value' }, value) : h('p', { class: 'ct-value placeholder' }, 'Coming soon'),
               value && href && h('a', { class: 'text-link', href, target: /^https/.test(href) ? '_blank' : null, rel: 'noopener' }, action, icon('arrow'))))),
           mapSrc && h('div', { class: 'ct-mapframe reveal' },
             h('iframe', { src: mapSrc, title: 'Google Map – ' + mapQ, loading: 'lazy', referrerPolicy: 'no-referrer-when-downgrade', allowFullscreen: true }),
             h('a', { class: 'btn gold', href: mapsLink, target: '_blank', rel: 'noopener' }, icon('pin'), 'Open in Google Maps')))));
       }
 
-      // 6. Final call to action
-      if (cta.show) out.push(h('section', { class: 'ab-philosophy home-cta' }, h('div', { class: 'ab-wrap ab-narrow center' },
-        h('h2', { class: 'reveal' }, cta.heading),
-        paragraphs(cta.body).map(p => h('p', { class: 'reveal' }, p)),
-        h('div', { class: 'btn-row reveal' }, toForm(cta.buttonText, '', 'gold lg'), quick('outline-light')))));
-
-      // Sticky quick actions on phones
-      out.push(h('nav', { class: 'ct-actionbar', 'aria-label': 'Quick contact' },
-        tel && h('a', { href: tel }, icon('phone'), 'Call'),
-        waUrl && h('a', { href: waUrl, target: '_blank', rel: 'noopener' }, icon('chat'), 'WhatsApp'),
-        h('a', { href: '#/contact?form=1', onclick: e => { e.preventDefault(); goToForm(''); } }, icon('mail'), 'Enquire')));
-
-      if (params.get('form')) setTimeout(() => goToForm(params.get('type') ?? ''), 60);
+      if (faq.show) out.push(faqBlock(faq.heading, c.faq));
+      if (cta.show && cta.heading) out.push(ctaBand(cta.heading, cta.body, [toForm(cta.buttonText, 'gold lg'), quickContact('outline-light')]));
+      if (params.get('form')) setTimeout(() => scrollToId('enquiry'), 80);
       return h('div', { class: 'about contact' }, out);
     },
   };
 
+  // ---------- Product detail ----------
+  function productDetail(t, pid) {
+    const p = products().find(x => x.id === pid);
+    if (!p) {
+      return page(t, [[t.label, '#/products'], ['Not found']], h('div', { class: 'empty-state' },
+        icon('box', 'icon round big'), h('h2', {}, 'This product is not available'),
+        h('p', {}, 'It may have been renamed or removed.'), h('a', { class: 'btn', href: '#/products' }, 'Browse all products')));
+    }
+    const cat = catById(p.category);
+    const img = p.image || cat?.image;
+    const variants = String(p.variants || '').split(/\n|,/).map(x => x.trim()).filter(Boolean);
+    const variantSel = variants.length > 0 && h('select', { id: 'pd-variant', 'aria-label': 'Variant' }, variants.map(v => h('option', { value: v }, v)));
+    const qty = h('input', { type: 'number', id: 'pd-qty', min: 1, value: 1, inputMode: 'numeric', 'aria-label': 'Quantity' });
+    const item = () => productCartItem(p, variantSel ? variantSel.value : '');
+    const wa = waNumber();
+    const waText = () => `Hello ${c.siteName}, I would like the price for:\n${p.name}${p.brand ? ' – ' + p.brand : ''}${p.model ? ' (Model ' + p.model + ')' : ''}${variantSel ? '\nVariant: ' + variantSel.value : ''}\nQuantity: ${qty.value}`;
+    const specs = p.specs.filter(s => s && s.label && s.value);
+    const related = products().filter(x => x.category === p.category && x.id !== p.id).slice(0, 4);
 
-  // ---------- Contact page helpers ----------
+    pageMeta = {
+      title: `${p.name}${p.model ? ' ' + p.model : ''}${p.brand ? ' – ' + p.brand : ''} | Wholesale | ${c.siteName}`,
+      description: (p.description || `${p.name} ${p.brand} ${p.model}`.trim() + ` – available wholesale from ${c.siteName}, Avinashi, Tamil Nadu.`).slice(0, 300),
+    };
+    const ld = { '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.description || undefined, category: cat?.name };
+    if (p.brand) ld.brand = { '@type': 'Brand', name: p.brand };
+    if (p.model) ld.model = p.model, ld.mpn = p.model;
+    if (p.image) ld.image = new URL(p.image, location.href).href;
+    setSchema('page', ld);
+
+    const crumbs = [[t.label, '#/products']];
+    if (cat) crumbs.push([cat.name, '#/products?cat=' + cat.id]);
+    if (p.subcategory && cat) crumbs.push([p.subcategory, `#/products?cat=${cat.id}&sub=${encodeURIComponent(p.subcategory)}`]);
+    crumbs.push([p.name]);
+    const placeholder = text => h('span', { class: 'placeholder-text' }, text);
+
+    return h('div', { class: 'brand-page' },
+      h('div', { class: 'page pd-page' },
+        h('nav', { class: 'crumb dark', 'aria-label': 'Breadcrumb' }, [['Home', '#/'], ...crumbs].map(([l, href], i, a) => [href && i < a.length - 1 ? h('a', { href }, l) : h('span', {}, l), i < a.length - 1 && h('span', { class: 'sep', 'aria-hidden': 'true' }, ' / ')])),
+        h('div', { class: 'pd-grid' },
+          h('div', { class: 'pd-media' },
+            img ? h('img', { src: img, alt: p.name + (p.brand ? ' – ' + p.brand : ''), class: p.image ? '' : 'fallback' }) : icon('box', 'icon'),
+            !p.image && h('span', { class: 'pd-photo-note' }, 'Product photo coming soon')),
+          h('div', { class: 'pd-info' },
+            h('p', { class: 'prod-brand' }, p.brand || placeholder('Brand to be updated')),
+            h('h1', {}, p.name),
+            h('p', { class: 'pd-model' }, 'Model: ', p.model ? h('strong', {}, p.model) : placeholder('To be updated')),
+            h('div', { class: 'prod-badges inline' }, p.isNew && h('span', { class: 'pbadge new' }, 'New arrival'), p.offer && h('span', { class: 'pbadge offer' }, 'Offer')),
+            p.offer && h('p', { class: 'prod-offer big' }, icon('tag'), p.offer),
+            p.description ? paragraphs(p.description).map(x => h('p', { class: 'pd-desc' }, x)) : h('p', { class: 'pd-desc' }, placeholder('Product description will be added soon.')),
+            h('div', { class: 'pd-buy' },
+              variantSel && h('div', { class: 'field' }, h('label', { htmlFor: 'pd-variant' }, 'Variant / size'), variantSel),
+              h('div', { class: 'field pd-qty' }, h('label', { htmlFor: 'pd-qty' }, 'Quantity'), qty),
+              h('p', { class: 'pd-small' }, icon('box'), 'Small quantity orders are welcome.')),
+            tabOn('enquire') && h('div', { class: 'btn-row left pd-actions' },
+              h('button', { type: 'button', class: 'btn gold lg', onclick: () => addAndToast(item(), +qty.value || 1, true) }, 'Enquire for Price'),
+              h('button', { type: 'button', class: 'btn outline lg', onclick: () => addAndToast(item(), +qty.value || 1) }, icon('plus'), 'Add to Enquiry Cart'),
+              wa && h('button', { type: 'button', class: 'btn wa lg', onclick: () => openExternal(`https://wa.me/${wa}?text=${encodeURIComponent(waText())}`) }, icon('chat'), 'WhatsApp Enquiry')))),
+        h('section', { class: 'pd-specs' },
+          h('h2', {}, 'Technical specifications'),
+          specs.length
+            ? h('table', {}, h('tbody', {}, specs.map(s => h('tr', {}, h('th', { scope: 'row' }, s.label), h('td', {}, s.value)))))
+            : h('p', { class: 'muted' }, 'Specifications will be added soon. Ask us for full details.'),
+          variants.length > 0 && [h('h3', {}, 'Available variants'), h('ul', { class: 'chip-row' }, variants.map(v => h('li', { class: 'chip static' }, v)))]),
+        related.length > 0 && h('section', { class: 'cat-section' }, h('div', { class: 'sec-head' }, h('h2', {}, 'More in ' + (cat?.name || 'this category'))), h('div', { class: 'prod-grid' }, related.map(productCard)))));
+  }
+
+  // ---------- Printable catalogue (Save as PDF) ----------
+  function printCatalogue(t) {
+    pageMeta = { title: `Product Catalogue | ${c.siteName}`, description: `Product catalogue of ${c.siteName}, Avinashi, Tamil Nadu.` };
+    const ct = c.tabs.contact;
+    return h('div', { class: 'print-cat' },
+      h('div', { class: 'print-actions no-print' },
+        h('a', { class: 'btn outline', href: '#/products' }, '← Back to products'),
+        h('button', { type: 'button', class: 'btn gold', onclick: () => window.print() }, icon('download'), 'Save as PDF / Print')),
+      h('header', { class: 'pc-head' },
+        c.logoFull && h('img', { src: c.logoFull, alt: c.siteName + ' logo' }),
+        h('div', {},
+          h('h1', {}, c.siteName + ' – Product Catalogue'),
+          h('p', {}, [c.footerSubtitle, c.footerLocation].filter(Boolean).join(' · ')),
+          h('p', {}, [ct.phone && 'Phone: ' + ct.phone, ct.whatsapp && 'WhatsApp: ' + ct.whatsapp, ct.email].filter(Boolean).join(' · ')))),
+      cats().map(x => {
+        const list = products().filter(p => p.category === x.id);
+        return h('section', { class: 'pc-cat' },
+          h('h2', {}, x.name),
+          x.description && h('p', {}, x.description),
+          list.length
+            ? h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Product'), h('th', {}, 'Brand'), h('th', {}, 'Model'), h('th', {}, 'Details'))),
+                h('tbody', {}, list.map(p => h('tr', {}, h('td', {}, p.name), h('td', {}, p.brand || '—'), h('td', {}, p.model || '—'),
+                  h('td', {}, [p.specs.filter(s => s.label && s.value).map(s => `${s.label}: ${s.value}`).join('; '), p.variants && 'Variants: ' + String(p.variants).replace(/\n/g, ', ')].filter(Boolean).join(' · ') || '—')))))
+            : h('p', { class: 'pc-subs' }, x.subcategories.length ? 'Range: ' + x.subcategories.join(', ') : 'Ask us for the full range.'));
+      }),
+      h('p', { class: 'pc-foot' }, 'Small quantity orders welcome · New distributors supported · Supply across Tamil Nadu. Prices on enquiry.'));
+  }
+
+  // ---------- Forms ----------
+  const MOBILE_RE = /^(?:\+?91[\s-]?|0)?[6-9]\d{9}$/;
+
+  // Builds a validated enquiry form. spec: { id, fields, inputs, buttonText, subject, successTitle, successMessage, before, extra, whatsapp, onSent }
+  function enquiryForm(spec) {
+    const fields = spec.fields.filter(f => f.show);
+    const status = h('div', { class: 'form-status', role: 'status', 'aria-live': 'polite' });
+    const conf = k => spec.inputs[k] || {};
+    const form = h('form', { class: 'ct-form reveal', novalidate: true },
+      h('div', { class: 'form-grid' }, fields.map(f => {
+        const o = conf(f.key);
+        const id = spec.id + '-' + f.key;
+        const req = f.required ? { required: true, 'aria-required': 'true' } : {};
+        let input;
+        if (o.type === 'select') {
+          input = h('select', { id, name: f.key, ...req }, h('option', { value: '' }, 'Please choose…'), o.options.map(x => h('option', { value: x, selected: x === o.value }, x)));
+        } else if (o.type === 'textarea') {
+          input = h('textarea', { id, name: f.key, rows: o.rows || 3, placeholder: o.placeholder || '', autocomplete: o.autocomplete || 'off', ...req });
+          if (o.value) input.value = o.value;
+        } else if (o.type === 'radio' || o.type === 'checks') {
+          input = h('div', { class: 'choice-row', role: o.type === 'radio' ? 'radiogroup' : 'group', id, 'aria-labelledby': id + '-lbl' }, o.options.map(x =>
+            h('label', { class: 'choice' }, h('input', { type: o.type === 'radio' ? 'radio' : 'checkbox', name: f.key, value: x }), h('span', {}, x))));
+        } else if (o.type === 'mobile') {
+          input = h('input', { id, name: f.key, type: 'tel', inputMode: 'tel', autocomplete: 'tel', placeholder: '10-digit mobile number', ...req });
+        } else {
+          input = h('input', { id, name: f.key, type: 'text', autocomplete: o.autocomplete || 'off', placeholder: o.placeholder || '', ...req });
+        }
+        const group = o.type === 'radio' || o.type === 'checks';
+        return h('div', { class: 'field' + (o.full ? ' full' : ''), 'data-key': f.key },
+          h(group ? 'p' : 'label', group ? { class: 'lbl', id: id + '-lbl' } : { htmlFor: id }, f.label,
+            f.required ? h('span', { class: 'req', 'aria-hidden': 'true' }, ' *') : h('span', { class: 'opt' }, ' (optional)')),
+          input,
+          h('p', { class: 'field-error', id: id + '-err' }));
+      })),
+      h('div', { class: 'form-actions' },
+        h('button', { type: 'submit', class: 'submit-btn' }, icon('arrow'), spec.buttonText || 'Send Enquiry'),
+        spec.whatsapp && waNumber() && h('button', { type: 'button', class: 'btn wa wa-send' }, icon('chat'), 'Send on WhatsApp')),
+      h('p', { class: 'form-note' }, 'No online payment needed. We use your details only to reply to your enquiry.'),
+      status);
+
+    const value = key => {
+      const o = conf(key);
+      if (o.type === 'checks') return [...form.querySelectorAll(`[name="${key}"]:checked`)].map(x => x.value).join(', ');
+      if (o.type === 'radio') return form.querySelector(`[name="${key}"]:checked`)?.value || '';
+      return (form.elements[key]?.value || '').trim();
+    };
+    const setErr = (key, m) => {
+      const wrap = form.querySelector(`.field[data-key="${key}"]`);
+      if (!wrap) return;
+      wrap.querySelector('.field-error').textContent = m || '';
+      wrap.classList.toggle('invalid', !!m);
+      wrap.querySelectorAll('input, select, textarea').forEach(el => {
+        el.toggleAttribute('aria-invalid', !!m);
+        if (m) el.setAttribute('aria-describedby', spec.id + '-' + key + '-err'); else el.removeAttribute('aria-describedby');
+      });
+    };
+    const check = key => {
+      const f = fields.find(x => x.key === key);
+      if (!f) return true;
+      const v = value(key);
+      const o = conf(key);
+      if (f.required && !v) {
+        setErr(key, o.type === 'select' || o.type === 'radio' || o.type === 'checks' ? 'Please choose an option.' : `Please enter your ${f.label.toLowerCase()}.`);
+        return false;
+      }
+      if (o.type === 'mobile' && v && !MOBILE_RE.test(v.replace(/[\s-]/g, ''))) { setErr(key, 'Please enter a valid 10-digit mobile number.'); return false; }
+      setErr(key, '');
+      return true;
+    };
+    form.addEventListener('focusout', e => { const k = e.target.name; if (k && !['radio', 'checks'].includes(conf(k).type)) check(k); });
+    form.addEventListener('change', e => { const k = e.target.name; if (k && form.querySelector(`.field[data-key="${k}"].invalid`)) check(k); });
+    form.addEventListener('input', e => { const k = e.target.name; if (k && form.querySelector(`.field[data-key="${k}"].invalid`)) check(k); });
+
+    const collect = () => {
+      const bad = fields.filter(f => !check(f.key));
+      const pre = spec.before ? spec.before() : '';
+      if (bad.length || pre) {
+        status.className = 'form-status error';
+        status.textContent = pre || 'Please check the highlighted fields.';
+        const first = bad[0] && form.querySelector(`.field[data-key="${bad[0].key}"] input, .field[data-key="${bad[0].key}"] select, .field[data-key="${bad[0].key}"] textarea`);
+        if (first) first.focus();
+        return null;
+      }
+      const data = {};
+      fields.forEach(f => { const v = value(f.key); if (v) data[f.label] = v; });
+      Object.assign(data, spec.extra ? spec.extra() : {});
+      return data;
+    };
+    const asText = (title, data) => `${title} – ${c.siteName} website\n\n` + Object.entries(data).map(([k, v]) => v.includes('\n') ? `${k}:\n${v}` : `${k}: ${v}`).join('\n');
+
+    const success = data => {
+      const nameKey = fields.find(f => f.key === 'name')?.label;
+      const first = (data[nameKey] || '').split(' ')[0];
+      if (spec.onSent) spec.onSent();
+      const box = h('div', { class: 'ct-success', tabIndex: -1 },
+        icon('check', 'icon round big'),
+        h('h3', {}, spec.successTitle),
+        h('p', {}, (first ? first + ', ' : '') + spec.successMessage),
+        h('button', { type: 'button', class: 'btn outline', onclick: () => render(false) }, 'Send another enquiry'));
+      form.replaceWith(box);
+      box.focus();
+    };
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const data = collect();
+      if (!data) return;
+      const button = form.querySelector('.submit-btn');
+      button.disabled = true;
+      status.className = 'form-status';
+      status.textContent = 'Sending…';
+      const result = await deliverEnquiry(data, asText(spec.subject, data), spec.subject);
+      button.disabled = false;
+      if (result === 'sent') success(data);
+      else if (result === 'handoff') {
+        status.className = 'form-status ok';
+        status.textContent = c.tabs.enquire.method === 'whatsapp'
+          ? 'WhatsApp has opened with your enquiry. Please press Send in WhatsApp to complete it.'
+          : 'Your email app has opened with your enquiry. Please press Send to complete it.';
+      } else if (result === 'error') {
+        status.className = 'form-status error';
+        status.textContent = 'Sorry, your enquiry could not be sent right now. Please try again in a moment' + (waNumber() ? ' or send it on WhatsApp.' : '.');
+      } else {
+        status.className = 'form-status error';
+        status.textContent = 'Online enquiries are being set up. Please ' + (waNumber() ? 'use “Send on WhatsApp” or ' : '') + 'contact us directly for now.';
+      }
+    });
+
+    const waBtn = form.querySelector('.wa-send');
+    if (waBtn) waBtn.addEventListener('click', () => {
+      const data = collect();
+      if (!data) return;
+      openExternal(`https://wa.me/${waNumber()}?text=${encodeURIComponent(asText(spec.subject, data))}`);
+      status.className = 'form-status ok';
+      status.textContent = 'WhatsApp has opened with your enquiry. Please press Send in WhatsApp to complete it.';
+    });
+    return h('div', { class: 'ct-form-card' }, form);
+  }
+
+  // Sends an enquiry using the delivery settings in the Request Quote tab.
+  // Returns 'sent' (delivered), 'handoff' (WhatsApp/email app opened), 'error' or 'unset'.
+  async function deliverEnquiry(data, text, subject) {
+    const e = c.tabs.enquire;
+    if (e.method === 'form' && /^https:\/\//i.test(e.formUrl)) {
+      try {
+        const res = await fetch(e.formUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ ...data, _subject: `${subject} – ${c.siteName}` }),
+        });
+        return res.ok ? 'sent' : 'error';
+      } catch { return 'error'; }
+    }
+    if (e.method === 'whatsapp' && digits(e.whatsapp)) {
+      openExternal(`https://wa.me/${digits(e.whatsapp)}?text=${encodeURIComponent(text)}`);
+      return 'handoff';
+    }
+    if (e.method === 'email' && e.email) {
+      location.href = `mailto:${e.email}?subject=${encodeURIComponent(subject + ' from website')}&body=${encodeURIComponent(text)}`;
+      return 'handoff';
+    }
+    return 'unset';
+  }
+
+  // Opens WhatsApp in a new tab; falls back to the same tab if pop-ups are blocked.
+  function openExternal(url) {
+    const w = window.open(url, '_blank');
+    if (w) w.opener = null; else location.href = url;
+  }
+
+  function scrollToId(id) {
+    const el = $(id);
+    if (!el) return;
+    el.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
+    const first = el.querySelector('form input, form select, form textarea');
+    if (first) setTimeout(() => first.focus({ preventScroll: true }), 500);
+  }
+
+  // ---------- Tamil Nadu map ----------
   const TN_MAP = {
     w: 470, h: 590,
     outline: 'M440.0 25.0 L415.0 25.0 L395.0 35.0 L365.0 47.0 L345.0 60.0 L320.0 70.0 L295.0 80.0 L270.0 85.0 L250.0 98.0 L230.0 108.0 L205.0 98.0 L180.0 108.0 L165.0 125.0 L155.0 155.0 L172.0 175.0 L185.0 185.0 L160.0 200.0 L135.0 205.0 L110.0 215.0 L85.0 205.0 L60.0 210.0 L35.0 230.0 L45.0 255.0 L65.0 275.0 L85.0 290.0 L95.0 315.0 L110.0 340.0 L130.0 360.0 L135.0 385.0 L130.0 415.0 L125.0 445.0 L125.0 475.0 L135.0 505.0 L140.0 535.0 L155.0 560.0 L165.0 572.0 L185.0 565.0 L210.0 545.0 L225.0 505.0 L245.0 475.0 L285.0 460.0 L325.0 455.0 L315.0 435.0 L330.0 400.0 L345.0 355.0 L395.0 350.0 L395.0 305.0 L395.0 265.0 L390.0 225.0 L390.0 195.0 L400.0 170.0 L420.0 135.0 L435.0 100.0 L440.0 70.0 L442.0 45.0 Z',
     avinashi: [137.0, 261.0],
     cities: [['Chennai', 437.0, 72.0], ['Coimbatore', 106.0, 278.0], ['Salem', 225.0, 214.0], ['Tiruchirappalli', 279.0, 300.0], ['Madurai', 222.0, 387.0], ['Tirunelveli', 180.0, 509.0], ['Vellore', 323.0, 88.0]],
   };
-
+  let mapId = 0;
   function tnMap() {
-    const NS = 'http://www.w3.org/2000/svg';
     const [ax, ay] = TN_MAP.avinashi;
+    const pid = 'tnDots' + ++mapId;
     let s = `<svg viewBox="0 0 ${TN_MAP.w} ${TN_MAP.h}" role="img" aria-label="Map of Tamil Nadu with our Avinashi warehouse highlighted">`;
-    s += `<defs><pattern id="tnDots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#45283F" fill-opacity=".12"/></pattern></defs>`;
+    s += `<defs><pattern id="${pid}" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#45283F" fill-opacity=".12"/></pattern></defs>`;
     s += `<path d="${TN_MAP.outline}" fill="#ffffff" stroke="#45283F" stroke-width="2.5" stroke-linejoin="round"/>`;
-    s += `<path d="${TN_MAP.outline}" fill="url(#tnDots)"/>`;
+    s += `<path d="${TN_MAP.outline}" fill="url(#${pid})"/>`;
     TN_MAP.cities.forEach(([, x, y], i) => {
       const mx = (ax + x) / 2 + (y - ay) * 0.12, my = (ay + y) / 2 - (x - ax) * 0.12;
       s += `<path class="route" style="animation-delay:${i * 0.25}s" d="M${ax} ${ay} Q${mx} ${my} ${x} ${y}" fill="none" stroke="#E8B84A" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>`;
@@ -489,166 +1159,38 @@
     return wrap;
   }
 
-  function goToForm(typeIndex) {
-    const sec = $('enquiry');
-    if (!sec) return;
-    const sel = sec.querySelector('select[name="type"]');
-    if (sel && typeIndex !== '' && typeIndex != null && sel.options[+typeIndex + 1]) sel.selectedIndex = +typeIndex + 1;
-    sec.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-    const first = sec.querySelector('input, select, textarea');
-    if (first) setTimeout(() => first.focus({ preventScroll: true }), 500);
-  }
-
-  // Opens WhatsApp in a new tab; falls back to the same tab if pop-ups are blocked.
-  function openExternal(url) {
-    const w = window.open(url, '_blank');
-    if (w) w.opener = null; else location.href = url;
-  }
-
-  const MOBILE_RE = /^(?:\+?91[\s-]?|0)?[6-9]\d{9}$/;
-
-  function contactForm(cf, params) {
-    const fields = cf.fields.filter(f => f.show);
-    const types = cf.types.map(x => (typeof x === 'string' ? x : x.label)).filter(Boolean);
-    const status = h('div', { class: 'form-status', role: 'status', 'aria-live': 'polite' });
-    const form = h('form', { class: 'ct-form reveal', id: 'contact-form', novalidate: true },
-      h('div', { class: 'form-grid' }, fields.map(f => {
-        const id = 'cf-' + f.key;
-        const req = f.required ? { required: true, 'aria-required': 'true' } : {};
-        let input;
-        if (f.key === 'type') {
-          input = h('select', { id, name: 'type', ...req }, h('option', { value: '' }, 'Please choose…'), types.map(x => h('option', { value: x }, x)));
-        } else if (f.key === 'products' || f.key === 'message') {
-          input = h('textarea', { id, name: f.key, rows: f.key === 'products' ? 3 : 4, ...req,
-            placeholder: f.key === 'products' ? 'Product names and approximate quantity (small quantities are welcome)' : 'Anything else you would like us to know' });
-        } else if (f.key === 'mobile') {
-          input = h('input', { id, name: 'mobile', type: 'tel', inputMode: 'tel', autocomplete: 'tel', placeholder: '10-digit mobile number', ...req });
-        } else {
-          const ac = { name: 'name', business: 'organization', city: 'address-level2' }[f.key];
-          input = h('input', { id, name: f.key, type: 'text', autocomplete: ac || 'off', ...req });
-        }
-        return h('div', { class: 'field' + (['type', 'products', 'message'].includes(f.key) ? ' full' : '') },
-          h('label', { htmlFor: id }, f.label, f.required ? h('span', { class: 'req', 'aria-hidden': 'true' }, ' *') : h('span', { class: 'opt' }, ' (optional)')),
-          input,
-          h('p', { class: 'field-error', id: id + '-err' }));
-      })),
-      h('button', { type: 'submit', class: 'submit-btn' }, icon('arrow'), cf.buttonText || 'Send Enquiry'),
-      h('p', { class: 'form-note' }, 'We use your details only to reply to your enquiry.'),
-      status);
-    if (params && params.get('type') && form.elements.type) {
-      const i = +params.get('type');
-      if (form.elements.type.options[i + 1]) form.elements.type.selectedIndex = i + 1;
-    }
-
-    const err = (el, m) => {
-      const p = form.querySelector('#' + el.id + '-err');
-      if (p) p.textContent = m || '';
-      el.toggleAttribute('aria-invalid', !!m);
-      if (m) el.setAttribute('aria-describedby', el.id + '-err'); else el.removeAttribute('aria-describedby');
-      el.closest('.field').classList.toggle('invalid', !!m);
-    };
-    const check = el => {
-      const v = el.value.trim();
-      const f = fields.find(x => x.key === el.name);
-      if (f && f.required && !v) return err(el, el.tagName === 'SELECT' ? 'Please choose an option.' : `Please enter your ${f.label.toLowerCase()}.`), false;
-      if (el.name === 'mobile' && v && !MOBILE_RE.test(v.replace(/[\s-]/g, ''))) return err(el, 'Please enter a valid 10-digit mobile number.'), false;
-      err(el, '');
-      return true;
-    };
-    form.addEventListener('blur', e => { if (e.target.name) check(e.target); }, true);
-    form.addEventListener('input', e => { if (e.target.closest('.invalid')) check(e.target); });
-
-    form.addEventListener('submit', async e => {
-      e.preventDefault();
-      const els = [...form.querySelectorAll('input, select, textarea')];
-      const bad = els.filter(el => !check(el));
-      if (bad.length) { bad[0].focus(); status.className = 'form-status error'; status.textContent = 'Please check the highlighted fields.'; return; }
-      const data = {};
-      fields.forEach(f => { const v = form.elements[f.key].value.trim(); if (v) data[f.label] = v; });
-      const text = 'New business enquiry from website\n\n' + Object.entries(data).map(([k, v]) => `${k}: ${v}`).join('\n');
-      const btn = form.querySelector('.submit-btn');
-      btn.disabled = true;
-      status.className = 'form-status';
-      status.textContent = 'Sending…';
-      const result = await deliverEnquiry(data, text);
-      btn.disabled = false;
-      if (result === 'sent') {
-        const name = data[fields.find(f => f.key === 'name')?.label] || '';
-        form.replaceWith(h('div', { class: 'ct-success', tabIndex: -1 },
-          icon('check', 'icon round big'),
-          h('h3', {}, cf.successTitle),
-          h('p', {}, (name ? name.split(' ')[0] + ', ' : '') + cf.successMessage),
-          h('button', { type: 'button', class: 'btn outline', onclick: () => render(false) }, 'Send another enquiry')));
-        document.querySelector('.ct-success').focus();
-      } else if (result === 'handoff') {
-        status.className = 'form-status ok';
-        status.textContent = c.tabs.enquire.method === 'whatsapp'
-          ? 'WhatsApp has opened with your enquiry. Please press Send in WhatsApp to complete it.'
-          : 'Your email app has opened with your enquiry. Please press Send to complete it.';
-      } else if (result === 'error') {
-        status.className = 'form-status error';
-        status.textContent = 'Sorry, your enquiry could not be sent right now. Please try again in a moment.';
-      } else {
-        status.className = 'form-status error';
-        status.textContent = 'Online enquiries are being set up. Please contact us directly for now.';
-      }
-    });
-    return h('div', { class: 'ct-form-card' }, form);
-  }
-
-  // Sends an enquiry using the delivery settings in the Enquire tab.
-  // Returns 'sent' (delivered), 'handoff' (WhatsApp/email app opened), 'error' or 'unset'.
-  async function deliverEnquiry(data, text) {
-    const e = c.tabs.enquire;
-    if (e.method === 'form' && /^https:\/\//i.test(e.formUrl)) {
-      try {
-        const res = await fetch(e.formUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ ...data, _subject: 'New business enquiry – ' + c.siteName }),
-        });
-        return res.ok ? 'sent' : 'error';
-      } catch { return 'error'; }
-    }
-    if (e.method === 'whatsapp' && digits(e.whatsapp)) {
-      const url = `https://wa.me/${digits(e.whatsapp)}?text=${encodeURIComponent(text)}`;
-      openExternal(url);
-      return 'handoff';
-    }
-    if (e.method === 'email' && e.email) {
-      location.href = `mailto:${e.email}?subject=${encodeURIComponent('Business enquiry from website')}&body=${encodeURIComponent(text)}`;
-      return 'handoff';
-    }
-    return 'unset';
-  }
-
-  // Gallery: click a photo to see it larger.
-  function setupLightbox(pics) {
-    const tiles = document.querySelectorAll('.ab-tile');
-    if (!tiles.length) return;
+  // ---------- Lightbox ----------
+  function openLightbox(pics, start) {
     let dlg = $('lightbox');
     if (!dlg) {
-      dlg = h('dialog', { id: 'lightbox', class: 'lightbox' },
+      dlg = h('dialog', { id: 'lightbox', class: 'lightbox', 'aria-label': 'Photo viewer' },
         h('img', { alt: '' }), h('p', {}),
-        h('button', { type: 'button', class: 'lb-close', 'aria-label': 'Close' }, '×'));
+        h('button', { type: 'button', class: 'lb-close', 'aria-label': 'Close' }, '×'),
+        h('button', { type: 'button', class: 'lb-nav prev', 'aria-label': 'Previous photo' }, '‹'),
+        h('button', { type: 'button', class: 'lb-nav next', 'aria-label': 'Next photo' }, '›'));
       dlg.addEventListener('click', e => { if (e.target === dlg || e.target.classList.contains('lb-close')) dlg.close(); });
       document.body.append(dlg);
     }
-    tiles.forEach(tile => tile.addEventListener('click', () => {
-      const g = pics[+tile.dataset.i];
+    let i = start;
+    const show = () => {
+      const g = pics[i];
       dlg.querySelector('img').src = g.image;
-      dlg.querySelector('img').alt = g.caption || '';
-      dlg.querySelector('p').textContent = g.caption || '';
-      if (dlg.showModal) dlg.showModal(); else window.open(g.image, '_blank');
-    }));
+      dlg.querySelector('img').alt = g.caption || g.category || '';
+      dlg.querySelector('p').textContent = g.caption || g.category || '';
+      dlg.querySelectorAll('.lb-nav').forEach(b => { b.hidden = pics.length < 2; });
+    };
+    dlg.querySelector('.prev').onclick = () => { i = (i - 1 + pics.length) % pics.length; show(); };
+    dlg.querySelector('.next').onclick = () => { i = (i + 1) % pics.length; show(); };
+    dlg.onkeydown = e => { if (e.key === 'ArrowLeft') dlg.querySelector('.prev').click(); if (e.key === 'ArrowRight') dlg.querySelector('.next').click(); };
+    show();
+    if (dlg.showModal) dlg.showModal(); else window.open(pics[i].image, '_blank');
   }
 
-  // Fade sections in as they scroll into view.
+  // ---------- Animations, SEO ----------
   let observer;
   function reveal(root) {
     const els = root.querySelectorAll('.reveal');
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+    if (reduceMotion() || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
     if (observer) observer.disconnect();
     observer = new IntersectionObserver(entries => entries.forEach(en => {
       if (en.isIntersecting) { en.target.classList.add('in'); observer.unobserve(en.target); }
@@ -656,81 +1198,67 @@
     els.forEach(e => observer.observe(e));
   }
 
-  // Page title and description for search engines and link previews.
   let defaultDescription = '';
   function setMeta(id) {
     const t = id && c.tabs[id];
-    document.title = !t ? c.siteName
-      : (t.seoTitle || (id === enabledTabs()[0] ? c.siteName : `${t.label} – ${c.siteName}`));
+    const title = pageMeta?.title || (!t ? c.siteName : (t.seoTitle || (id === enabledTabs()[0] ? c.siteName : `${t.label} – ${c.siteName}`)));
+    document.title = title;
     let m = document.querySelector('meta[name="description"]');
     if (!m) { m = h('meta', { name: 'description' }); document.head.append(m); }
-    m.setAttribute('content', (t && t.metaDescription) || defaultDescription);
+    m.setAttribute('content', pageMeta?.description || (t && t.metaDescription) || defaultDescription);
   }
 
-  function page(t, ...body) {
-    return h('div', { class: 'brand-page' },
-      h('header', { class: 'page-head' }, h('div', { class: 'page-head-inner' },
-        h('p', { class: 'crumb' }, h('a', { href: '#/' }, c.tabs[enabledTabs()[0]]?.label || 'Home'), h('span', { 'aria-hidden': 'true' }, ' / '), t.label),
-        h('h1', {}, t.title || t.label),
-        pre(t.intro, 'lead'))),
-      h('div', { class: 'page' }, body));
+  function setSchema(slot, data) {
+    const id = 'ld-' + slot;
+    let s = $(id);
+    if (!data) { if (s) s.remove(); return; }
+    if (!s) { s = h('script', { id, type: 'application/ld+json' }); document.head.append(s); }
+    s.textContent = JSON.stringify(data);
   }
 
-  function productCard(p) {
-    const canEnquire = c.tabs.products.enquireButton && c.tabs.enquire.enabled;
-    const link = linkAttrs(p.link, p.newTab);
-    return h('article', { class: 'item-card' },
-      p.image && h('div', { class: 'item-media' }, h('img', { class: 'item-img', src: p.image, alt: p.name || '', loading: 'lazy' })),
-      h('div', { class: 'item-body' },
-        p.name && h('h3', {}, p.name),
-        p.price && h('p', { class: 'price' }, p.price),
-        pre(p.description),
-        (canEnquire || link) && h('div', { class: 'item-actions' },
-          canEnquire && h('a', { class: 'btn', href: '#/enquire?product=' + encodeURIComponent(p.name || '') }, 'Enquire'),
-          link && h('a', { class: 'btn secondary', ...link }, 'View details'))));
-  }
-
-  function render(scroll) {
-    const { id, params } = route();
-    setMenu(false);
-    document.querySelectorAll('#navLinks a').forEach(a => {
-      a.toggleAttribute('aria-current', a.dataset.tab === id);
-      if (a.dataset.tab === id) a.setAttribute('aria-current', 'page');
-    });
-
-    destroySlider();
-    const showSlider = c.slider.showOn === 'all' || id === enabledTabs()[0];
-    destroySlider = showSlider ? SiteSlider($('slider'), c.slider) : (($('slider').hidden = true), () => {});
-
-    const main = $('page');
-    main.innerHTML = '';
-    if (!id) {
-      main.append(h('section', { class: 'hero' }, h('h1', {}, c.siteName), h('p', {}, 'Coming soon.')));
-      setMeta(null);
-      return;
-    }
-    main.append(...[pages[id](c.tabs[id], params)].flat());
-    setMeta(id);
-    reveal(main);
-    if (scroll) window.scrollTo({ top: 0 });
-  }
-
-  // Structured data for search engines (only details the admin has entered).
   function addBusinessSchema() {
     const ct = c.tabs.contact;
     const data = {
-      '@context': 'https://schema.org', '@type': 'LocalBusiness', name: c.siteName,
-      description: 'Wholesale trading and distribution across Tamil Nadu.',
+      '@context': 'https://schema.org', '@type': 'HardwareStore', name: c.siteName,
+      description: 'Wholesale trading and distribution of machineries, hand tools, power tools, abrasives, rollers and paint across Tamil Nadu.',
       address: { '@type': 'PostalAddress', streetAddress: ct.address || undefined, addressLocality: 'Avinashi', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
       areaServed: 'Tamil Nadu',
     };
     if (ct.phone) data.telephone = ct.phone;
     if (ct.email) data.email = ct.email;
     if (c.logoFull || c.logo) data.logo = new URL(c.logoFull || c.logo, location.href).href;
-    const s = document.createElement('script');
-    s.type = 'application/ld+json';
-    s.textContent = JSON.stringify(data);
-    document.head.append(s);
+    setSchema('business', data);
+  }
+
+  // ---------- Router ----------
+  function render(scroll) {
+    const { id, rest, params } = route();
+    setMenu(false);
+    document.querySelectorAll('#navLinks a, .hdr-quote').forEach(a => {
+      if (a.dataset.tab === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    ['searchDlg', 'lightbox'].forEach(d => { const el = $(d); if (el && el.open) el.close(); });
+    pageMeta = null;
+    setSchema('page', null);
+    setSchema('faq', null);
+
+    destroySlider();
+    const showSlider = (c.slider.showOn === 'all' && !rest.length && !params.get('print')) || (id === enabledTabs()[0] && !rest.length);
+    destroySlider = showSlider ? SiteSlider($('slider'), c.slider) : (($('slider').hidden = true), () => {});
+
+    const main = $('page');
+    main.innerHTML = '';
+    document.body.classList.toggle('printing', !!params.get('print'));
+    if (!id) {
+      main.append(h('section', { class: 'hero' }, h('h1', {}, c.siteName), h('p', {}, 'Coming soon.')));
+      setMeta(null);
+      return;
+    }
+    main.append(...[pages[id](c.tabs[id], params, rest)].flat().filter(Boolean));
+    setMeta(id);
+    reveal(main);
+    updateCartBadges();
+    if (scroll) window.scrollTo({ top: 0 });
   }
 
   async function start() {
@@ -740,13 +1268,18 @@
     } catch {
       c = normalize({});
     }
+    loadCart();
     addBusinessSchema();
     SiteTicker($('ticker'), c.ticker);
     renderHeader();
     render(false);
     window.addEventListener('hashchange', () => render(true));
+    window.addEventListener('storage', e => { if (e.key === CART_KEY) { loadCart(); updateCartBadges(); } });
     $('navToggle').addEventListener('click', () => setMenu(!$('siteHeader').classList.contains('open')));
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') setMenu(false);
+      if (e.key === '/' && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); }
+    });
   }
 
   start();

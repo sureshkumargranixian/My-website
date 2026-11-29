@@ -10,19 +10,19 @@ const CONTENT_PATH = 'content.json';
 const UPLOAD_DIR = 'assets/uploads';
 const MAX_IMAGE_WIDTH = 2400; // uploaded images are resized to at most this width
 
-const { TAB_IDS, normalize, h } = window.SiteDefaults;
+const { TAB_IDS, normalize, h, slug } = window.SiteDefaults;
 
 const RATIOS = [
   ['21:9', '21:9 – extra wide'], ['3:1', '3:1 – banner'], ['2:1', '2:1 – wide'],
   ['16:9', '16:9 – widescreen'], ['3:2', '3:2 – photo'], ['4:3', '4:3 – classic'],
   ['1:1', '1:1 – square'], ['4:5', '4:5 – portrait'], ['custom', 'Custom…'],
 ];
-const LINK_HINT = 'Full web address (https://…), or a tab of this site: #/about, #/products, #/companies, #/enquire, #/contact';
+const LINK_HINT = 'Full web address (https://…), or a page of this site: #/about, #/products, #/products?cat=hand-tools, #/companies, #/distributor, #/gallery, #/contact, #/enquire';
 
 const ICON_OPTIONS = [
   ['box', 'Box (small orders)'], ['sprout', 'Sprout (new / growing)'], ['truck', 'Truck (transport)'],
   ['pin', 'Map pin (location)'], ['warehouse', 'Warehouse'], ['shield', 'Shield (trust)'],
-  ['handshake', 'Handshake (relationships)'], ['users', 'People'], ['star', 'Star'], ['check', 'Tick'], ['phone', 'Phone'], ['mail', 'Email'], ['chat', 'Chat'], ['clock', 'Clock'],
+  ['handshake', 'Handshake (relationships)'], ['users', 'People'], ['star', 'Star'], ['check', 'Tick'], ['grid', 'Grid (categories)'], ['tag', 'Tag (offers)'], ['list', 'List (enquiry)'], ['phone', 'Phone'], ['mail', 'Email'], ['chat', 'Chat'], ['clock', 'Clock'],
 ];
 const PARA_HINT = 'Leave an empty line between paragraphs. Start a paragraph with ! to highlight it.';
 
@@ -163,6 +163,24 @@ function field(obj, key, o = {}) {
     return h('label', { class: 'check', htmlFor: id }, input, o.label);
   }
   if (type === 'image') return imageField(obj, key, o);
+  if (type === 'file') return fileField(obj, key, o);
+  if (type === 'checks') {
+    const cur = new Set(obj[key] || []);
+    return h('div', { class: 'field' }, h('p', { class: 'lbl' }, o.label),
+      h('div', { class: 'check-grid' }, o.options.map(([v, t]) => h('label', { class: 'check' },
+        h('input', { type: 'checkbox', checked: cur.has(v), onchange: e => {
+          const set = new Set(obj[key] || []);
+          if (e.target.checked) set.add(v); else set.delete(v);
+          obj[key] = o.options.map(([x]) => x).filter(x => set.has(x));
+          changed();
+        } }), t))),
+      o.hint && hint(o.hint));
+  }
+  if (type === 'lines') {
+    input = h('textarea', { id, rows: o.rows || 4, placeholder: o.placeholder || '', value: (obj[key] || []).join('\n'),
+      oninput: e => set(e.target.value.split('\n').map(x => x.trim()).filter(Boolean)) });
+    return h('div', { class: 'field' }, h('label', { htmlFor: id }, o.label), input, o.hint && hint(o.hint));
+  }
   if (type === 'ratio') return ratioField(obj, key, o);
   if (type === 'color') {
     const val = h('span', { class: 'hint' }, obj[key]);
@@ -182,6 +200,12 @@ function field(obj, key, o = {}) {
     });
   } else {
     input = h('input', { type, id, placeholder: o.placeholder || '', value: obj[key] ?? '', oninput: e => set(e.target.value) });
+    if (o.suggest) {
+      const listId = id + '-list';
+      input.setAttribute('list', listId);
+      return h('div', { class: 'field' }, h('label', { htmlFor: id }, o.label), input,
+        h('datalist', { id: listId }, o.suggest().map(x => h('option', { value: x }))), o.hint && hint(o.hint));
+    }
   }
   return h('div', { class: 'field' }, h('label', { htmlFor: id }, o.label), input, o.hint && hint(o.hint));
 }
@@ -227,6 +251,32 @@ function imageField(obj, key, o) {
     url, status, o.hint && hint(o.hint));
 }
 
+function fileField(obj, key, o) {
+  const status = h('p', { class: 'hint' });
+  const show = () => {
+    const v = obj[key] || '';
+    status.textContent = !v ? 'No file yet.' : v.startsWith('data:') ? 'New file – uploads when you publish.' : 'Current file: ' + v.split('/').pop();
+    remove.hidden = !v;
+  };
+  const input = h('input', {
+    type: 'file', accept: o.accept || 'application/pdf', hidden: true,
+    onchange: e => {
+      const f = e.target.files[0];
+      e.target.value = '';
+      if (!f) return;
+      if (f.size > 15 * 1024 * 1024) { status.textContent = 'This file is larger than 15 MB. Please make it smaller first.'; return; }
+      const r = new FileReader();
+      r.onload = () => { obj[key] = r.result; show(); changed(); };
+      r.readAsDataURL(f);
+    },
+  });
+  const remove = h('button', { type: 'button', class: 'secondary', onclick: () => { obj[key] = ''; show(); changed(); } }, 'Remove');
+  show();
+  return h('div', { class: 'field' }, h('p', { class: 'lbl' }, o.label),
+    h('div', { class: 'row', style: 'margin-top:4px' }, h('label', { class: 'btn secondary' }, o.button || 'Choose file', input), remove),
+    status, o.hint && hint(o.hint));
+}
+
 function ratioField(obj, key, o) {
   const id = nextId();
   const known = RATIOS.some(([v]) => v === obj[key] && v !== 'custom');
@@ -249,11 +299,12 @@ function ratioField(obj, key, o) {
 }
 
 // Repeating list (images, offers, products…) with add / move / delete.
-function listEditor(arr, { name, fields, blank }) {
+function listEditor(arr, { name, fields, blank, only }) {
   const wrap = h('div');
   function render() {
     wrap.innerHTML = '';
     arr.forEach((item, i) => {
+      if (only && !only(item)) return;
       wrap.append(h('div', { class: 'section-item' },
         h('div', { class: 'slide-head' },
           h('h3', {}, `${name} ${i + 1}`),
@@ -305,7 +356,14 @@ function sitePage() {
         field(content, 'siteName', { label: 'Site name (shown in the menu bar)' }),
         field(content, 'logo', { type: 'image', label: 'Small logo (menu bar)', maxWidth: 600, keepTransparency: true, contain: true, hint: 'Shown next to the site name at the top of every page.' })),
       field(content, 'logoFull', { type: 'image', label: 'Full logo (footer)', maxWidth: 1200, keepTransparency: true, contain: true, hint: 'Shown as it is, at its own shape, in the footer.' }),
-      field(content, 'footerText', { label: 'Footer tagline', placeholder: 'Your Business. Your Growth. Our Commitment.' })),
+      grid('three',
+        field(content, 'footerSubtitle', { label: 'Footer line 1', placeholder: 'Wholesale Trading & Distribution' }),
+        field(content, 'footerLocation', { label: 'Footer line 2 (location)', placeholder: 'Avinashi, Tamil Nadu' }),
+        field(content, 'footerText', { label: 'Footer tagline', placeholder: 'Your Growth Is Our Commitment.' }))),
+
+    card('Downloadable catalogue',
+      hint('Upload your catalogue as a PDF and visitors can download it from the Products page. Without a PDF, the "Download Catalogue" button opens a printable list of your categories and products that visitors can save as PDF.'),
+      field(content, 'catalogPdf', { type: 'file', label: 'Catalogue PDF', button: 'Choose PDF' })),
 
     card('Menu tabs',
       hint('Order of the tabs in the site menu. Open a tab above to rename it, turn it on or off, or edit its content.'),
@@ -402,15 +460,46 @@ function tabSettings(id) {
       hint('This is the first tab that is switched on, so it is the page visitors see first.'));
 }
 
+function seoCard(t) {
+  return card('Search engines',
+    field(t, 'seoTitle', { label: 'Page title (browser tab & Google)', hint: 'About 50–65 characters works best.' }),
+    field(t, 'metaDescription', { type: 'textarea', rows: 3, label: 'Short description (Google & link previews)', hint: 'About 140–160 characters.' }));
+}
+
+function formFields(fields) {
+  return [hint('Choose which boxes visitors see, rename them, and mark which must be filled in.'),
+    fields.map(f => h('div', { class: 'section-item' },
+      field(f, 'label', { label: `Box name (${f.key})` }),
+      h('div', { class: 'row', style: 'margin-top:0' },
+        field(f, 'show', { type: 'checkbox', label: 'Show' }),
+        field(f, 'required', { type: 'checkbox', label: 'Required' }))))];
+}
+
+function enquiryReady() {
+  const e = content.tabs.enquire;
+  return (e.method === 'form' && /^https:\/\//i.test(e.formUrl)) || (e.method === 'whatsapp' && /\d{10,}/.test(String(e.whatsapp).replace(/\D/g, ''))) || (e.method === 'email' && !!e.email);
+}
+
+function enquiryStatus() {
+  const e = content.tabs.enquire;
+  return h('p', { class: 'status-box ' + (enquiryReady() ? 'ok' : 'warn') },
+    enquiryReady() ? `Working – enquiries are sent by ${{ form: 'the form service', whatsapp: 'WhatsApp', email: 'email' }[e.method]}.`
+      : 'Not set up yet – visitors cannot send forms until you choose where enquiries go (Request Quote tab → "Where enquiries go").');
+}
+
+function enquiryStatusCard() {
+  return card('Enquiry forms status', enquiryStatus(),
+    hint('All forms (Contact, New Distributor, Enquiry Cart) use the "Where enquiries go" setting in the Request Quote tab. Best option: a free form service (formspree.io) – every enquiry is stored in your Formspree inbox and emailed to you, and visitors see a thank-you message.'),
+    currentPage !== 'enquire' && h('div', { class: 'row' }, h('button', { type: 'button', class: 'secondary', onclick: () => renderPage('enquire') }, 'Open enquiry settings')));
+}
+
 function sectionCard(title, sec, ...kids) {
   return card(title, field(sec, 'show', { type: 'checkbox', label: 'Show this section' }), kids);
 }
 
 const tabContent = {
   about: t => [
-    card('Search engines',
-      field(t, 'seoTitle', { label: 'Page title (browser tab & Google)', hint: 'About 50–65 characters works best.' }),
-      field(t, 'metaDescription', { type: 'textarea', rows: 3, label: 'Short description (Google & link previews)', hint: 'About 140–160 characters.' })),
+    seoCard(t),
     sectionCard('1. Top banner', t.hero,
       hint('The main heading is the "Page heading" in Tab settings above.'),
       field(t.hero, 'subheading', { label: 'Sub-heading', hint: 'Separate phrases with | to show them as separate gold points.' }),
@@ -435,7 +524,13 @@ const tabContent = {
         h('div', {},
           field(t.who, 'imageAlt', { label: 'Photo description (for screen readers)' }),
           field(t.who, 'caption', { label: 'Label on the photo', placeholder: 'Our warehouse in Avinashi' })))),
-    sectionCard('3. Why choose us', t.why,
+    sectionCard('3. Our mission', t.mission,
+      field(t.mission, 'heading', { label: 'Heading' }),
+      field(t.mission, 'text', { type: 'textarea', rows: 3, label: 'Text' })),
+    sectionCard('4. Our vision', t.vision,
+      field(t.vision, 'heading', { label: 'Heading' }),
+      field(t.vision, 'text', { type: 'textarea', rows: 3, label: 'Text' })),
+    sectionCard('5. Why choose us', t.why,
       field(t.why, 'heading', { label: 'Heading' }),
       sub('Cards'),
       hint('Highlighted cards get the purple and gold style and appear first and larger.'),
@@ -450,7 +545,7 @@ const tabContent = {
           field(x, 'featured', { type: 'checkbox', label: 'Highlight this card' }),
         ],
       })),
-    sectionCard('4. Our infrastructure', t.infra,
+    sectionCard('6. Our warehouse', t.infra,
       field(t.infra, 'heading', { label: 'Heading' }),
       field(t.infra, 'body', { type: 'textarea', rows: 5, label: 'Text', hint: PARA_HINT }),
       sub('Photo gallery'),
@@ -462,11 +557,14 @@ const tabContent = {
           field(g, 'image', { type: 'image', label: 'Photo' }),
           field(g, 'caption', { label: 'Caption' })),
       })),
-    sectionCard('5. Business philosophy (purple band)', t.philosophy,
+    sectionCard('7. Our distribution network (Tamil Nadu map)', t.network,
+      field(t.network, 'heading', { label: 'Heading' }),
+      field(t.network, 'body', { type: 'textarea', rows: 3, label: 'Text' })),
+    sectionCard('8. Business philosophy (purple band)', t.philosophy,
       field(t.philosophy, 'heading', { label: 'Heading' }),
       field(t.philosophy, 'body', { type: 'textarea', rows: 6, label: 'Text', hint: 'Leave an empty line between paragraphs.' }),
       field(t.philosophy, 'highlight', { label: 'Highlighted line (gold)' })),
-    sectionCard('6. Closing call to action', t.cta,
+    sectionCard('9. Let\'s grow together (closing)', t.cta,
       field(t.cta, 'heading', { label: 'Heading' }),
       field(t.cta, 'body', { type: 'textarea', rows: 4, label: 'Text', hint: 'Leave an empty line between paragraphs.' }),
       field(t.cta, 'tagline', { label: 'Bold line' }),
@@ -476,93 +574,232 @@ const tabContent = {
   ],
 
   home: t => [
-    card('Top introduction',
+    seoCard(t),
+    card('1. Top introduction',
       field(t, 'eyebrow', { label: 'Small line above the heading' }),
       hint('The big heading is the "Page heading" in Tab settings above.'),
-      field(t, 'subtitle', { type: 'textarea', rows: 2, label: 'Text under the heading' }),
+      field(t, 'subtitle', { type: 'textarea', rows: 2, label: 'Sub-heading (bold line)' }),
+      field(t, 'description', { type: 'textarea', rows: 3, label: 'Supporting text' }),
       grid('two',
         field(t, 'buttonText', { label: 'Main button text' }),
         field(t, 'buttonLink', { label: 'Main button link', hint: LINK_HINT })),
       grid('two',
         field(t, 'button2Text', { label: 'Second button text' }),
         field(t, 'button2Link', { label: 'Second button link' })),
-      sub('Highlight boxes'),
+      sub('Three highlight boxes'),
       listEditor(t.highlights, {
         name: 'Highlight',
         blank: () => ({ icon: 'check', text: '' }),
-        fields: b => grid('two',
-          field(b, 'text', { label: 'Text' }),
-          field(b, 'icon', { type: 'select', label: 'Icon', options: ICON_OPTIONS })),
+        fields: b => grid('two', field(b, 'text', { label: 'Text' }), field(b, 'icon', { type: 'select', label: 'Icon', options: ICON_OPTIONS })),
       })),
-    card('Featured on the home page',
-      field(t, 'showProducts', { type: 'checkbox', label: 'Show products' }),
-      grid('two',
-        field(t, 'productsHeading', { label: 'Products heading' }),
-        field(t, 'productCount', { type: 'number', min: 1, max: 12, label: 'How many products' })),
-      field(t, 'showCompanies', { type: 'checkbox', label: 'Show company logos' }),
-      field(t, 'companiesHeading', { label: 'Companies heading' })),
-    card('Closing banner (purple)',
-      field(t.cta, 'show', { type: 'checkbox', label: 'Show this banner' }),
+    sectionCard('2. Product categories', t.categories,
+      field(t.categories, 'heading', { label: 'Heading' }),
+      field(t.categories, 'intro', { label: 'Text' }),
+      hint('The category cards come from the Products tab.')),
+    sectionCard('3. Why choose us', t.why,
+      field(t.why, 'heading', { label: 'Heading' }),
+      listEditor(t.why.cards, {
+        name: 'Point',
+        blank: () => ({ icon: 'check', featured: false, title: '', text: '' }),
+        fields: x => [
+          grid('two', field(x, 'title', { label: 'Title' }), field(x, 'icon', { type: 'select', label: 'Icon', options: ICON_OPTIONS })),
+          field(x, 'text', { type: 'textarea', rows: 2, label: 'Description' }),
+          field(x, 'featured', { type: 'checkbox', label: 'Highlight (purple card)' }),
+        ],
+      })),
+    sectionCard('4. New distributor promotion', t.promo,
+      field(t.promo, 'heading', { label: 'Heading' }),
+      field(t.promo, 'body', { type: 'textarea', rows: 4, label: 'Text' }),
+      field(t.promo, 'highlight', { label: 'Highlights', hint: 'Separate with | to show them as gold badges.' }),
+      grid('two', field(t.promo, 'buttonText', { label: 'Button text' }), field(t.promo, 'buttonLink', { label: 'Button link' })),
+      field(t.promo, 'image', { type: 'image', label: 'Picture' })),
+    sectionCard('5. Tamil Nadu map', t.coverage,
+      field(t.coverage, 'heading', { label: 'Heading' }),
+      field(t.coverage, 'body', { type: 'textarea', rows: 3, label: 'Text' })),
+    sectionCard('6. Brands', t.brands,
+      field(t.brands, 'heading', { label: 'Heading' }),
+      field(t.brands, 'intro', { label: 'Text' }),
+      hint('Shown only when brands are added in the Brands tab.')),
+    sectionCard('7. Featured products', t.featured,
+      grid('two', field(t.featured, 'heading', { label: 'Heading' }), field(t.featured, 'count', { type: 'number', min: 1, max: 24, label: 'How many to show' })),
+      hint('Tick "Featured on home page" on products in the Products tab.')),
+    sectionCard('8. New arrivals', t.newArrivals,
+      field(t.newArrivals, 'heading', { label: 'Heading' }),
+      hint('Shows products marked "New arrival".')),
+    sectionCard('9. Special offers', t.offers,
+      field(t.offers, 'heading', { label: 'Heading' }),
+      hint('Shows products that have an offer text.')),
+    sectionCard('10. Customer reviews', t.testimonials,
+      h('p', { class: 'status-box warn' }, 'Only add genuine reviews, and only with the customer\'s permission. The section stays hidden until you add a permitted review or your Google reviews link.'),
+      field(t.testimonials, 'heading', { label: 'Heading' }),
+      field(t.testimonials, 'intro', { label: 'Text (optional)' }),
+      field(t.testimonials, 'googleUrl', { type: 'url', label: 'Google reviews link (optional)', placeholder: 'https://g.page/r/…', hint: 'From your Google Business Profile → "Ask for reviews" / share link.' }),
+      listEditor(t.testimonials.items, {
+        name: 'Review',
+        blank: () => ({ text: '', name: '', business: '', location: '', permitted: false }),
+        fields: r => [
+          field(r, 'text', { type: 'textarea', rows: 3, label: 'What the customer said' }),
+          grid('three', field(r, 'name', { label: 'Customer name' }), field(r, 'business', { label: 'Business name (optional)' }), field(r, 'location', { label: 'Location (optional)' })),
+          field(r, 'permitted', { type: 'checkbox', label: 'The customer has given permission to publish this' }),
+        ],
+      })),
+    sectionCard('11. Closing banner', t.cta,
       field(t.cta, 'heading', { label: 'Heading' }),
       field(t.cta, 'text', { type: 'textarea', rows: 3, label: 'Text' }),
-      grid('two',
-        field(t.cta, 'buttonText', { label: 'Button text' }),
-        field(t.cta, 'buttonLink', { label: 'Button link' }))),
-    card('Welcome text',
-      grid('two', field(t, 'aboutTitle', { label: 'Heading' }), field(t, 'aboutLinkText', { label: '"Read more" link text' })),
-      field(t, 'about', { type: 'textarea', label: 'Text', rows: 5, hint: 'Leave an empty line between paragraphs.' }),
-      sub('More sections'),
-      listEditor(t.sections, {
-        name: 'Section',
-        blank: () => ({ title: 'New section', body: '' }),
-        fields: s => [field(s, 'title', { label: 'Title' }), field(s, 'body', { type: 'textarea', label: 'Text' })],
-      })),
+      grid('two', field(t.cta, 'buttonText', { label: 'Button text' }), field(t.cta, 'buttonLink', { label: 'Button link' }))),
   ],
 
-  products: t => [
-    card('Tab content',
-      field(t, 'intro', { type: 'textarea', label: 'Text under the heading', rows: 3 }),
-      field(t, 'enquireButton', { type: 'checkbox', label: 'Show an "Enquire" button on each product (opens the Enquire tab)' }),
-      sub('Products'),
-      listEditor(t.items, {
+  products: t => {
+    const catOptions = () => t.categories.map(x => [x.id || slug(x.name), x.name || '(unnamed)']);
+    const brandNames = () => [...new Set([...content.tabs.companies.items.map(b => b.name), ...t.items.map(p => p.brand)].filter(Boolean))];
+    const subNames = p => (t.categories.find(x => (x.id || slug(x.name)) === p.category)?.subcategories) || [];
+    let filter = store.get('adminProdFilter', sessionStorage) || '';
+    const missing = t.items.filter(p => !p.image || !p.brand || !p.model).length;
+    const prodList = h('div');
+    const drawProducts = () => {
+      prodList.innerHTML = '';
+      const shown = filter ? t.items.filter(p => p.category === filter) : t.items;
+      prodList.append(listEditor(t.items, {
         name: 'Product',
-        blank: () => ({ name: '', price: '', description: '', image: '', link: '', newTab: false }),
-        fields: p => h('div', { class: 'slide-item' },
-          field(p, 'image', { type: 'image', label: 'Photo', maxWidth: 1200 }),
-          h('div', {},
-            grid('two',
-              field(p, 'name', { label: 'Name' }),
-              field(p, 'price', { label: 'Price (optional)', placeholder: 'e.g. ₹499' })),
-            field(p, 'description', { type: 'textarea', label: 'Description', rows: 3 }),
-            field(p, 'link', { label: '"View details" link (optional)', placeholder: 'https://…', hint: LINK_HINT }),
-            field(p, 'newTab', { type: 'checkbox', label: 'Open link in a new tab' }))),
-      })),
-  ],
+        only: filter ? p => p.category === filter : null,
+        blank: () => ({ id: '', name: '', category: filter || (t.categories[0]?.id || ''), subcategory: '', brand: '', model: '', description: '', specs: [], variants: '', image: '', isNew: false, isFeatured: false, offer: '' }),
+        fields: p => [
+          h('div', { class: 'slide-item' },
+            field(p, 'image', { type: 'image', label: 'Product photo', maxWidth: 1200, contain: true }),
+            h('div', {},
+              field(p, 'name', { label: 'Product name *' }),
+              grid('two',
+                field(p, 'category', { type: 'select', label: 'Category *', options: catOptions() }),
+                field(p, 'subcategory', { label: 'Subcategory', suggest: () => subNames(p) })),
+              grid('two',
+                field(p, 'brand', { label: 'Brand', suggest: brandNames, hint: 'Only brands you actually supply.' }),
+                field(p, 'model', { label: 'Model number' })))),
+          field(p, 'description', { type: 'textarea', rows: 3, label: 'Description' }),
+          sub('Technical specifications'),
+          listEditor(p.specs, {
+            name: 'Specification',
+            blank: () => ({ label: '', value: '' }),
+            fields: x => grid('two', field(x, 'label', { label: 'Name', placeholder: 'e.g. Power' }), field(x, 'value', { label: 'Value', placeholder: 'e.g. 850 W' })),
+          }),
+          field(p, 'variants', { type: 'textarea', rows: 2, label: 'Available variants / sizes', placeholder: 'One per line, e.g. 10 mm\n12 mm', hint: 'Visitors can pick one when they enquire.' }),
+          grid('three',
+            field(p, 'isFeatured', { type: 'checkbox', label: 'Featured on home page' }),
+            field(p, 'isNew', { type: 'checkbox', label: 'New arrival' }),
+            field(p, 'offer', { label: 'Special offer text (optional)', placeholder: 'e.g. Special price this month' })),
+        ],
+      }));
+      if (filter && !shown.length) prodList.prepend(hint('No products in this category yet.'));
+    };
+    drawProducts();
+    return [
+      seoCard(t),
+      card('Page text',
+        field(t, 'intro', { type: 'textarea', rows: 3, label: 'Text under the heading' })),
+      card('Categories',
+        hint('Each category gets its own page and card. Subcategories become filter buttons on the category page.'),
+        listEditor(t.categories, {
+          name: 'Category',
+          blank: () => ({ id: '', name: '', description: '', image: '', subcategories: [] }),
+          fields: x => h('div', { class: 'slide-item' },
+            field(x, 'image', { type: 'image', label: 'Category photo', maxWidth: 1200 }),
+            h('div', {},
+              field(x, 'name', { label: 'Category name', onChange: v => {
+                const used = t.items.some(p => p.category === x.id && x.id);
+                if (!used) x.id = slug(v);
+              } }),
+              field(x, 'description', { type: 'textarea', rows: 2, label: 'Short description' }),
+              field(x, 'subcategories', { type: 'lines', rows: 4, label: 'Subcategories (one per line)' }))),
+        })),
+      card('Products',
+        missing ? h('p', { class: 'status-box warn' }, `${missing} product(s) are missing a photo, brand or model number – these show as "to be updated" on the site.`) : null,
+        hint('Add only real products you supply. Each product gets its own page with "Enquire for Price", "Add to Enquiry Cart" and WhatsApp buttons.'),
+        h('div', { class: 'field' }, h('label', { htmlFor: 'prodFilter' }, 'Show products in'),
+          h('select', { id: 'prodFilter', onchange: e => { filter = e.target.value; store.set('adminProdFilter', filter, sessionStorage); drawProducts(); } },
+            h('option', { value: '' }, `All categories (${t.items.length})`),
+            catOptions().map(([v, l]) => h('option', { value: v, selected: v === filter }, `${l} (${t.items.filter(p => p.category === v).length})`)))),
+        prodList),
+    ];
+  },
 
   companies: t => [
-    card('Tab content',
-      field(t, 'intro', { type: 'textarea', label: 'Text under the heading', rows: 3 }),
-      sub('Companies'),
+    seoCard(t),
+    card('Page text', field(t, 'intro', { type: 'textarea', label: 'Text under the heading', rows: 3 })),
+    card('Brands',
+      h('p', { class: 'status-box warn' }, 'Add only brands you actually supply, and use their official logos. Do not describe yourself as an "authorised" dealer unless the brand has authorised you.'),
       listEditor(t.items, {
-        name: 'Company',
-        blank: () => ({ name: '', description: '', logo: '', link: '', newTab: true }),
+        name: 'Brand',
+        blank: () => ({ name: '', description: '', logo: '', categories: [], link: '', newTab: true }),
         fields: x => h('div', { class: 'slide-item' },
-          field(x, 'logo', { type: 'image', label: 'Logo', maxWidth: 800, keepTransparency: true, contain: true }),
+          field(x, 'logo', { type: 'image', label: 'Official logo', maxWidth: 800, keepTransparency: true, contain: true, hint: 'Shown at its own shape (square, oval or round).' }),
           h('div', {},
-            field(x, 'name', { label: 'Company name' }),
-            field(x, 'description', { type: 'textarea', label: 'Description (optional)', rows: 3 }),
-            field(x, 'link', { label: 'Website (optional)', placeholder: 'https://…' }),
-            field(x, 'newTab', { type: 'checkbox', label: 'Open website in a new tab' }))),
+            field(x, 'name', { label: 'Brand name', hint: 'Use exactly the same spelling as in your products.' }),
+            field(x, 'description', { type: 'textarea', label: 'Short description', rows: 2 }),
+            field(x, 'categories', { type: 'checks', label: 'Product categories', options: content.tabs.products.categories.map(c => [c.id || slug(c.name), c.name]) }),
+            field(x, 'link', { label: 'Brand website (optional)', placeholder: 'https://…' }))),
+      })),
+  ],
+
+  distributor: t => [
+    seoCard(t),
+    card('1. Top banner',
+      hint('The main heading is the "Page heading" in Tab settings above.'),
+      field(t, 'subheading', { label: 'Sub-heading' }),
+      field(t, 'ctaText', { label: 'Button text (goes to the form)' }),
+      field(t, 'image', { type: 'image', label: 'Background photo' })),
+    card('2. Introduction & benefits',
+      field(t, 'body', { type: 'textarea', rows: 8, label: 'Text', hint: 'The first paragraph is shown as a heading. Leave an empty line between paragraphs.' }),
+      sub('Benefits'),
+      listEditor(t.benefits, {
+        name: 'Benefit',
+        blank: () => ({ icon: 'check', text: '' }),
+        fields: b => grid('two', field(b, 'text', { label: 'Text' }), field(b, 'icon', { type: 'select', label: 'Icon', options: ICON_OPTIONS })),
+      })),
+    sectionCard('3. Steps', t.steps,
+      field(t.steps, 'heading', { label: 'Heading' }),
+      listEditor(t.steps.items, {
+        name: 'Step',
+        blank: () => ({ title: '', text: '' }),
+        fields: x => [field(x, 'title', { label: 'Title' }), field(x, 'text', { type: 'textarea', rows: 2, label: 'Text' })],
+      })),
+    card('4. Distributor registration form',
+      enquiryStatus(),
+      field(t.form, 'heading', { label: 'Heading' }),
+      field(t.form, 'intro', { type: 'textarea', rows: 2, label: 'Text' }),
+      formFields(t.form.fields),
+      grid('two', field(t.form, 'buttonText', { label: 'Button text' }), field(t.form, 'successTitle', { label: 'Thank-you heading' })),
+      field(t.form, 'successMessage', { label: 'Thank-you message', hint: 'Shown after the visitor\'s first name.' }),
+      hint('"Interested Product Categories" lists your categories from the Products tab automatically.')),
+  ],
+
+  gallery: t => [
+    seoCard(t),
+    card('Page text', field(t, 'intro', { type: 'textarea', label: 'Text under the heading', rows: 3 })),
+    card('Photo categories',
+      field(t, 'categories', { type: 'lines', rows: 5, label: 'Categories (one per line)', hint: 'Categories without photos show "Photos coming soon".' })),
+    card('Photos',
+      h('p', { class: 'status-box warn' }, 'Use real photos of your own warehouse, stock, packing and dispatch. Don\'t use stock photos as if they show your business.'),
+      listEditor(t.photos, {
+        name: 'Photo',
+        blank: () => ({ image: '', caption: '', category: t.categories[0] || '' }),
+        fields: g => h('div', { class: 'slide-item' },
+          field(g, 'image', { type: 'image', label: 'Photo' }),
+          h('div', {},
+            field(g, 'category', { type: 'select', label: 'Category', options: t.categories.map(x => [x, x]) }),
+            field(g, 'caption', { label: 'Caption (optional)' }))),
       })),
   ],
 
   enquire: t => [
-    card('Tab content',
+    seoCard(t),
+    enquiryStatusCard(),
+    card('Enquiry cart page',
+      hint('Visitors add products (and their own items) with quantities, then send them all in one enquiry. A "Send on WhatsApp" button appears once a WhatsApp number is set in Contact Us.'),
       field(t, 'intro', { type: 'textarea', label: 'Text under the heading', rows: 3 }),
       grid('two',
         field(t, 'buttonText', { label: 'Button text' }),
-        field(t, 'successMessage', { label: 'Thank-you message (form service only)' }))),
-    card('Where enquiries go',
+        field(t, 'successTitle', { label: 'Thank-you heading' })),
+      field(t, 'successMessage', { label: 'Thank-you message', hint: 'Shown after the visitor\'s first name.' })),
+    card('Where enquiries go (all forms on the site)',
       field(t, 'method', {
         type: 'select', label: 'When a visitor presses the button',
         options: [
@@ -578,9 +815,7 @@ const tabContent = {
         type: 'url', label: 'Form service address', placeholder: 'https://formspree.io/f/…',
         hint: 'Create a free form at formspree.io and paste its address here. Enquiries then arrive in your email without the visitor needing an email app.',
       })),
-    card('Side panel',
-      hint('Shown next to the form on larger screens and below it on phones. Phone and WhatsApp from the Contact tab are added automatically.'),
-      field(t, 'sideHeading', { label: 'Heading' }),
+    card('Reassurance points (below the form)',
       listEditor(t.sidePoints, {
         name: 'Point',
         blank: () => ({ icon: 'check', text: '' }),
@@ -588,30 +823,14 @@ const tabContent = {
           field(x, 'text', { label: 'Text' }),
           field(x, 'icon', { type: 'select', label: 'Icon', options: ICON_OPTIONS })),
       })),
-    card('Form fields',
-      hint('Choose which boxes visitors see, rename them, and mark which must be filled in.'),
-      t.fields.map(f => h('div', { class: 'section-item' },
-        field(f, 'label', { label: `Box name (${f.key})` }),
-        h('div', { class: 'row', style: 'margin-top:0' },
-          field(f, 'show', { type: 'checkbox', label: 'Show' }),
-          field(f, 'required', { type: 'checkbox', label: 'Required' }))))),
+    card('Customer detail boxes', formFields(t.fields)),
   ],
 
   contact: t => {
-    const e = content.tabs.enquire;
-    const ready = (e.method === 'form' && /^https:\/\//i.test(e.formUrl)) || (e.method === 'whatsapp' && /\d{10,}/.test(String(e.whatsapp).replace(/\D/g, ''))) || (e.method === 'email' && e.email);
-    const typeOptions = () => content.tabs.contact.form.types.map((x, i) => [i, x || `Option ${i + 1}`]);
     const missing = [['phone', 'Phone'], ['whatsapp', 'WhatsApp'], ['email', 'Email'], ['hours', 'Working hours']].filter(([k]) => !t[k]).map(([, l]) => l);
     return [
-      card('Enquiry form status',
-        h('p', { class: 'status-box ' + (ready ? 'ok' : 'warn') },
-          ready ? `Working – enquiries are sent by ${{ form: 'the form service', whatsapp: 'WhatsApp', email: 'email' }[e.method]}.`
-                : 'Not set up yet – visitors cannot send the form until you choose where enquiries go.'),
-        hint('The contact form uses the "Where enquiries go" settings in the Enquire now tab. Best option: a free form service (formspree.io) – enquiries arrive in your email and visitors see a thank-you message.'),
-        h('div', { class: 'row' }, h('button', { type: 'button', class: 'secondary', onclick: () => renderPage('enquire') }, 'Open enquiry settings'))),
-      card('Search engines',
-        field(t, 'seoTitle', { label: 'Page title (browser tab & Google)' }),
-        field(t, 'metaDescription', { type: 'textarea', rows: 3, label: 'Short description (Google & link previews)' })),
+      enquiryStatusCard(),
+      seoCard(t),
       card('Contact details',
         missing.length ? h('p', { class: 'status-box warn' }, 'Placeholders showing "Coming soon" on the site: ' + missing.join(', ') + '. Fill them in below.') : null,
         grid('two',
@@ -631,7 +850,7 @@ const tabContent = {
         grid('two',
           field(t.hero, 'button1Text', { label: 'First button (goes to the form)' }),
           field(t.hero, 'button2Text', { label: 'Second button text' })),
-        field(t.hero, 'button2Type', { type: 'select', number: true, label: 'Second button pre-selects enquiry type', options: typeOptions() }),
+        field(t.hero, 'button2Link', { label: 'Second button link', placeholder: '#/distributor' }),
         field(t.hero, 'image', { type: 'image', label: 'Background photo (warehouse / dispatch)' }),
         hint('Call Now and WhatsApp buttons appear automatically once the numbers are filled in.')),
       card('2. Enquiry form',
@@ -645,11 +864,7 @@ const tabContent = {
           fields: (_, i, list) => field(list, i, { label: 'Text shown in the list' }),
         }),
         sub('Form boxes'),
-        t.form.fields.map(f => h('div', { class: 'section-item' },
-          field(f, 'label', { label: `Box name (${f.key})` }),
-          h('div', { class: 'row', style: 'margin-top:0' },
-            field(f, 'show', { type: 'checkbox', label: 'Show' }),
-            field(f, 'required', { type: 'checkbox', label: 'Required' })))),
+        formFields(t.form.fields),
         grid('two',
           field(t.form, 'buttonText', { label: 'Button text' }),
           field(t.form, 'successTitle', { label: 'Thank-you heading' })),
@@ -661,7 +876,7 @@ const tabContent = {
         field(t.promo, 'highlight', { label: 'Highlights', hint: 'Separate with | to show them as gold badges.' }),
         grid('two',
           field(t.promo, 'buttonText', { label: 'Button text' }),
-          field(t.promo, 'buttonType', { type: 'select', number: true, label: 'Button pre-selects enquiry type', options: typeOptions() })),
+          field(t.promo, 'buttonLink', { label: 'Button link', placeholder: '#/distributor' })),
         field(t.promo, 'image', { type: 'image', label: 'Picture' })),
       card('4. Tamil Nadu map',
         field(t.coverage, 'show', { type: 'checkbox', label: 'Show this section' }),
@@ -672,7 +887,16 @@ const tabContent = {
         field(t.info, 'heading', { label: 'Heading' }),
         field(t.info, 'intro', { label: 'Text' }),
         hint('The details themselves are edited in "Contact details" above.')),
-      card('6. Closing banner',
+      card('6. Frequently asked questions',
+        field(t.faq, 'show', { type: 'checkbox', label: 'Show this section' }),
+        field(t.faq, 'heading', { label: 'Heading' }),
+        hint('Keep answers to facts you can stand by – no delivery times or guarantees you cannot keep.'),
+        listEditor(content.faq, {
+          name: 'Question',
+          blank: () => ({ q: '', a: '' }),
+          fields: x => [field(x, 'q', { label: 'Question' }), field(x, 'a', { type: 'textarea', rows: 3, label: 'Answer' })],
+        })),
+      card('7. Closing banner',
         field(t.cta, 'show', { type: 'checkbox', label: 'Show this section' }),
         field(t.cta, 'heading', { label: 'Heading' }),
         field(t.cta, 'body', { type: 'textarea', rows: 3, label: 'Text' }),
@@ -759,7 +983,7 @@ function processImage(file, maxWidth, keepTransparency) {
 // Find every new (not yet uploaded) image anywhere in the content.
 function collectNewImages(obj, found = []) {
   for (const [k, v] of Object.entries(obj)) {
-    if (typeof v === 'string' && v.startsWith('data:image/')) found.push([obj, k]);
+    if (typeof v === 'string' && /^data:(image\/|application\/pdf)/.test(v)) found.push([obj, k]);
     else if (v && typeof v === 'object') collectNewImages(v, found);
   }
   return found;
@@ -769,6 +993,8 @@ function problems() {
   const out = [];
   if (!content.tabOrder.some(id => content.tabs[id].enabled)) out.push('Turn on at least one tab.');
   content.slider.slides.forEach((s, i) => { if (!s.image) out.push(`Slider image ${i + 1} has no picture.`); });
+  content.tabs.products.items.forEach((p, i) => { if (!p.name) out.push(`Product ${i + 1} has no name.`); });
+  content.tabs.products.categories.forEach((x, i) => { if (!x.name) out.push(`Category ${i + 1} has no name.`); });
   return out;
 }
 
@@ -779,6 +1005,7 @@ async function publish() {
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return msg('Enter the repository as owner/name.', true);
   if (!token) return msg('Enter a GitHub token to publish.', true);
   const issues = problems();
+  if (!issues.length) content = normalize(content); // fixes product and category ids before saving
   if (issues.length) return msg('Please fix first: ' + issues.join(' '), true);
   store.set('adminRepo', repo);
   store.set('adminToken', token);
@@ -808,8 +1035,8 @@ async function publish() {
     const stamp = Date.now();
     const images = collectNewImages(out);
     for (const [n, [obj, key]] of images.entries()) {
-      msg(`Uploading image ${n + 1} of ${images.length}…`);
-      const ext = obj[key].startsWith('data:image/png') ? 'png' : 'jpg';
+      msg(`Uploading file ${n + 1} of ${images.length}…`);
+      const ext = obj[key].startsWith('data:application/pdf') ? 'pdf' : obj[key].startsWith('data:image/png') ? 'png' : 'jpg';
       const path = `${UPLOAD_DIR}/${stamp}-${n + 1}.${ext}`;
       tree.push({ path, mode: '100644', type: 'blob', sha: await blob(obj[key].split(',')[1]) });
       obj[key] = path;
