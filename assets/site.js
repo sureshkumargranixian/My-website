@@ -1328,7 +1328,7 @@
     }
     const frame = h('button', { type: 'button', class: 'pd-media zoomable', 'aria-label': 'View photo full screen',
       onclick: () => openLightbox(pics.map((image, k) => ({ image, caption: `${p.name} – photo ${k + 1} of ${pics.length}` })), cur) }, main,
-      pics.length > 1 && h('span', { class: 'pd-count' }, icon('image'), String(pics.length)));
+      pics.length > 1 && h('span', { class: 'pd-count' }, icon('image'), String(pics.length)), watermark());
     // magnifier: on a mouse, the photo zooms in under the pointer
     frame.addEventListener('pointermove', e => {
       if (e.pointerType !== 'mouse') return;
@@ -1583,13 +1583,27 @@
     return wrap;
   }
 
+  // ---------- Watermark (added automatically to zoomed photos) ----------
+  function watermark() {
+    const W = c.watermark;
+    if (!W.enabled) return null;
+    const text = String(W.text || c.siteName || '').trim();
+    if (!text) return null;
+    const t = esc(text);
+    const w = Math.max(260, t.length * 11 + 60);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="150"><g transform="rotate(-24 ${w / 2} 75)" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="18" text-anchor="middle" letter-spacing="1"><text x="${w / 2}" y="80" fill="white" fill-opacity=".32" stroke="black" stroke-opacity=".18" stroke-width=".6">${t}</text></g></svg>`;
+    const el = h('div', { class: 'wm', 'aria-hidden': 'true', style: `background-image:url("data:image/svg+xml,${encodeURIComponent(svg)}")` },
+      h('span', { class: 'wm-badge' }, c.logo && h('img', { src: c.logo, alt: '' }), h('span', {}, text)));
+    return el;
+  }
+
   // ---------- Photo viewer with zoom (wheel, pinch, double-tap, buttons; drag to pan) ----------
   function openLightbox(pics, start) {
     let dlg = $('lightbox');
     if (!dlg) {
       const zoomBtn = (cls, label, svg) => h('button', { type: 'button', class: 'lb-tool ' + cls, 'aria-label': label, innerHTML: svg });
       dlg = h('dialog', { id: 'lightbox', class: 'lightbox', 'aria-label': 'Photo viewer' },
-        h('div', { class: 'lb-stage' }, h('img', { alt: '' })),
+        h('div', { class: 'lb-stage' }, h('div', { class: 'lb-frame' }, h('img', { alt: '' }), watermark())),
         h('div', { class: 'lb-bar' },
           h('p', { class: 'lb-cap' }),
           h('div', { class: 'lb-tools' },
@@ -1601,7 +1615,7 @@
         h('button', { type: 'button', class: 'lb-nav prev', 'aria-label': 'Previous photo' }, '‹'),
         h('button', { type: 'button', class: 'lb-nav next', 'aria-label': 'Next photo' }, '›'));
       document.body.append(dlg);
-      const stage = dlg.querySelector('.lb-stage'), img = stage.querySelector('img');
+      const stage = dlg.querySelector('.lb-stage'), img = stage.querySelector('.lb-frame');
       const z = dlg._zoom = { s: 1, x: 0, y: 0 };
       const apply = (anim) => {
         img.style.transition = anim ? 'transform .28s cubic-bezier(.2,.7,.2,1)' : 'none';

@@ -2114,8 +2114,8 @@ html.lb-open { overflow: hidden; }
 
 /* Product photo magnifier (mouse) */
 .pd-media.zoomable { cursor: zoom-in; overflow: hidden; }
-.pd-media.zoomable img { transition: transform .35s var(--ease); }
-.pd-media.zoomable.magnify img { transform: scale(2); transition: transform .2s ease-out; }
+.pd-media.zoomable > img { transition: transform .35s var(--ease); }
+.pd-media.zoomable.magnify > img { transform: scale(2); transition: transform .2s ease-out; }
 .pd-media.zoomable::after { content: "Click to zoom"; position: absolute; left: 50%; bottom: 14px; translate: -50% 0; padding: 6px 12px; border-radius: 999px; font-size: .78rem; font-weight: 700;
   background: rgba(30, 14, 26, .72); color: #fff; backdrop-filter: blur(6px); opacity: 0; transition: opacity .25s ease; pointer-events: none; }
 .pd-media.zoomable:hover::after, .pd-media.zoomable:focus-visible::after { opacity: 1; }
@@ -2257,3 +2257,26 @@ body.admin .prompt-state { font-size: .82rem; font-weight: 700; color: #7a6874; 
 body.admin .prompt-state.ok { color: #1E7B45; }
 body.admin .prompt-state.dirty { color: #A15C00; }
 body.admin .prompt-box .hint { margin-bottom: 12px; }
+
+/* ======================================================================
+   Watermark on zoomed photos (zoom viewer + product magnifier)
+   ====================================================================== */
+.lb-frame { position: relative; display: block; max-width: 100%; border-radius: 14px; overflow: hidden; will-change: transform; transform-origin: center;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .7); background: #fff; pointer-events: none; }
+.site .lightbox .lb-stage .lb-frame img, .lightbox .lb-stage .lb-frame img { display: block; max-width: 100%; max-height: calc(100dvh - 190px); border-radius: 0; box-shadow: none; transform: none !important; }
+.wm { position: absolute; inset: 0; z-index: 2; pointer-events: none; background-repeat: repeat; background-size: auto; mix-blend-mode: normal; }
+.wm-badge { position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 999px;
+  background: rgba(30, 14, 26, .55); color: #fff; font: 800 .78rem/1 var(--font-body); letter-spacing: .02em; backdrop-filter: blur(4px); }
+.wm-badge img { width: 26px; height: 26px; object-fit: contain; border-radius: 50%; background: #fff; padding: 2px; }
+.wm-badge:not(:has(img)) { padding-left: 12px; }
+/* product page: the watermark shows while the photo is magnified */
+.pd-media .wm { opacity: 0; transition: opacity .25s ease; }
+.pd-media.magnify .wm { opacity: 1; }
+.pd-media .wm-badge { bottom: 52px; }
+@media print { .wm { display: none; } }
+.pd-media .wm-badge img, .lb-frame .wm-badge img { width: 26px !important; height: 26px !important; max-width: none !important; max-height: none !important; position: static !important; transform: none !important; object-fit: contain !important; }
+@media (max-width: 600px) {
+  .wm-badge { right: 8px; bottom: 8px; padding: 4px 9px 4px 4px; font-size: .66rem; gap: 6px; }
+  .pd-media .wm-badge img, .lb-frame .wm-badge img { width: 18px !important; height: 18px !important; }
+  .pd-media .wm-badge { bottom: 44px; }
+}
