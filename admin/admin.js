@@ -1300,7 +1300,9 @@ function processImage(file, maxWidth, keepTransparency) {
       if (!keepTransparency) { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height); }
       ctx.drawImage(img, 0, 0, c.width, c.height);
       URL.revokeObjectURL(url);
-      resolve(keepTransparency ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.85));
+      // WebP is about a third smaller; browsers that cannot make WebP fall back automatically
+      const webp = c.toDataURL('image/webp', keepTransparency ? 0.9 : 0.8);
+      resolve(webp.startsWith('data:image/webp') ? webp : keepTransparency ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.85));
     };
     img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Could not read that image.')); };
     img.src = url;
@@ -1366,7 +1368,7 @@ async function publish() {
     const images = collectNewImages(out);
     for (const [n, [obj, key]] of images.entries()) {
       msg(`Uploading file ${n + 1} of ${images.length}…`);
-      const ext = obj[key].startsWith('data:application/pdf') ? 'pdf' : obj[key].startsWith('data:image/png') ? 'png' : 'jpg';
+      const ext = obj[key].startsWith('data:application/pdf') ? 'pdf' : obj[key].startsWith('data:image/png') ? 'png' : obj[key].startsWith('data:image/webp') ? 'webp' : 'jpg';
       const path = `${UPLOAD_DIR}/${stamp}-${n + 1}.${ext}`;
       tree.push({ path, mode: '100644', type: 'blob', sha: await blob(obj[key].split(',')[1]) });
       obj[key] = path;

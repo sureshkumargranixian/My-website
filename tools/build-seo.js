@@ -25,6 +25,10 @@ const { normalize, seoInfo, slug, TAB_PATHS } = sandbox.window.SiteDefaults;
 
 const c = normalize(JSON.parse(fs.readFileSync(path.join(ROOT, 'content.json'), 'utf8')));
 const template = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+// The raw content is embedded in every page so the browser needs no extra request before showing it
+const rawContent = fs.readFileSync(path.join(ROOT, 'content.json'), 'utf8');
+const inlineContent = `<script>window.SITE_CONTENT = ${JSON.stringify(JSON.parse(rawContent)).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029')};</script>`;
+const firstSlide = c.slider.enabled && c.slider.slides.find(x => x && x.image);
 
 // Public address of the site (needed for canonical links and the sitemap).
 let siteUrl = String(c.seo.siteUrl || '').trim();
@@ -109,6 +113,7 @@ function writePage({ path: p, route, title, description, body, ld = [], priority
     c.seo.googleVerification && `<meta name="google-site-verification" content="${esc(c.seo.googleVerification)}">`,
     c.seo.bingVerification && `<meta name="msvalidate.01" content="${esc(c.seo.bingVerification)}">`,
     noindex && `<meta name="robots" content="noindex">`,
+    p === '' && firstSlide && !/^data:/.test(firstSlide.image) && `<link rel="preload" as="image" href="${esc(firstSlide.image)}" fetchpriority="high">`,
     ...[orgLd(), ...ld].map(d => `<script type="application/ld+json">${JSON.stringify(d).replace(/</g, '\\u003c')}</script>`),
   ].filter(Boolean).join('\n  ');
   const nav = Object.keys(TAB_PATHS).filter(id => id !== 'enquire' && on(id))
@@ -123,7 +128,7 @@ function writePage({ path: p, route, title, description, body, ld = [], priority
     .replace('<ul class="nav-links" id="navLinks"></ul>', `<ul class="nav-links" id="navLinks">${nav}</ul>`)
     .replace('<main id="page"></main>', `<main id="page"><div class="page seo-prerender">${body}</div></main>`)
     .replace(/<footer class="site-footer" id="footer"><\/footer>/, `<footer class="site-footer" id="footer">${footer}</footer>`)
-    .replace('<script src="assets/defaults.js"></script>', `<script>window.SITE_ROUTE = ${JSON.stringify(route)};</script>\n  <script src="assets/defaults.js"></script>`);
+    .replace('<script defer src="assets/defaults.js"></script>', `<script>window.SITE_ROUTE = ${JSON.stringify(route)};</script>\n  ${inlineContent}\n  <script defer src="assets/defaults.js"></script>`);
   const file = path.join(OUT, p, 'index.html');
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);
@@ -234,6 +239,30 @@ if (on('companies')) {
         ${items.length ? `<h2>${esc(b.name)} products</h2>${list(items.map(productLi))}` : `<p>Ask us about ${esc(b.name)} products and quantities you need.</p>`}${contactBlock()}`,
     });
   }
+}
+
+// ---------- Speed: smaller stylesheet, cache-busting, offline cache ----------
+const VERSION = Date.now().toString(36);
+{
+  const cssFile = path.join(OUT, 'assets/style.css');
+  const css = fs.readFileSync(cssFile, 'utf8')
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{};])\s*/g, '$1')
+    .replace(/;}/g, '}')
+    .trim();
+  fs.writeFileSync(cssFile, css);
+  const stamp = dir => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const f = path.join(dir, e.name);
+      if (e.isDirectory()) { if (e.name !== 'admin') stamp(f); continue; }
+      if (!e.name.endsWith('.html')) continue;
+      fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(/(assets\/(?:style\.css|defaults\.js|ticker\.js|slider\.js|site\.js))"/g, `$1?v=${VERSION}"`));
+    }
+  };
+  stamp(OUT);
+  const swFile = path.join(OUT, 'sw.js');
+  fs.writeFileSync(swFile, fs.readFileSync(swFile, 'utf8').replace("const VERSION = 'dev';", `const VERSION = '${VERSION}';`));
 }
 
 // 404: load the normal site (handles old #/ links too)

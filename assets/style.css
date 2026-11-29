@@ -2198,3 +2198,59 @@ body.site::after { animation: aurora-b 34s ease-in-out infinite alternate; }
 .mc-section .mc-card > .mc-tag { z-index: 4; }
 .mc-section .mc-track { padding-top: 40px; }
 .offer-tag { width: clamp(70px, 6.6vw, 82px); top: -30px; }
+
+/* ======================================================================
+   v9 – photo protection, zoom viewer, calmer motion, faster rendering
+   ====================================================================== */
+/* photos can't be dragged out or long-pressed to save */
+body.site img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
+/* Full-screen zoom viewer */
+html.lb-open { overflow: hidden; }
+.site .lightbox, .lightbox { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden; color: #fff; }
+.lightbox[open] { display: grid; grid-template-rows: 1fr auto; animation: lb-in .3s var(--ease) both; }
+@keyframes lb-in { from { opacity: 0; } to { opacity: 1; } }
+.lightbox::backdrop { background: rgba(18, 8, 16, .92); backdrop-filter: blur(6px); }
+.lb-stage { position: relative; display: grid; place-items: center; overflow: hidden; touch-action: none; cursor: zoom-in; padding: clamp(56px, 8vh, 72px) clamp(8px, 6vw, 80px) 8px; min-height: 0; }
+.lightbox.zoomed .lb-stage { cursor: grab; }
+.lightbox.zoomed .lb-stage:active { cursor: grabbing; }
+.site .lightbox .lb-stage img, .lightbox .lb-stage img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 14px; background: #fff;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .7); will-change: transform; transform-origin: center; pointer-events: none; }
+.lb-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px clamp(14px, 4vw, 32px) max(14px, env(safe-area-inset-bottom)); }
+.site .lightbox .lb-cap, .lightbox .lb-cap { margin: 0; color: rgba(255, 255, 255, .85); font-weight: 600; font-size: .95rem; text-align: left; flex: 1 1 200px; }
+.lb-tools { display: inline-flex; align-items: center; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .16); backdrop-filter: blur(10px); }
+.lb-tool { width: 40px; height: 40px; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; display: grid; place-items: center; cursor: pointer; transition: background .2s ease, transform .15s ease; }
+.lb-tool:hover { background: rgba(255, 255, 255, .16); }
+.lb-tool:active { transform: scale(.92); }
+.lb-level { min-width: 48px; text-align: center; font-size: .82rem; font-weight: 700; font-variant-numeric: tabular-nums; color: #FFE6A0; }
+.lightbox .lb-close { position: absolute; top: 12px; right: 12px; width: 46px; height: 46px; border-radius: 50%; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .18); color: #fff; font-size: 28px; line-height: 1; z-index: 2; cursor: pointer; }
+.lightbox .lb-nav { z-index: 2; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .18); backdrop-filter: blur(8px); top: 45%; }
+.lightbox.zoomed .lb-nav { opacity: .35; }
+@media (max-width: 600px) { .lightbox .lb-nav { width: 40px; height: 40px; font-size: 24px; top: 50%; } .lightbox .lb-nav.prev { left: 6px; } .lightbox .lb-nav.next { right: 6px; } .lb-bar { justify-content: center; } .site .lightbox .lb-cap { text-align: center; } }
+
+/* Product photo magnifier (mouse) */
+.pd-media.zoomable { cursor: zoom-in; overflow: hidden; }
+.pd-media.zoomable img { transition: transform .35s var(--ease); }
+.pd-media.zoomable.magnify img { transform: scale(2); transition: transform .2s ease-out; }
+.pd-media.zoomable::after { content: "Click to zoom"; position: absolute; left: 50%; bottom: 14px; translate: -50% 0; padding: 6px 12px; border-radius: 999px; font-size: .78rem; font-weight: 700;
+  background: rgba(30, 14, 26, .72); color: #fff; backdrop-filter: blur(6px); opacity: 0; transition: opacity .25s ease; pointer-events: none; }
+.pd-media.zoomable:hover::after, .pd-media.zoomable:focus-visible::after { opacity: 1; }
+@media (hover: none) { .pd-media.zoomable::after { content: "Tap to zoom"; opacity: 1; } }
+
+/* ---------- Calmer, smoother motion ("mild") ---------- */
+.mc-section .mc-card::before { animation-duration: 14s; }
+.offer-tag { animation-duration: 6s; }
+@keyframes tag-swing { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(-3deg); } }
+.tag-shine, .seal-shine { animation-duration: 6s; }
+.site .mc-section::after { animation-duration: 8s; }
+body.site::before { animation-duration: 48s; }
+body.site::after { animation-duration: 56s; }
+.site .mc-section h2, .site .ab-philosophy h2, .site .ct-promo h2 { animation-duration: 12s; }
+.mc-card:hover .offer-tag { animation-duration: 3s; }
+
+/* ---------- Snappy touch feedback ---------- */
+.site .btn:active, .site button:active, .mc-add:active, .mc-nav:active { transform: scale(.96); transition-duration: .08s; }
+.site a, .site button { -webkit-tap-highlight-color: transparent; }
+
+/* ---------- Faster rendering: skip work for sections far off screen ---------- */
+.site main .ab-section:not(:first-child), .site main .ab-philosophy, .site .site-footer { content-visibility: auto; contain-intrinsic-size: auto 700px; }

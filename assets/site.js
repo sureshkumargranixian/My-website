@@ -1244,6 +1244,14 @@
     const frame = h('button', { type: 'button', class: 'pd-media zoomable', 'aria-label': 'View photo full screen',
       onclick: () => openLightbox(pics.map((image, k) => ({ image, caption: `${p.name} – photo ${k + 1} of ${pics.length}` })), cur) }, main,
       pics.length > 1 && h('span', { class: 'pd-count' }, icon('image'), String(pics.length)));
+    // magnifier: on a mouse, the photo zooms in under the pointer
+    frame.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const r = frame.getBoundingClientRect();
+      main.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
+      frame.classList.add('magnify');
+    });
+    frame.addEventListener('pointerleave', () => frame.classList.remove('magnify'));
     // swipe between photos on touch screens
     let x0 = null;
     frame.addEventListener('pointerdown', e => { x0 = e.clientX; });
@@ -1490,31 +1498,102 @@
     return wrap;
   }
 
-  // ---------- Lightbox ----------
+  // ---------- Photo viewer with zoom (wheel, pinch, double-tap, buttons; drag to pan) ----------
   function openLightbox(pics, start) {
     let dlg = $('lightbox');
     if (!dlg) {
+      const zoomBtn = (cls, label, svg) => h('button', { type: 'button', class: 'lb-tool ' + cls, 'aria-label': label, innerHTML: svg });
       dlg = h('dialog', { id: 'lightbox', class: 'lightbox', 'aria-label': 'Photo viewer' },
-        h('img', { alt: '' }), h('p', {}),
+        h('div', { class: 'lb-stage' }, h('img', { alt: '' })),
+        h('div', { class: 'lb-bar' },
+          h('p', { class: 'lb-cap' }),
+          h('div', { class: 'lb-tools' },
+            zoomBtn('out', 'Zoom out', '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M20 20l-4-4"/></svg>'),
+            h('span', { class: 'lb-level', 'aria-live': 'polite' }, '100%'),
+            zoomBtn('in', 'Zoom in', '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M11 8v6M20 20l-4-4"/></svg>'),
+            zoomBtn('reset', 'Fit to screen', '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'))),
         h('button', { type: 'button', class: 'lb-close', 'aria-label': 'Close' }, '×'),
         h('button', { type: 'button', class: 'lb-nav prev', 'aria-label': 'Previous photo' }, '‹'),
         h('button', { type: 'button', class: 'lb-nav next', 'aria-label': 'Next photo' }, '›'));
-      dlg.addEventListener('click', e => { if (e.target === dlg || e.target.classList.contains('lb-close')) dlg.close(); });
       document.body.append(dlg);
+      const stage = dlg.querySelector('.lb-stage'), img = stage.querySelector('img');
+      const z = dlg._zoom = { s: 1, x: 0, y: 0 };
+      const apply = (anim) => {
+        img.style.transition = anim ? 'transform .28s cubic-bezier(.2,.7,.2,1)' : 'none';
+        img.style.transform = `translate(${z.x}px, ${z.y}px) scale(${z.s})`;
+        dlg.classList.toggle('zoomed', z.s > 1.01);
+        dlg.querySelector('.lb-level').textContent = Math.round(z.s * 100) + '%';
+      };
+      const clamp = () => {
+        z.s = Math.min(5, Math.max(1, z.s));
+        const mx = (img.offsetWidth * (z.s - 1)) / 2, my = (img.offsetHeight * (z.s - 1)) / 2;
+        z.x = Math.min(mx, Math.max(-mx, z.x)); z.y = Math.min(my, Math.max(-my, z.y));
+      };
+      // zoom towards a point on screen
+      const zoomAt = (ns, cx, cy, anim) => {
+        const r = stage.getBoundingClientRect();
+        const px = cx - (r.left + r.width / 2), py = cy - (r.top + r.height / 2);
+        const k = Math.min(5, Math.max(1, ns)) / z.s;
+        z.x = px - (px - z.x) * k; z.y = py - (py - z.y) * k; z.s *= k;
+        clamp(); apply(anim);
+      };
+      const centre = () => { const r = stage.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+      dlg._reset = () => { z.s = 1; z.x = 0; z.y = 0; apply(true); };
+      dlg.querySelector('.lb-tool.in').onclick = () => zoomAt(z.s * 1.6, ...centre(), true);
+      dlg.querySelector('.lb-tool.out').onclick = () => zoomAt(z.s / 1.6, ...centre(), true);
+      dlg.querySelector('.lb-tool.reset').onclick = () => dlg._reset();
+      stage.addEventListener('wheel', e => { e.preventDefault(); zoomAt(z.s * Math.exp(-e.deltaY * 0.0022), e.clientX, e.clientY, false); }, { passive: false });
+      stage.addEventListener('dblclick', e => zoomAt(z.s > 1.01 ? 1 : 2.5, e.clientX, e.clientY, true));
+      // pointers: one finger/mouse pans (or swipes when not zoomed), two fingers pinch
+      const pts = new Map(); let last = null, pinch = null, swipeX = null, tapT = 0;
+      stage.addEventListener('pointerdown', e => {
+        stage.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+        if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), s: z.s }; last = null; }
+        else { last = [e.clientX, e.clientY]; swipeX = e.clientX; }
+        if (e.pointerType === 'touch' && pts.size === 1) { const now = Date.now(); if (now - tapT < 300) zoomAt(z.s > 1.01 ? 1 : 2.5, e.clientX, e.clientY, true); tapT = now; }
+      });
+      stage.addEventListener('pointermove', e => {
+        if (!pts.has(e.pointerId)) return;
+        pts.set(e.pointerId, [e.clientX, e.clientY]);
+        if (pinch && pts.size === 2) {
+          const [a, b] = [...pts.values()];
+          zoomAt(pinch.s * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, false);
+        } else if (last && z.s > 1.01) {
+          z.x += e.clientX - last[0]; z.y += e.clientY - last[1]; last = [e.clientX, e.clientY]; clamp(); apply(false);
+        }
+      });
+      const up = e => {
+        pts.delete(e.pointerId);
+        if (pts.size < 2) pinch = null;
+        if (!pts.size && swipeX !== null && z.s <= 1.01 && Math.abs(e.clientX - swipeX) > 50) dlg.querySelector(e.clientX < swipeX ? '.next' : '.prev').click();
+        if (!pts.size) { last = null; swipeX = null; }
+      };
+      stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+      dlg.addEventListener('click', e => { if (e.target === dlg || e.target.classList.contains('lb-close')) dlg.close(); });
+      dlg.addEventListener('close', () => { document.documentElement.classList.remove('lb-open'); });
     }
     let i = start;
+    const img = dlg.querySelector('.lb-stage img');
     const show = () => {
       const g = pics[i];
-      dlg.querySelector('img').src = g.image;
-      dlg.querySelector('img').alt = g.caption || g.category || '';
-      dlg.querySelector('p').textContent = g.caption || g.category || '';
+      dlg._reset();
+      img.src = g.image;
+      img.alt = g.caption || g.category || '';
+      dlg.querySelector('.lb-cap').textContent = (g.caption || g.category || '') + (pics.length > 1 && !/ of \d+$/.test(g.caption || '') ? `  ·  ${i + 1} / ${pics.length}` : '');
       dlg.querySelectorAll('.lb-nav').forEach(b => { b.hidden = pics.length < 2; });
     };
     dlg.querySelector('.prev').onclick = () => { i = (i - 1 + pics.length) % pics.length; show(); };
     dlg.querySelector('.next').onclick = () => { i = (i + 1) % pics.length; show(); };
-    dlg.onkeydown = e => { if (e.key === 'ArrowLeft') dlg.querySelector('.prev').click(); if (e.key === 'ArrowRight') dlg.querySelector('.next').click(); };
+    dlg.onkeydown = e => {
+      if (e.key === 'ArrowLeft') dlg.querySelector('.prev').click();
+      if (e.key === 'ArrowRight') dlg.querySelector('.next').click();
+      if (e.key === '+' || e.key === '=') dlg.querySelector('.lb-tool.in').click();
+      if (e.key === '-') dlg.querySelector('.lb-tool.out').click();
+      if (e.key === '0') dlg._reset();
+    };
     show();
-    if (dlg.showModal) dlg.showModal(); else window.open(pics[i].image, '_blank');
+    document.documentElement.classList.add('lb-open');
+    if (dlg.showModal) dlg.showModal();
   }
 
   // ---------- Scroll-driven tool watermarks (per page) ----------
@@ -1645,21 +1724,6 @@
     });
   }
 
-  // Brief branded opening – first visit of the session only
-  function intro() {
-    let seen = false;
-    try { seen = sessionStorage.getItem('svt-intro') === '1'; sessionStorage.setItem('svt-intro', '1'); } catch {}
-    if (seen || !fancy()) return;
-    const el = h('div', { class: 'intro', 'aria-hidden': 'true' },
-      h('div', { class: 'intro-inner' },
-        c.logo && h('img', { src: c.logo, alt: '' }),
-        h('span', { class: 'intro-name' }, c.siteName),
-        h('span', { class: 'intro-bar' }, h('span', {}))));
-    document.body.append(el);
-    setTimeout(() => el.classList.add('out'), 900);
-    setTimeout(() => el.remove(), 1500);
-  }
-
   // ---------- Animations, SEO ----------
   let observer;
   function reveal(root) {
@@ -1760,12 +1824,12 @@
   async function start() {
     defaultDescription = document.querySelector('meta[name="description"]')?.getAttribute('content') || '';
     try {
-      c = normalize(await (await fetch('content.json', { cache: 'no-store' })).json());
+      // Published pages carry the content inline (no extra download); the plain index.html fetches it
+      c = normalize(window.SITE_CONTENT || await (await fetch('content.json', { cache: 'no-store' })).json());
     } catch {
       c = normalize({});
     }
     loadCart();
-    intro();
     addBusinessSchema();
     SiteTicker($('ticker'), c.ticker);
     renderHeader();
@@ -1777,6 +1841,9 @@
     document.body.append(h('div', { id: 'scrollBar', class: 'scroll-bar', 'aria-hidden': 'true' }));
     window.addEventListener('scroll', onScrollFx, { passive: true });
     window.addEventListener('resize', onScrollFx, { passive: true });
+    // Photos can't be saved with right-click, drag-and-drop or long-press (they can still be zoomed in the viewer)
+    document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('img, .mc-photo, .pd-media, .ab-tile, .gal-tile, .lb-stage, #slider')) e.preventDefault(); });
+    document.addEventListener('dragstart', e => { if (e.target && e.target.tagName === 'IMG') e.preventDefault(); });
     // Any image that fails to load quietly shows the soft background instead of a broken icon
     document.addEventListener('error', e => { if (e.target && e.target.tagName === 'IMG') e.target.classList.add('img-broken'); }, true);
     const hdr = $('siteHeader');
@@ -1792,4 +1859,9 @@
   }
 
   start();
+
+  // Offline cache for instant repeat visits (published site only, never on the plain preview)
+  if ('serviceWorker' in navigator && window.SITE_CONTENT && location.protocol === 'https:') {
+    window.addEventListener('load', () => navigator.serviceWorker.register(document.baseURI.replace(/[^/]*$/, '') + 'sw.js').catch(() => {}));
+  }
 })();
