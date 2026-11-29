@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <!-- Login -->
+  <div id="loginView" class="container">
+    <form id="loginForm" class="card login" autocomplete="off">
+      <h2>Admin login</h2>
+      <label for="user">Username</label>
+      <input id="user" required>
+      <label for="pass">Password</label>
+      <input id="pass" type="password" required>
+      <div class="row"><button type="submit">Log in</button></div>
+      <p id="loginMsg" class="msg error"></p>
+    </form>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashView" hidden>
+    <div class="topbar">
+      <strong>Admin Panel</strong>
+      <div class="row" style="margin:0">
+        <a class="btn secondary" href="../" target="_blank">View site</a>
+        <button id="logoutBtn" class="secondary">Log out</button>
+      </div>
+    </div>
+
+    <main class="container">
+      <section class="card">
+        <h2>Site content</h2>
+        <label for="siteName">Site name</label>
+        <input id="siteName">
+        <label for="tagline">Tagline</label>
+        <input id="tagline">
+        <label for="about">About</label>
+        <textarea id="about"></textarea>
+        <label for="contactEmail">Contact email (optional)</label>
+        <input id="contactEmail" type="email">
+      </section>
+
+      <section class="card">
+        <h2>Sections</h2>
+        <div id="sectionList"></div>
+        <div class="row"><button id="addSection" class="secondary">+ Add section</button></div>
+      </section>
+
+      <section class="card">
+        <h2>Publish</h2>
+        <p class="muted">
+          Publishing saves your changes to the GitHub repository, so the live site updates.
+          It needs a GitHub fine-grained token with <em>Contents: read and write</em> access to
+          this repository only. The token is kept in this browser.
+        </p>
+        <label for="repo">Repository (owner/name)</label>
+        <input id="repo" placeholder="sureshkumargranixian/my-website">
+        <label for="token">GitHub token</label>
+        <input id="token" type="password" placeholder="github_pat_...">
+        <div class="row">
+          <button id="publishBtn">Publish to site</button>
+          <button id="saveDraftBtn" class="secondary">Save draft</button>
+          <button id="downloadBtn" class="secondary">Download content.json</button>
+        </div>
+        <p id="publishMsg" class="msg"></p>
+      </section>
+    </main>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Website</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="hero">
+    <h1 id="siteName">My Website</h1>
+    <p id="tagline"></p>
+  </header>
+  <main class="container">
+    <section class="card">
+      <h2>About</h2>
+      <p id="about"></p>
+    </section>
+    <div id="sections"></div>
+    <section class="card" id="contactCard" hidden>
+      <h2>Contact</h2>
+      <p><a id="contactLink" href="#"></a></p>
+    </section>
+  </main>
+  <footer class="footer">
+    <span id="year"></span> · <a href="admin/">Admin</a>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = '© ' + new Date().getFullYear();
+    fetch('content.json', { cache: 'no-store' })
+      .then(r => r.json())
+      .then(c => {
+        document.title = c.siteName;
+        document.getElementById('siteName').textContent = c.siteName;
+        document.getElementById('tagline').textContent = c.tagline;
+        document.getElementById('about').textContent = c.about;
+        const wrap = document.getElementById('sections');
+        (c.sections || []).forEach(s => {
+          const el = document.createElement('section');
+          el.className = 'card';
+          const h = document.createElement('h2'); h.textContent = s.title;
+          const p = document.createElement('p'); p.textContent = s.body;
+          el.append(h, p); wrap.append(el);
+        });
+        if (c.contactEmail) {
+          const a = document.getElementById('contactLink');
+          a.href = 'mailto:' + c.contactEmail; a.textContent = c.contactEmail;
+          document.getElementById('contactCard').hidden = false;
+        }
+      })
+      .catch(() => { document.getElementById('tagline').textContent = 'Could not load content.'; });
+  </script>
+</body>
+</html>
