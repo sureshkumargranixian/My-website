@@ -259,7 +259,8 @@ window.SiteDefaults = (function () {
       const cats = (x.categories || []).map(id => P.categories.find(k => k.id === id)).filter(Boolean).map(k => k.name);
       key = 'brand:' + slug(x.name); path = `brands/${slug(x.name)}/`;
       title = `${x.name} Products Wholesale in Tamil Nadu | ${site}`;
-      description = `${x.name}${cats.length ? ' ' + cats.join(', ').toLowerCase() : ' products'} available wholesale from ${site}, Avinashi. Supply ${reach}. Small quantity orders welcome.`;
+      const what = x.description ? lc(x.description).replace(/\.\s*$/, '') : cats.length ? cats.join(', ').toLowerCase() : 'products';
+      description = `${x.name} ${what} available wholesale from ${site}, Avinashi. Supply ${reach}. Small quantity orders welcome.`;
       h1 = `${x.name} Products – Wholesale`;
       intro = `${x.description ? x.description + ' ' : ''}Enquire with ${site}, Avinashi, for ${x.name} products${cats.length ? ' – ' + cats.join(', ').toLowerCase() : ''}. We supply retailers, hardware shops, dealers and distributors ${reach}.`;
     } else {

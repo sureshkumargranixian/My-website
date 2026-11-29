@@ -370,7 +370,7 @@
         {
           "id": "power-tools",
           "name": "Power Tools",
-          "description": "Drill machines, battery (cordless) machines, breakers, grinders, wall cutters, wood cutters and drill bits.",
+          "description": "Drill machines, battery (cordless) machines, breakers, grinders, wall cutters, wood cutters, drill bits and power tool accessories.",
           "image": "assets/categories/power-tools.svg",
           "subcategories": [
             "Drill Machines",
@@ -380,7 +380,8 @@
             "Cutting Machines",
             "Wall Cutters",
             "Wood Cutters",
-            "Drill Bits"
+            "Drill Bits",
+            "Power Tool Accessories"
           ]
         },
         {
@@ -496,24 +497,31 @@
         {
           "name": "Freemans",
           "logo": "",
-          "description": "",
-          "categories": [],
+          "description": "Hand tools, power tool accessories and measuring tapes.",
+          "categories": [
+            "hand-tools",
+            "power-tools"
+          ],
           "link": "",
           "newTab": true
         },
         {
           "name": "Venus",
           "logo": "",
-          "description": "",
-          "categories": [],
+          "description": "Hand tools.",
+          "categories": [
+            "hand-tools"
+          ],
           "link": "",
           "newTab": true
         },
         {
           "name": "Ajax",
           "logo": "",
-          "description": "",
-          "categories": [],
+          "description": "Abrasives.",
+          "categories": [
+            "abrasives"
+          ],
           "link": "",
           "newTab": true
         },
@@ -540,8 +548,11 @@
         {
           "name": "Polymac",
           "logo": "",
-          "description": "",
-          "categories": [],
+          "description": "Hand tools and power tools.",
+          "categories": [
+            "hand-tools",
+            "power-tools"
+          ],
           "link": "",
           "newTab": true
         },
@@ -969,7 +980,13 @@
       "Hardware Wholesale Tamil Nadu",
       "Hardware Distributor Avinashi",
       "Tools Wholesale Tiruppur",
-      "Tools Wholesale Coimbatore"
+      "Tools Wholesale Coimbatore",
+      "Power Tool Accessories",
+      "Freemans Measuring Tape",
+      "Freemans Hand Tools",
+      "Venus Hand Tools",
+      "Ajax Abrasives",
+      "Polymac Power Tools"
     ],
     "pages": {}
   }
