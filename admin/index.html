@@ -16,7 +16,8 @@
   <!-- Login -->
   <div id="loginView" class="container">
     <form id="loginForm" class="card login" autocomplete="off">
-      <h2>Admin login</h2>
+      <div class="login-brand"><img src="../assets/brand/favicon-64.png" alt="" width="44" height="44"><div><strong>Sri Velmurugan Traders</strong><span>Website admin</span></div></div>
+      <h2>Log in</h2>
       <label for="user">Username</label>
       <input id="user" required>
       <label for="pass">Password</label>
@@ -28,16 +29,19 @@
 
   <!-- Dashboard -->
   <div id="dashView" hidden>
-    <div class="topbar">
-      <strong>Admin Panel</strong>
+    <header class="topbar">
+      <div class="tb-brand"><img src="../assets/brand/favicon-64.png" alt="" width="28" height="28"><strong>Admin Panel</strong><span class="tb-site">Sri Velmurugan Traders</span></div>
       <span id="saveState" class="pill" hidden>Unpublished changes</span>
-      <div class="row" style="margin:0">
-        <a class="btn secondary" href="../" target="_blank">View site</a>
+      <div class="tb-actions">
+        <a class="btn secondary" href="../" target="_blank" rel="noopener">View site ↗</a>
+        <button id="publishTop" type="button">Publish</button>
         <button id="logoutBtn" class="secondary">Log out</button>
       </div>
+    </header>
+    <div class="admin-shell">
+      <nav class="admin-tabs" id="adminTabs" role="tablist" aria-label="Admin sections"></nav>
+      <main class="container dash-wide" id="page"></main>
     </div>
-    <nav class="admin-tabs" id="adminTabs" role="tablist" aria-label="Admin sections"></nav>
-    <main class="container dash-wide" id="page"></main>
   </div>
 
   <script src="../assets/defaults.js"></script>

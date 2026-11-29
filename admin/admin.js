@@ -59,6 +59,7 @@ $('loginForm').addEventListener('submit', async e => {
   }
 });
 
+$('publishTop').addEventListener('click', () => { renderPage('publish'); window.scrollTo({ top: 0 }); });
 $('logoutBtn').addEventListener('click', () => {
   store.del('adminAuth', sessionStorage);
   location.reload();
@@ -126,16 +127,28 @@ function pageLabel(id) {
   return (t.label || id) + (t.enabled ? '' : ' (off)');
 }
 
+const NAV_ICONS = {
+  site: 'M4 5h16v4H4zM4 11h10v8H4zM16 11h4v8h-4z', home: 'M4 11 12 4l8 7v9h-5v-6H9v6H4z', about: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5',
+  products: 'M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8', companies: 'M20 12l-8 8-8-8V4h8z M8 8h.01', distributor: 'M12 21v-9M12 12c0-4.4 3-7 8-7 0 4.4-3 7-8 7zM12 15c0-3-2-5-7-5 0 3 2 5 7 5',
+  gallery: 'M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4', contact: 'M4 6h16v12H4zM4 7l8 6 8-6', enquire: 'M7 3h10v18H7zM10 8h4M10 12h4M10 16h2',
+  seo: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4', publish: 'M12 16V4M7 9l5-5 5 5M5 20h14',
+};
+const NAV_SUB = { site: 'Logo, slider, ticker, trust tags', seo: 'Google keywords & pages', publish: 'Make changes live' };
 function renderTabsBar() {
   const bar = $('adminTabs');
   bar.innerHTML = '';
   pageIds().forEach(id => {
+    const off = TAB_IDS.includes(id) && !content.tabs[id].enabled;
     bar.append(h('button', {
-      type: 'button', role: 'tab', class: 'tab-btn' + (TAB_IDS.includes(id) && !content.tabs[id].enabled ? ' off' : ''),
+      type: 'button', role: 'tab', class: 'tab-btn' + (off ? ' off' : '') + (id === 'publish' ? ' is-publish' : ''),
       'aria-selected': String(id === currentPage),
-      onclick: () => renderPage(id),
-    }, pageLabel(id)));
+      onclick: () => { renderPage(id); window.scrollTo({ top: 0 }); },
+    },
+      h('span', { class: 'nav-ico', innerHTML: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${NAV_ICONS[id] || NAV_ICONS.site}"/></svg>` }),
+      h('span', { class: 'nav-txt' }, h('span', {}, pageLabel(id).replace(' (off)', '')), off ? h('small', {}, 'Hidden on site') : NAV_SUB[id] ? h('small', {}, NAV_SUB[id]) : null)));
   });
+  // on phones the tab row scrolls sideways: keep the open tab in view
+  requestAnimationFrame(() => { const on = bar.querySelector('[aria-selected="true"]'); if (on && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: on.offsetLeft - bar.clientWidth / 2 + on.offsetWidth / 2, behavior: 'smooth' }); });
 }
 
 function renderPage(id) {
@@ -466,7 +479,7 @@ function imageField(obj, key, o) {
         const w = thumb.naturalWidth, hh = thumb.naturalHeight;
         if (!rec) { dims.textContent = `Size: ${w} × ${hh} px`; return; }
         const off = Math.abs(w / hh - rec[0] / rec[1]) > 0.03;
-        dims.textContent = `Size: ${w} × ${hh} px` + (w < rec[0] * 0.6 ? ' – smaller than recommended' : '') + (canCrop && off ? ' – different shape, use “Adjust framing” to choose the area shown' : '');
+        dims.textContent = `Current: ${w} × ${hh} px` + (w < rec[0] * 0.6 ? ' · small' : '') + (canCrop && off ? ' · different shape – use Adjust framing' : '');
         dims.classList.toggle('warn', w < rec[0] * 0.6 || (canCrop && off));
       };
     }
@@ -479,15 +492,25 @@ function imageField(obj, key, o) {
   show(true);
   const recText = rec
     ? (canCrop
-      ? `Recommended: ${rec[0]} × ${rec[1]} px (${ratioName(rec[0], rec[1])}${rec[0] === rec[1] ? ', square' : rec[0] > rec[1] ? ', landscape' : ', portrait'}). Any size works – after choosing, drag to set the area shown.`
-      : `Recommended: about ${rec[0]} × ${rec[1]} px, PNG with a transparent background. Shown at its own shape, never cropped.`)
+      ? `Best size ${rec[0]} × ${rec[1]} px (${ratioName(rec[0], rec[1])}${rec[0] === rec[1] ? ', square' : rec[0] > rec[1] ? ', landscape' : ', portrait'}). Any photo works – you can drag to frame it.`
+      : `Best size about ${rec[0]} × ${rec[1]} px, transparent PNG. Shown at its own shape.`)
     : (o.contain ? 'Any size or shape works – it is fitted without cropping.' : 'Any size or shape works – it is resized and cropped to fit automatically.');
+  const empty = h('label', { class: 'img-empty', title: 'Choose image' }, h('span', { 'aria-hidden': 'true' }, '+'), h('small', {}, 'Add image'));
+  empty.addEventListener('click', e => { e.preventDefault(); file.click(); });
+  const syncEmpty = () => { empty.hidden = !!obj[key]; };
+  syncEmpty();
+  new MutationObserver(syncEmpty).observe(thumb, { attributes: true, attributeFilter: ['hidden', 'src'] });
   return h('div', { class: 'field img-field' },
-    h('label', { htmlFor: id }, o.label || 'Image'),
-    h('p', { class: 'hint img-rec', style: 'margin-top:0' }, recText),
-    thumb, dims,
-    h('div', { class: 'row', style: 'margin-top:8px' }, h('label', { class: 'btn secondary' }, 'Choose image', file), adjust, dl, remove),
-    url, status, o.hint && hint(o.hint), promptBox);
+    h('label', { htmlFor: id, class: 'img-label' }, o.label || 'Image'),
+    h('div', { class: 'img-body' },
+      h('div', { class: 'img-preview' + (o.contain ? ' contain' : '') }, thumb, empty),
+      h('div', { class: 'img-side' },
+        h('p', { class: 'hint img-rec' }, recText),
+        dims,
+        h('div', { class: 'row img-actions' }, h('label', { class: 'btn' }, obj[key] ? 'Replace' : 'Choose image', file), adjust, dl, remove),
+        h('details', { class: 'img-link' }, h('summary', {}, 'Use an image link instead'), url),
+        status, o.hint && hint(o.hint))),
+    promptBox);
 }
 
 // Settings for the Share button shown on every product
@@ -616,10 +639,37 @@ function ratioField(obj, key, o) {
 }
 
 // Repeating list (images, offers, products…) with add / move / delete.
+const openItems = new WeakSet();
+function autoSummary(name) {
+  return (item, i) => {
+    if (!item || typeof item !== 'object') return h('span', { class: 'li-sum' }, h('span', { class: 'li-no' }, String(i + 1)), h('span', { class: 'li-txt' }, h('strong', {}, String(item || `${name} ${i + 1}`))), h('span', { class: 'li-chev', 'aria-hidden': 'true' }, '▾'));
+    const pic = item.image || item.logo || '';
+    const title = item.name || item.title || item.text || item.caption || item.label || item.q || '';
+    const bits = [];
+    if (Array.isArray(item.docs) && item.docs.length) bits.push(`${item.docs.length} download${item.docs.length > 1 ? 's' : ''}`);
+    if (Array.isArray(item.subcategories)) bits.push(item.subcategories.length ? `${item.subcategories.length} product types` : 'No product types yet');
+    if ('logo' in item) bits.push(item.logo ? 'Logo ✓' : 'No logo yet');
+    return h('span', { class: 'li-sum' },
+      ('image' in item || 'logo' in item) ? (pic ? h('img', { src: adminSrc(pic), alt: '', class: 'li-thumb' }) : h('span', { class: 'li-thumb empty' }, '—')) : h('span', { class: 'li-no' }, String(i + 1)),
+      h('span', { class: 'li-txt' }, h('strong', {}, title || `${name} ${i + 1}`), bits.length ? h('small', {}, bits.join(' · ')) : null),
+      h('span', { class: 'li-chev', 'aria-hidden': 'true' }, '▾'));
+  };
+}
 function listEditor(arr, { name, fields, blank, only, summary, isOpen, onToggle, max }) {
-  const wrap = h('div');
+  const wrap = h('div', { class: 'list-ed' });
+  const simple = !summary && arr.every(x => !x || typeof x !== 'object' || (!('image' in x) && !('logo' in x) && Object.keys(x).length <= 3));
+  if (!summary && !simple) {
+    summary = autoSummary(name);
+    const userIsOpen = isOpen, userToggle = onToggle;
+    isOpen = item => openItems.has(item) || (userIsOpen ? userIsOpen(item) : false);
+    onToggle = (item, open) => { if (open) openItems.add(item); else openItems.delete(item); if (userToggle) userToggle(item, open); };
+  }
+  let q = '';
+  const search = arr.length > 8 && h('input', { type: 'search', class: 'list-search', placeholder: `Search ${name.toLowerCase()}s…`, 'aria-label': `Search ${name.toLowerCase()}s`,
+    oninput: e => { q = e.target.value.trim().toLowerCase(); wrap.querySelectorAll(':scope > .section-item').forEach(el => { el.hidden = q && !el.querySelector('summary, .slide-head')?.textContent.toLowerCase().includes(q); }); } });
   function render() {
     wrap.innerHTML = '';
+    if (search) wrap.append(search);
     arr.forEach((item, i) => {
       if (only && !only(item)) return;
       if (summary) {
