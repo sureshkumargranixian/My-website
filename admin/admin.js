@@ -372,6 +372,25 @@ function suggestPrompt(obj, o, rec) {
   return `Realistic, professional photograph: ${subject}, for ${biz}. Natural light, clean composition, warm tones, Indian setting, no text, no logos, no watermark. ${shape}`;
 }
 
+// Save an image or file from the admin panel to this computer / phone
+async function downloadAsset(src, baseName) {
+  if (!src) return;
+  const name = (slug(baseName || 'image') || 'image').slice(0, 60);
+  const extOf = u => (u.startsWith('data:') ? fileExt(u) : ((u.split('?')[0].match(/\.([a-z0-9]{2,4})$/i) || [])[1] || 'jpg').toLowerCase());
+  const save = (href, ext) => { const a = h('a', { href, download: `${name}.${ext}` }); document.body.append(a); a.click(); a.remove(); };
+  if (src.startsWith('data:')) return save(src, extOf(src));
+  const url = adminSrc(src);
+  try {
+    const res = await fetch(url, { mode: 'cors' });
+    if (!res.ok) throw new Error();
+    const blobUrl = URL.createObjectURL(await res.blob());
+    save(blobUrl, extOf(src));
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+  } catch {
+    window.open(url, '_blank', 'noopener'); // other websites may not allow direct download – open it instead
+  }
+}
+
 function imageField(obj, key, o) {
   const id = nextId();
   const rec = typeof o.rec === 'function' ? o.rec() : o.rec || (typeof IMG_SIZES[o.size] === 'function' ? IMG_SIZES[o.size]() : IMG_SIZES[o.size]);
@@ -434,6 +453,8 @@ function imageField(obj, key, o) {
     },
   });
   const adjust = h('button', { type: 'button', class: 'secondary', onclick: () => obj[key] && crop(adminSrc(obj[key])) }, 'Adjust framing');
+  const dl = h('button', { type: 'button', class: 'secondary', title: 'Save this image to your device',
+    onclick: () => downloadAsset(obj[key], [obj.name || obj.title || obj.caption, o.label].filter(Boolean).join(' ')) }, '⬇ Download');
   const remove = h('button', { type: 'button', class: 'secondary', onclick: () => { obj[key] = ''; show(true); changed(); } }, 'Remove');
   function show(updateUrl) {
     const v = obj[key] || '';
@@ -452,6 +473,7 @@ function imageField(obj, key, o) {
     if (updateUrl) url.value = v.startsWith('data:') ? '' : v;
     status.textContent = v.startsWith('data:') ? 'New image – uploads when you publish.' : '';
     remove.hidden = !v;
+    dl.hidden = !v;
     adjust.hidden = !v || !canCrop;
   }
   show(true);
@@ -464,7 +486,7 @@ function imageField(obj, key, o) {
     h('label', { htmlFor: id }, o.label || 'Image'),
     h('p', { class: 'hint img-rec', style: 'margin-top:0' }, recText),
     thumb, dims,
-    h('div', { class: 'row', style: 'margin-top:8px' }, h('label', { class: 'btn secondary' }, 'Choose image', file), adjust, remove),
+    h('div', { class: 'row', style: 'margin-top:8px' }, h('label', { class: 'btn secondary' }, 'Choose image', file), adjust, dl, remove),
     url, status, o.hint && hint(o.hint), promptBox);
 }
 
@@ -550,6 +572,7 @@ function fileField(obj, key, o) {
     const v = obj[key] || '';
     status.textContent = !v ? 'No file yet.' : v.startsWith('data:') ? 'New file – uploads when you publish.' : 'Current file: ' + v.split('/').pop();
     remove.hidden = !v;
+    dl.hidden = !v;
   };
   const input = h('input', {
     type: 'file', accept: o.accept || 'application/pdf', hidden: true,
@@ -564,9 +587,10 @@ function fileField(obj, key, o) {
     },
   });
   const remove = h('button', { type: 'button', class: 'secondary', onclick: () => { obj[key] = ''; show(); changed(); } }, 'Remove');
+  const dl = h('button', { type: 'button', class: 'secondary', onclick: () => downloadAsset(obj[key], obj.title || (obj.fileName || '').replace(/\.[^.]+$/, '') || o.label) }, '⬇ Download');
   show();
   return h('div', { class: 'field' }, h('p', { class: 'lbl' }, o.label),
-    h('div', { class: 'row', style: 'margin-top:4px' }, h('label', { class: 'btn secondary' }, o.button || 'Choose file', input), remove),
+    h('div', { class: 'row', style: 'margin-top:4px' }, h('label', { class: 'btn secondary' }, o.button || 'Choose file', input), dl, remove),
     status, o.hint && hint(o.hint));
 }
 

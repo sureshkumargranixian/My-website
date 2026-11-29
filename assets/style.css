@@ -2393,3 +2393,5 @@ body.admin .brand-docs-admin { margin-top: 14px; padding: 12px; border-radius: 1
 .ft-admin { display: inline-flex; align-items: center; gap: 4px; color: rgba(255, 255, 255, .6) !important; text-decoration: underline; text-underline-offset: 3px; }
 .ft-admin .icon svg { width: 13px; height: 13px; }
 .ft-admin:hover { color: #FFE6A0 !important; }
+/* admin previews show the same rounded corners the site uses */
+body.admin .img-field .thumb { border-radius: 16px; }
