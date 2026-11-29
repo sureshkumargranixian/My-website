@@ -30,6 +30,7 @@ window.SiteDefaults = (function () {
         button2Text: 'Become a Distributor', button2Link: '#/distributor',
         highlights: [], heroImages: [],
         howto: { show: true, heading: 'How Ordering Works', intro: '', steps: [] },
+        stats: { show: true, categoriesLabel: 'Product categories', typesLabel: 'Product types', brandsLabel: 'Brands', productsLabel: 'Products listed', extra: 'Supply across Tamil Nadu' },
         categories: { show: true, heading: 'Our Product Categories', intro: '' },
         why: { show: true, heading: '', cards: [] },
         promo: { show: true, heading: '', body: '', buttonText: '', buttonLink: '#/distributor', image: '' },
@@ -164,7 +165,7 @@ window.SiteDefaults = (function () {
     for (const id of TAB_IDS) out.tabs[id] = { ...d.tabs[id], ...obj(tabsIn[id]) };
     const T = out.tabs, D = d.tabs;
 
-    mergeSections(T.home, D.home, ['howto', 'categories', 'why', 'promo', 'coverage', 'brands', 'featured', 'newArrivals', 'offers', 'testimonials', 'cta']);
+    mergeSections(T.home, D.home, ['howto', 'stats', 'categories', 'why', 'promo', 'coverage', 'brands', 'featured', 'newArrivals', 'offers', 'testimonials', 'cta']);
     T.home.highlights = arr(T.home.highlights);
     T.home.heroImages = arr(T.home.heroImages);
     T.home.howto.steps = arr(T.home.howto.steps);

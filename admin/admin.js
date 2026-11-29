@@ -247,6 +247,7 @@ function imageField(obj, key, o) {
   show(true);
   return h('div', { class: 'field' },
     h('label', { htmlFor: id }, o.label || 'Image'),
+    h('p', { class: 'hint', style: 'margin-top:0' }, o.contain ? 'Any size or shape works – it is fitted without cropping.' : 'Any size or shape works – it is resized and cropped to fit automatically.'),
     thumb,
     h('div', { class: 'row', style: 'margin-top:8px' }, h('label', { class: 'btn secondary' }, 'Choose image', file), remove),
     url, status, o.hint && hint(o.hint));
@@ -613,6 +614,11 @@ const tabContent = {
         blank: () => ({ icon: 'check', text: '' }),
         fields: b => grid('two', field(b, 'text', { label: 'Text' }), field(b, 'icon', { type: 'select', label: 'Icon', options: ICON_OPTIONS })),
       })),
+    sectionCard('1a. Facts band (numbers count up)', t.stats,
+      hint('The numbers are counted automatically from your catalogue – categories, product types, brands and products. Leave a label empty to hide that number.'),
+      grid('two', field(t.stats, 'categoriesLabel', { label: 'Label for categories' }), field(t.stats, 'typesLabel', { label: 'Label for product types' })),
+      grid('two', field(t.stats, 'brandsLabel', { label: 'Label for brands' }), field(t.stats, 'productsLabel', { label: 'Label for products' })),
+      field(t.stats, 'extra', { label: 'Extra line (no number)', placeholder: 'Supply across Tamil Nadu' })),
     sectionCard('1b. How ordering works', t.howto,
       field(t.howto, 'heading', { label: 'Heading' }),
       field(t.howto, 'intro', { label: 'Text' }),

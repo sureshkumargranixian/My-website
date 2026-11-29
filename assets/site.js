@@ -458,7 +458,8 @@
       out.push(h('section', { class: 'home-intro' }, h('div', { class: 'ab-wrap hero-grid' + (pics.length ? '' : ' no-media') },
         h('div', { class: 'hero-copy' },
           t.eyebrow && h('p', { class: 'hero-pill reveal' }, h('span', { class: 'dot', 'aria-hidden': 'true' }), t.eyebrow),
-          h('h1', { class: 'reveal' }, t.title || c.siteName),
+          h('h1', { class: 'split-words', 'aria-label': t.title || c.siteName },
+            String(t.title || c.siteName).split(/\s+/).map((w, i) => [h('span', { class: 'w', 'aria-hidden': 'true', style: `--wi:${i}` }, h('span', {}, w)), ' '])),
           t.subtitle && h('p', { class: 'home-lead reveal' }, t.subtitle),
           t.description && h('p', { class: 'home-sub reveal' }, t.description),
           h('div', { class: 'btn-row reveal' }, btn(t.buttonText, t.buttonLink, 'gold lg'), btn(t.button2Text, t.button2Link, 'outline lg'))),
@@ -467,6 +468,21 @@
           hl[0] && h('div', { class: 'float-badge fb1' }, icon(hl[0].icon, 'icon round'), h('span', {}, hl[0].text)),
           hl[2] && h('div', { class: 'float-badge fb2' }, icon(hl[2].icon, 'icon round'), h('span', {}, hl[2].text)))),
         h('div', { class: 'ab-wrap' }, tape(t.highlights))));
+
+      // Facts band – real numbers taken from the catalogue (never invented statistics)
+      if (t.stats.show) {
+        const nTypes = cats().reduce((n, x) => n + x.subcategories.length, 0);
+        const nBrands = c.tabs.companies.items.filter(b => b.name).length;
+        const facts = [
+          [cats().length, t.stats.categoriesLabel],
+          [nTypes, t.stats.typesLabel],
+          nBrands && [nBrands, t.stats.brandsLabel],
+          products().length && [products().length, t.stats.productsLabel],
+        ].filter(Boolean).filter(([n, l]) => n && l);
+        if (facts.length) out.push(h('section', { class: 'facts' }, h('div', { class: 'ab-wrap' }, h('ul', { class: 'facts-row', style: `--n:${facts.length + (t.stats.extra ? 1 : 0)}` },
+          facts.map(([n, l]) => h('li', { class: 'reveal' }, h('strong', { class: 'count', 'data-to': n }, String(n)), h('span', {}, l))),
+          t.stats.extra && h('li', { class: 'reveal fact-text' }, h('strong', {}, icon('truck')), h('span', {}, t.stats.extra))))));
+      }
 
       if (t.howto.show && t.howto.steps.length) {
         out.push(h('section', { class: 'ab-section howto' }, h('div', { class: 'ab-wrap' },
@@ -1221,6 +1237,77 @@
     if (dlg.showModal) dlg.showModal(); else window.open(pics[i].image, '_blank');
   }
 
+  // ---------- Premium motion ----------
+  const fancy = () => !reduceMotion();
+  const finePointer = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // Numbers count up when they scroll into view
+  function countUp(root) {
+    const els = root.querySelectorAll('.count[data-to]');
+    if (!fancy() || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      const el = en.target, to = +el.dataset.to, t0 = performance.now(), dur = 1400;
+      const step = now => {
+        const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = String(Math.round(to * e)); // exact count, never inflated
+        if (k < 1) requestAnimationFrame(step);
+      };
+      el.textContent = '0';
+      requestAnimationFrame(step);
+    }), { threshold: .4 });
+    els.forEach(e => io.observe(e));
+  }
+
+  // Subtle 3D tilt on cards under the mouse
+  function tilt(root) {
+    if (!fancy() || !finePointer()) return;
+    root.querySelectorAll('.cat-card, .prod-card, .brand-card').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 6 + 'deg');
+        card.style.setProperty('--rx', -((e.clientY - r.top) / r.height - .5) * 6 + 'deg');
+      });
+      card.addEventListener('pointerleave', () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
+    });
+  }
+
+  // Scroll progress line + gentle depth on the hero photos
+  let ticking = false;
+  function onScrollFx() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const bar = $('scrollBar');
+      if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+      if (fancy() && innerWidth >= 980) {
+        document.querySelectorAll('.hero-media .hm').forEach((m, i) => {
+          const r = m.getBoundingClientRect();
+          const off = (r.top + r.height / 2 - innerHeight / 2) * (i === 0 ? -.05 : .07);
+          m.style.translate = `0 ${off.toFixed(1)}px`;
+        });
+      }
+    });
+  }
+
+  // Brief branded opening – first visit of the session only
+  function intro() {
+    let seen = false;
+    try { seen = sessionStorage.getItem('svt-intro') === '1'; sessionStorage.setItem('svt-intro', '1'); } catch {}
+    if (seen || !fancy()) return;
+    const el = h('div', { class: 'intro', 'aria-hidden': 'true' },
+      h('div', { class: 'intro-inner' },
+        c.logo && h('img', { src: c.logo, alt: '' }),
+        h('span', { class: 'intro-name' }, c.siteName),
+        h('span', { class: 'intro-bar' }, h('span', {}))));
+    document.body.append(el);
+    setTimeout(() => el.classList.add('out'), 900);
+    setTimeout(() => el.remove(), 1500);
+  }
+
   // ---------- Animations, SEO ----------
   let observer;
   function reveal(root) {
@@ -1309,6 +1396,9 @@
     main.append(...[pages[id](c.tabs[id], params, rest)].flat().filter(Boolean));
     setMeta(id, rest, params);
     reveal(main);
+    countUp(main);
+    tilt(main);
+    onScrollFx();
     updateCartBadges();
     if (scroll) window.scrollTo({ top: 0 });
   }
@@ -1321,11 +1411,20 @@
       c = normalize({});
     }
     loadCart();
+    intro();
     addBusinessSchema();
     SiteTicker($('ticker'), c.ticker);
     renderHeader();
     render(false);
-    window.addEventListener('hashchange', () => render(true));
+    window.addEventListener('hashchange', () => {
+      if (document.startViewTransition && fancy()) document.startViewTransition(() => render(true));
+      else render(true);
+    });
+    document.body.append(h('div', { id: 'scrollBar', class: 'scroll-bar', 'aria-hidden': 'true' }));
+    window.addEventListener('scroll', onScrollFx, { passive: true });
+    window.addEventListener('resize', onScrollFx, { passive: true });
+    // Any image that fails to load quietly shows the soft background instead of a broken icon
+    document.addEventListener('error', e => { if (e.target && e.target.tagName === 'IMG') e.target.classList.add('img-broken'); }, true);
     const hdr = $('siteHeader');
     const onScroll = () => hdr.classList.toggle('scrolled', window.scrollY > 30);
     window.addEventListener('scroll', onScroll, { passive: true });
