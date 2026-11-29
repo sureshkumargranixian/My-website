@@ -60,6 +60,7 @@
   },
   "tabOrder": [
     "home",
+    "about",
     "products",
     "companies",
     "enquire",
@@ -79,6 +80,116 @@
           "body": "Describe your work, services or interests here."
         }
       ]
+    },
+    "about": {
+      "label": "About us",
+      "enabled": true,
+      "title": "Your Growth Is Our Commitment.",
+      "seoTitle": "About Us | Sri Velmurugan Traders – Wholesale Distributor in Avinashi, Tamil Nadu",
+      "metaDescription": "Sri Velmurugan Traders is a wholesale trading and distribution company in Avinashi, Tamil Nadu. Small quantity orders welcome, new distributors supported, goods transport arranged across Tamil Nadu.",
+      "hero": {
+        "show": true,
+        "subheading": "Reliable Wholesale Distribution | Small Orders Welcome | Supporting Businesses Across Tamil Nadu.",
+        "description": "At Sri Velmurugan Traders, we believe every business deserves an opportunity to grow. Whether you are an established distributor or just starting your business, we are here to support you.",
+        "buttonText": "Contact Us",
+        "buttonLink": "#/contact",
+        "image": "assets/about/hero.svg",
+        "badges": [
+          {
+            "icon": "box",
+            "text": "Small quantity orders welcome"
+          },
+          {
+            "icon": "sprout",
+            "text": "New distributors supported"
+          },
+          {
+            "icon": "truck",
+            "text": "From Avinashi to all of Tamil Nadu"
+          }
+        ]
+      },
+      "who": {
+        "show": true,
+        "heading": "Welcome to Sri Velmurugan Traders!",
+        "body": "Sri Velmurugan Traders is a wholesale trading and distribution company based in Avinashi, Tamil Nadu. We are committed to making product sourcing simple, convenient and reliable for businesses across Tamil Nadu.\n\nWe believe that every business, whether big or small, deserves the right support and opportunity to grow.\n\nWith our warehouse in Avinashi, we arrange goods transportation to customers throughout Tamil Nadu, helping businesses access the products they need, wherever they are.\n\n! What makes us different is our approach to business. We welcome orders of smaller quantities and proudly support new distributors who are taking their first steps in the wholesale business.\n\nWe don't believe that you need to be a big business to work with us. Every customer matters, every order matters and every business relationship is valuable to us.\n\nWe believe in making commitments we can fulfil, standing by our word and building relationships based on trust.\n\nOur goal is simple – to support your business today and grow together tomorrow.",
+        "image": "assets/about/exterior.svg",
+        "imageAlt": "Sri Velmurugan Traders warehouse in Avinashi",
+        "caption": "Our warehouse in Avinashi"
+      },
+      "why": {
+        "show": true,
+        "heading": "Why Businesses Choose Sri Velmurugan Traders",
+        "cards": [
+          {
+            "icon": "box",
+            "featured": true,
+            "title": "Small Orders Welcome",
+            "text": "You don't have to purchase in bulk to do business with us. We support small quantity orders to help businesses manage their purchases comfortably."
+          },
+          {
+            "icon": "sprout",
+            "featured": true,
+            "title": "Supporting New Distributors",
+            "text": "Starting a new distribution business? We understand the challenges of getting started. We are happy to support new distributors as they build and expand their businesses."
+          },
+          {
+            "icon": "truck",
+            "featured": false,
+            "title": "Supply Across Tamil Nadu",
+            "text": "With our warehouse located in Avinashi, we arrange goods transportation to customers across Tamil Nadu."
+          },
+          {
+            "icon": "shield",
+            "featured": false,
+            "title": "Commitment You Can Trust",
+            "text": "We believe in making realistic commitments and fulfilling our promises. Your trust is important to us."
+          },
+          {
+            "icon": "handshake",
+            "featured": false,
+            "title": "Long-Term Business Relationships",
+            "text": "We focus on building lasting relationships rather than just completing transactions. Your growth is part of our journey."
+          }
+        ]
+      },
+      "infra": {
+        "show": true,
+        "heading": "From Avinashi to Businesses Across Tamil Nadu",
+        "body": "Our warehouse in Avinashi serves as our operational base for managing stock and coordinating customer orders.\n\nThrough transport services, we arrange goods dispatch to different parts of Tamil Nadu, helping our customers receive their supplies conveniently.",
+        "gallery": [
+          {
+            "image": "assets/about/warehouse.svg",
+            "caption": "Our warehouse"
+          },
+          {
+            "image": "assets/about/stock.svg",
+            "caption": "Stock and inventory"
+          },
+          {
+            "image": "assets/about/packing.svg",
+            "caption": "Packing and dispatch"
+          },
+          {
+            "image": "assets/about/transport.svg",
+            "caption": "Transport across Tamil Nadu"
+          }
+        ]
+      },
+      "philosophy": {
+        "show": true,
+        "heading": "Every Big Business Starts Small.",
+        "body": "We believe every successful business has a beginning.\n\nA small distributor today can become a successful business tomorrow. We want to be a part of that journey by offering the support, flexibility and commitment that growing businesses need.\n\nWe value every customer, respect every order and believe in growing through trust.",
+        "highlight": "You Start Small. We Support You. Let's Grow Together!"
+      },
+      "cta": {
+        "show": true,
+        "heading": "Let's Grow Together!",
+        "body": "Looking for a dependable wholesale trading partner?\n\nWhether you are an established distributor or just starting your business, Sri Velmurugan Traders is here to support you.",
+        "tagline": "Your Business. Your Growth. Our Commitment.",
+        "buttonText": "Contact Us for Business Enquiries",
+        "buttonLink": "#/enquire"
+      }
     },
     "products": {
       "label": "Products",

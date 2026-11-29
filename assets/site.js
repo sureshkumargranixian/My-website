@@ -42,8 +42,104 @@
     $('navToggle').setAttribute('aria-expanded', String(open));
   }
 
+  // ---------- Icons (line icons, 24×24) ----------
+  const ICONS = {
+    box: '<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',
+    sprout: '<path d="M12 21v-9"/><path d="M12 12c0-4.4 3.1-7 8-7 0 4.4-3.1 7-8 7z"/><path d="M12 10C12 6.7 9.6 4.5 5 4.5c0 3.3 2.4 5.5 7 5.5z"/>',
+    pin: '<path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/>',
+    truck: '<path d="M2.5 6h11v10h-11z"/><path d="M13.5 9.5h4.2l3.3 3.3V16h-7.5"/><circle cx="6.5" cy="17.5" r="1.9"/><circle cx="17" cy="17.5" r="1.9"/>',
+    shield: '<path d="M12 3l7.5 3v5.2c0 4.6-3.1 8.4-7.5 9.8-4.4-1.4-7.5-5.2-7.5-9.8V6L12 3z"/><path d="M8.8 12l2.2 2.2 4.4-4.4"/>',
+    handshake: '<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/>',
+    warehouse: '<path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-7h10v7"/><path d="M7 17.5h10"/>',
+    star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9l-5.3 2.7 1-5.8-4.2-4.1 5.9-.9z"/>',
+    check: '<circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/>',
+    users: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.2" cy="9" r="2.5"/><path d="M16.5 14.1c2.6.3 4.5 2.4 4.5 5"/>',
+  };
+  function icon(name, cls = 'icon') {
+    const span = h('span', { class: cls, 'aria-hidden': 'true' });
+    span.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] || ICONS.check}</svg>`;
+    return span;
+  }
+  const paragraphs = text => String(text || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+  const btn = (text, href, cls) => text && h('a', { class: 'btn ' + cls, href: safeLink(href) || '#/contact' }, text);
+
   // ---------- Pages ----------
   const pages = {
+    about(t) {
+      const { hero, who, why, infra, philosophy: ph, cta } = t;
+      const out = [];
+
+      if (hero.show) {
+        const parts = String(hero.subheading || '').split('|').map(x => x.trim()).filter(Boolean);
+        out.push(h('section', { class: 'ab-hero', style: hero.image ? `background-image:url("${encodeURI(hero.image).replace(/"/g, '%22')}")` : null },
+          h('div', { class: 'ab-wrap ab-hero-inner' },
+            h('h1', { class: 'reveal' }, t.title),
+            parts.length && h('p', { class: 'ab-sub reveal' }, parts.map((x, i) => [i ? h('span', { class: 'sep', 'aria-hidden': 'true' }, '•') : null, h('span', {}, x)])),
+            hero.description && h('p', { class: 'ab-lead reveal' }, hero.description),
+            h('div', { class: 'reveal' }, btn(hero.buttonText, hero.buttonLink, 'gold lg')))));
+        const badges = hero.badges.filter(b => b.text);
+        if (badges.length) {
+          out.push(h('div', { class: 'ab-wrap' }, h('ul', { class: 'ab-promise reveal' },
+            badges.map(b => h('li', {}, icon(b.icon, 'icon round'), h('span', {}, b.text))))));
+        }
+      }
+
+      if (who.show) {
+        out.push(h('section', { class: 'ab-section' }, h('div', { class: 'ab-wrap ab-two' },
+          h('div', { class: 'ab-text reveal' },
+            h('p', { class: 'ab-eyebrow' }, 'Who we are'),
+            h('h2', {}, who.heading),
+            paragraphs(who.body).map(p => p.startsWith('!')
+              ? h('p', { class: 'ab-callout' }, icon('star', 'icon'), h('span', {}, p.slice(1).trim()))
+              : h('p', {}, p))),
+          who.image && h('figure', { class: 'ab-photo reveal' },
+            h('img', { src: who.image, alt: who.imageAlt || '', loading: 'lazy' }),
+            who.caption && h('figcaption', {}, icon('pin', 'icon'), who.caption)))));
+      }
+
+      if (why.show && why.cards.length) {
+        out.push(h('section', { class: 'ab-section ab-cream' }, h('div', { class: 'ab-wrap' },
+          h('p', { class: 'ab-eyebrow center' }, 'Why choose us'),
+          h('h2', { class: 'center reveal' }, why.heading),
+          h('div', { class: 'ab-cards' }, why.cards.filter(c => c.title).map(c =>
+            h('article', { class: 'ab-card reveal' + (c.featured ? ' featured' : '') },
+              c.featured && h('span', { class: 'ab-tag' }, 'Highlight'),
+              icon(c.icon, 'icon round'),
+              h('h3', {}, c.title),
+              c.text && h('p', {}, c.text)))))));
+      }
+
+      if (infra.show) {
+        const pics = infra.gallery.filter(g => g.image);
+        out.push(h('section', { class: 'ab-section' }, h('div', { class: 'ab-wrap' },
+          h('p', { class: 'ab-eyebrow center' }, 'Our infrastructure'),
+          h('h2', { class: 'center reveal' }, infra.heading),
+          h('div', { class: 'ab-narrow reveal' }, paragraphs(infra.body).map(p => h('p', {}, p))),
+          pics.length && h('div', { class: 'ab-gallery' }, pics.map((g, i) =>
+            h('button', { type: 'button', class: 'ab-tile reveal', 'data-i': i, 'aria-label': 'View larger: ' + (g.caption || 'photo') },
+              h('img', { src: g.image, alt: g.caption || '', loading: 'lazy' }),
+              g.caption && h('span', { class: 'ab-cap' }, g.caption)))))));
+        if (pics.length) queueMicrotask(() => setupLightbox(pics));
+      }
+
+      if (ph.show) {
+        out.push(h('section', { class: 'ab-philosophy' }, h('div', { class: 'ab-wrap ab-narrow center' },
+          h('h2', { class: 'reveal' }, ph.heading),
+          paragraphs(ph.body).map(p => h('p', { class: 'reveal' }, p)),
+          ph.highlight && h('p', { class: 'ab-highlight reveal' }, ph.highlight))));
+      }
+
+      if (cta.show) {
+        out.push(h('section', { class: 'ab-section' }, h('div', { class: 'ab-wrap' },
+          h('div', { class: 'ab-cta reveal' },
+            h('h2', {}, cta.heading),
+            paragraphs(cta.body).map(p => h('p', {}, p)),
+            cta.tagline && h('p', { class: 'ab-tagline' }, cta.tagline),
+            btn(cta.buttonText, cta.buttonLink, 'gold lg')))));
+      }
+      return h('div', { class: 'about' }, out);
+    },
+
     home(t) {
       return [
         h('section', { class: 'hero' }, h('h1', {}, t.title || c.siteName), t.subtitle && h('p', {}, t.subtitle)),
@@ -182,6 +278,51 @@
     },
   };
 
+  // Gallery: click a photo to see it larger.
+  function setupLightbox(pics) {
+    const tiles = document.querySelectorAll('.ab-tile');
+    if (!tiles.length) return;
+    let dlg = $('lightbox');
+    if (!dlg) {
+      dlg = h('dialog', { id: 'lightbox', class: 'lightbox' },
+        h('img', { alt: '' }), h('p', {}),
+        h('button', { type: 'button', class: 'lb-close', 'aria-label': 'Close' }, '×'));
+      dlg.addEventListener('click', e => { if (e.target === dlg || e.target.classList.contains('lb-close')) dlg.close(); });
+      document.body.append(dlg);
+    }
+    tiles.forEach(tile => tile.addEventListener('click', () => {
+      const g = pics[+tile.dataset.i];
+      dlg.querySelector('img').src = g.image;
+      dlg.querySelector('img').alt = g.caption || '';
+      dlg.querySelector('p').textContent = g.caption || '';
+      if (dlg.showModal) dlg.showModal(); else window.open(g.image, '_blank');
+    }));
+  }
+
+  // Fade sections in as they scroll into view.
+  let observer;
+  function reveal(root) {
+    const els = root.querySelectorAll('.reveal');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+    if (observer) observer.disconnect();
+    observer = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('in'); observer.unobserve(en.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(e => observer.observe(e));
+  }
+
+  // Page title and description for search engines and link previews.
+  let defaultDescription = '';
+  function setMeta(id) {
+    const t = id && c.tabs[id];
+    document.title = !t ? c.siteName
+      : (t.seoTitle || (id === enabledTabs()[0] ? c.siteName : `${t.label} – ${c.siteName}`));
+    let m = document.querySelector('meta[name="description"]');
+    if (!m) { m = h('meta', { name: 'description' }); document.head.append(m); }
+    m.setAttribute('content', (t && t.metaDescription) || defaultDescription);
+  }
+
   function page(t, ...body) {
     return h('div', { class: 'page' }, h('h1', {}, t.title || t.label), pre(t.intro, 'lead'), body);
   }
@@ -202,15 +343,17 @@
     main.innerHTML = '';
     if (!id) {
       main.append(h('section', { class: 'hero' }, h('h1', {}, c.siteName), h('p', {}, 'Coming soon.')));
-      document.title = c.siteName;
+      setMeta(null);
       return;
     }
     main.append(...[pages[id](c.tabs[id], params)].flat());
-    document.title = id === enabledTabs()[0] ? c.siteName : `${c.tabs[id].label} – ${c.siteName}`;
+    setMeta(id);
+    reveal(main);
     if (scroll) window.scrollTo({ top: 0 });
   }
 
   async function start() {
+    defaultDescription = document.querySelector('meta[name="description"]')?.getAttribute('content') || '';
     try {
       c = normalize(await (await fetch('content.json', { cache: 'no-store' })).json());
     } catch {

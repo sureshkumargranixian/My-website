@@ -17,7 +17,14 @@ const RATIOS = [
   ['16:9', '16:9 – widescreen'], ['3:2', '3:2 – photo'], ['4:3', '4:3 – classic'],
   ['1:1', '1:1 – square'], ['4:5', '4:5 – portrait'], ['custom', 'Custom…'],
 ];
-const LINK_HINT = 'Full web address (https://…), or a tab of this site: #/products, #/companies, #/enquire, #/contact';
+const LINK_HINT = 'Full web address (https://…), or a tab of this site: #/about, #/products, #/companies, #/enquire, #/contact';
+
+const ICON_OPTIONS = [
+  ['box', 'Box (small orders)'], ['sprout', 'Sprout (new / growing)'], ['truck', 'Truck (transport)'],
+  ['pin', 'Map pin (location)'], ['warehouse', 'Warehouse'], ['shield', 'Shield (trust)'],
+  ['handshake', 'Handshake (relationships)'], ['users', 'People'], ['star', 'Star'], ['check', 'Tick'],
+];
+const PARA_HINT = 'Leave an empty line between paragraphs. Start a paragraph with ! to highlight it.';
 
 const $ = id => document.getElementById(id);
 const store = {
@@ -393,7 +400,79 @@ function tabSettings(id) {
       hint('This is the first tab that is switched on, so it is the page visitors see first.'));
 }
 
+function sectionCard(title, sec, ...kids) {
+  return card(title, field(sec, 'show', { type: 'checkbox', label: 'Show this section' }), kids);
+}
+
 const tabContent = {
+  about: t => [
+    card('Search engines',
+      field(t, 'seoTitle', { label: 'Page title (browser tab & Google)', hint: 'About 50–65 characters works best.' }),
+      field(t, 'metaDescription', { type: 'textarea', rows: 3, label: 'Short description (Google & link previews)', hint: 'About 140–160 characters.' })),
+    sectionCard('1. Top banner', t.hero,
+      hint('The main heading is the "Page heading" in Tab settings above.'),
+      field(t.hero, 'subheading', { label: 'Sub-heading', hint: 'Separate phrases with | to show them as separate gold points.' }),
+      field(t.hero, 'description', { type: 'textarea', rows: 3, label: 'Description' }),
+      grid('two',
+        field(t.hero, 'buttonText', { label: 'Button text' }),
+        field(t.hero, 'buttonLink', { label: 'Button link', placeholder: '#/contact', hint: LINK_HINT })),
+      field(t.hero, 'image', { type: 'image', label: 'Background photo (warehouse or partnership)', hint: 'Shown behind a purple tint so the text stays readable.' }),
+      sub('Highlight boxes under the banner'),
+      listEditor(t.hero.badges, {
+        name: 'Highlight',
+        blank: () => ({ icon: 'check', text: '' }),
+        fields: b => grid('two',
+          field(b, 'text', { label: 'Text' }),
+          field(b, 'icon', { type: 'select', label: 'Icon', options: ICON_OPTIONS })),
+      })),
+    sectionCard('2. Who we are', t.who,
+      field(t.who, 'heading', { label: 'Heading' }),
+      field(t.who, 'body', { type: 'textarea', rows: 12, label: 'Text', hint: PARA_HINT }),
+      h('div', { class: 'slide-item' },
+        field(t.who, 'image', { type: 'image', label: 'Photo (shown on the right)' }),
+        h('div', {},
+          field(t.who, 'imageAlt', { label: 'Photo description (for screen readers)' }),
+          field(t.who, 'caption', { label: 'Label on the photo', placeholder: 'Our warehouse in Avinashi' })))),
+    sectionCard('3. Why choose us', t.why,
+      field(t.why, 'heading', { label: 'Heading' }),
+      sub('Cards'),
+      hint('Highlighted cards get the purple and gold style and appear first and larger.'),
+      listEditor(t.why.cards, {
+        name: 'Card',
+        blank: () => ({ icon: 'check', featured: false, title: '', text: '' }),
+        fields: x => [
+          grid('two',
+            field(x, 'title', { label: 'Title' }),
+            field(x, 'icon', { type: 'select', label: 'Icon', options: ICON_OPTIONS })),
+          field(x, 'text', { type: 'textarea', rows: 3, label: 'Description' }),
+          field(x, 'featured', { type: 'checkbox', label: 'Highlight this card' }),
+        ],
+      })),
+    sectionCard('4. Our infrastructure', t.infra,
+      field(t.infra, 'heading', { label: 'Heading' }),
+      field(t.infra, 'body', { type: 'textarea', rows: 5, label: 'Text', hint: PARA_HINT }),
+      sub('Photo gallery'),
+      hint('Warehouse, stock, packing and transport photos. The first photo is shown largest.'),
+      listEditor(t.infra.gallery, {
+        name: 'Photo',
+        blank: () => ({ image: '', caption: '' }),
+        fields: g => h('div', { class: 'slide-item' },
+          field(g, 'image', { type: 'image', label: 'Photo' }),
+          field(g, 'caption', { label: 'Caption' })),
+      })),
+    sectionCard('5. Business philosophy (purple band)', t.philosophy,
+      field(t.philosophy, 'heading', { label: 'Heading' }),
+      field(t.philosophy, 'body', { type: 'textarea', rows: 6, label: 'Text', hint: 'Leave an empty line between paragraphs.' }),
+      field(t.philosophy, 'highlight', { label: 'Highlighted line (gold)' })),
+    sectionCard('6. Closing call to action', t.cta,
+      field(t.cta, 'heading', { label: 'Heading' }),
+      field(t.cta, 'body', { type: 'textarea', rows: 4, label: 'Text', hint: 'Leave an empty line between paragraphs.' }),
+      field(t.cta, 'tagline', { label: 'Bold line' }),
+      grid('two',
+        field(t.cta, 'buttonText', { label: 'Button text' }),
+        field(t.cta, 'buttonLink', { label: 'Button link', placeholder: '#/enquire', hint: LINK_HINT }))),
+  ],
+
   home: t => [
     card('Tab content',
       field(t, 'subtitle', { label: 'Text under the heading' }),

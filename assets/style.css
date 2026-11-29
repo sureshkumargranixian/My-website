@@ -251,3 +251,206 @@ button.linklike {
 .thumb.contain { object-fit: contain; background: #fff; }
 h3.sub { margin: 24px 0 4px; font-size: 1.05rem; }
 .field input[type="color"] { min-height: 44px; }
+
+/* ======================================================================
+   About Us page (scoped to .about so other pages are unchanged)
+   Brand: plum #45283F, gold #E8B84A, white & light cream
+   ====================================================================== */
+.about {
+  --plum: #45283F; --plum-2: #5C3754; --gold: #E8B84A; --gold-soft: #F7E7BE;
+  --cream: #FBF6EC; --ink: #2A1B27; --ink-2: #5E4F5A; --line: #EADFCB;
+  color: var(--ink); background: #fff; overflow: hidden;
+  font-size: clamp(1rem, 1.6vw, 1.0625rem);
+}
+.about h1, .about h2, .about h3, .about .btn {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: -0.01em;
+}
+.about h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.2; margin: 0 0 16px; color: var(--plum); }
+.about h3 { font-size: 1.15rem; margin: 0 0 8px; color: var(--plum); }
+.about p { margin: 0 0 14px; line-height: 1.7; color: var(--ink-2); }
+.about .center { text-align: center; margin-left: auto; margin-right: auto; }
+.ab-wrap { max-width: 1160px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px); }
+.ab-narrow { max-width: 760px; margin-left: auto; margin-right: auto; }
+.ab-section { padding: clamp(56px, 9vw, 104px) 0; }
+.ab-cream { background: var(--cream); }
+.ab-eyebrow {
+  display: block; font-size: .8rem !important; font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; color: #B0821F !important; margin: 0 0 10px !important;
+}
+
+/* Buttons */
+.about .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: 999px; transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.about .btn.gold { background: var(--gold); border-color: var(--gold); color: var(--plum); }
+.about .btn.gold:hover { background: #F0C865; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(232, 184, 74, .35); }
+.about .btn.lg { padding: 14px 28px; font-size: 1.05rem; }
+
+/* Icons */
+.about .icon { display: inline-grid; place-items: center; flex: 0 0 auto; }
+.about .icon svg { width: 22px; height: 22px; }
+.about .icon.round {
+  width: 52px; height: 52px; border-radius: 16px; background: var(--gold-soft); color: var(--plum);
+}
+.about .icon.round svg { width: 26px; height: 26px; }
+
+/* 1. Hero */
+.ab-hero {
+  position: relative; isolation: isolate; color: #fff; text-align: center;
+  background: var(--plum) center / cover no-repeat;
+  padding: clamp(72px, 14vw, 150px) 0 clamp(88px, 14vw, 160px);
+}
+.ab-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(160deg, rgba(69, 40, 63, .94) 0%, rgba(69, 40, 63, .86) 55%, rgba(42, 24, 38, .92) 100%);
+}
+.ab-hero-inner { max-width: 880px; }
+.ab-hero h1 {
+  font-size: clamp(2.1rem, 6.4vw, 3.9rem); line-height: 1.1; margin: 0 0 18px; font-weight: 800; color: #fff;
+}
+.ab-hero .ab-sub {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 12px;
+  color: var(--gold); font-weight: 700; font-size: clamp(.95rem, 2.2vw, 1.1rem); margin-bottom: 18px;
+}
+.ab-hero .ab-sub .sep { color: rgba(255, 255, 255, .45); }
+.ab-hero .ab-lead { color: rgba(255, 255, 255, .88); font-size: clamp(1rem, 2.2vw, 1.15rem); max-width: 680px; margin: 0 auto 30px; }
+
+/* Promise strip overlapping the hero */
+.ab-promise {
+  list-style: none; margin: -48px auto 0; padding: 0; position: relative; z-index: 2;
+  display: grid; gap: 12px; grid-template-columns: 1fr;
+}
+@media (min-width: 760px) { .ab-promise { grid-template-columns: repeat(3, 1fr); } }
+.ab-promise li {
+  display: flex; align-items: center; gap: 14px; background: #fff; border-radius: 18px;
+  padding: 16px 18px; box-shadow: 0 14px 36px rgba(69, 40, 63, .14); border: 1px solid var(--line);
+  font-weight: 700; color: var(--plum); line-height: 1.35;
+}
+
+/* 2. Who we are */
+.ab-two { display: grid; gap: clamp(32px, 6vw, 72px); grid-template-columns: 1fr; align-items: center; }
+@media (min-width: 900px) { .ab-two { grid-template-columns: 1.1fr .9fr; } }
+.ab-callout {
+  display: flex; gap: 12px; align-items: flex-start; background: var(--cream);
+  border-left: 4px solid var(--gold); border-radius: 0 14px 14px 0; padding: 16px 18px;
+  color: var(--plum) !important; font-weight: 600;
+}
+.ab-callout .icon { color: #B0821F; margin-top: 2px; }
+.ab-photo { position: relative; margin: 0; }
+.ab-photo::before {
+  content: ""; position: absolute; inset: 18px -14px -14px 18px; border-radius: 24px;
+  background: var(--gold); opacity: .9; z-index: 0;
+}
+.ab-photo img {
+  position: relative; z-index: 1; display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
+  border-radius: 24px; box-shadow: 0 20px 44px rgba(69, 40, 63, .18);
+}
+.ab-photo figcaption {
+  position: absolute; z-index: 2; left: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255, 255, 255, .95); color: var(--plum); font-weight: 700; font-size: .9rem;
+  padding: 8px 14px; border-radius: 999px; box-shadow: 0 6px 18px rgba(0, 0, 0, .12);
+}
+@media (max-width: 899px) { .ab-photo { max-width: 520px; margin: 0 auto; width: calc(100% - 14px); } .ab-photo img { aspect-ratio: 4 / 3; } }
+
+/* 3. Why choose us */
+.ab-cards { display: grid; gap: 18px; margin-top: 36px; grid-template-columns: 1fr; }
+@media (min-width: 640px) {
+  .ab-cards { grid-template-columns: repeat(2, 1fr); }
+  .ab-cards > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (min-width: 1024px) {
+  .ab-cards { grid-template-columns: repeat(6, 1fr); }
+  .ab-cards > .ab-card { grid-column: span 2; }
+  .ab-cards > .ab-card.featured { grid-column: span 3; }
+  .ab-cards > :last-child:nth-child(odd) { grid-column: span 2; }
+}
+.ab-card {
+  position: relative; background: #fff; border: 1px solid var(--line); border-radius: 22px;
+  padding: 26px 24px; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.ab-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(69, 40, 63, .12); border-color: var(--gold); }
+.ab-card .icon.round { margin-bottom: 16px; }
+.ab-card p { margin: 0; }
+.ab-card.featured { background: var(--plum); border-color: var(--plum); }
+.ab-card.featured h3 { color: var(--gold); font-size: 1.3rem; }
+.ab-card.featured p { color: rgba(255, 255, 255, .86); }
+.ab-card.featured .icon.round { background: var(--gold); color: var(--plum); }
+.ab-tag {
+  position: absolute; top: 18px; right: 18px; background: var(--gold); color: var(--plum);
+  font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 999px;
+}
+
+/* 4. Infrastructure gallery */
+.ab-gallery { display: grid; gap: 14px; margin-top: 36px; grid-template-columns: 1fr 1fr; }
+@media (min-width: 900px) {
+  .ab-gallery { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 210px; }
+  .ab-gallery > :first-child { grid-column: span 2; grid-row: span 2; }
+  .ab-gallery > :nth-child(4) { grid-column: span 2; }
+}
+@media (max-width: 899px) { .ab-gallery > :first-child { grid-column: 1 / -1; } }
+@media (max-width: 479px) { .ab-gallery { grid-template-columns: 1fr; } }
+.ab-tile {
+  position: relative; display: block; padding: 0; border: 0; min-height: 0; border-radius: 18px;
+  overflow: hidden; cursor: zoom-in; background: var(--cream); aspect-ratio: 3 / 2;
+}
+@media (min-width: 900px) { .ab-tile { aspect-ratio: auto; } }
+.ab-tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+.ab-tile:hover img, .ab-tile:focus-visible img { transform: scale(1.05); }
+.ab-cap {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 16px 12px; text-align: left;
+  color: #fff; font-weight: 700; font-size: .95rem;
+  background: linear-gradient(to top, rgba(42, 24, 38, .85), transparent);
+}
+.lightbox { border: 0; padding: 0; background: transparent; max-width: min(96vw, 1100px); width: 100%; }
+.lightbox::backdrop { background: rgba(20, 10, 18, .85); }
+.lightbox img { display: block; width: 100%; max-height: 80vh; object-fit: contain; border-radius: 12px; background: #fff; }
+.lightbox p { color: #fff; text-align: center; font-weight: 600; margin: 12px 0 0; }
+.lb-close {
+  position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; padding: 0; border-radius: 50%;
+  background: rgba(0, 0, 0, .55); border: 0; color: #fff; font-size: 26px; line-height: 1;
+}
+
+/* 5. Philosophy */
+.ab-philosophy {
+  position: relative; background: var(--plum); color: #fff; text-align: center;
+  padding: clamp(64px, 10vw, 120px) 0; overflow: hidden;
+}
+.ab-philosophy::before, .ab-philosophy::after {
+  content: ""; position: absolute; border-radius: 50%; border: 2px solid rgba(232, 184, 74, .18);
+}
+.ab-philosophy::before { width: 420px; height: 420px; left: -160px; top: -160px; }
+.ab-philosophy::after { width: 520px; height: 520px; right: -220px; bottom: -260px; }
+.ab-philosophy h2 { color: var(--gold); font-size: clamp(1.9rem, 5vw, 3rem); }
+.ab-philosophy p { color: rgba(255, 255, 255, .86); font-size: clamp(1rem, 2vw, 1.12rem); }
+.ab-philosophy .ab-highlight {
+  display: inline-block; margin-top: 18px; padding: 14px 26px; border-radius: 999px;
+  border: 2px solid var(--gold); color: var(--gold); font-weight: 800;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: clamp(1.05rem, 2.6vw, 1.3rem); line-height: 1.4;
+}
+@media (max-width: 559px) { .ab-philosophy .ab-highlight { border-radius: 18px; } }
+
+/* 6. Final call to action */
+.ab-cta {
+  text-align: center; background: var(--cream); border: 1px solid var(--line); border-radius: 28px;
+  padding: clamp(36px, 7vw, 72px) clamp(20px, 6vw, 72px); position: relative; overflow: hidden;
+}
+.ab-cta::before {
+  content: ""; position: absolute; left: 50%; top: 0; width: 120px; height: 5px;
+  transform: translateX(-50%); background: var(--gold); border-radius: 0 0 6px 6px;
+}
+.ab-cta p { max-width: 640px; margin-left: auto; margin-right: auto; }
+.ab-cta .ab-tagline {
+  color: var(--plum); font-weight: 800; font-size: clamp(1.05rem, 2.6vw, 1.25rem);
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif; margin: 22px auto 26px;
+}
+
+/* Subtle entrance animation */
+.about .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.about .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .about .reveal { opacity: 1; transform: none; transition: none; }
+  .about .btn, .ab-card, .ab-tile img { transition: none; }
+}

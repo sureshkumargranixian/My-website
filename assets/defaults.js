@@ -1,6 +1,6 @@
 // Shared content structure and defaults for the site and the admin panel.
 window.SiteDefaults = (function () {
-  const TAB_IDS = ['home', 'products', 'companies', 'enquire', 'contact'];
+  const TAB_IDS = ['home', 'about', 'products', 'companies', 'enquire', 'contact'];
 
   const defaults = () => ({
     siteName: 'My Website',
@@ -18,6 +18,16 @@ window.SiteDefaults = (function () {
       home: {
         label: 'Home', enabled: true, title: 'Welcome', subtitle: '',
         aboutTitle: 'About us', about: '', sections: [],
+      },
+      about: {
+        label: 'About us', enabled: true, title: 'Your Growth Is Our Commitment.',
+        seoTitle: '', metaDescription: '',
+        hero: { show: true, subheading: '', description: '', buttonText: 'Contact Us', buttonLink: '#/contact', image: '', badges: [] },
+        who: { show: true, heading: '', body: '', image: '', imageAlt: '', caption: '' },
+        why: { show: true, heading: '', cards: [] },
+        infra: { show: true, heading: '', body: '', gallery: [] },
+        philosophy: { show: true, heading: '', body: '', highlight: '' },
+        cta: { show: true, heading: '', body: '', tagline: '', buttonText: 'Contact Us', buttonLink: '#/enquire' },
       },
       products: {
         label: 'Products', enabled: true, title: 'Our products', intro: '',
@@ -72,6 +82,11 @@ window.SiteDefaults = (function () {
 
     for (const id of TAB_IDS) out.tabs[id] = { ...d.tabs[id], ...((c.tabs || {})[id] || {}) };
     out.tabs.home.sections = arr(out.tabs.home.sections);
+    const ab = out.tabs.about, dab = d.tabs.about;
+    for (const k of ['hero', 'who', 'why', 'infra', 'philosophy', 'cta']) ab[k] = { ...dab[k], ...(ab[k] || {}) };
+    ab.hero.badges = arr(ab.hero.badges);
+    ab.why.cards = arr(ab.why.cards);
+    ab.infra.gallery = arr(ab.infra.gallery);
     out.tabs.products.items = arr(out.tabs.products.items);
     out.tabs.companies.items = arr(out.tabs.companies.items);
 
@@ -80,7 +95,13 @@ window.SiteDefaults = (function () {
     out.tabs.enquire.fields = d.tabs.enquire.fields.map(f => ({ ...f, ...(saved.find(s => s && s.key === f.key) || {}), key: f.key }));
 
     const order = arr(c.tabOrder).filter((id, i, a) => TAB_IDS.includes(id) && a.indexOf(id) === i);
-    out.tabOrder = [...order, ...TAB_IDS.filter(id => !order.includes(id))];
+    // Tabs added in a newer version go next to their default neighbour.
+    TAB_IDS.forEach((id, i) => {
+      if (order.includes(id)) return;
+      const before = TAB_IDS.slice(0, i).reverse().find(x => order.includes(x));
+      order.splice(before ? order.indexOf(before) + 1 : 0, 0, id);
+    });
+    out.tabOrder = order;
     return out;
   }
 
