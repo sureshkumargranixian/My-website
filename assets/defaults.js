@@ -38,7 +38,8 @@ window.SiteDefaults = (function () {
         brands: { show: true, heading: 'Brands You Can Trust', intro: '' },
         featured: { show: true, heading: 'Featured Products', count: 8 },
         newArrivals: { show: true, heading: 'New Arrivals' },
-        offers: { show: true, heading: 'Special Offers' },
+        offers: { show: true, heading: 'Special Offers', intro: 'Limited-period prices on selected products. Enquire before they run out.' },
+        bestSellers: { show: true, heading: 'Best Sellers', intro: 'The products our customers buy most often.' },
         testimonials: { show: true, heading: 'What Our Customers Say', intro: '', googleUrl: '', items: [] },
         cta: { show: true, heading: '', text: '', buttonText: 'Contact Us', buttonLink: '#/contact' },
       },
@@ -166,7 +167,7 @@ window.SiteDefaults = (function () {
     for (const id of TAB_IDS) out.tabs[id] = { ...d.tabs[id], ...obj(tabsIn[id]) };
     const T = out.tabs, D = d.tabs;
 
-    mergeSections(T.home, D.home, ['howto', 'stats', 'categories', 'why', 'promo', 'coverage', 'brands', 'featured', 'newArrivals', 'offers', 'testimonials', 'cta']);
+    mergeSections(T.home, D.home, ['howto', 'stats', 'categories', 'why', 'promo', 'coverage', 'brands', 'featured', 'newArrivals', 'offers', 'bestSellers', 'testimonials', 'cta']);
     T.home.highlights = arr(T.home.highlights);
     T.home.heroImages = arr(T.home.heroImages);
     T.home.howto.steps = arr(T.home.howto.steps);
@@ -195,6 +196,7 @@ window.SiteDefaults = (function () {
         image: x.image || '',
         images: arr(x.images).map(g => (typeof g === 'string' ? { image: g } : g)).filter(g => g && typeof g === 'object').slice(0, 3),
         isNew: !!x.isNew, isFeatured: !!x.isFeatured, offer: x.offer || '',
+        isOffer: x.isOffer !== undefined ? !!x.isOffer : !!x.offer, isBestSeller: !!x.isBestSeller,
       };
     });
 

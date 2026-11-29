@@ -441,7 +441,8 @@
         p.image && p.images.find(g => g.image) && h('img', { src: p.images.find(g => g.image).image, alt: '', loading: 'lazy', class: 'alt-img' }),
         h('span', { class: 'prod-badges' },
           p.isNew && h('span', { class: 'pbadge new' }, 'New'),
-          p.offer && h('span', { class: 'pbadge offer' }, 'Offer'))),
+          p.isOffer && h('span', { class: 'pbadge offer' }, p.offer && p.offer.length <= 16 ? p.offer : 'Offer'),
+          p.isBestSeller && h('span', { class: 'pbadge best' }, '★ Best Seller'))),
       h('div', { class: 'prod-body' },
         p.brand && h('p', { class: 'prod-brand' }, p.brand),
         h('h3', {}, h('a', { href: '#/products/' + encodeURIComponent(p.id) }, p.name)),
@@ -450,6 +451,68 @@
         tabOn('enquire') && h('div', { class: 'prod-actions' },
           h('button', { type: 'button', class: 'btn gold sm', onclick: () => addAndToast(productCartItem(p), 1, true) }, 'Enquire for Price'),
           h('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Add ' + p.name + ' to enquiry cart', title: 'Add to enquiry cart', onclick: () => addAndToast(productCartItem(p), 1) }, icon('plus')))));
+  }
+
+  // Swipeable side-by-side "match card" carousel for Offers and Best Sellers
+  function carousel(kind, heading, intro, list, href) {
+    if (!list.length) return null;
+    const track = h('div', { class: 'mc-track', tabIndex: 0, role: 'list', 'aria-label': heading });
+    list.forEach(p => {
+      const cat = catById(p.category);
+      const img = p.image || cat?.image;
+      const link = '#/products/' + encodeURIComponent(p.id);
+      track.append(h('article', { class: 'mc-card', role: 'listitem' },
+        h('a', { class: 'mc-photo', href: link, 'aria-label': p.name },
+          img ? h('img', { src: img, alt: p.name + (p.brand ? ' – ' + p.brand : ''), loading: 'lazy' }) : icon('box', 'icon'),
+          h('span', { class: 'mc-ribbon ' + kind }, kind === 'offer' ? [icon('tag'), (p.offer && p.offer.length <= 18 ? p.offer.toUpperCase() : 'OFFER')] : [icon('star'), 'BEST SELLER']),
+          h('span', { class: 'mc-shade' }),
+          h('span', { class: 'mc-info' },
+            p.brand && h('span', { class: 'mc-brand' }, p.brand),
+            h('strong', {}, p.name),
+            (p.model || p.subcategory) && h('span', { class: 'mc-meta' }, [p.model && 'Model ' + p.model, p.subcategory].filter(Boolean).join(' · ')))),
+        kind === 'offer' && p.offer && p.offer.length > 18 && h('p', { class: 'mc-offer' }, icon('tag'), p.offer),
+        tabOn('enquire') && h('div', { class: 'mc-actions' },
+          h('button', { type: 'button', class: 'btn gold sm', onclick: () => addAndToast(productCartItem(p), 1, true) }, 'Enquire for Price'),
+          h('button', { type: 'button', class: 'mc-add', 'aria-label': 'Add ' + p.name + ' to enquiry cart', onclick: () => addAndToast(productCartItem(p), 1) }, icon('plus')))));
+    });
+    const step = dir => track.scrollBy({ left: dir * (track.querySelector('.mc-card')?.offsetWidth + 18 || 300), behavior: reduceMotion() ? 'auto' : 'smooth' });
+    const prev = h('button', { type: 'button', class: 'mc-nav prev', 'aria-label': 'Previous', onclick: () => step(-1) }, '‹');
+    const next = h('button', { type: 'button', class: 'mc-nav next', 'aria-label': 'Next', onclick: () => step(1) }, '›');
+    const sync = () => {
+      const scrollable = track.scrollWidth > track.clientWidth + 8;
+      prev.hidden = next.hidden = !scrollable;
+      track.classList.toggle('fits', !scrollable);
+      prev.disabled = track.scrollLeft < 8;
+      next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8;
+    };
+    window.addEventListener('resize', sync, { passive: true });
+    track.addEventListener('scroll', sync, { passive: true });
+    setTimeout(sync, 50);
+    // drag to scroll with the mouse
+    let dragX = null, startLeft = 0, moved = false;
+    track.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; dragX = e.clientX; startLeft = track.scrollLeft; moved = false; track.classList.add('dragging'); });
+    window.addEventListener('pointermove', e => { if (dragX === null) return; const dx = e.clientX - dragX; if (Math.abs(dx) > 4) moved = true; track.scrollLeft = startLeft - dx; });
+    window.addEventListener('pointerup', () => { if (dragX === null) return; dragX = null; track.classList.remove('dragging'); });
+    track.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    // glide along by itself, pausing on hover, touch or focus
+    let hold = false, timer;
+    const auto = () => {
+      clearInterval(timer);
+      if (reduceMotion()) return;
+      timer = setInterval(() => {
+        if (hold || !document.body.contains(track) || document.hidden || track.scrollWidth <= track.clientWidth + 8) return;
+        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 8) track.scrollTo({ left: 0, behavior: 'smooth' }); else step(1);
+      }, 3800);
+    };
+    ['pointerenter', 'focusin', 'touchstart'].forEach(ev => track.addEventListener(ev, () => { hold = true; }, { passive: true }));
+    ['pointerleave', 'focusout'].forEach(ev => track.addEventListener(ev, () => { hold = false; }));
+    track.addEventListener('touchend', () => setTimeout(() => { hold = false; }, 4000), { passive: true });
+    auto();
+    return h('section', { class: 'ab-section mc-section ' + kind }, h('div', { class: 'ab-wrap' },
+      h('div', { class: 'sec-head' },
+        h('div', {}, h('h2', {}, kind === 'offer' ? '🔥 ' : '⭐ ', heading), intro && h('p', { class: 'sec-intro' }, intro)),
+        h('div', { class: 'mc-head-actions' }, prev, next, viewAll(href))),
+      h('div', { class: 'mc-viewport' }, track)));
   }
 
   function productRail(eyebrow, heading, list, href) {
@@ -593,6 +656,9 @@
           t.stats.extra && h('li', { class: 'reveal fact-text' }, h('strong', {}, icon('truck')), h('span', {}, t.stats.extra))))));
       }
 
+      // Special offers right after the hero – the first thing to tempt a buyer
+      if (tabOn('products') && t.offers.show) out.push(carousel('offer', t.offers.heading, t.offers.intro, products().filter(p => p.isOffer).slice(0, 16), '#/products?show=offers'));
+
       if (t.howto.show && t.howto.steps.length) {
         out.push(h('section', { class: 'ab-section howto' }, h('div', { class: 'ab-wrap' },
           sectionHead('', t.howto.heading, t.howto.intro),
@@ -607,6 +673,8 @@
           sectionHead('What we supply', t.categories.heading, t.categories.intro, viewAll('#/products', 'All products')),
           h('div', { class: 'cat-grid' }, cats().map(categoryCard)))));
       }
+
+      if (tabOn('products') && t.bestSellers.show) out.push(carousel('best', t.bestSellers.heading, t.bestSellers.intro, products().filter(p => p.isBestSeller).slice(0, 16), '#/products?show=bestsellers'));
 
       if (t.why.show && t.why.cards.length) {
         out.push(h('section', { class: 'ab-section ab-cream' }, h('div', { class: 'ab-wrap' },
@@ -641,7 +709,6 @@
         const featured = products().filter(p => p.isFeatured).slice(0, Math.max(1, +t.featured.count || 8));
         if (t.featured.show) out.push(productRail('From our catalogue', t.featured.heading, featured, '#/products'));
         if (t.newArrivals.show) out.push(productRail('Just added', t.newArrivals.heading, products().filter(p => p.isNew).slice(0, 8), '#/products?show=new'));
-        if (t.offers.show) out.push(productRail('Limited period', t.offers.heading, products().filter(p => p.offer).slice(0, 8), '#/products?show=offers'));
       }
 
       const tm = t.testimonials;
@@ -736,7 +803,8 @@
       if (sub) list = list.filter(p => p.subcategory === sub);
       if (brand) list = list.filter(p => p.brand.toLowerCase() === brand.toLowerCase());
       if (show === 'new') list = list.filter(p => p.isNew);
-      if (show === 'offers') list = list.filter(p => p.offer);
+      if (show === 'offers') list = list.filter(p => p.isOffer);
+      if (show === 'bestsellers') list = list.filter(p => p.isBestSeller);
       if (q) { const terms = q.toLowerCase().split(/\s+/); list = list.filter(p => terms.every(x => [p.name, p.brand, p.model, p.description, p.subcategory, catById(p.category)?.name].join(' ').toLowerCase().includes(x))); }
 
       const setParam = (k, v) => {
@@ -774,7 +842,7 @@
             cat.subcategories.map(s => h('a', { class: 'chip' + (s === sub ? ' active' : ''), href: `#/products?cat=${cat.id}&sub=${encodeURIComponent(s)}` }, s))));
         if (sub) body.push(subPanel(c.seo.pages[pageMeta.key] || {}, cat, sub));
       } else if (filtering) {
-        crumbs.push([q ? `Search: “${q}”` : brand ? brand : show === 'new' ? 'New arrivals' : 'Special offers']);
+        crumbs.push([q ? `Search: “${q}”` : brand ? brand : show === 'new' ? 'New arrivals' : show === 'bestsellers' ? 'Best sellers' : 'Special offers']);
         if (brand) pageMeta = seoInfo(c, 'brand', c.tabs.companies.items.find(b => b.name.toLowerCase() === brand.toLowerCase()) || { name: brand, categories: [] });
       }
 
@@ -1088,7 +1156,7 @@
             h('p', { class: 'prod-brand' }, p.brand || placeholder('Brand to be updated')),
             h('h1', {}, p.name),
             h('p', { class: 'pd-model' }, 'Model: ', p.model ? h('strong', {}, p.model) : placeholder('To be updated')),
-            h('div', { class: 'prod-badges inline' }, p.isNew && h('span', { class: 'pbadge new' }, 'New arrival'), p.offer && h('span', { class: 'pbadge offer' }, 'Offer')),
+            h('div', { class: 'prod-badges inline' }, p.isNew && h('span', { class: 'pbadge new' }, 'New arrival'), p.isOffer && h('span', { class: 'pbadge offer' }, 'Offer'), p.isBestSeller && h('span', { class: 'pbadge best' }, '★ Best Seller')),
             p.offer && h('p', { class: 'prod-offer big' }, icon('tag'), p.offer),
             p.description ? paragraphs(p.description).map(x => h('p', { class: 'pd-desc' }, x)) : h('p', { class: 'pd-desc' }, placeholder('Product description will be added soon.')),
             h('div', { class: 'pd-buy' },
