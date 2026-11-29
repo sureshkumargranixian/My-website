@@ -20,6 +20,11 @@
         "newTab": false
       },
       {
+        "text": "Same-day dispatch after payment",
+        "link": "#/contact",
+        "newTab": false
+      },
+      {
         "text": "Power Tools, Hand Tools, Abrasives, Rollers & Brushes, Paint, Adhesives, Fasteners",
         "link": "#/products",
         "newTab": false
@@ -204,7 +209,7 @@
       "howto": {
         "show": true,
         "heading": "How Ordering Works",
-        "intro": "Three simple steps – no online payment, no minimum bulk quantity.",
+        "intro": "Three simple steps – no payment on the website, no minimum bulk quantity.",
         "steps": [
           {
             "title": "Choose your products",
@@ -219,8 +224,8 @@
             "link": "#/enquire"
           },
           {
-            "title": "Get prices and dispatch",
-            "text": "Send your enquiry. We get back to you with prices and arrange transport to your location in Tamil Nadu.",
+            "title": "Pay in advance – we dispatch the same day",
+            "text": "We confirm prices and the total by WhatsApp or phone. Once your advance payment is received, your order is dispatched the same day, with transport arranged to your location in Tamil Nadu.",
             "linkText": "Contact us",
             "link": "#/contact"
           }
@@ -790,8 +795,12 @@
           "text": "Transport arranged across Tamil Nadu"
         },
         {
+          "icon": "truck",
+          "text": "Same-day dispatch after payment"
+        },
+        {
           "icon": "shield",
-          "text": "No online payment needed"
+          "text": "Advance payment after order confirmation"
         }
       ],
       "fields": [
@@ -959,7 +968,9 @@
       "established": "2019",
       "owner": "S. Surreshkumar",
       "ownerTitle": "Proprietor",
-      "showOwner": true
+      "showOwner": true,
+      "paymentTerms": "Advance payment only – no credit period",
+      "dispatchTerms": "Same-day dispatch after payment"
     },
     "distributor": {
       "label": "New Distributor",
@@ -1118,6 +1129,14 @@
     {
       "q": "How can I enquire about multiple products?",
       "a": "Add each product to the Enquiry Cart with the quantity you need. You can also type in items that are not listed. Then send everything in one enquiry."
+    },
+    {
+      "q": "What are your payment terms?",
+      "a": "We work on advance payment only – we do not offer a credit period. After we confirm your order and prices by WhatsApp or phone, you pay in advance and we dispatch your goods."
+    },
+    {
+      "q": "How quickly do you dispatch orders?",
+      "a": "Orders are dispatched the same day once your payment is received. We arrange goods transport to your location across Tamil Nadu."
     },
     {
       "q": "How can I become a distributor?",

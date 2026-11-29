@@ -55,7 +55,7 @@ const list = (items, cls = '') => `<ul class="${cls}">${items.join('')}</ul>`;
 const li = (href, text) => `<li><a href="${href}">${esc(text)}</a></li>`;
 const productLi = p => `<li><a href="product/${p.id}/">${esc(p.name)}${p.brand ? ' – ' + esc(p.brand) : ''}${p.model ? ' (' + esc(p.model) + ')' : ''}</a></li>`;
 const subPath = (cat, s) => `products/${cat.id}/${slug(s)}/`;
-const trust = `<ul><li>Small quantity orders welcome</li><li>New distributors supported</li><li>Goods transport arranged across Tamil Nadu from our Avinashi warehouse</li><li>Enquire for wholesale prices – no online payment needed</li></ul>`;
+const trust = `<ul><li>Small quantity orders welcome</li><li>New distributors supported</li><li>Goods transport arranged across Tamil Nadu from our Avinashi warehouse</li><li>Enquire for wholesale prices – no payment on the website</li>${c.tabs.contact.dispatchTerms ? `<li>${esc(c.tabs.contact.dispatchTerms)}</li>` : ''}${c.tabs.contact.paymentTerms ? `<li>${esc(c.tabs.contact.paymentTerms)}</li>` : ''}</ul>`;
 const contactBlock = () => {
   const lines = [ct.phone && `Phone: <a href="tel:${esc(ct.phone.replace(/[^\d+]/g, ''))}">${esc(ct.phone)}</a>`,
     ct.whatsapp && `WhatsApp: ${esc(ct.whatsapp)}`, ct.email && `Email: <a href="mailto:${esc(ct.email)}">${esc(ct.email)}</a>`,

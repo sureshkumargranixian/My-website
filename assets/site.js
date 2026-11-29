@@ -1213,6 +1213,7 @@
           ['mail', 'Email', ct.email, ct.email && 'mailto:' + ct.email, 'Send an email'],
           ['warehouse', 'Warehouse address', ct.address, mapsLink, 'Get directions'],
           ['clock', 'Working hours', ct.hours, '', ''],
+          (ct.paymentTerms || ct.dispatchTerms) && ['truck', 'Payment & dispatch', [ct.paymentTerms, ct.dispatchTerms].filter(Boolean).join('\n'), '', ''],
           ct.gst && ['receipt', 'GST number (GSTIN)', ct.gst, '', ''],
         ].filter(Boolean);
         let mapSrc = '';
@@ -1313,7 +1314,9 @@
             h('div', { class: 'pd-buy' },
               variantSel && h('div', { class: 'field' }, h('label', { htmlFor: 'pd-variant' }, 'Variant / size'), variantSel),
               h('div', { class: 'field pd-qty' }, h('label', { htmlFor: 'pd-qty' }, 'Quantity'), qty),
-              h('p', { class: 'pd-small' }, icon('box'), 'Small quantity orders are welcome.')),
+              h('p', { class: 'pd-small' }, icon('box'), 'Small quantity orders are welcome.'),
+              c.tabs.contact.dispatchTerms && h('p', { class: 'pd-small' }, icon('truck'), c.tabs.contact.dispatchTerms + '.'),
+              c.tabs.contact.paymentTerms && h('p', { class: 'pd-small' }, icon('receipt'), c.tabs.contact.paymentTerms + '.')),
             tabOn('enquire') && h('div', { class: 'btn-row left pd-actions' },
               h('button', { type: 'button', class: 'btn gold lg', onclick: () => addAndToast(item(), +qty.value || 1, true) }, 'Enquire for Price'),
               h('button', { type: 'button', class: 'btn outline lg', onclick: () => addAndToast(item(), +qty.value || 1) }, icon('plus'), 'Add to Enquiry Cart'),
