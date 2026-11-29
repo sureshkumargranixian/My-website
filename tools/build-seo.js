@@ -70,7 +70,7 @@ const orgLd = () => {
   const d = {
     '@context': 'https://schema.org', '@type': 'HardwareStore', name: c.siteName, url: siteUrl || undefined,
     description: 'Wholesale trading and distribution of power tools, hand tools, abrasives, rollers, paint, adhesives and hardware across Tamil Nadu.',
-    address: { '@type': 'PostalAddress', streetAddress: ct.address || undefined, addressLocality: 'Avinashi', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
+    address: postalAddress(ct.address),
     areaServed: 'Tamil Nadu',
   };
   if (ct.phone) d.telephone = ct.phone;
@@ -95,6 +95,13 @@ function subDetails(d, sub) {
     + (usedBy.length ? `<h2>Ideal for</h2>${list(usedBy.map(u => `<li>${esc(u)}</li>`))}` : '')
     + (related.length ? `<h2>Goes well with</h2>${list(related.map(r => { const p = findSub(r); return p ? li(p, r) : `<li>${esc(r)}</li>`; }))}` : '');
 }
+
+const postalAddress = a => {
+  const flat = String(a || '').replace(/\s*\n\s*/g, ', ');
+  const pin = (flat.match(/\b(\d{3}\s?\d{3})\b/) || [])[1];
+  const street = flat.split(/,\s*/).filter(x => x && !/avinashi|tamil nadu|\b\d{6}\b|\d{3}\s\d{3}/i.test(x)).join(', ');
+  return { '@type': 'PostalAddress', streetAddress: street || undefined, addressLocality: 'Avinashi', addressRegion: 'Tamil Nadu', postalCode: pin ? pin.replace(/\s/g, '') : undefined, addressCountry: 'IN' };
+};
 
 // ---------- Page writer ----------
 const pages = [];

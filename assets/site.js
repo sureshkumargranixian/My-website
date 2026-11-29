@@ -464,6 +464,13 @@
           h('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Add ' + p.name + ' to enquiry cart', title: 'Add to enquiry cart', onclick: () => addAndToast(productCartItem(p), 1) }, icon('plus')))));
   }
 
+  const postalAddress = a => {
+    const flat = String(a || '').replace(/\s*\n\s*/g, ', ');
+    const pin = (flat.match(/\b(\d{3}\s?\d{3})\b/) || [])[1];
+    const street = flat.split(/,\s*/).filter(x => x && !/avinashi|tamil nadu|\b\d{6}\b|\d{3}\s\d{3}/i.test(x)).join(', ');
+    return { '@type': 'PostalAddress', streetAddress: street || undefined, addressLocality: 'Avinashi', addressRegion: 'Tamil Nadu', postalCode: pin ? pin.replace(/\s/g, '') : undefined, addressCountry: 'IN' };
+  };
+
   // ---------- Share a product (link chosen in the admin panel) ----------
   function shareLink(p) {
     const S = c.share;
@@ -1183,7 +1190,7 @@
       if (coverage.show && coverage.heading) out.push(mapSection('Our reach', coverage.heading, coverage.body));
 
       if (info.show) {
-        const mapQ = ct.address || 'Avinashi, Tamil Nadu';
+        const mapQ = String(ct.address || 'Avinashi, Tamil Nadu').replace(/\s*\n\s*/g, ' ').replace(/,\s*,/g, ',').trim();
         const mapsLink = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mapQ);
         const wa = digits(ct.whatsapp);
         const cards = [
@@ -1893,7 +1900,7 @@
     const data = {
       '@context': 'https://schema.org', '@type': 'HardwareStore', name: c.siteName,
       description: 'Wholesale trading and distribution of machineries, hand tools, power tools, abrasives, rollers and paint across Tamil Nadu.',
-      address: { '@type': 'PostalAddress', streetAddress: ct.address || undefined, addressLocality: 'Avinashi', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
+      address: postalAddress(ct.address),
       areaServed: 'Tamil Nadu',
     };
     if (ct.phone) data.telephone = ct.phone;
