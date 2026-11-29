@@ -2820,3 +2820,10 @@ body.admin .seo-link a, body.admin .seo-todo, body.admin .seo-table td { overflo
   .site .prod-card .pbadge.new { display: none; }
   .site .prod-badges { top: 8px; left: 8px; flex-direction: column; align-items: flex-start; }
 }
+/* real brand logos: same box height as the monogram cards, logo fitted inside */
+.site .brand-logo:not(.no-logo) { aspect-ratio: auto; height: 120px; padding: 16px 20px; background: #fff; }
+.site .brand-logo:not(.no-logo) img { max-height: 88px; max-width: 78%; width: auto; height: auto; object-fit: contain; }
+.site .brand-logo.no-logo { height: 120px; }
+@media (max-width: 767px) { .site .brand-logo:not(.no-logo), .site .brand-logo.no-logo { height: 96px; } .site .brand-logo:not(.no-logo) img { max-height: 66px; } }
+.marquee-group a img, .site .marquee-group img { height: 40px !important; width: auto !important; max-width: 130px !important; object-fit: contain; border-radius: 6px; }
+.marquee-group a:has(img) { padding-top: 8px; padding-bottom: 8px; background: #fff; }
