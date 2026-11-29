@@ -150,6 +150,8 @@ window.SiteDefaults = (function () {
       siteName: c.siteName ?? d.siteName,
       logo: c.logo || '',
       logoFull: c.logoFull || '',
+      logoPrompt: c.logoPrompt || '',
+      logoFullPrompt: c.logoFullPrompt || '',
       footerText: c.footerText || '',
       footerSubtitle: c.footerSubtitle ?? d.footerSubtitle,
       footerLocation: c.footerLocation ?? d.footerLocation,
@@ -184,7 +186,7 @@ window.SiteDefaults = (function () {
     // Product catalogue
     const P = T.products;
     P.categories = arr(P.categories).filter(x => x && x.name).map(x => ({
-      id: x.id || slug(x.name), name: x.name, description: x.description || '', image: x.image || '',
+      id: x.id || slug(x.name), name: x.name, description: x.description || '', image: x.image || '', imagePrompt: x.imagePrompt || '',
       subcategories: arr(x.subcategories).filter(Boolean),
     }));
     const ids = new Set();
@@ -195,7 +197,7 @@ window.SiteDefaults = (function () {
       return {
         id, name: x.name, category: x.category || '', subcategory: x.subcategory || '', brand: x.brand || '',
         model: x.model || '', description: x.description || '', specs: arr(x.specs), variants: x.variants || '',
-        image: x.image || '',
+        image: x.image || '', imagePrompt: x.imagePrompt || '',
         images: arr(x.images).map(g => (typeof g === 'string' ? { image: g } : g)).filter(g => g && typeof g === 'object').slice(0, 3),
         isNew: !!x.isNew, isFeatured: !!x.isFeatured, offer: x.offer || '',
         isOffer: x.isOffer !== undefined ? !!x.isOffer : !!x.offer, isBestSeller: !!x.isBestSeller,

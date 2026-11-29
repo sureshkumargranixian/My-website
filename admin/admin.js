@@ -86,11 +86,21 @@ async function showDashboard() {
 
 // ---------- Change tracking (auto-saved draft) ----------
 let draftTimer, previewTimer;
+// Write the draft now (also when the page is closed or reloaded, so no edit is lost)
+function flushDraft() {
+  if (!draftTimer) return;
+  clearTimeout(draftTimer); draftTimer = null;
+  if (!store.set('adminDraft', JSON.stringify(content))) $('saveState').textContent = 'Unpublished changes (too big to keep in browser – publish soon)';
+}
+window.addEventListener('pagehide', flushDraft);
+document.addEventListener('visibilitychange', () => { if (document.hidden) flushDraft(); });
+
 function changed() {
   $('saveState').hidden = false;
   $('saveState').textContent = 'Unpublished changes';
   clearTimeout(draftTimer);
   draftTimer = setTimeout(() => {
+    draftTimer = null;
     if (!store.set('adminDraft', JSON.stringify(content))) {
       $('saveState').textContent = 'Unpublished changes (too big to keep in browser – publish soon)';
     }
@@ -339,6 +349,28 @@ function openCropper(src, o) {
   });
 }
 
+// A ready-to-use prompt for AI image tools, based on where the photo is used
+function suggestPrompt(obj, o, rec) {
+  const shape = rec ? `${rec[0] >= rec[1] * 1.2 ? 'Landscape' : rec[1] >= rec[0] * 1.2 ? 'Portrait' : 'Square'} ${ratioName(rec[0], rec[1])} image, ${rec[0]} × ${rec[1]} px.` : '';
+  const biz = 'Sri Velmurugan Traders, a wholesale tools and hardware distributor in Avinashi, Tamil Nadu, India';
+  if (o.keepTransparency) return `Clean, professional logo for ${obj.name ? obj.name : biz}. Flat vector style, transparent background, crisp edges, no mock-up. ${shape}`.trim();
+  if (o.size === 'product') {
+    const what = [obj.brand, obj.name, obj.model && 'model ' + obj.model].filter(Boolean).join(' ') || 'the product';
+    return `Studio product photo of ${what}. Single product, centred, on a plain white background, soft even lighting, sharp focus, true colours, realistic, no text, no watermark. ${shape}`;
+  }
+  const subject = {
+    slide: 'a wide banner scene for the home page: a well-organised tools and hardware warehouse with stocked shelves',
+    banner: 'a wide page header background of neatly arranged hardware tools, with calm space on the left for text',
+    hero: 'a wide background photo of a busy, organised hardware warehouse and dispatch area, slightly darker so white text stays readable',
+    portrait: 'a tall photo of hand tools, power tools and paint supplies arranged attractively',
+    wide: 'a photo of warehouse stock, packing and dispatch for a tools distributor',
+    gallery: 'a real-looking photo of a tools and hardware wholesale warehouse, stock, packing or delivery',
+    promo: 'a friendly photo of a small hardware shop owner receiving a delivery of tools',
+    category: `a photo representing the product category ${obj.name || ''} for a tools and hardware wholesaler`.trim(),
+  }[o.size] || `a photo for "${o.label || 'this section'}"`;
+  return `Realistic, professional photograph: ${subject}, for ${biz}. Natural light, clean composition, warm tones, Indian setting, no text, no logos, no watermark. ${shape}`;
+}
+
 function imageField(obj, key, o) {
   const id = nextId();
   const rec = typeof o.rec === 'function' ? o.rec() : o.rec || (typeof IMG_SIZES[o.size] === 'function' ? IMG_SIZES[o.size]() : IMG_SIZES[o.size]);
@@ -351,6 +383,25 @@ function imageField(obj, key, o) {
     id, placeholder: 'https://… (or choose an image above)',
     oninput: e => { obj[key] = e.target.value.trim(); show(false); changed(); },
   });
+  // Prompt box: write a prompt for AI image tools, save it with the content for next time
+  const pKey = key + 'Prompt';
+  const suggestion = () => suggestPrompt(obj, o, rec);
+  const pText = h('textarea', { rows: 4, class: 'prompt-text', placeholder: suggestion(), value: obj[pKey] || '', 'aria-label': (o.label || 'Image') + ' – image prompt' });
+  const pState = h('span', { class: 'prompt-state' }, obj[pKey] ? 'Saved' : '');
+  const setState = (t, cls) => { pState.textContent = t; pState.className = 'prompt-state ' + (cls || ''); };
+  pText.addEventListener('input', () => setState(pText.value.trim() === (obj[pKey] || '').trim() ? 'Saved' : 'Not saved yet', pText.value.trim() === (obj[pKey] || '').trim() ? '' : 'dirty'));
+  const savePrompt = () => { obj[pKey] = pText.value.trim(); changed(); flushDraft(); setState(obj[pKey] ? 'Saved ✓' : 'Cleared', 'ok'); promptBox.querySelector('summary .prompt-has').hidden = !obj[pKey]; };
+  const copyText = async t => { try { await navigator.clipboard.writeText(t); setState('Copied ✓', 'ok'); } catch { pText.select(); document.execCommand('copy'); setState('Copied ✓', 'ok'); } };
+  const promptBox = h('details', { class: 'prompt-box', open: !!obj[pKey] },
+    h('summary', {}, h('span', {}, '✨ Image prompt'), h('span', { class: 'prompt-has', hidden: !obj[pKey] }, 'saved'), h('span', { class: 'prompt-sub' }, 'for AI image tools – write, save and reuse')),
+    pText,
+    h('div', { class: 'row prompt-actions' },
+      h('button', { type: 'button', onclick: savePrompt }, 'Save prompt'),
+      h('button', { type: 'button', class: 'secondary', onclick: () => { pText.value = suggestion(); pText.dispatchEvent(new Event('input')); pText.focus(); } }, 'Use suggestion'),
+      h('button', { type: 'button', class: 'secondary', onclick: () => copyText(pText.value.trim() || suggestion()) }, 'Copy'),
+      h('a', { class: 'btn secondary', target: '_blank', rel: 'noopener', href: '#', onclick: e => { e.currentTarget.href = 'https://chatgpt.com/?q=' + encodeURIComponent('Create an image: ' + (pText.value.trim() || suggestion())); } }, 'Open in ChatGPT'),
+      pState),
+    h('p', { class: 'hint' }, 'Saved with your changes – press Publish to keep it permanently. Prompts are never shown on the website.'));
   const crop = async src => {
     try {
       const v = await openCropper(src, { rec, contain: o.contain });
@@ -413,7 +464,7 @@ function imageField(obj, key, o) {
     h('p', { class: 'hint img-rec', style: 'margin-top:0' }, recText),
     thumb, dims,
     h('div', { class: 'row', style: 'margin-top:8px' }, h('label', { class: 'btn secondary' }, 'Choose image', file), adjust, remove),
-    url, status, o.hint && hint(o.hint));
+    url, status, o.hint && hint(o.hint), promptBox);
 }
 
 // Settings for the Share button shown on every product

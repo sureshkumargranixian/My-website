@@ -2241,3 +2241,19 @@ body.admin .img-field .thumb.contain { object-fit: contain; background: #fff; }
 body.admin .share-preview { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: #F3FBF5; border: 1px solid #CDEBD6; font-size: .9rem; }
 body.admin .share-preview p { margin: 4px 0 0; white-space: pre-wrap; }
 body.admin .share-preview-link { color: #1C5FD6; overflow-wrap: anywhere; }
+
+/* Admin – image prompt box */
+body.admin .prompt-box { margin-top: 10px; border: 1px solid #E6D7EA; border-radius: 14px; background: linear-gradient(180deg, #FBF8FD, #FFFFFF); }
+body.admin .prompt-box summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 10px 14px; cursor: pointer; font-weight: 700; color: #45283F; list-style: none; }
+body.admin .prompt-box summary::-webkit-details-marker { display: none; }
+body.admin .prompt-box summary::after { content: "▾"; margin-left: auto; transition: transform .2s ease; }
+body.admin .prompt-box[open] summary::after { transform: rotate(180deg); }
+body.admin .prompt-sub { font-weight: 500; font-size: .82rem; color: #7a6874; }
+body.admin .prompt-has { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; padding: 2px 8px; border-radius: 999px; background: #E3F5E9; color: #1E7B45; }
+body.admin .prompt-box > :not(summary) { margin-left: 14px; margin-right: 14px; }
+body.admin .prompt-text { width: calc(100% - 28px); font-size: .9rem; line-height: 1.5; }
+body.admin .prompt-actions { flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+body.admin .prompt-state { font-size: .82rem; font-weight: 700; color: #7a6874; }
+body.admin .prompt-state.ok { color: #1E7B45; }
+body.admin .prompt-state.dirty { color: #A15C00; }
+body.admin .prompt-box .hint { margin-bottom: 12px; }

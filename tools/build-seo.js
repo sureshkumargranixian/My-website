@@ -27,7 +27,7 @@ const c = normalize(JSON.parse(fs.readFileSync(path.join(ROOT, 'content.json'), 
 const template = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 // The raw content is embedded in every page so the browser needs no extra request before showing it
 const rawContent = fs.readFileSync(path.join(ROOT, 'content.json'), 'utf8');
-const inlineContent = `<script>window.SITE_CONTENT = ${JSON.stringify(JSON.parse(rawContent)).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029')};</script>`;
+const inlineContent = `<script>window.SITE_CONTENT = ${JSON.stringify(JSON.parse(rawContent, (k, v) => (/Prompt$/.test(k) ? undefined : v))).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029')};</script>`;
 const firstSlide = c.slider.enabled && c.slider.slides.find(x => x && x.image);
 
 // Public address of the site (needed for canonical links and the sitemap).
