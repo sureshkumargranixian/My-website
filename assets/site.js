@@ -133,7 +133,7 @@
     actions.append(
       h('button', { type: 'button', class: 'hdr-icon', 'aria-label': 'Search products', onclick: openSearch }, icon('search')),
       tabOn('enquire') && h('a', { class: 'hdr-icon', href: '#/enquire', 'aria-label': 'Enquiry cart' }, icon('list'), h('span', { class: 'badge', 'data-cart-count': '' })),
-      ct.phone && h('a', { class: 'hdr-call', href: telHref(ct.phone) }, icon('phone'), h('span', {}, ct.phone)),
+      ct.phone && h('a', { class: 'hdr-call', href: telHref(ct.phone), 'aria-label': 'Call ' + ct.phone, title: 'Call ' + ct.phone }, icon('phone'), h('span', {}, ct.phone)),
       tabOn('enquire') && h('a', { class: 'btn hdr-quote', href: '#/enquire', 'data-tab': 'enquire' }, c.tabs.enquire.label));
     renderFooter();
     renderMobileBar();
