@@ -1889,3 +1889,97 @@ body.site::after {
 .site .prod-media .alt-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 12px; background: #fff; opacity: 0; transition: opacity .45s ease; }
 @media (hover: hover) { .site .prod-card:hover .prod-media .alt-img { opacity: 1; } }
 body.admin .photo-count { color: var(--muted); font-size: .78rem; white-space: nowrap; }
+
+/* ======================================================================
+   Scroll-driven tool watermarks (per page)
+   --sy = pixels scrolled, --sp = 0..1 progress (set by site.js)
+   ====================================================================== */
+:root { --sy: 0; --sp: 0; }
+.decor { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; color: var(--plum); }
+.dk { position: absolute; top: var(--top, 30vh); width: clamp(120px, 14vw, 230px); opacity: .075; will-change: transform; }
+.dk svg { width: 100%; height: auto; display: block; overflow: visible; }
+.dk.side-l { left: clamp(-60px, -2vw, -10px); }
+.dk.side-r { right: clamp(-60px, -2vw, -10px); }
+.dk.side-b { bottom: 10px; top: auto; left: -260px; width: clamp(160px, 16vw, 260px); }
+/* gentle parallax for everything */
+.dk { translate: 0 calc(var(--sy) * -0.12px); }
+/* motions tied to scrolling */
+.m-spin { rotate: calc(var(--sy) * 0.12deg); }
+.m-spinrev { rotate: calc(var(--sy) * -0.2deg); }
+.m-spinfast { rotate: calc(var(--sy) * 0.35deg); }
+.m-turn { rotate: calc(var(--sy) * 0.05deg - 20deg); }
+.m-sway { rotate: calc(sin(var(--sy) * 0.01rad) * 14deg); transform-origin: 50% 90%; }
+.m-float { translate: 0 calc(var(--sy) * -0.22px); }
+.m-drill { translate: calc(var(--sp) * -6vw) calc(var(--sy) * -0.1px); }
+.m-drive { translate: calc(var(--sp) * (100vw + 300px)) 0; opacity: .09; }
+.m-grow { scale: calc(.45 + var(--sp) * .85); transform-origin: 50% 100%; translate: 0 0; }
+.m-roll { translate: 0 calc(var(--sp) * 55vh); }
+.m-roll::before { content: ""; position: absolute; left: 6%; width: 80%; bottom: 92%; height: calc(var(--sp) * 55vh + 10px); background: var(--gold); opacity: .55; border-radius: 6px 6px 0 0; }
+/* the drill bit spins and the disc whirrs while the page is moving */
+.dk-drill .bit-lines { transition: transform .2s; }
+.is-scrolling .dk-drill .bit-lines { animation: bit-spin .18s linear infinite; }
+@keyframes bit-spin { to { transform: translateX(-12px); } }
+.is-scrolling .m-spinfast svg { animation: whirr .4s linear infinite; }
+@keyframes whirr { to { rotate: 360deg; } }
+.dk-drill svg { color: inherit; }
+
+/* Measuring tape: the blade unrolls as you scroll */
+.dk-tape { top: 15vh; right: 2vw; width: auto; opacity: .16; display: flex; align-items: flex-end; flex-direction: row-reverse; translate: 0 calc(var(--sy) * -0.05px); }
+.dk-tape-case { width: clamp(80px, 8vw, 120px); display: block; rotate: calc(var(--sy) * -0.15deg); }
+.dk-tape-blade {
+  position: relative; height: clamp(16px, 1.6vw, 22px); margin-bottom: 10%; width: calc(30px + var(--sp) * 62vw); max-width: 70vw;
+  background: repeating-linear-gradient(90deg, var(--plum) 0 2px, transparent 2px 10px) top / 100% 45% no-repeat,
+              repeating-linear-gradient(90deg, var(--plum) 0 2px, transparent 2px 50px) top / 100% 80% no-repeat, var(--gold);
+  border-radius: 3px 0 0 3px; transform-origin: right center;
+}
+.dk-tape-hook { position: absolute; left: -6px; top: -4px; bottom: -4px; width: 8px; background: var(--plum); border-radius: 2px; }
+
+/* Per-page background glow colours */
+body.site[data-page="products"]::before, body.site[data-page="power-tools"]::before, body.site[data-page="machineries"]::before { background: radial-gradient(closest-side, rgba(245, 165, 36, .2), transparent 70%); }
+body.site[data-page="paint"]::before, body.site[data-page="rollers"]::before { background: radial-gradient(closest-side, rgba(232, 112, 74, .16), transparent 70%); }
+body.site[data-page="paint"]::after, body.site[data-page="rollers"]::after { background: radial-gradient(closest-side, rgba(59, 130, 246, .10), transparent 70%); }
+body.site[data-page="abrasives"]::before { background: radial-gradient(closest-side, rgba(245, 120, 36, .2), transparent 70%); }
+body.site[data-page="adhesives-plumbing"]::after, body.site[data-page="hardware-cleaning"]::after { background: radial-gradient(closest-side, rgba(95, 103, 112, .16), transparent 70%); }
+body.site[data-page="contact"]::after, body.site[data-page="enquire"]::after { background: radial-gradient(closest-side, rgba(37, 211, 102, .10), transparent 70%); }
+body.site[data-page="distributor"]::after { background: radial-gradient(closest-side, rgba(34, 197, 94, .12), transparent 70%); }
+body.site[data-page="about"]::before { background: radial-gradient(closest-side, rgba(110, 47, 98, .16), transparent 70%); }
+
+/* Phones: fewer and smaller */
+@media (max-width: 767px) {
+  .dk { width: 110px; opacity: .06; }
+  .dk:nth-child(n+4) { display: none; }
+  .dk-tape { top: 12vh; opacity: .12; }
+  .dk-tape-case { width: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dk, .dk-tape-case, .dk-tape-blade { translate: none !important; rotate: none !important; scale: none !important; animation: none !important; }
+  .dk-tape-blade { width: 30vw; }
+  .m-drive { translate: 40vw 0 !important; }
+  .is-scrolling .dk-drill .bit-lines, .is-scrolling .m-spinfast svg { animation: none !important; }
+  .m-roll::before { height: 20vh; }
+}
+
+/* Watermarks float above the page (faint, blended, never clickable) */
+.decor { z-index: 4; }
+.dk { mix-blend-mode: multiply; opacity: .07; }
+.dk.m-drive { opacity: .1; }
+/* the tape runs along the bottom edge like a ruler as you scroll */
+.dk-tape { top: auto; bottom: 14px; left: 10px; right: auto; flex-direction: row; align-items: center; opacity: .5; mix-blend-mode: normal; translate: none; }
+.dk-tape-case { width: 46px; filter: drop-shadow(0 4px 10px rgba(69, 40, 63, .25)); color: var(--plum); }
+.dk-tape-blade { margin: 0 0 0 -4px; height: 14px; width: calc(var(--sp) * (100vw - 150px)); max-width: none; border-radius: 0 3px 3px 0; opacity: .85; }
+.dk-tape-hook { left: auto; right: -5px; }
+.dk.side-b { bottom: 46px; }
+@media (max-width: 767px) {
+  .dk-tape { bottom: 96px; left: 6px; opacity: .45; }
+  .dk-tape-case { width: 34px; }
+  .dk-tape-blade { height: 10px; width: calc(var(--sp) * (100vw - 110px)); }
+  .dk.side-b { bottom: 120px; }
+}
+@media (prefers-reduced-motion: reduce) { .dk-tape { display: none; } }
+/* lighter tape ruler so text near the bottom edge stays crisp */
+.dk-tape { opacity: .32; bottom: 8px; }
+.dk-tape-blade { height: 10px; }
+.dk.dk-roller { opacity: .1; }
+.pc-head p { overflow-wrap: anywhere; }
+body.printing .decor { display: none; }
+@media print { .decor, .wa-chat, #scrollBar { display: none !important; } }

@@ -1404,6 +1404,77 @@
     if (dlg.showModal) dlg.showModal(); else window.open(pics[i].image, '_blank');
   }
 
+  // ---------- Scroll-driven tool watermarks (per page) ----------
+  let maskN = 0;
+  const ART = {
+    tapeCase: () => `<svg viewBox="0 0 120 120"><rect x="8" y="8" width="104" height="104" rx="28" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="60" cy="60" r="27" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="60" cy="60" r="9" fill="currentColor"/><rect x="100" y="82" width="20" height="24" rx="4" fill="currentColor"/></svg>`,
+    spanner: () => { const m = 'msk' + ++maskN; return `<svg viewBox="0 0 240 80"><defs><mask id="${m}"><rect width="240" height="80" fill="#fff"/><rect x="0" y="31" width="38" height="18" rx="3" fill="#000"/><rect x="206" y="32" width="40" height="16" rx="3" fill="#000"/></mask></defs><g mask="url(#${m})" fill="currentColor"><circle cx="36" cy="40" r="32"/><circle cx="206" cy="40" r="27"/><rect x="36" y="29" width="170" height="22" rx="11"/></g><g fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"><path d="M80 40h80"/></g></svg>`; },
+    drill: () => `<svg viewBox="0 0 240 170"><g fill="currentColor"><rect x="18" y="18" width="130" height="56" rx="22"/><rect x="146" y="30" width="30" height="32" rx="7"/><path d="M68 74h36l-8 70H58z"/><rect x="40" y="138" width="88" height="26" rx="8"/><rect x="104" y="80" width="12" height="22" rx="5" opacity=".7"/></g><g class="bit"><rect x="176" y="40" width="58" height="12" rx="3" fill="currentColor" opacity=".85"/><g class="bit-lines" stroke="#fff" stroke-opacity=".6" stroke-width="3"><path d="M184 40l-6 12M196 40l-6 12M208 40l-6 12M220 40l-6 12M232 40l-6 12M244 40l-6 12"/></g></g></svg>`,
+    disc: () => `<svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="64" fill="none" stroke="currentColor" stroke-width="8"/><circle cx="70" cy="70" r="46" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 8"/><circle cx="70" cy="70" r="16" fill="currentColor"/><g stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M70 10v22M70 108v22M10 70h22M108 70h22M28 28l15 15M97 97l15 15M28 112l15-15M97 43l15-15"/></g></svg>`,
+    nut: () => `<svg viewBox="0 0 120 120"><path fill="currentColor" fill-rule="evenodd" d="M60 6l47 27v54l-47 27-47-27V33zM60 38a22 22 0 1 0 0 44a22 22 0 1 0 0-44z"/></svg>`,
+    bolt: () => `<svg viewBox="0 0 80 220"><path fill="currentColor" d="M10 10h60v40H10z"/><rect x="24" y="50" width="32" height="160" rx="4" fill="currentColor"/><g stroke="#fff" stroke-opacity=".5" stroke-width="3"><path d="M24 80l32-8M24 96l32-8M24 112l32-8M24 128l32-8M24 144l32-8M24 160l32-8M24 176l32-8M24 192l32-8"/></g></svg>`,
+    screwdriver: () => `<svg viewBox="0 0 260 60"><rect x="6" y="12" width="96" height="36" rx="16" fill="currentColor"/><rect x="100" y="24" width="130" height="12" rx="4" fill="currentColor" opacity=".85"/><path d="M230 22h22l6 8-6 8h-22z" fill="currentColor"/></svg>`,
+    hammer: () => `<svg viewBox="0 0 220 220"><rect x="98" y="60" width="24" height="150" rx="10" fill="currentColor" opacity=".85"/><path d="M40 20h110l30 16v30H150v-8H40z" fill="currentColor"/></svg>`,
+    roller: () => `<svg viewBox="0 0 200 220"><rect x="10" y="10" width="160" height="52" rx="24" fill="currentColor"/><path d="M170 36h16v56H96v40" fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/><rect x="84" y="128" width="24" height="86" rx="10" fill="currentColor"/></svg>`,
+    truck: () => `<svg viewBox="0 0 260 130"><g fill="currentColor"><rect x="6" y="10" width="160" height="86" rx="8"/><path d="M166 36h46l38 36v24H166z"/><circle cx="52" cy="104" r="20"/><circle cx="206" cy="104" r="20"/></g><g fill="#fff" fill-opacity=".55"><circle cx="52" cy="104" r="8"/><circle cx="206" cy="104" r="8"/><rect x="182" y="46" width="30" height="20" rx="4"/></g></svg>`,
+    box: () => `<svg viewBox="0 0 140 140"><path fill="currentColor" d="M70 8l60 30v66l-60 30-60-30V38z" opacity=".9"/><path d="M10 38l60 30 60-30M70 68v66" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="4"/></svg>`,
+    sprout: () => `<svg viewBox="0 0 160 200"><path d="M80 196V86" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><path d="M80 100c0-46 28-74 72-74 0 44-28 74-72 74z" fill="currentColor"/><path d="M80 120C80 84 58 62 10 62c0 36 24 58 70 58z" fill="currentColor" opacity=".8"/></svg>`,
+    chat: () => `<svg viewBox="0 0 160 150"><path fill="currentColor" d="M20 10h120a12 12 0 0 1 12 12v74a12 12 0 0 1-12 12H62l-34 30v-30h-8A12 12 0 0 1 8 96V22a12 12 0 0 1 12-12z"/><g fill="#fff" fill-opacity=".55"><circle cx="50" cy="60" r="9"/><circle cx="80" cy="60" r="9"/><circle cx="110" cy="60" r="9"/></g></svg>`,
+    clipboard: () => `<svg viewBox="0 0 140 180"><rect x="10" y="20" width="120" height="152" rx="14" fill="currentColor"/><rect x="40" y="6" width="60" height="30" rx="8" fill="currentColor"/><g stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"><path d="M34 70h72M34 100h72M34 130h46"/></g></svg>`,
+    lock: () => `<svg viewBox="0 0 140 180"><path d="M36 76V50a34 34 0 0 1 68 0v26" fill="none" stroke="currentColor" stroke-width="14"/><rect x="12" y="74" width="116" height="98" rx="16" fill="currentColor"/><circle cx="70" cy="116" r="12" fill="#fff" fill-opacity=".55"/></svg>`,
+    pipe: () => `<svg viewBox="0 0 240 160"><path d="M10 50h120a40 40 0 0 1 40 40v60" fill="none" stroke="currentColor" stroke-width="28"/><rect x="60" y="28" width="22" height="44" rx="4" fill="currentColor"/><rect x="148" y="112" width="44" height="22" rx="4" fill="currentColor"/></svg>`,
+  };
+  const DECOR = {
+    home: ['tape', ['spanner', 'l', 22, 'spin'], ['drill', 'r', 46, 'drill'], ['disc', 'l', 64, 'spinfast'], ['nut', 'r', 78, 'spin'], ['hammer', 'l', 90, 'sway']],
+    'power-tools': [['drill', 'r', 30, 'drill'], ['disc', 'l', 55, 'spinfast'], ['bolt', 'r', 80, 'float']],
+    'hand-tools': ['tape', ['spanner', 'l', 40, 'spin'], ['screwdriver', 'r', 68, 'turn'], ['hammer', 'l', 88, 'sway']],
+    abrasives: [['disc', 'r', 28, 'spinfast'], ['disc', 'l', 60, 'spinrev'], ['nut', 'r', 85, 'spin']],
+    rollers: [['roller', 'r', 24, 'roll']],
+    paint: [['roller', 'r', 24, 'roll'], ['box', 'l', 70, 'float']],
+    'adhesives-plumbing': [['pipe', 'r', 30, 'float'], ['bolt', 'l', 62, 'float'], ['nut', 'r', 85, 'spin']],
+    'hardware-cleaning': [['nut', 'r', 26, 'spin'], ['bolt', 'l', 52, 'float'], ['lock', 'r', 78, 'sway']],
+    machineries: [['disc', 'r', 30, 'spinfast'], ['drill', 'l', 62, 'drill'], ['nut', 'r', 86, 'spin']],
+    products: [['drill', 'r', 30, 'drill'], ['spanner', 'l', 58, 'spin'], ['disc', 'r', 84, 'spinfast']],
+    about: [['truck', 'b', 0, 'drive'], ['box', 'r', 30, 'float'], ['box', 'l', 60, 'float']],
+    companies: [['spanner', 'r', 30, 'spin'], ['nut', 'l', 62, 'spin']],
+    distributor: [['sprout', 'r', 30, 'grow'], ['box', 'l', 58, 'float'], ['truck', 'b', 0, 'drive']],
+    gallery: [['box', 'r', 30, 'float'], ['truck', 'b', 0, 'drive']],
+    contact: [['chat', 'r', 26, 'float'], ['truck', 'b', 0, 'drive'], ['nut', 'l', 70, 'spin']],
+    enquire: [['clipboard', 'r', 28, 'float'], ['box', 'l', 64, 'float']],
+  };
+
+  function renderDecor(id, params, rest) {
+    let layer = $('decor');
+    if (!layer) { layer = h('div', { id: 'decor', class: 'decor', 'aria-hidden': 'true' }); document.body.prepend(layer); }
+    const key = id === 'products' && !rest.length && params.get('cat') ? params.get('cat') : id;
+    const set = DECOR[key] || DECOR[id] || [];
+    document.body.dataset.page = key;
+    layer.innerHTML = '';
+    set.forEach((item, i) => {
+      if (item === 'tape') {
+        layer.append(h('div', { class: 'dk dk-tape' }, h('span', { class: 'dk-tape-case', html: '' }), h('span', { class: 'dk-tape-blade' }, h('span', { class: 'dk-tape-hook' }))));
+        layer.lastChild.firstChild.innerHTML = ART.tapeCase();
+        return;
+      }
+      const [art, side, top, motion] = item;
+      const el = h('div', { class: `dk dk-${art} side-${side} m-${motion}`, style: `--top:${top}vh; --i:${i}` });
+      el.innerHTML = ART[art]();
+      layer.append(el);
+    });
+  }
+
+  // root CSS variables for scroll position; 'scrolling' class while the page moves
+  let scrollIdle;
+  function scrollVars() {
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const r = document.documentElement.style;
+    r.setProperty('--sy', String(Math.round(scrollY)));
+    r.setProperty('--sp', (Math.min(1, scrollY / max)).toFixed(4));
+    document.documentElement.classList.add('is-scrolling');
+    clearTimeout(scrollIdle);
+    scrollIdle = setTimeout(() => document.documentElement.classList.remove('is-scrolling'), 160);
+  }
+
   // ---------- Premium motion ----------
   const fancy = () => !reduceMotion();
   const finePointer = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -1448,6 +1519,7 @@
     requestAnimationFrame(() => {
       ticking = false;
       const max = document.documentElement.scrollHeight - innerHeight;
+      scrollVars();
       const bar = $('scrollBar');
       if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
       if (fancy() && innerWidth >= 980) {
@@ -1564,6 +1636,7 @@
     main.append(...[pages[id](c.tabs[id], params, rest)].flat().filter(Boolean));
     setMeta(id, rest, params);
     reveal(main);
+    renderDecor(id, params, rest);
     countUp(main);
     tilt(main);
     onScrollFx();
