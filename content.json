@@ -1517,5 +1517,55 @@
         ]
       }
     }
+  },
+  "trust": {
+    "show": true,
+    "heading": "Why businesses trust us",
+    "onHome": true,
+    "onProduct": true,
+    "onFooter": true,
+    "onEnquire": true,
+    "items": [
+      {
+        "icon": "verified",
+        "title": "GST Registered",
+        "detail": "GSTIN {gst}"
+      },
+      {
+        "icon": "calendar",
+        "title": "Since {since}",
+        "detail": "Wholesale supply in Tamil Nadu"
+      },
+      {
+        "icon": "truck",
+        "title": "Same-day Dispatch",
+        "detail": "Payments before {cutoff}"
+      },
+      {
+        "icon": "star",
+        "title": "{brands} Brands",
+        "detail": "{brandnames} & more"
+      },
+      {
+        "icon": "warehouse",
+        "title": "Avinashi Warehouse",
+        "detail": "Stock & dispatch base"
+      },
+      {
+        "icon": "pin",
+        "title": "All Tamil Nadu",
+        "detail": "Goods transport arranged"
+      },
+      {
+        "icon": "box",
+        "title": "Small Orders Welcome",
+        "detail": "No bulk minimum"
+      },
+      {
+        "icon": "chat",
+        "title": "WhatsApp Support",
+        "detail": "{hours}"
+      }
+    ]
   }
 }

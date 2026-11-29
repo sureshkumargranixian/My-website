@@ -51,6 +51,8 @@
     chat: '<path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.5a8.4 8.4 0 1 1 15.4-4.4z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+    verified: '<path d="M12 2.5l2.4 1.8 3-.2.9 2.9 2.4 1.8-1 2.8 1 2.8-2.4 1.8-.9 2.9-3-.2L12 21.5l-2.4-1.8-3 .2-.9-2.9-2.4-1.8 1-2.8-1-2.8 2.4-1.8.9-2.9 3 .2z"/><path d="m8.6 12 2.3 2.3 4.5-4.6"/>',
+    calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
     arrow: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
     users: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.2" cy="9" r="2.5"/><path d="M16.5 14.1c2.6.3 4.5 2.4 4.5 5"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>',
@@ -177,6 +179,7 @@
         h('div', { class: 'ft-col' },
           h('h2', {}, 'Contact'),
           contactLines.length ? h('ul', { class: 'ft-contact' }, contactLines) : null)),
+      c.trust.onFooter && trustTags('footer'),
       h('div', { class: 'ft-bottom' },
         h('span', {}, `© ${new Date().getFullYear()} ${c.siteName}. All rights reserved.`),
         h('a', { href: 'admin/' }, 'Admin')));
@@ -472,6 +475,38 @@
     const street = flat.split(/,\s*/).filter(x => x && !/avinashi|tamil nadu|\b\d{6}\b|\d{3}\s\d{3}/i.test(x)).join(', ');
     return { '@type': 'PostalAddress', streetAddress: street || undefined, addressLocality: 'Avinashi', addressRegion: 'Tamil Nadu', postalCode: pin ? pin.replace(/\s/g, '') : undefined, addressCountry: 'IN' };
   };
+
+  // ---------- Trust tags (filled from real business details; a tag hides when its detail is missing) ----------
+  function trustItems() {
+    if (!c.trust.show) return [];
+    const ct = c.tabs.contact;
+    const brands = c.tabs.companies.items.filter(b => b.name);
+    const cut = (String(ct.dispatchTerms || '').match(/before\s+([\d:]+\s*[AP]M)/i) || [])[1] || '';
+    const tokens = {
+      gst: ct.gst, since: ct.established, brands: brands.length || '', brandnames: brands.slice(0, 3).map(b => b.name).join(', '),
+      cutoff: cut.replace(/:00\s*/, ' '), hours: String(ct.hours || '').replace(/Monday\s*–\s*Saturday/i, 'Mon–Sat').replace(/:00/g, '').split('\n')[0],
+      town: 'Avinashi', owner: ct.owner,
+    };
+    const fill = t => {
+      let missing = false;
+      const out = String(t || '').replace(/\{(\w+)\}/g, (m, k) => { const v = tokens[k.toLowerCase()]; if (!v) missing = true; return v || ''; });
+      return missing ? null : out.trim();
+    };
+    return c.trust.items.map(x => ({ icon: x.icon || 'verified', title: fill(x.title), detail: x.detail ? fill(x.detail) : '' }))
+      .filter(x => x.title && x.detail !== null);
+  }
+  function trustTags(kind = 'strip') {
+    const items = trustItems();
+    if (!items.length) return null;
+    const list = kind === 'compact' ? items.slice(0, 4) : kind === 'footer' ? items.slice(0, 6) : items;
+    const tags = h('ul', { class: 'trust-tags ' + kind, 'aria-label': c.trust.heading || 'Why businesses trust us' },
+      list.map((x, i) => h('li', { class: 'trust-tag', style: `--i:${i}` },
+        h('span', { class: 'tt-ico' }, icon(x.icon)),
+        h('span', { class: 'tt-txt' }, h('strong', {}, x.title), kind !== 'compact' && x.detail && h('small', {}, x.detail)))));
+    if (kind !== 'strip') return h('div', { class: 'trust-wrap ' + kind }, tags);
+    return h('section', { class: 'trust-section' }, h('div', { class: 'ab-wrap' },
+      h('p', { class: 'trust-head' }, icon('verified'), c.trust.heading || 'Why businesses trust us'), tags));
+  }
 
   // Proprietor's signature block (About page)
   function ownerSign() {
@@ -788,6 +823,7 @@
         pics.length > 0 && h('div', { class: 'hero-media', 'aria-hidden': 'true' },
           pics.map((x, i) => h('figure', { class: 'hm hm' + (i + 1) }, h('img', { src: x.image, alt: '', loading: i ? 'lazy' : 'eager', decoding: 'async' }))))),
         h('div', { class: 'ab-wrap' }, tape(t.highlights))));
+      if (c.trust.onHome) out.push(trustTags('strip'));
 
       // Facts band – real numbers taken from the catalogue (never invented statistics)
       if (t.stats.show) {
@@ -1152,12 +1188,12 @@
       });
 
       const points = t.sidePoints.filter(x => x.text);
-      return page(t, null, h('div', { class: 'cart-layout' },
+      return page(t, null, h('div', {}, c.trust.onEnquire && trustTags('compact'), h('div', { class: 'cart-layout' },
         h('section', { class: 'cart-panel', 'aria-label': 'Products in your enquiry' }, h('h2', {}, 'Products & quantities'), list),
         h('section', { class: 'cart-form' },
           h('h2', {}, 'Your details'),
           form,
-          points.length > 0 && h('ul', { class: 'tick-list cart-points' }, points.map(x => h('li', {}, icon(x.icon || 'check'), h('span', {}, x.text)))))));
+          points.length > 0 && h('ul', { class: 'tick-list cart-points' }, points.map(x => h('li', {}, icon(x.icon || 'check'), h('span', {}, x.text))))))));
     },
 
     // CONTACT US
@@ -1321,6 +1357,7 @@
               h('button', { type: 'button', class: 'btn gold lg', onclick: () => addAndToast(item(), +qty.value || 1, true) }, 'Enquire for Price'),
               h('button', { type: 'button', class: 'btn outline lg', onclick: () => addAndToast(item(), +qty.value || 1) }, icon('plus'), 'Add to Enquiry Cart'),
               wa && h('button', { type: 'button', class: 'btn wa lg', onclick: () => openExternal(`https://wa.me/${wa}?text=${encodeURIComponent(waText())}`) }, icon('chat'), 'WhatsApp Enquiry')),
+            c.trust.onProduct && trustTags('compact'),
             shareBtn(p, 'labelled pd-share'))),
         h('section', { class: 'pd-specs' },
           h('h2', {}, 'Technical specifications'),

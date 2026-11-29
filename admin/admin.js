@@ -20,6 +20,7 @@ const RATIOS = [
 const LINK_HINT = 'Full web address (https://…), or a page of this site: #/about, #/products, #/products?cat=hand-tools, #/companies, #/distributor, #/gallery, #/contact, #/enquire';
 
 const ICON_OPTIONS = [
+  ['verified', 'Verified seal'], ['calendar', 'Calendar (since)'], ['receipt', 'Bill / GST'],
   ['box', 'Box (small orders)'], ['sprout', 'Sprout (new / growing)'], ['truck', 'Truck (transport)'],
   ['pin', 'Map pin (location)'], ['warehouse', 'Warehouse'], ['shield', 'Shield (trust)'],
   ['handshake', 'Handshake (relationships)'], ['users', 'People'], ['star', 'Star'], ['check', 'Tick'], ['grid', 'Grid (categories)'], ['tag', 'Tag (offers)'], ['list', 'List (enquiry)'], ['phone', 'Phone'], ['mail', 'Email'], ['chat', 'Chat'], ['clock', 'Clock'],
@@ -641,6 +642,24 @@ function sitePage() {
         field(content, 'siteName', { label: 'Site name (shown in the menu bar)' }),
         field(content, 'logo', { type: 'image', size: 'logo', label: 'Small logo (menu bar)', maxWidth: 600, keepTransparency: true, contain: true, hint: 'Shown next to the site name at the top of every page.' })),
       field(content, 'logoFull', { type: 'image', size: 'logoFull', label: 'Full logo (footer)', maxWidth: 1200, keepTransparency: true, contain: true, hint: 'Shown as it is, at its own shape, in the footer.' }),
+      sub('Trust tags'),
+      hint('Small "verified" style tags that build buyer confidence. Shown on the home page, product pages, Request Quote page and footer. Use only true facts.'),
+      hint('You can use {gst}, {since}, {brands}, {brandnames}, {cutoff}, {hours} – they are filled in from your details, and a tag hides itself if its detail is empty.'),
+      field(content.trust, 'show', { type: 'checkbox', label: 'Show trust tags' }),
+      field(content.trust, 'heading', { label: 'Heading on the home page', placeholder: 'Why businesses trust us' }),
+      h('div', { class: 'check-grid' },
+        field(content.trust, 'onHome', { type: 'checkbox', label: 'Home page' }),
+        field(content.trust, 'onProduct', { type: 'checkbox', label: 'Product pages' }),
+        field(content.trust, 'onEnquire', { type: 'checkbox', label: 'Request Quote page' }),
+        field(content.trust, 'onFooter', { type: 'checkbox', label: 'Footer' })),
+      listEditor(content.trust.items, {
+        name: 'Tag',
+        blank: () => ({ icon: 'verified', title: '', detail: '' }),
+        summary: x => x.title || 'New tag',
+        fields: x => grid('two',
+          h('div', {}, field(x, 'title', { label: 'Tag text', placeholder: 'e.g. GST Registered' }), field(x, 'detail', { label: 'Small line under it (optional)', placeholder: 'e.g. GSTIN {gst}' })),
+          field(x, 'icon', { type: 'select', label: 'Icon', options: ICON_OPTIONS })),
+      }),
       sub('Watermark on zoomed photos'),
       hint('When a visitor zooms into a photo, your name is added over it automatically, so screenshots still carry it. Your original photos are not changed.'),
       field(content.watermark, 'enabled', { type: 'checkbox', label: 'Add the watermark automatically' }),

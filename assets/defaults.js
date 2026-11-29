@@ -15,6 +15,7 @@ window.SiteDefaults = (function () {
     catalogPdf: '',
     faq: [],
     watermark: { enabled: true, text: '' },
+    trust: { show: true, heading: 'Why businesses trust us', onHome: true, onProduct: true, onFooter: true, onEnquire: true, items: [] },
     share: { enabled: true, linkType: 'product', baseUrl: '', customLink: '', message: 'Have a look at {product}{brand} from {site}.', whatsapp: true, facebook: true, telegram: true, email: true, copy: true },
     seo: { siteUrl: '', googleVerification: '', bingVerification: '', keywords: [], areas: 'Tiruppur, Coimbatore, Erode', pages: {} },
     ticker: { enabled: true, speed: 60, background: '#1d2433', textColor: '#ffffff', items: [] },
@@ -162,6 +163,7 @@ window.SiteDefaults = (function () {
       seo: { ...d.seo, ...obj(c.seo) },
       share: { ...d.share, ...obj(c.share) },
       watermark: { ...d.watermark, ...obj(c.watermark) },
+      trust: { ...d.trust, ...obj(c.trust) },
       ticker: { ...d.ticker, ...obj(c.ticker) },
       slider: { ...d.slider, ...obj(c.slider) },
       tabs: {},
@@ -170,6 +172,7 @@ window.SiteDefaults = (function () {
     out.seo.pages = obj(out.seo.pages);
     out.ticker.items = arr(out.ticker.items);
     out.slider.slides = arr(out.slider.slides);
+    out.trust.items = arr(out.trust.items).filter(x => x && typeof x === 'object');
 
     for (const id of TAB_IDS) out.tabs[id] = { ...d.tabs[id], ...obj(tabsIn[id]) };
     const T = out.tabs, D = d.tabs;
