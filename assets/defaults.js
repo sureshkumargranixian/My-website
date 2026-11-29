@@ -121,6 +121,7 @@ window.SiteDefaults = (function () {
         coverage: { show: true, heading: '', body: '' },
         info: { show: true, heading: 'Contact Information', intro: '' },
         faq: { show: true, heading: 'Frequently Asked Questions' },
+        chat: { enabled: true, title: 'Chat on WhatsApp', subtitle: 'Send us your query on WhatsApp', nudge: 'Need help? Chat with us', greeting: '', askNumber: '', doneText: '' },
         cta: { show: true, heading: '', body: '', buttonText: '' },
       },
     },
@@ -209,7 +210,7 @@ window.SiteDefaults = (function () {
     T.enquire.sidePoints = arr(T.enquire.sidePoints);
     T.enquire.fields = mergeFields(D.enquire.fields, tabsIn.enquire?.fields);
 
-    mergeSections(T.contact, D.contact, ['hero', 'form', 'promo', 'coverage', 'info', 'faq', 'cta']);
+    mergeSections(T.contact, D.contact, ['hero', 'form', 'promo', 'coverage', 'info', 'faq', 'chat', 'cta']);
     T.contact.form.types = arr(T.contact.form.types);
     T.contact.form.fields = mergeFields(D.contact.form.fields, tabsIn.contact?.form?.fields);
 

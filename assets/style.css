@@ -1784,3 +1784,68 @@ body.site::after {
 .site .nav-links { flex-wrap: nowrap; }
 @media (max-width: 1299px) and (min-width: 1200px) { .site .nav-links a { padding: 9px 8px; font-size: .92rem; } .site .brand span { font-size: 1.1rem; } }
 @media (max-width: 479px) { .site .brand img { max-height: 40px !important; max-width: 84px !important; } }
+
+/* ======================================================================
+   WhatsApp chat widget
+   ====================================================================== */
+.wa-float { display: none !important; }
+.wa-chat { position: fixed; right: clamp(14px, 2vw, 24px); bottom: clamp(14px, 2vw, 24px); z-index: 70; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; font-family: var(--font-body); }
+@media (max-width: 767px) { .wa-chat { bottom: 92px; right: 14px; } }
+.wa-fab {
+  width: 62px; height: 62px; min-height: 0; padding: 0; border: 0; border-radius: 50%; cursor: pointer; color: #fff;
+  background: linear-gradient(135deg, #2BE07A, #12A44A); box-shadow: 0 14px 30px -8px rgba(18, 164, 74, .6); display: grid; place-items: center;
+  transition: transform .25s var(--ease), box-shadow .25s ease; position: relative;
+}
+.wa-fab svg { width: 34px; height: 34px; }
+.wa-fab::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(37, 211, 102, .6); animation: wa-ring 2.4s ease-out infinite; }
+.wa-fab:hover { transform: scale(1.07); }
+.wa-chat.open .wa-fab::before { display: none; }
+@keyframes wa-ring { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.6); opacity: 0; } }
+.wa-nudge {
+  background: #fff; color: var(--plum); font-weight: 700; font-size: .92rem; padding: 10px 14px; border-radius: 16px 16px 4px 16px;
+  box-shadow: var(--sh-lift); border: 1px solid var(--line); animation: badge-in .5s var(--ease) both; max-width: 220px;
+}
+.wa-nudge[hidden] { display: none; }
+.wa-panel {
+  width: min(360px, calc(100vw - 28px)); height: min(520px, calc(100vh - 170px)); display: flex; flex-direction: column; overflow: hidden;
+  background: #EFEAE2; border-radius: 22px; box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .45); transform-origin: bottom right; animation: wa-open .35s var(--ease) both;
+}
+.wa-panel[hidden] { display: none; }
+@keyframes wa-open { from { opacity: 0; transform: translateY(12px) scale(.94); } }
+.wa-head { display: flex; align-items: center; gap: 10px; padding: 12px 12px 12px 14px; background: #075E54; color: #fff; }
+.wa-avatar { width: 40px; height: 40px; border-radius: 50%; background: #fff; display: grid; place-items: center; overflow: hidden; flex: 0 0 auto; color: var(--plum); font-weight: 800; }
+.wa-avatar img { width: 100%; height: 100%; object-fit: contain; }
+.wa-title { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.25; }
+.wa-title strong { font-size: .98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wa-title small { opacity: .85; font-size: .78rem; }
+.wa-close { background: transparent; border: 0; color: #fff; font-size: 26px; width: 40px; height: 40px; min-height: 0; padding: 0; border-radius: 50%; cursor: pointer; }
+.wa-close:hover { background: rgba(255, 255, 255, .15); }
+.wa-log {
+  flex: 1; overflow-y: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px;
+  background-color: #EFEAE2; background-image: radial-gradient(rgba(69, 40, 63, .06) 1px, transparent 1px); background-size: 14px 14px;
+}
+.wa-msg { max-width: 85%; padding: 8px 10px 6px; border-radius: 12px; font-size: .92rem; line-height: 1.45; color: #111b21; box-shadow: 0 1px 1px rgba(0, 0, 0, .08); animation: msg-in .25s ease both; }
+.wa-msg small { display: block; text-align: right; font-size: .68rem; color: #667781; margin-top: 2px; }
+.wa-msg.bot { background: #fff; align-self: flex-start; border-top-left-radius: 4px; }
+.wa-msg.me { background: #D9FDD3; align-self: flex-end; border-top-right-radius: 4px; }
+@keyframes msg-in { from { opacity: 0; transform: translateY(6px); } }
+.wa-msg.typing { display: flex; gap: 4px; padding: 12px 14px; }
+.wa-msg.typing i { width: 7px; height: 7px; border-radius: 50%; background: #8696a0; animation: dot 1s infinite; }
+.wa-msg.typing i:nth-child(2) { animation-delay: .15s; } .wa-msg.typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes dot { 0%, 60%, 100% { opacity: .3; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
+.wa-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.wa-go { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; padding: 9px 16px; min-height: 0; cursor: pointer; font-weight: 700; color: #fff; background: linear-gradient(135deg, #2BE07A, #12A44A); }
+.wa-go-ico svg { width: 18px; height: 18px; display: block; }
+.wa-restart { border: 1px solid #c7d0d6; background: #fff; border-radius: 999px; padding: 8px 14px; min-height: 0; cursor: pointer; color: #3b4a54; font-weight: 600; }
+.wa-compose { display: flex; align-items: flex-end; gap: 8px; padding: 8px; background: #F0F2F5; }
+.wa-input { flex: 1; resize: none; border: 0 !important; border-radius: 20px !important; padding: 10px 14px !important; min-height: 42px !important; max-height: 120px; font: inherit; font-size: 16px; background: #fff !important; color: #111b21; }
+.wa-input:focus { outline: 2px solid #25D366; }
+.wa-send-btn { width: 44px; height: 44px; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: #00A884; color: #fff; display: grid; place-items: center; cursor: pointer; flex: 0 0 auto; }
+.wa-send-btn svg { width: 22px; height: 22px; }
+.wa-send-btn:disabled, .wa-input:disabled { opacity: .5; }
+.wa-err { margin: 0; padding: 0 14px 8px; background: #F0F2F5; color: #B42318; font-size: .82rem; font-weight: 600; }
+.wa-err:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .wa-fab::before, .wa-panel, .wa-msg, .wa-nudge, .wa-msg.typing i { animation: none !important; } }
+
+.site .wa-fab:focus-visible { border-radius: 50%; outline: 3px solid var(--gold); outline-offset: 3px; }
+.site .wa-chat button:focus-visible { border-radius: 999px; }

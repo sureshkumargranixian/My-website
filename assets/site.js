@@ -194,15 +194,123 @@
         : h('a', { href: '#/contact' }, icon('mail'), 'Contact'));
   }
 
-  // Floating WhatsApp button on larger screens (phones use the bar above)
+  // ---------- WhatsApp chat widget ----------
+  const WA_LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9 3 3.3 8.7 3.3 15.73c0 2.25.6 4.45 1.72 6.39L3.2 28.8l6.87-1.8a12.7 12.7 0 0 0 5.97 1.52h.01c7.03 0 12.74-5.7 12.74-12.74 0-3.4-1.33-6.6-3.73-9A12.66 12.66 0 0 0 16.04 3zm0 23.37h-.01c-1.9 0-3.77-.51-5.4-1.48l-.39-.23-4.08 1.07 1.09-3.98-.25-.41a10.56 10.56 0 0 1-1.62-5.6c0-5.84 4.75-10.6 10.6-10.6 2.83 0 5.49 1.1 7.49 3.11a10.53 10.53 0 0 1 3.1 7.5c0 5.84-4.76 10.6-10.53 10.6zm5.81-7.94c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.34-.5-2.55-1.58-.94-.84-1.58-1.88-1.77-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.71-.98-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65 0 1.56 1.14 3.07 1.3 3.28.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/></svg>';
+
   function renderFloat() {
-    const wa = waNumber();
-    let b = $('waFloat');
-    if (!wa) { if (b) b.remove(); return; }
-    if (!b) { b = h('a', { id: 'waFloat', class: 'wa-float', target: '_blank', rel: 'noopener', 'aria-label': 'Chat on WhatsApp' }); document.body.append(b); }
-    b.href = 'https://wa.me/' + wa;
-    b.innerHTML = '';
-    b.append(icon('chat'));
+    const chat = c.tabs.contact.chat || {};
+    let root = $('waChat');
+    if (chat.enabled === false) { if (root) root.remove(); return; }
+    if (root) root.remove();
+    const office = digits(c.tabs.contact.whatsapp);
+    const fab = h('button', { type: 'button', class: 'wa-fab', 'aria-label': chat.title || 'Chat on WhatsApp', 'aria-expanded': 'false', 'aria-controls': 'waPanel' });
+    fab.innerHTML = WA_LOGO;
+    const nudge = h('div', { class: 'wa-nudge', role: 'status' }, chat.nudge || 'Need help? Chat with us');
+    const log = h('div', { class: 'wa-log', 'aria-live': 'polite' });
+    const input = h('textarea', { rows: 1, class: 'wa-input', placeholder: 'Type your query…', 'aria-label': 'Your message' });
+    const send = h('button', { type: 'button', class: 'wa-send-btn', 'aria-label': 'Send' });
+    send.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6 3.3 10l12.6 2-12.6 2z"/></svg>';
+    const err = h('p', { class: 'wa-err', role: 'alert' });
+    const panel = h('div', { id: 'waPanel', class: 'wa-panel', role: 'dialog', 'aria-label': chat.title || 'WhatsApp chat', hidden: true },
+      h('div', { class: 'wa-head' },
+        h('span', { class: 'wa-avatar' }, c.logo ? h('img', { src: c.logo, alt: '' }) : c.siteName.slice(0, 1)),
+        h('div', { class: 'wa-title' }, h('strong', {}, c.siteName), h('small', {}, chat.subtitle || 'Send us your query on WhatsApp')),
+        h('button', { type: 'button', class: 'wa-close', 'aria-label': 'Close chat' }, '×')),
+      log,
+      h('div', { class: 'wa-compose' }, input, send),
+      err);
+    root = h('div', { id: 'waChat', class: 'wa-chat' }, panel, nudge, fab);
+    document.body.append(root);
+
+    // conversation: query → mobile number → name (optional) → confirm
+    let step = 'query';
+    const data = { query: '', mobile: '', name: '' };
+    const time = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const bubble = (who, text, extra) => {
+      const b = h('div', { class: 'wa-msg ' + who }, h('span', { class: 'pre' }, text), h('small', {}, time()), extra);
+      log.append(b);
+      log.scrollTop = log.scrollHeight;
+      return b;
+    };
+    const typing = then => {
+      const t = h('div', { class: 'wa-msg bot typing' }, h('i'), h('i'), h('i'));
+      log.append(t); log.scrollTop = log.scrollHeight;
+      setTimeout(() => { t.remove(); then(); }, reduceMotion() ? 0 : 650);
+    };
+    const setMode = (placeholder, type) => {
+      input.placeholder = placeholder;
+      input.setAttribute('inputmode', type === 'tel' ? 'tel' : 'text');
+      input.rows = 1;
+      input.value = '';
+      input.focus();
+    };
+    const finish = () => {
+      const text = `Hello ${c.siteName},\n\n${data.query}\n\nName: ${data.name || '-'}\nMobile: ${data.mobile}`;
+      const actions = h('div', { class: 'wa-actions' });
+      if (office) {
+        actions.append(h('button', { type: 'button', class: 'wa-go', onclick: () => {
+          openExternal(`https://wa.me/${office}?text=${encodeURIComponent(text)}`);
+          bubble('bot', chat.doneText || 'WhatsApp has opened with your message. Please press Send there – our team will reply soon.');
+        } }, h('span', { class: 'wa-go-ico', html: '' }), 'Send on WhatsApp'));
+        actions.querySelector('.wa-go-ico').innerHTML = WA_LOGO;
+      } else {
+        actions.append(h('button', { type: 'button', class: 'wa-go', onclick: async () => {
+          const r = await deliverEnquiry({ Query: data.query, Name: data.name, 'Mobile Number': data.mobile }, text, 'New chat enquiry');
+          bubble('bot', r === 'sent' ? 'Thank you! Your query has been sent. Our team will contact you soon.'
+            : r === 'handoff' ? 'Your message app has opened – please press Send there.'
+            : 'Sorry, online messages are being set up. Please call us or use the Contact page.');
+        } }, 'Send my query'));
+      }
+      actions.append(h('button', { type: 'button', class: 'wa-restart', onclick: restart }, 'Edit'));
+      bubble('bot', `Here is your message:\n\n“${data.query}”\n${data.name ? data.name + ', ' : ''}${data.mobile}`, actions);
+      input.value = ''; input.placeholder = 'Message ready – tap Send on WhatsApp';
+      input.disabled = true; send.disabled = true;
+      step = 'done';
+    };
+    const submit = () => {
+      const v = input.value.trim();
+      err.textContent = '';
+      if (step === 'query') {
+        if (v.length < 3) { err.textContent = 'Please type your query.'; return; }
+        data.query = v; bubble('me', v);
+        setMode('10-digit mobile number', 'tel'); step = 'mobile';
+        typing(() => bubble('bot', chat.askNumber || 'Thank you! Please share your mobile number so our team can contact you.'));
+      } else if (step === 'mobile') {
+        const m = v.replace(/[\s-]/g, '');
+        if (!MOBILE_RE.test(m)) { err.textContent = 'Please enter a valid 10-digit mobile number.'; return; }
+        data.mobile = m; bubble('me', v);
+        setMode('Your name (optional) – press send to skip', 'text'); step = 'name';
+        typing(() => bubble('bot', 'And your name? (optional – press send to skip)'));
+      } else if (step === 'name') {
+        data.name = v; if (v) bubble('me', v);
+        typing(finish);
+      }
+    };
+    function restart() {
+      log.innerHTML = ''; data.query = data.mobile = data.name = ''; step = 'query';
+      input.disabled = false; send.disabled = false;
+      bubble('bot', chat.greeting || `Hello! Welcome to ${c.siteName}. How can we help you today? Please type your query.`);
+      setMode('Type your query…', 'text');
+    }
+    const open = yes => {
+      panel.hidden = !yes;
+      root.classList.toggle('open', yes);
+      fab.setAttribute('aria-expanded', String(yes));
+      nudge.hidden = true;
+      if (yes) { if (!log.children.length) restart(); else input.focus(); }
+      else fab.focus();
+    };
+    fab.addEventListener('click', () => open(panel.hidden));
+    panel.querySelector('.wa-close').addEventListener('click', () => open(false));
+    panel.addEventListener('keydown', e => { if (e.key === 'Escape') open(false); });
+    send.addEventListener('click', submit);
+    input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit(); } });
+    input.addEventListener('input', () => { input.style.height = 'auto'; input.style.height = Math.min(120, input.scrollHeight) + 'px'; });
+    // a gentle hint bubble after a few seconds, once per visit
+    let hinted = false;
+    try { hinted = sessionStorage.getItem('svt-wa-hint') === '1'; } catch {}
+    nudge.hidden = true;
+    if (!hinted) setTimeout(() => { if (panel.hidden) { nudge.hidden = false; try { sessionStorage.setItem('svt-wa-hint', '1'); } catch {} setTimeout(() => { nudge.hidden = true; }, 6000); } }, 4000);
   }
 
   function setMenu(open) {
