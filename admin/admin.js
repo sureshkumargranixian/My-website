@@ -416,6 +416,38 @@ function imageField(obj, key, o) {
     url, status, o.hint && hint(o.hint));
 }
 
+// Settings for the Share button shown on every product
+function shareCard() {
+  const S = content.share;
+  const base = () => String(S.baseUrl || content.seo.siteUrl || '').trim().replace(/\/?$/, '/') || 'https://your-site-address/';
+  const sample = content.tabs.products.items.find(p => p.name) || { id: 'cordless-drill-13mm', name: 'Cordless Drill 13mm', brand: 'Bosch' };
+  const preview = h('div', { class: 'share-preview' });
+  const draw = () => {
+    const link = sample.shareLink || (S.linkType === 'custom' ? S.customLink || '(enter the link below)' : S.linkType === 'products' ? base() + 'products/' : base() + 'product/' + sample.id + '/');
+    const msg = String(S.message || '').replace(/\{product\}/g, sample.name).replace(/\{brand\}/g, sample.brand ? ' (' + sample.brand + ')' : '').replace(/\{model\}/g, sample.model || '').replace(/\{site\}/g, content.siteName).replace(/\{offer\}/g, sample.offer || '').replace(/\s+([.,!?])/g, '$1').trim();
+    preview.replaceChildren(h('strong', {}, 'Preview of what is sent:'), h('p', {}, msg), h('p', { class: 'share-preview-link' }, link));
+  };
+  const redraw = () => setTimeout(draw);
+  const custom = h('div', {}, field(S, 'customLink', { label: 'Link to send', placeholder: 'https://…', hint: 'For example your WhatsApp catalogue, Google Business page, IndiaMART page or a special offers page.', onChange: redraw }));
+  const showCustom = () => { custom.hidden = S.linkType !== 'custom'; };
+  showCustom(); draw();
+  return card('Share button',
+    hint('A Share button appears on every product (product cards, Offers / Best Sellers and the product page). Visitors can send the product by WhatsApp, Facebook, Telegram, email or copy the link.'),
+    field(S, 'enabled', { type: 'checkbox', label: 'Show the Share button on products', onChange: redraw }),
+    field(S, 'linkType', { type: 'select', label: 'Which link is shared', options: [
+      ['product', 'The product’s own page on this website (recommended)'],
+      ['products', 'The Products page of this website'],
+      ['custom', 'One link of my choice for all products'],
+    ], onChange: () => { showCustom(); redraw(); } }),
+    custom,
+    field(S, 'baseUrl', { label: 'Website address used in shared links', placeholder: content.seo.siteUrl || 'https://www.your-domain.com/', hint: 'Leave empty to use the site address from the SEO tab. Change it if you move to your own domain.', onChange: redraw }),
+    field(S, 'message', { type: 'textarea', rows: 2, label: 'Message sent with the link', hint: 'You can use {product}, {brand}, {model}, {offer} and {site} – they are filled in for each product.', onChange: redraw }),
+    h('p', { class: 'lbl' }, 'Share options shown'),
+    h('div', { class: 'check-grid' }, [['whatsapp', 'WhatsApp'], ['facebook', 'Facebook'], ['telegram', 'Telegram'], ['email', 'Email'], ['copy', 'Copy link']].map(([k, l]) => field(S, k, { type: 'checkbox', label: l }))),
+    hint('Each product can also have its own share link – open the product below and fill in “Share link for this product”.'),
+    preview);
+}
+
 function fileField(obj, key, o) {
   const status = h('p', { class: 'hint' });
   const show = () => {
@@ -935,6 +967,7 @@ const tabContent = {
             field(p, 'isBestSeller', { type: 'checkbox', label: '⭐ Best seller' }),
             field(p, 'isNew', { type: 'checkbox', label: 'New arrival' })),
           grid('two',
+            field(p, 'shareLink', { label: 'Share link for this product (optional)', placeholder: 'https://…', hint: 'Leave empty to use the link chosen under “Share button” above.' }),
             field(p, 'offer', { label: 'Offer tag text (optional)', placeholder: 'e.g. 10% OFF or Special price', hint: 'Shown on the OFFER ribbon (keep it short).' }),
             field(p, 'isFeatured', { type: 'checkbox', label: 'Featured product' })),
         ],
@@ -945,6 +978,7 @@ const tabContent = {
       seoCard(t),
       card('Page text',
         field(t, 'intro', { type: 'textarea', rows: 3, label: 'Text under the heading' })),
+      shareCard(),
       card('Categories',
         hint('Each category gets its own page and card. Subcategories become filter buttons on the category page.'),
         listEditor(t.categories, {

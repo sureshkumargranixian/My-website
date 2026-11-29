@@ -2185,3 +2185,59 @@ body.admin .img-field .thumb.contain { object-fit: contain; background: #fff; }
 .crop-out { margin: 0; }
 .crop-actions { justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin: 0; }
 @media (max-width: 600px) { .crop-actions button { flex: 1 1 40%; } .crop-stage { height: 50dvh; } }
+
+/* ======================================================================
+   Share a product
+   ====================================================================== */
+.prod-card, .mc-card { position: relative; }
+.share-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; min-height: 0; padding: 0; border-radius: 50%; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .7); background: rgba(255, 255, 255, .88); color: #45283F; backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px -6px rgba(30, 14, 26, .45); transition: transform .2s var(--ease), background .2s ease, color .2s ease; }
+.share-btn .icon svg { width: 18px; height: 18px; }
+.share-btn:hover { transform: translateY(-2px) scale(1.05); background: var(--g-gold); color: #45283F; }
+.share-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.share-btn.on-photo { position: absolute; top: 10px; right: 10px; z-index: 5; }
+.share-btn.on-photo.left { right: auto; left: 12px; top: 12px; }
+.mc-section .share-btn.on-photo { top: 48px; }
+.share-btn.labelled { width: auto; height: auto; min-height: 44px; padding: 0 18px 0 14px; gap: 8px; display: inline-flex; border-radius: 999px;
+  border-color: var(--line); background: #fff; font: 700 .95rem var(--font-body); margin-top: 14px; box-shadow: var(--sh-soft); }
+/* the pre-rendered badges sit at top-left, so the share button takes top-right on product cards */
+
+.share-dlg { width: min(460px, calc(100vw - 24px)); padding: 0; border: 0; border-radius: 26px; overflow: hidden; background: #fff; color: var(--ink, #2A1826);
+  box-shadow: 0 30px 80px -20px rgba(20, 8, 18, .55); }
+.share-dlg[open] { animation: sh-in .32s var(--ease) both; }
+@keyframes sh-in { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+.share-dlg::backdrop { background: rgba(20, 10, 18, .55); backdrop-filter: blur(4px); }
+.sh-head { display: flex; align-items: center; gap: 14px; padding: 18px 18px 16px; background: var(--g-plum); color: #fff; position: relative; }
+.sh-head img { width: 64px; height: 64px; object-fit: cover; border-radius: 16px; flex: 0 0 auto; background: #fff; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .5); }
+.sh-head > div { min-width: 0; padding-right: 36px; }
+.site .sh-head h2 { margin: 0; font-size: 1.15rem; line-height: 1.25; color: #fff; overflow-wrap: anywhere; }
+.sh-kicker { margin: 0 0 2px; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #FFE6A0; }
+.sh-brand { margin: 2px 0 0; font-size: .85rem; color: rgba(255, 255, 255, .78); }
+.sh-close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; min-height: 0; padding: 0; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .16); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+.sh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 6px; padding: 18px 14px 8px; }
+.sh-opt { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 4px; min-height: 0; border: 0; border-radius: 16px; background: transparent;
+  color: var(--plum) !important; text-decoration: none !important; font: 700 .8rem var(--font-body); cursor: pointer; transition: background .2s ease, transform .15s ease; }
+.sh-opt:hover { background: var(--cream, #FBF6EC); }
+.sh-opt:active { transform: scale(.95); }
+.sh-ico { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: #fff; box-shadow: 0 8px 18px -8px rgba(0, 0, 0, .45); }
+.sh-ico svg { width: 26px; height: 26px; }
+.sh-ico.wa { background: linear-gradient(135deg, #3BE07A, #1FAF55); }
+.sh-ico.fb { background: linear-gradient(135deg, #3B82F6, #1C5FD6); }
+.sh-ico.tg { background: linear-gradient(135deg, #3AB3F0, #1E8FD0); }
+.sh-ico.em { background: linear-gradient(135deg, #8A5A7E, #45283F); }
+.sh-ico.copy, .sh-ico.more { background: var(--g-gold); color: #45283F; }
+.sh-ico .icon svg { width: 24px; height: 24px; }
+.sh-link { display: flex; gap: 8px; align-items: center; margin: 8px 16px 18px; padding: 6px 6px 6px 14px; border-radius: 999px; background: var(--cream, #FBF6EC); border: 1px solid var(--line); }
+.sh-link input { flex: 1; min-width: 0; border: 0 !important; background: transparent !important; padding: 6px 0 !important; min-height: 0 !important; font-size: .85rem; color: #5b4a57; box-shadow: none !important; }
+.sh-link .btn { flex: 0 0 auto; }
+@media (max-width: 520px) {
+  .share-dlg { margin: auto auto 0; width: 100vw; max-width: 100vw; border-radius: 26px 26px 0 0; padding-bottom: env(safe-area-inset-bottom); }
+  @keyframes sh-in { from { transform: translateY(100%); } to { transform: none; } }
+}
+@media print { .share-btn { display: none !important; } }
+
+/* admin preview */
+body.admin .share-preview { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: #F3FBF5; border: 1px solid #CDEBD6; font-size: .9rem; }
+body.admin .share-preview p { margin: 4px 0 0; white-space: pre-wrap; }
+body.admin .share-preview-link { color: #1C5FD6; overflow-wrap: anywhere; }

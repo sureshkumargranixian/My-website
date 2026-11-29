@@ -14,6 +14,7 @@ window.SiteDefaults = (function () {
     footerLocation: 'Avinashi, Tamil Nadu',
     catalogPdf: '',
     faq: [],
+    share: { enabled: true, linkType: 'product', baseUrl: '', customLink: '', message: 'Have a look at {product}{brand} from {site}.', whatsapp: true, facebook: true, telegram: true, email: true, copy: true },
     seo: { siteUrl: '', googleVerification: '', bingVerification: '', keywords: [], areas: 'Tiruppur, Coimbatore, Erode', pages: {} },
     ticker: { enabled: true, speed: 60, background: '#1d2433', textColor: '#ffffff', items: [] },
     slider: {
@@ -155,6 +156,7 @@ window.SiteDefaults = (function () {
       catalogPdf: c.catalogPdf || '',
       faq: arr(c.faq).filter(x => x && typeof x === 'object'),
       seo: { ...d.seo, ...obj(c.seo) },
+      share: { ...d.share, ...obj(c.share) },
       ticker: { ...d.ticker, ...obj(c.ticker) },
       slider: { ...d.slider, ...obj(c.slider) },
       tabs: {},
@@ -197,6 +199,7 @@ window.SiteDefaults = (function () {
         images: arr(x.images).map(g => (typeof g === 'string' ? { image: g } : g)).filter(g => g && typeof g === 'object').slice(0, 3),
         isNew: !!x.isNew, isFeatured: !!x.isFeatured, offer: x.offer || '',
         isOffer: x.isOffer !== undefined ? !!x.isOffer : !!x.offer, isBestSeller: !!x.isBestSeller,
+        shareLink: x.shareLink || '',
       };
     });
 

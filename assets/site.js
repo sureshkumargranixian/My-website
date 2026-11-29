@@ -53,6 +53,8 @@
     arrow: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
     users: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.2" cy="9" r="2.5"/><path d="M16.5 14.1c2.6.3 4.5 2.4 4.5 5"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>',
+    share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+    copy: '<rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V6a3 3 0 0 1 3-3h7"/>',
     list: '<rect x="5" y="3.5" width="14" height="18" rx="2.2"/><path d="M9 3.5h6v3H9z"/><path d="M8.5 11h7M8.5 15h5"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
     minus: '<path d="M5 12h14"/>',
@@ -444,6 +446,7 @@
     const cat = catById(p.category);
     const img = p.image || cat?.image;
     return h('article', { class: 'prod-card reveal' },
+      shareBtn(p, 'on-photo'),
       h('a', { class: 'prod-media', href: '#/products/' + encodeURIComponent(p.id), tabIndex: -1, 'aria-hidden': 'true' },
         img ? h('img', { src: img, alt: '', loading: 'lazy', class: p.image ? '' : 'fallback' }) : icon('box', 'icon'),
         p.image && p.images.find(g => g.image) && h('img', { src: p.images.find(g => g.image).image, alt: '', loading: 'lazy', class: 'alt-img' }),
@@ -459,6 +462,80 @@
         tabOn('enquire') && h('div', { class: 'prod-actions' },
           h('button', { type: 'button', class: 'btn gold sm', onclick: () => addAndToast(productCartItem(p), 1, true) }, 'Enquire for Price'),
           h('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Add ' + p.name + ' to enquiry cart', title: 'Add to enquiry cart', onclick: () => addAndToast(productCartItem(p), 1) }, icon('plus')))));
+  }
+
+  // ---------- Share a product (link chosen in the admin panel) ----------
+  function shareLink(p) {
+    const S = c.share;
+    if (p.shareLink) return safeLink(p.shareLink) || p.shareLink;
+    if (S.linkType === 'custom' && S.customLink) return safeLink(S.customLink) || S.customLink;
+    if (S.linkType === 'products') return pageBase() + 'products/';
+    return pageBase() + 'product/' + encodeURIComponent(p.id) + '/';
+  }
+  // address of the live site: admin setting → SEO site address → this site
+  function pageBase() {
+    const set = String(c.share.baseUrl || c.seo.siteUrl || '').trim();
+    if (set) return set.replace(/\/?$/, '/');
+    if (window.SITE_CONTENT) return document.baseURI.replace(/[^/]*$/, '');
+    return location.href.split('#')[0] + '#/';
+  }
+  function shareText(p) {
+    return String(c.share.message || '')
+      .replace(/\{product\}/g, p.name)
+      .replace(/\{brand\}/g, p.brand ? ' (' + p.brand + ')' : '')
+      .replace(/\{model\}/g, p.model || '')
+      .replace(/\{site\}/g, c.siteName)
+      .replace(/\{offer\}/g, p.offer || '')
+      .replace(/\s+([.,!?])/g, '$1').trim();
+  }
+  function shareBtn(p, cls = '') {
+    if (!c.share.enabled) return null;
+    return h('button', { type: 'button', class: 'share-btn ' + cls, 'aria-label': 'Share ' + p.name, title: 'Share',
+      onclick: e => { e.preventDefault(); e.stopPropagation(); openShare(p); } }, icon('share'), cls.includes('labelled') && h('span', {}, 'Share'));
+  }
+  function openShare(p) {
+    const S = c.share, url = shareLink(p), text = shareText(p);
+    const both = text ? text + '\n' + url : url;
+    const enc = encodeURIComponent;
+    let dlg = $('shareDlg');
+    if (dlg) dlg.remove();
+    const img = p.image || catById(p.category)?.image;
+    const copyBtn = h('button', { type: 'button', class: 'sh-opt' }, h('span', { class: 'sh-ico copy' }, icon('copy')), h('span', {}, 'Copy link'));
+    const opts = [
+      S.whatsapp && ['WhatsApp', 'wa', `https://wa.me/?text=${enc(both)}`],
+      S.facebook && ['Facebook', 'fb', `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`],
+      S.telegram && ['Telegram', 'tg', `https://t.me/share/url?url=${enc(url)}&text=${enc(text)}`],
+      S.email && ['Email', 'em', `mailto:?subject=${enc(p.name + ' – ' + c.siteName)}&body=${enc(both)}`],
+    ].filter(Boolean);
+    const LOGOS = {
+      wa: WA_LOGO,
+      fb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg>',
+      tg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.7 4.3 3.4 11c-1.2.5-1.2 1.2-.2 1.5l4.4 1.4 1.7 5.2c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.1-2.1 4.5 3.3c.8.5 1.4.2 1.6-.8l2.9-13.7c.3-1.2-.4-1.7-1.4-1.3zM8.6 13.6l9.6-6.1c.5-.3.9-.1.5.2l-8.2 7.4-.3 3.4z"/></svg>',
+      em: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>',
+    };
+    dlg = h('dialog', { id: 'shareDlg', class: 'share-dlg', 'aria-label': 'Share ' + p.name },
+      h('div', { class: 'sh-head' },
+        img && h('img', { src: img, alt: '' }),
+        h('div', {}, h('p', { class: 'sh-kicker' }, 'Share this product'), h('h2', {}, p.name), p.brand && h('p', { class: 'sh-brand' }, p.brand)),
+        h('button', { type: 'button', class: 'sh-close', 'aria-label': 'Close', onclick: () => dlg.close() }, '×')),
+      h('div', { class: 'sh-grid' },
+        opts.map(([label, k, href]) => h('a', { class: 'sh-opt', href, target: k === 'em' ? null : '_blank', rel: 'noopener', onclick: () => setTimeout(() => dlg.close(), 300) },
+          h('span', { class: 'sh-ico ' + k, innerHTML: LOGOS[k] }), h('span', {}, label))),
+        S.copy && copyBtn,
+        navigator.share && h('button', { type: 'button', class: 'sh-opt', onclick: () => navigator.share({ title: p.name, text, url }).then(() => dlg.close()).catch(() => {}) },
+          h('span', { class: 'sh-ico more' }, icon('share')), h('span', {}, 'More apps'))),
+      h('div', { class: 'sh-link' }, h('input', { value: url, readOnly: true, 'aria-label': 'Link to share', onfocus: e => e.target.select() }),
+        S.copy && h('button', { type: 'button', class: 'btn sm', onclick: () => doCopy() }, 'Copy')));
+    copyBtn.onclick = () => doCopy();
+    function doCopy() {
+      const done = () => { dlg.querySelectorAll('.sh-link .btn, .sh-opt .copy + span').forEach(x => { x.dataset.t = x.dataset.t || x.textContent; x.textContent = 'Copied ✓'; }); setTimeout(() => dlg.querySelectorAll('[data-t]').forEach(x => { x.textContent = x.dataset.t; }), 1800); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, fallback); else fallback();
+      function fallback() { const i = dlg.querySelector('.sh-link input'); i.select(); try { document.execCommand('copy'); done(); } catch {} }
+    }
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => dlg.remove());
+    document.body.append(dlg);
+    dlg.showModal();
   }
 
   // Premium tags: a hanging velvet price tag (offers) and a gold award seal (best sellers)
@@ -516,6 +593,7 @@
       const link = '#/products/' + encodeURIComponent(p.id);
       track.append(h('article', { class: 'mc-card', role: 'listitem' },
         kind === 'offer' ? offerTag(p.offer && p.offer.length <= 10 ? p.offer : '') : bestSeal(),
+        shareBtn(p, 'on-photo left'),
         h('a', { class: 'mc-photo', href: link, 'aria-label': p.name },
           img ? h('img', { src: img, alt: p.name + (p.brand ? ' – ' + p.brand : ''), loading: 'lazy' }) : icon('box', 'icon'),
           h('span', { class: 'mc-shade' }),
@@ -1217,7 +1295,8 @@
             tabOn('enquire') && h('div', { class: 'btn-row left pd-actions' },
               h('button', { type: 'button', class: 'btn gold lg', onclick: () => addAndToast(item(), +qty.value || 1, true) }, 'Enquire for Price'),
               h('button', { type: 'button', class: 'btn outline lg', onclick: () => addAndToast(item(), +qty.value || 1) }, icon('plus'), 'Add to Enquiry Cart'),
-              wa && h('button', { type: 'button', class: 'btn wa lg', onclick: () => openExternal(`https://wa.me/${wa}?text=${encodeURIComponent(waText())}`) }, icon('chat'), 'WhatsApp Enquiry')))),
+              wa && h('button', { type: 'button', class: 'btn wa lg', onclick: () => openExternal(`https://wa.me/${wa}?text=${encodeURIComponent(waText())}`) }, icon('chat'), 'WhatsApp Enquiry')),
+            shareBtn(p, 'labelled pd-share'))),
         h('section', { class: 'pd-specs' },
           h('h2', {}, 'Technical specifications'),
           specs.length
