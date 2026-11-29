@@ -81,6 +81,17 @@ const breadcrumbLd = items => ({
   itemListElement: items.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(p) })),
 });
 
+// Product-type details (what we supply, brands, who it is for, related types)
+function subDetails(d, sub) {
+  const lines = v => (Array.isArray(v) ? v : String(v || '').split('\n')).map(x => String(x).trim()).filter(Boolean);
+  const findSub = name => { for (const k of cats) { const m = k.subcategories.find(x => x.toLowerCase() === name.toLowerCase()); if (m) return subPath(k, m); } return ''; };
+  const supply = lines(d.supply), brandsL = lines(d.brands), usedBy = lines(d.usedBy), related = lines(d.related);
+  return (supply.length ? `<h2>${esc(sub)} we supply</h2>${list(supply.map(x => `<li>${esc(x)}</li>`))}` : '')
+    + (brandsL.length ? `<h2>Brands available</h2>${list(brandsL.map(b => brands.some(x => x.name.toLowerCase() === b.toLowerCase()) ? li(`brands/${slug(b)}/`, b) : `<li>${esc(b)}</li>`))}` : '')
+    + (usedBy.length ? `<h2>Ideal for</h2>${list(usedBy.map(u => `<li>${esc(u)}</li>`))}` : '')
+    + (related.length ? `<h2>Goes well with</h2>${list(related.map(r => { const p = findSub(r); return p ? li(p, r) : `<li>${esc(r)}</li>`; }))}` : '');
+}
+
 // ---------- Page writer ----------
 const pages = [];
 function writePage({ path: p, route, title, description, body, ld = [], priority = 0.6, image, noindex }) {
@@ -180,7 +191,7 @@ if (on('products')) {
       if (subItems.length) ld.push({ '@context': 'https://schema.org', '@type': 'ItemList', name: sub, itemListElement: subItems.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`product/${p.id}/`), name: p.name })) });
       writePage({
         path: si.path, route: `products?cat=${cat.id}&sub=${encodeURIComponent(sub)}`, title: si.title, description: si.description, priority: 0.8, image: cat.image, ld,
-        body: crumbs([['Home', './'], ['Products', 'products/'], [cat.name, `products/${cat.id}/`], [sub]]) + `<h1>${esc(si.h1)}</h1><p>${esc(si.intro)}</p>
+        body: crumbs([['Home', './'], ['Products', 'products/'], [cat.name, `products/${cat.id}/`], [sub]]) + `<h1>${esc(si.h1)}</h1><p>${esc(si.intro)}</p>${subDetails(c.seo.pages[si.key] || {}, sub)}
           ${subItems.length ? `<h2>${esc(sub)} available</h2>${list(subItems.map(productLi))}` : `<p>Ask us for the ${esc(sub.toLowerCase())} you need – tell us the size, brand and quantity.</p>`}
           <h2>Why buy ${esc(sub.toLowerCase())} from ${esc(c.siteName)}?</h2>${trust}
           ${siblings.length ? `<h2>More ${esc(cat.name.toLowerCase())}</h2>${list(siblings.map(s => li(subPath(cat, s), s)))}` : ''}${contactBlock()}`,

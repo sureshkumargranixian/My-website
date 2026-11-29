@@ -771,6 +771,7 @@
           cat.subcategories.length && h('div', { class: 'chip-row filters', role: 'group', 'aria-label': 'Subcategories' },
             h('a', { class: 'chip' + (sub ? '' : ' active'), href: '#/products?cat=' + cat.id }, 'All'),
             cat.subcategories.map(s => h('a', { class: 'chip' + (s === sub ? ' active' : ''), href: `#/products?cat=${cat.id}&sub=${encodeURIComponent(s)}` }, s))));
+        if (sub) body.push(subPanel(c.seo.pages[pageMeta.key] || {}, cat, sub));
       } else if (filtering) {
         crumbs.push([q ? `Search: “${q}”` : brand ? brand : show === 'new' ? 'New arrivals' : 'Special offers']);
         if (brand) pageMeta = seoInfo(c, 'brand', c.tabs.companies.items.find(b => b.name.toLowerCase() === brand.toLowerCase()) || { name: brand, categories: [] });
@@ -788,8 +789,10 @@
         const what = sub || cat?.name || brand || q || 'this item';
         body.push(h('div', { class: 'empty-state' },
           icon('box', 'icon round big'),
-          h('h2', {}, cat ? `${what}: product list coming soon` : `No products found for “${what}”`),
-          h('p', {}, 'We are adding our products to the website. You can still ask us about them – tell us what you need and the quantity. Small quantity orders are welcome.'),
+          h('h2', {}, sub && (c.seo.pages[pageMeta?.key] || {}).supply ? `Get prices for ${what}` : cat ? `${what}: product list coming soon` : `No products found for “${what}”`),
+          h('p', {}, sub && (c.seo.pages[pageMeta?.key] || {}).supply
+            ? 'Tell us the type, brand and quantity you need – we will get back to you with prices. Small quantity orders are welcome.'
+            : 'We are adding our products to the website. You can still ask us about them – tell us what you need and the quantity. Small quantity orders are welcome.'),
           tabOn('enquire') && h('div', { class: 'btn-row' },
             h('button', { type: 'button', class: 'btn gold lg', onclick: () => addAndToast({ name: what, detail: cat && sub ? cat.name : cat ? 'Category enquiry' : '' }, 1, true) }, icon('plus'), `Enquire about ${what}`)),
           cat && !sub && cat.subcategories.length && tabOn('enquire') && h('div', { class: 'sub-enquire' },
@@ -1016,6 +1019,31 @@
       return h('div', { class: 'about contact' }, out);
     },
   };
+
+  // ---------- Product type details: what we supply, brands, who it is for, related types ----------
+  function subPanel(d, cat, sub) {
+    const lines = v => (Array.isArray(v) ? v : String(v || '').split('\n')).map(x => String(x).trim()).filter(Boolean);
+    const supply = lines(d.supply), brands = lines(d.brands), usedBy = lines(d.usedBy), related = lines(d.related);
+    if (!supply.length && !brands.length && !usedBy.length && !related.length) return null;
+    const findSub = name => {
+      for (const k of cats()) { const m = k.subcategories.find(x => x.toLowerCase() === name.toLowerCase()); if (m) return [k, m]; }
+      return null;
+    };
+    const known = name => c.tabs.companies.items.some(b => b.name.toLowerCase() === name.toLowerCase());
+    return h('section', { class: 'sub-panel' },
+      supply.length > 0 && h('div', { class: 'sp-block sp-supply' },
+        h('h2', {}, `${sub} we supply`),
+        h('ul', { class: 'sp-list' }, supply.map(x => h('li', {}, icon('check'), h('span', {}, x),
+          tabOn('enquire') && h('button', { type: 'button', class: 'icon-btn', 'aria-label': `Add ${x} to enquiry cart`, title: 'Add to enquiry cart',
+            onclick: () => addAndToast({ name: x, detail: sub }, 1) }, icon('plus')))))),
+      h('div', { class: 'sp-side' },
+        brands.length > 0 && h('div', { class: 'sp-block' }, h('h3', {}, 'Brands available'),
+          h('ul', { class: 'chip-row' }, brands.map(b => h('li', {}, known(b) ? h('a', { class: 'chip', href: '#/products?brand=' + encodeURIComponent(b) }, b) : h('span', { class: 'chip static' }, b))))),
+        usedBy.length > 0 && h('div', { class: 'sp-block' }, h('h3', {}, 'Ideal for'),
+          h('ul', { class: 'chip-row' }, usedBy.map(u => h('li', { class: 'chip static' }, u)))),
+        related.length > 0 && h('div', { class: 'sp-block' }, h('h3', {}, 'Goes well with'),
+          h('ul', { class: 'chip-row' }, related.map(r => { const f = findSub(r); return h('li', {}, f ? h('a', { class: 'chip', href: `#/products?cat=${f[0].id}&sub=${encodeURIComponent(f[1])}` }, f[1]) : h('span', { class: 'chip static' }, r)); })))));
+  }
 
   // ---------- Product detail ----------
   function productDetail(t, pid) {

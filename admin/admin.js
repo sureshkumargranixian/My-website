@@ -1125,6 +1125,13 @@ function seoPage() {
       field(o, 'title', { label: `Page title (${e.info.autoTitle.length} characters automatically)`, placeholder: e.info.autoTitle, onChange: draw }),
       field(o, 'description', { type: 'textarea', rows: 2, label: 'Description', placeholder: e.info.autoDescription, onChange: draw }),
       e.kind !== 'Category' && field(o, 'intro', { type: 'textarea', rows: 3, label: 'Page text (optional – replaces the automatic text)', placeholder: e.info.intro }),
+      e.kind === 'Product type' && [
+        field(o, 'supply', { type: 'lines', rows: 4, label: 'What we supply (one per line)', placeholder: 'e.g. 10 mm drill machines' }),
+        grid('two',
+          field(o, 'brands', { type: 'lines', rows: 3, label: 'Brands available (one per line)' }),
+          field(o, 'usedBy', { type: 'lines', rows: 3, label: 'Ideal for (one per line)', placeholder: 'e.g. Electricians' })),
+        field(o, 'related', { type: 'lines', rows: 3, label: 'Goes well with – other product types (one per line)', placeholder: 'e.g. Drill Bits' }),
+      ],
       hint('Leave empty to use the automatic text, which already includes the keyword, "wholesale", Avinashi and Tamil Nadu.'));
   }));
 
