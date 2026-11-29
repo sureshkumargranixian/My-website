@@ -23,7 +23,7 @@
   function renderHeader() {
     const brand = $('brand');
     brand.innerHTML = '';
-    if (c.logo) brand.append(h('img', { src: c.logo, alt: '' }));
+    if (c.logo) brand.append(h('img', { src: c.logo, alt: '', width: 52, height: 52 }));
     brand.append(h('span', {}, c.siteName));
 
     const nav = $('navLinks');
@@ -50,7 +50,9 @@
     f.append(
       h('div', { class: 'ft-inner' },
         h('div', { class: 'ft-brand' },
-          h('a', { class: 'ft-logo', href: '#/' }, c.logo && h('img', { src: c.logo, alt: '' }), h('span', {}, c.siteName)),
+          c.logoFull
+            ? h('a', { class: 'ft-logo-full', href: '#/', 'aria-label': c.siteName + ' – home' }, h('img', { src: c.logoFull, alt: c.siteName + ' logo', loading: 'lazy' }))
+            : h('a', { class: 'ft-logo', href: '#/' }, c.logo && h('img', { src: c.logo, alt: '' }), h('span', {}, c.siteName)),
           c.footerText && h('p', {}, c.footerText)),
         h('nav', { class: 'ft-col', 'aria-label': 'Footer' },
           h('h2', {}, 'Quick links'),
@@ -724,7 +726,7 @@
     };
     if (ct.phone) data.telephone = ct.phone;
     if (ct.email) data.email = ct.email;
-    if (c.logo) data.logo = new URL(c.logo, location.href).href;
+    if (c.logoFull || c.logo) data.logo = new URL(c.logoFull || c.logo, location.href).href;
     const s = document.createElement('script');
     s.type = 'application/ld+json';
     s.textContent = JSON.stringify(data);

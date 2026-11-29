@@ -303,7 +303,8 @@ function sitePage() {
     card('Site',
       grid('two',
         field(content, 'siteName', { label: 'Site name (shown in the menu bar)' }),
-        field(content, 'logo', { type: 'image', label: 'Logo (optional)', maxWidth: 600, keepTransparency: true, contain: true })),
+        field(content, 'logo', { type: 'image', label: 'Small logo (menu bar)', maxWidth: 600, keepTransparency: true, contain: true, hint: 'Shown next to the site name at the top of every page.' })),
+      field(content, 'logoFull', { type: 'image', label: 'Full logo (footer)', maxWidth: 1200, keepTransparency: true, contain: true, hint: 'Shown as it is, at its own shape, in the footer.' }),
       field(content, 'footerText', { label: 'Footer tagline', placeholder: 'Your Business. Your Growth. Our Commitment.' })),
 
     card('Menu tabs',

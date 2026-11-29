@@ -1,6 +1,7 @@
 {
   "siteName": "Sri Velmurugan Traders",
-  "logo": "assets/brand/logo.svg",
+  "logo": "assets/brand/logo-mark.png",
+  "logoFull": "assets/brand/logo-full.jpg",
   "footerText": "Your Business. Your Growth. Our Commitment.",
   "ticker": {
     "enabled": true,
@@ -103,7 +104,7 @@
       "aboutLinkText": "Read more about us",
       "showProducts": true,
       "productsHeading": "Our products",
-      "productCount": 3,
+      "productCount": 6,
       "showCompanies": true,
       "companiesHeading": "Companies we deal with",
       "cta": {
@@ -232,25 +233,49 @@
       "enquireButton": true,
       "items": [
         {
-          "name": "Product 1",
+          "name": "Machineries",
           "price": "",
-          "description": "Short description of this product.",
+          "description": "Enquire about our range of machineries. Small quantity orders are welcome.",
           "image": "assets/samples/product-1.svg",
           "link": "",
           "newTab": false
         },
         {
-          "name": "Product 2",
+          "name": "Hand Tools",
           "price": "",
-          "description": "Short description of this product.",
+          "description": "Enquire about our range of hand tools. Small quantity orders are welcome.",
           "image": "assets/samples/product-2.svg",
           "link": "",
           "newTab": false
         },
         {
-          "name": "Product 3",
+          "name": "Power Tools",
           "price": "",
-          "description": "Short description of this product.",
+          "description": "Enquire about our range of power tools. Small quantity orders are welcome.",
+          "image": "assets/samples/product-3.svg",
+          "link": "",
+          "newTab": false
+        },
+        {
+          "name": "Abrasives",
+          "price": "",
+          "description": "Enquire about our range of abrasives. Small quantity orders are welcome.",
+          "image": "assets/samples/product-1.svg",
+          "link": "",
+          "newTab": false
+        },
+        {
+          "name": "Rollers",
+          "price": "",
+          "description": "Enquire about our range of rollers. Small quantity orders are welcome.",
+          "image": "assets/samples/product-2.svg",
+          "link": "",
+          "newTab": false
+        },
+        {
+          "name": "Paint",
+          "price": "",
+          "description": "Enquire about our range of paint. Small quantity orders are welcome.",
           "image": "assets/samples/product-3.svg",
           "link": "",
           "newTab": false

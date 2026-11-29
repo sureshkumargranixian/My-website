@@ -5,6 +5,7 @@ window.SiteDefaults = (function () {
   const defaults = () => ({
     siteName: 'My Website',
     logo: '',
+    logoFull: '',
     footerText: '',
     ticker: {
       enabled: true, speed: 60, background: '#1d2433', textColor: '#ffffff', items: [],
@@ -101,6 +102,7 @@ window.SiteDefaults = (function () {
     const out = {
       siteName: c.siteName ?? d.siteName,
       logo: c.logo || '',
+      logoFull: c.logoFull || '',
       footerText: c.footerText || '',
       ticker: { ...d.ticker, ...(c.ticker || {}) },
       slider: { ...d.slider, ...(c.slider || {}) },
