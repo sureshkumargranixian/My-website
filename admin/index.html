@@ -32,6 +32,40 @@
     </div>
 
     <main class="container dash-wide">
+      <!-- Offer ticker -->
+      <section class="card" id="tickerCard">
+        <h2>Offer running text</h2>
+        <p class="hint">Scrolling text shown at the very top of the site, above the images.</p>
+        <label class="check"><input type="checkbox" id="tickerEnabled"> Show the running text on the site</label>
+        <div class="grid three">
+          <div>
+            <label for="tickerSpeed">Speed</label>
+            <select id="tickerSpeed">
+              <option value="30">Slow</option>
+              <option value="60">Normal</option>
+              <option value="100">Fast</option>
+              <option value="160">Very fast</option>
+            </select>
+          </div>
+          <div>
+            <label for="tickerBg">Background colour</label>
+            <div class="color-row"><input type="color" id="tickerBg"><span class="hint" id="tickerBgVal"></span></div>
+          </div>
+          <div>
+            <label for="tickerFg">Text colour</label>
+            <div class="color-row"><input type="color" id="tickerFg"><span class="hint" id="tickerFgVal"></span></div>
+          </div>
+        </div>
+
+        <h3 style="margin:24px 0 0">Offers (<span id="tickerCount">0</span>)</h3>
+        <div id="tickerList"></div>
+        <div class="row"><button id="addTicker" class="secondary">+ Add offer</button></div>
+
+        <h3 style="margin:24px 0 8px">Preview</h3>
+        <div class="preview-box"><div id="tickerPreview"></div></div>
+        <p class="hint">Links don't open in the preview. On the site, the text pauses when you hover or tap it.</p>
+      </section>
+
       <!-- Slider -->
       <section class="card">
         <h2>Top image slider</h2>
@@ -144,6 +178,7 @@
     </main>
   </div>
 
+  <script src="../assets/ticker.js"></script>
   <script src="../assets/slider.js"></script>
   <script src="admin.js"></script>
 </body>

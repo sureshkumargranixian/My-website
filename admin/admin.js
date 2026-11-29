@@ -27,6 +27,10 @@ const DEFAULT_SLIDER = {
   aspectMobile: '4:3', maxHeight: 0, maxWidth: 0, fit: 'cover', slides: [],
 };
 
+const DEFAULT_TICKER = {
+  enabled: true, speed: 60, background: '#1d2433', textColor: '#ffffff', items: [],
+};
+
 const $ = id => document.getElementById(id);
 const store = {
   get(k, s = localStorage) { try { return s.getItem(k); } catch { return null; } },
@@ -36,6 +40,7 @@ const store = {
 
 let content = null;
 let destroyPreview = () => {};
+let destroyTickerPreview = () => {};
 
 async function sha256(text) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
@@ -67,6 +72,8 @@ function normalize(c) {
   c.sections = Array.isArray(c.sections) ? c.sections : [];
   c.slider = { ...DEFAULT_SLIDER, ...(c.slider || {}) };
   c.slider.slides = Array.isArray(c.slider.slides) ? c.slider.slides : [];
+  c.ticker = { ...DEFAULT_TICKER, ...(c.ticker || {}) };
+  c.ticker.items = Array.isArray(c.ticker.items) ? c.ticker.items : [];
   return c;
 }
 
@@ -128,9 +135,68 @@ function render() {
   setRatio('arDesktop', s.aspectDesktop);
   setRatio('arTablet', s.aspectTablet);
   setRatio('arMobile', s.aspectMobile);
+  const t = content.ticker;
+  $('tickerEnabled').checked = t.enabled !== false;
+  const speeds = [...$('tickerSpeed').options].map(o => +o.value);
+  const nearest = speeds.reduce((a, b) => Math.abs(b - t.speed) < Math.abs(a - t.speed) ? b : a);
+  $('tickerSpeed').value = String(nearest);
+  $('tickerBg').value = t.background;
+  $('tickerFg').value = t.textColor;
+  showColors();
+  renderTicker();
   renderSlides();
   renderSections();
   updatePreview();
+  updateTickerPreview();
+}
+
+function showColors() {
+  $('tickerBgVal').textContent = $('tickerBg').value;
+  $('tickerFgVal').textContent = $('tickerFg').value;
+}
+
+function renderTicker() {
+  const list = $('tickerList');
+  list.innerHTML = '';
+  $('tickerCount').textContent = content.ticker.items.length;
+  content.ticker.items.forEach((it, i) => {
+    const item = document.createElement('div');
+    item.className = 'section-item';
+    item.dataset.i = i;
+    item.innerHTML = `
+      <div class="slide-head">
+        <h3>Offer ${i + 1}</h3>
+        <div class="row" style="margin:0">
+          <button class="secondary" data-act="up" aria-label="Move up">↑</button>
+          <button class="secondary" data-act="down" aria-label="Move down">↓</button>
+          <button class="danger" data-act="del">Delete</button>
+        </div>
+      </div>
+      <div class="grid two">
+        <div>
+          <label>Text</label>
+          <input data-f="text" placeholder="e.g. 20% off this week!">
+        </div>
+        <div>
+          <label>Link when clicked (optional)</label>
+          <input data-f="link" placeholder="https://example.com or about.html">
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" data-f="newTab"> Open link in a new tab</label>`;
+    item.querySelector('[data-f="text"]').value = it.text || '';
+    item.querySelector('[data-f="link"]').value = it.link || '';
+    item.querySelector('[data-f="newTab"]').checked = !!it.newTab;
+    list.append(item);
+  });
+}
+
+let tickerTimer;
+function updateTickerPreview() {
+  clearTimeout(tickerTimer);
+  tickerTimer = setTimeout(() => {
+    destroyTickerPreview();
+    destroyTickerPreview = SiteTicker($('tickerPreview'), content.ticker, { preview: true });
+  }, 250);
 }
 
 function imgSrc(src) {
@@ -250,6 +316,18 @@ function collect() {
     slide.duration = d > 0 ? d : '';
   });
 
+  const t = content.ticker;
+  t.enabled = $('tickerEnabled').checked;
+  t.speed = +$('tickerSpeed').value || 60;
+  t.background = $('tickerBg').value;
+  t.textColor = $('tickerFg').value;
+  document.querySelectorAll('#tickerList > .section-item').forEach(item => {
+    const it = t.items[+item.dataset.i];
+    it.text = item.querySelector('[data-f="text"]').value.trim();
+    it.link = item.querySelector('[data-f="link"]').value.trim();
+    it.newTab = item.querySelector('[data-f="newTab"]').checked;
+  });
+
   document.querySelectorAll('#sectionList > .section-item').forEach(item => {
     const sec = content.sections[+item.dataset.i];
     sec.title = item.querySelector('[data-f="title"]').value;
@@ -263,6 +341,27 @@ document.querySelectorAll('select[data-ratio]').forEach(sel => {
   sel.addEventListener('change', () => {
     $(sel.id + 'Custom').hidden = sel.value !== 'custom';
   });
+});
+
+// Any edit in the ticker card refreshes its preview.
+$('tickerCard').addEventListener('input', () => { collect(); showColors(); updateTickerPreview(); });
+$('tickerCard').addEventListener('change', () => { collect(); showColors(); updateTickerPreview(); });
+
+$('tickerList').addEventListener('click', e => {
+  const act = e.target.dataset.act;
+  if (!['up', 'down', 'del'].includes(act)) return;
+  collect();
+  const i = +e.target.closest('.section-item').dataset.i;
+  if (moveOrDelete(content.ticker.items, i, act, 'offer')) { renderTicker(); updateTickerPreview(); }
+});
+
+$('addTicker').addEventListener('click', () => {
+  collect();
+  content.ticker.items.push({ text: '', link: '', newTab: false });
+  renderTicker();
+  const last = $('tickerList').lastElementChild;
+  last.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  last.querySelector('[data-f="text"]').focus({ preventScroll: true });
 });
 
 // Any edit in the slider card refreshes the preview.
@@ -382,6 +481,7 @@ $('publishBtn').addEventListener('click', async () => {
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return msg('Enter the repository as owner/name.', true);
   if (!token) return msg('Enter a GitHub token to publish.', true);
   collect();
+  content.ticker.items = content.ticker.items.filter(i => i.text);
   const missing = content.slider.slides.findIndex(s => !s.image);
   if (missing >= 0) return msg(`Image ${missing + 1} has no picture. Choose one or delete it.`, true);
   store.set('adminRepo', repo);

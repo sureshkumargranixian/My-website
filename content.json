@@ -3,6 +3,17 @@
   "tagline": "Welcome to my website",
   "about": "This is the about section. Log in to the admin panel to change this text.",
   "contactEmail": "",
+  "ticker": {
+    "enabled": true,
+    "speed": 60,
+    "background": "#1d2433",
+    "textColor": "#ffffff",
+    "items": [
+      { "text": "Special offer: 20% off this week!", "link": "", "newTab": false },
+      { "text": "Free delivery on orders above ₹999", "link": "", "newTab": false },
+      { "text": "Contact us today", "link": "", "newTab": false }
+    ]
+  },
   "slider": {
     "enabled": true,
     "interval": 5,
