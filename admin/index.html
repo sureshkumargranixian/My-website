@@ -25,159 +25,17 @@
   <div id="dashView" hidden>
     <div class="topbar">
       <strong>Admin Panel</strong>
+      <span id="saveState" class="pill" hidden>Unpublished changes</span>
       <div class="row" style="margin:0">
         <a class="btn secondary" href="../" target="_blank">View site</a>
         <button id="logoutBtn" class="secondary">Log out</button>
       </div>
     </div>
-
-    <main class="container dash-wide">
-      <!-- Offer ticker -->
-      <section class="card" id="tickerCard">
-        <h2>Offer running text</h2>
-        <p class="hint">Scrolling text shown at the very top of the site, above the images.</p>
-        <label class="check"><input type="checkbox" id="tickerEnabled"> Show the running text on the site</label>
-        <div class="grid three">
-          <div>
-            <label for="tickerSpeed">Speed</label>
-            <select id="tickerSpeed">
-              <option value="30">Slow</option>
-              <option value="60">Normal</option>
-              <option value="100">Fast</option>
-              <option value="160">Very fast</option>
-            </select>
-          </div>
-          <div>
-            <label for="tickerBg">Background colour</label>
-            <div class="color-row"><input type="color" id="tickerBg"><span class="hint" id="tickerBgVal"></span></div>
-          </div>
-          <div>
-            <label for="tickerFg">Text colour</label>
-            <div class="color-row"><input type="color" id="tickerFg"><span class="hint" id="tickerFgVal"></span></div>
-          </div>
-        </div>
-
-        <h3 style="margin:24px 0 0">Offers (<span id="tickerCount">0</span>)</h3>
-        <div id="tickerList"></div>
-        <div class="row"><button id="addTicker" class="secondary">+ Add offer</button></div>
-
-        <h3 style="margin:24px 0 8px">Preview</h3>
-        <div class="preview-box"><div id="tickerPreview"></div></div>
-        <p class="hint">Links don't open in the preview. On the site, the text pauses when you hover or tap it.</p>
-      </section>
-
-      <!-- Slider -->
-      <section class="card">
-        <h2>Top image slider</h2>
-        <label class="check"><input type="checkbox" id="sliderEnabled"> Show the slider on the site</label>
-
-        <div class="grid two">
-          <div>
-            <label for="sliderInterval">Time each image stays (seconds)</label>
-            <input id="sliderInterval" type="number" min="1" max="120" step="0.5">
-            <p class="hint">You can also set a different time for a single image below.</p>
-          </div>
-          <div>
-            <label for="sliderFit">How images fill the frame</label>
-            <select id="sliderFit">
-              <option value="cover">Fill the frame (edges may be cropped)</option>
-              <option value="contain">Show the whole image (may leave bars)</option>
-            </select>
-          </div>
-        </div>
-
-        <h3 style="margin:20px 0 0">Image size (shape)</h3>
-        <p class="hint">Width : height. The slider keeps this shape on every screen size.</p>
-        <div class="grid three">
-          <div>
-            <label for="arDesktop">Desktop &amp; laptop</label>
-            <select id="arDesktop" data-ratio></select>
-            <input id="arDesktopCustom" placeholder="e.g. 5:2" hidden>
-          </div>
-          <div>
-            <label for="arTablet">Tablet</label>
-            <select id="arTablet" data-ratio></select>
-            <input id="arTabletCustom" placeholder="e.g. 5:2" hidden>
-          </div>
-          <div>
-            <label for="arMobile">Mobile</label>
-            <select id="arMobile" data-ratio></select>
-            <input id="arMobileCustom" placeholder="e.g. 5:2" hidden>
-          </div>
-        </div>
-        <div class="grid two">
-          <div>
-            <label for="maxHeight">Maximum height (pixels, 0 = no limit)</label>
-            <input id="maxHeight" type="number" min="0" step="10">
-          </div>
-          <div>
-            <label for="maxWidth">Maximum width (pixels, 0 = full width)</label>
-            <input id="maxWidth" type="number" min="0" step="10">
-          </div>
-        </div>
-
-        <h3 style="margin:24px 0 0">Images (<span id="slideCount">0</span>)</h3>
-        <div id="slideList"></div>
-        <div class="row"><button id="addSlide" class="secondary">+ Add image</button></div>
-
-        <h3 style="margin:24px 0 8px">Preview</h3>
-        <div class="preview-box"><div id="sliderPreview"></div></div>
-        <p class="hint">Links don't open in the preview. Resize the window to see tablet and mobile shapes.</p>
-      </section>
-
-      <!-- Text content -->
-      <section class="card">
-        <h2>Site text</h2>
-        <div class="grid two">
-          <div>
-            <label for="siteName">Site name</label>
-            <input id="siteName">
-          </div>
-          <div>
-            <label for="tagline">Tagline</label>
-            <input id="tagline">
-          </div>
-        </div>
-        <label for="about">About</label>
-        <textarea id="about"></textarea>
-        <label for="contactEmail">Contact email (optional)</label>
-        <input id="contactEmail" type="email">
-      </section>
-
-      <section class="card">
-        <h2>Sections</h2>
-        <div id="sectionList"></div>
-        <div class="row"><button id="addSection" class="secondary">+ Add section</button></div>
-      </section>
-
-      <!-- Publish -->
-      <section class="card">
-        <h2>Publish</h2>
-        <p class="muted">
-          Publishing saves your changes, including new images, to the GitHub repository so the
-          live site updates. It needs a GitHub fine-grained token with <em>Contents: read and write</em>
-          access to this repository only. The token is kept in this browser.
-        </p>
-        <div class="grid two">
-          <div>
-            <label for="repo">Repository (owner/name)</label>
-            <input id="repo" placeholder="sureshkumargranixian/my-website">
-          </div>
-          <div>
-            <label for="token">GitHub token</label>
-            <input id="token" type="password" placeholder="github_pat_...">
-          </div>
-        </div>
-        <div class="row">
-          <button id="publishBtn">Publish to site</button>
-          <button id="saveDraftBtn" class="secondary">Save draft</button>
-          <button id="downloadBtn" class="secondary">Download content.json</button>
-        </div>
-        <p id="publishMsg" class="msg"></p>
-      </section>
-    </main>
+    <nav class="admin-tabs" id="adminTabs" role="tablist" aria-label="Admin sections"></nav>
+    <main class="container dash-wide" id="page"></main>
   </div>
 
+  <script src="../assets/defaults.js"></script>
   <script src="../assets/ticker.js"></script>
   <script src="../assets/slider.js"></script>
   <script src="admin.js"></script>

@@ -7,29 +7,17 @@
 const CREDENTIAL_HASH = 'e00b1dac8ebf93fbb0ab2a0ac04b9a49919394ae47322a562130dd1a20196d32';
 const BRANCH = 'main';
 const CONTENT_PATH = 'content.json';
-const SLIDE_DIR = 'assets/slides';
+const UPLOAD_DIR = 'assets/uploads';
 const MAX_IMAGE_WIDTH = 2400; // uploaded images are resized to at most this width
 
+const { TAB_IDS, normalize, h } = window.SiteDefaults;
+
 const RATIOS = [
-  ['21:9', '21:9 – extra wide'],
-  ['3:1', '3:1 – banner'],
-  ['2:1', '2:1 – wide'],
-  ['16:9', '16:9 – widescreen'],
-  ['3:2', '3:2 – photo'],
-  ['4:3', '4:3 – classic'],
-  ['1:1', '1:1 – square'],
-  ['4:5', '4:5 – portrait'],
-  ['custom', 'Custom…'],
+  ['21:9', '21:9 – extra wide'], ['3:1', '3:1 – banner'], ['2:1', '2:1 – wide'],
+  ['16:9', '16:9 – widescreen'], ['3:2', '3:2 – photo'], ['4:3', '4:3 – classic'],
+  ['1:1', '1:1 – square'], ['4:5', '4:5 – portrait'], ['custom', 'Custom…'],
 ];
-
-const DEFAULT_SLIDER = {
-  enabled: true, interval: 5, aspectDesktop: '16:9', aspectTablet: '16:9',
-  aspectMobile: '4:3', maxHeight: 0, maxWidth: 0, fit: 'cover', slides: [],
-};
-
-const DEFAULT_TICKER = {
-  enabled: true, speed: 60, background: '#1d2433', textColor: '#ffffff', items: [],
-};
+const LINK_HINT = 'Full web address (https://…), or a tab of this site: #/products, #/companies, #/enquire, #/contact';
 
 const $ = id => document.getElementById(id);
 const store = {
@@ -39,15 +27,18 @@ const store = {
 };
 
 let content = null;
-let destroyPreview = () => {};
-let destroyTickerPreview = () => {};
+let currentPage = 'site';
+let previews = [];         // functions that (re)draw live previews on the current page
+let destroyers = [];       // cleanup for those previews
+let uid = 0;
+const nextId = () => 'f' + ++uid;
 
+// ---------- Login ----------
 async function sha256(text) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
-// ---------- Login ----------
 $('loginForm').addEventListener('submit', async e => {
   e.preventDefault();
   const hash = await sha256($('user').value.trim() + ':' + $('pass').value);
@@ -66,424 +57,542 @@ $('logoutBtn').addEventListener('click', () => {
 });
 
 // ---------- Load ----------
-function normalize(c) {
-  c = c || {};
-  c.siteName ??= ''; c.tagline ??= ''; c.about ??= ''; c.contactEmail ??= '';
-  c.sections = Array.isArray(c.sections) ? c.sections : [];
-  c.slider = { ...DEFAULT_SLIDER, ...(c.slider || {}) };
-  c.slider.slides = Array.isArray(c.slider.slides) ? c.slider.slides : [];
-  c.ticker = { ...DEFAULT_TICKER, ...(c.ticker || {}) };
-  c.ticker.items = Array.isArray(c.ticker.items) ? c.ticker.items : [];
-  return c;
+async function loadPublished() {
+  try {
+    return normalize(await (await fetch('../' + CONTENT_PATH, { cache: 'no-store' })).json());
+  } catch {
+    return normalize({});
+  }
 }
 
 async function showDashboard() {
   $('loginView').hidden = true;
   $('dashView').hidden = false;
-  $('repo').value = store.get('adminRepo') || guessRepo();
-  $('token').value = store.get('adminToken') || '';
-
   const draft = store.get('adminDraft');
-  if (draft) {
-    content = normalize(JSON.parse(draft));
-    msg('Loaded your unpublished draft.');
-  } else {
-    try {
-      content = normalize(await (await fetch('../' + CONTENT_PATH, { cache: 'no-store' })).json());
-    } catch {
-      content = normalize({});
+  content = draft ? normalize(JSON.parse(draft)) : await loadPublished();
+  $('saveState').hidden = !draft;
+  const saved = store.get('adminPage');
+  currentPage = pageIds().includes(saved) ? saved : 'site';
+  renderTabsBar();
+  renderPage(currentPage);
+}
+
+// ---------- Change tracking (auto-saved draft) ----------
+let draftTimer, previewTimer;
+function changed() {
+  $('saveState').hidden = false;
+  $('saveState').textContent = 'Unpublished changes';
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(() => {
+    if (!store.set('adminDraft', JSON.stringify(content))) {
+      $('saveState').textContent = 'Unpublished changes (too big to keep in browser – publish soon)';
     }
+  }, 400);
+  clearTimeout(previewTimer);
+  previewTimer = setTimeout(drawPreviews, 250);
+}
+
+function drawPreviews() {
+  destroyers.forEach(f => f());
+  destroyers = previews.map(p => p());
+}
+
+// ---------- Admin tabs ----------
+const pageIds = () => ['site', ...content.tabOrder, 'publish'];
+
+function pageLabel(id) {
+  if (id === 'site') return 'Site & top';
+  if (id === 'publish') return 'Publish';
+  const t = content.tabs[id];
+  return (t.label || id) + (t.enabled ? '' : ' (off)');
+}
+
+function renderTabsBar() {
+  const bar = $('adminTabs');
+  bar.innerHTML = '';
+  pageIds().forEach(id => {
+    bar.append(h('button', {
+      type: 'button', role: 'tab', class: 'tab-btn' + (TAB_IDS.includes(id) && !content.tabs[id].enabled ? ' off' : ''),
+      'aria-selected': String(id === currentPage),
+      onclick: () => renderPage(id),
+    }, pageLabel(id)));
+  });
+}
+
+function renderPage(id) {
+  currentPage = id;
+  store.set('adminPage', id);
+  destroyers.forEach(f => f());
+  destroyers = [];
+  previews = [];
+  const main = $('page');
+  main.innerHTML = '';
+  const build = { site: sitePage, publish: publishPage }[id] || tabPage;
+  main.append(...[build(id)].flat().filter(Boolean));
+  renderTabsBar();
+  drawPreviews();
+  const sel = $('adminTabs').querySelector('[aria-selected="true"]');
+  if (sel) sel.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+
+// ---------- Form building blocks ----------
+const card = (title, ...kids) => h('section', { class: 'card' }, h('h2', {}, title), kids);
+const grid = (cls, ...kids) => h('div', { class: 'grid ' + cls }, kids);
+const hint = text => h('p', { class: 'hint' }, text);
+const sub = text => h('h3', { class: 'sub' }, text);
+
+function adminSrc(src) {
+  return /^(data:|https?:|\/)/i.test(src) ? src : '../' + src;
+}
+
+function field(obj, key, o = {}) {
+  const id = nextId();
+  const type = o.type || 'text';
+  const set = v => { obj[key] = v; changed(); if (o.onChange) o.onChange(v); };
+  let input;
+
+  if (type === 'checkbox') {
+    input = h('input', { type: 'checkbox', id, checked: !!obj[key], onchange: e => set(e.target.checked) });
+    return h('label', { class: 'check', htmlFor: id }, input, o.label);
   }
-  fillRatioSelects();
+  if (type === 'image') return imageField(obj, key, o);
+  if (type === 'ratio') return ratioField(obj, key, o);
+  if (type === 'color') {
+    const val = h('span', { class: 'hint' }, obj[key]);
+    input = h('input', { type: 'color', id, value: obj[key], oninput: e => { val.textContent = e.target.value; set(e.target.value); } });
+    return h('div', { class: 'field' }, h('label', { htmlFor: id }, o.label), h('div', { class: 'color-row' }, input, val));
+  }
+  if (type === 'textarea') {
+    input = h('textarea', { id, rows: o.rows || 4, placeholder: o.placeholder || '', value: obj[key] ?? '', oninput: e => set(e.target.value) });
+  } else if (type === 'select') {
+    input = h('select', { id, onchange: e => set(o.number ? +e.target.value : e.target.value) },
+      o.options.map(([v, t]) => h('option', { value: String(v) }, t)));
+    input.value = String(obj[key]);
+  } else if (type === 'number') {
+    input = h('input', {
+      type: 'number', id, min: o.min, max: o.max, step: o.step, placeholder: o.placeholder || '',
+      value: obj[key] ?? '', oninput: e => set(e.target.value === '' ? '' : +e.target.value),
+    });
+  } else {
+    input = h('input', { type, id, placeholder: o.placeholder || '', value: obj[key] ?? '', oninput: e => set(e.target.value) });
+  }
+  return h('div', { class: 'field' }, h('label', { htmlFor: id }, o.label), input, o.hint && hint(o.hint));
+}
+
+function imageField(obj, key, o) {
+  const id = nextId();
+  const thumb = h('img', { class: 'thumb' + (o.contain ? ' contain' : ''), alt: '' });
+  const status = h('p', { class: 'hint' });
+  const url = h('input', {
+    id, placeholder: 'https://… (or choose an image above)',
+    oninput: e => { obj[key] = e.target.value.trim(); show(false); changed(); },
+  });
+  const file = h('input', {
+    type: 'file', accept: 'image/*', hidden: true,
+    onchange: async e => {
+      const f = e.target.files[0];
+      e.target.value = '';
+      if (!f) return;
+      status.textContent = 'Preparing image…';
+      try {
+        obj[key] = await processImage(f, o.maxWidth || MAX_IMAGE_WIDTH, o.keepTransparency);
+        show(true);
+        changed();
+      } catch (err) {
+        status.textContent = err.message;
+      }
+    },
+  });
+  const remove = h('button', { type: 'button', class: 'secondary', onclick: () => { obj[key] = ''; show(true); changed(); } }, 'Remove');
+  function show(updateUrl) {
+    const v = obj[key] || '';
+    thumb.hidden = !v;
+    if (v) thumb.src = adminSrc(v);
+    if (updateUrl) url.value = v.startsWith('data:') ? '' : v;
+    status.textContent = v.startsWith('data:') ? 'New image – uploads when you publish.' : '';
+    remove.hidden = !v;
+  }
+  show(true);
+  return h('div', { class: 'field' },
+    h('label', { htmlFor: id }, o.label || 'Image'),
+    thumb,
+    h('div', { class: 'row', style: 'margin-top:8px' }, h('label', { class: 'btn secondary' }, 'Choose image', file), remove),
+    url, status, o.hint && hint(o.hint));
+}
+
+function ratioField(obj, key, o) {
+  const id = nextId();
+  const known = RATIOS.some(([v]) => v === obj[key] && v !== 'custom');
+  const custom = h('input', {
+    placeholder: 'e.g. 5:2', value: known ? '' : obj[key] || '', hidden: known,
+    oninput: e => { obj[key] = e.target.value.trim(); changed(); },
+  });
+  const sel = h('select', {
+    id,
+    onchange: e => {
+      const custom_ = e.target.value === 'custom';
+      custom.hidden = !custom_;
+      obj[key] = custom_ ? custom.value.trim() : e.target.value;
+      if (custom_) custom.focus();
+      changed();
+    },
+  }, RATIOS.map(([v, t]) => h('option', { value: v }, t)));
+  sel.value = known ? obj[key] : 'custom';
+  return h('div', { class: 'field' }, h('label', { htmlFor: id }, o.label), sel, custom);
+}
+
+// Repeating list (images, offers, products…) with add / move / delete.
+function listEditor(arr, { name, fields, blank }) {
+  const wrap = h('div');
+  function render() {
+    wrap.innerHTML = '';
+    arr.forEach((item, i) => {
+      wrap.append(h('div', { class: 'section-item' },
+        h('div', { class: 'slide-head' },
+          h('h3', {}, `${name} ${i + 1}`),
+          h('div', { class: 'row', style: 'margin:0' },
+            h('button', { type: 'button', class: 'secondary', 'aria-label': 'Move up', onclick: () => move(i, -1) }, '↑'),
+            h('button', { type: 'button', class: 'secondary', 'aria-label': 'Move down', onclick: () => move(i, 1) }, '↓'),
+            h('button', {
+              type: 'button', class: 'danger',
+              onclick: () => { if (confirm(`Delete ${name.toLowerCase()} ${i + 1}?`)) { arr.splice(i, 1); render(); changed(); } },
+            }, 'Delete'))),
+        fields(item)));
+    });
+    if (!arr.length) wrap.append(hint(`No ${name.toLowerCase()}s yet.`));
+    wrap.append(h('div', { class: 'row' }, h('button', {
+      type: 'button', class: 'secondary',
+      onclick: () => {
+        arr.push(blank());
+        render();
+        changed();
+        const items = wrap.querySelectorAll('.section-item');
+        items[items.length - 1].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      },
+    }, `+ Add ${name.toLowerCase()}`)));
+  }
+  function move(i, d) {
+    const j = i + d;
+    if (j < 0 || j >= arr.length) return;
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+    render();
+    changed();
+  }
   render();
+  return wrap;
+}
+
+function previewBox(draw, note) {
+  const el = h('div');
+  previews.push(() => draw(el));
+  return [sub('Preview'), h('div', { class: 'preview-box' }, el), note && hint(note)];
+}
+
+// ---------- Page: Site & top ----------
+function sitePage() {
+  const tk = content.ticker;
+  const sl = content.slider;
+  return [
+    card('Site',
+      grid('two',
+        field(content, 'siteName', { label: 'Site name (shown in the menu bar)' }),
+        field(content, 'logo', { type: 'image', label: 'Logo (optional)', maxWidth: 600, keepTransparency: true, contain: true }))),
+
+    card('Menu tabs',
+      hint('Order of the tabs in the site menu. Open a tab above to rename it, turn it on or off, or edit its content.'),
+      menuOrder()),
+
+    card('Offer running text',
+      hint('Scrolling text at the very top of the site, above the images.'),
+      field(tk, 'enabled', { type: 'checkbox', label: 'Show the running text on the site' }),
+      grid('three',
+        field(tk, 'speed', { type: 'select', number: true, label: 'Speed', options: [[30, 'Slow'], [60, 'Normal'], [100, 'Fast'], [160, 'Very fast']] }),
+        field(tk, 'background', { type: 'color', label: 'Background colour' }),
+        field(tk, 'textColor', { type: 'color', label: 'Text colour' })),
+      sub('Offers'),
+      listEditor(tk.items, {
+        name: 'Offer',
+        blank: () => ({ text: '', link: '', newTab: false }),
+        fields: it => [
+          grid('two',
+            field(it, 'text', { label: 'Text', placeholder: 'e.g. 20% off this week!' }),
+            field(it, 'link', { label: 'Link when clicked (optional)', placeholder: 'https://… or #/products', hint: LINK_HINT })),
+          field(it, 'newTab', { type: 'checkbox', label: 'Open link in a new tab' }),
+        ],
+      }),
+      previewBox(el => SiteTicker(el, tk, { preview: true }), 'Links don\'t open in the preview. On the site the text pauses on hover or tap.')),
+
+    card('Top image slider',
+      field(sl, 'enabled', { type: 'checkbox', label: 'Show the slider on the site' }),
+      grid('two',
+        field(sl, 'showOn', { type: 'select', label: 'Show on', options: [['home', 'First tab only (Home)'], ['all', 'Every tab']] }),
+        field(sl, 'interval', { type: 'number', min: 1, max: 120, step: 0.5, label: 'Time each image stays (seconds)', hint: 'You can set a different time for a single image below.' })),
+      field(sl, 'fit', { type: 'select', label: 'How images fill the frame', options: [['cover', 'Fill the frame (edges may be cropped)'], ['contain', 'Show the whole image (may leave bars)']] }),
+      sub('Image size (shape)'),
+      hint('Width : height. The slider keeps this shape on every screen size.'),
+      grid('three',
+        field(sl, 'aspectDesktop', { type: 'ratio', label: 'Desktop & laptop' }),
+        field(sl, 'aspectTablet', { type: 'ratio', label: 'Tablet' }),
+        field(sl, 'aspectMobile', { type: 'ratio', label: 'Mobile' })),
+      grid('two',
+        field(sl, 'maxHeight', { type: 'number', min: 0, step: 10, label: 'Maximum height (pixels, 0 = no limit)' }),
+        field(sl, 'maxWidth', { type: 'number', min: 0, step: 10, label: 'Maximum width (pixels, 0 = full width)' })),
+      sub('Images'),
+      listEditor(sl.slides, {
+        name: 'Image',
+        blank: () => ({ image: '', link: '', newTab: false, alt: '', duration: '' }),
+        fields: s => h('div', { class: 'slide-item' },
+          field(s, 'image', { type: 'image', label: 'Picture' }),
+          h('div', {},
+            field(s, 'link', { label: 'Link when clicked (optional)', placeholder: 'https://… or #/products', hint: LINK_HINT }),
+            field(s, 'newTab', { type: 'checkbox', label: 'Open link in a new tab' }),
+            grid('two',
+              field(s, 'alt', { label: 'Description (for screen readers)', placeholder: 'What the image shows' }),
+              field(s, 'duration', { type: 'number', min: 1, max: 120, step: 0.5, label: 'Time for this image (seconds)', placeholder: 'Default' })))),
+      }),
+      previewBox(el => SiteSlider(el, sl, { base: '../', preview: true }), 'Links don\'t open in the preview. Resize the window to see tablet and mobile shapes.')),
+  ];
+}
+
+function menuOrder() {
+  const wrap = h('div', { class: 'menu-order' });
+  function render() {
+    wrap.innerHTML = '';
+    content.tabOrder.forEach((id, i) => {
+      const t = content.tabs[id];
+      wrap.append(h('div', { class: 'menu-row' + (t.enabled ? '' : ' off') },
+        h('button', { type: 'button', class: 'linklike', onclick: () => renderPage(id) }, t.label || id),
+        h('span', { class: 'pill ' + (t.enabled ? 'on' : '') }, t.enabled ? 'On' : 'Off'),
+        h('div', { class: 'row', style: 'margin:0' },
+          h('button', { type: 'button', class: 'secondary', 'aria-label': 'Move up', onclick: () => move(i, -1) }, '↑'),
+          h('button', { type: 'button', class: 'secondary', 'aria-label': 'Move down', onclick: () => move(i, 1) }, '↓'))));
+    });
+  }
+  function move(i, d) {
+    const o = content.tabOrder;
+    const j = i + d;
+    if (j < 0 || j >= o.length) return;
+    [o[i], o[j]] = [o[j], o[i]];
+    render();
+    renderTabsBar();
+    changed();
+  }
+  render();
+  return wrap;
+}
+
+// ---------- Pages: one per site tab ----------
+function tabSettings(id) {
+  const t = content.tabs[id];
+  return card('Tab settings',
+    field(t, 'enabled', { type: 'checkbox', label: 'Show this tab on the site', onChange: renderTabsBar }),
+    grid('two',
+      field(t, 'label', { label: 'Tab name (in the menu)', onChange: renderTabsBar }),
+      field(t, 'title', { label: 'Page heading' })),
+    id === content.tabOrder.find(x => content.tabs[x].enabled) &&
+      hint('This is the first tab that is switched on, so it is the page visitors see first.'));
+}
+
+const tabContent = {
+  home: t => [
+    card('Tab content',
+      field(t, 'subtitle', { label: 'Text under the heading' }),
+      grid('two', field(t, 'aboutTitle', { label: 'About heading' }), h('div')),
+      field(t, 'about', { type: 'textarea', label: 'About text', rows: 5 }),
+      sub('More sections'),
+      listEditor(t.sections, {
+        name: 'Section',
+        blank: () => ({ title: 'New section', body: '' }),
+        fields: s => [field(s, 'title', { label: 'Title' }), field(s, 'body', { type: 'textarea', label: 'Text' })],
+      })),
+  ],
+
+  products: t => [
+    card('Tab content',
+      field(t, 'intro', { type: 'textarea', label: 'Text under the heading', rows: 3 }),
+      field(t, 'enquireButton', { type: 'checkbox', label: 'Show an "Enquire" button on each product (opens the Enquire tab)' }),
+      sub('Products'),
+      listEditor(t.items, {
+        name: 'Product',
+        blank: () => ({ name: '', price: '', description: '', image: '', link: '', newTab: false }),
+        fields: p => h('div', { class: 'slide-item' },
+          field(p, 'image', { type: 'image', label: 'Photo', maxWidth: 1200 }),
+          h('div', {},
+            grid('two',
+              field(p, 'name', { label: 'Name' }),
+              field(p, 'price', { label: 'Price (optional)', placeholder: 'e.g. ₹499' })),
+            field(p, 'description', { type: 'textarea', label: 'Description', rows: 3 }),
+            field(p, 'link', { label: '"View details" link (optional)', placeholder: 'https://…', hint: LINK_HINT }),
+            field(p, 'newTab', { type: 'checkbox', label: 'Open link in a new tab' }))),
+      })),
+  ],
+
+  companies: t => [
+    card('Tab content',
+      field(t, 'intro', { type: 'textarea', label: 'Text under the heading', rows: 3 }),
+      sub('Companies'),
+      listEditor(t.items, {
+        name: 'Company',
+        blank: () => ({ name: '', description: '', logo: '', link: '', newTab: true }),
+        fields: x => h('div', { class: 'slide-item' },
+          field(x, 'logo', { type: 'image', label: 'Logo', maxWidth: 800, keepTransparency: true, contain: true }),
+          h('div', {},
+            field(x, 'name', { label: 'Company name' }),
+            field(x, 'description', { type: 'textarea', label: 'Description (optional)', rows: 3 }),
+            field(x, 'link', { label: 'Website (optional)', placeholder: 'https://…' }),
+            field(x, 'newTab', { type: 'checkbox', label: 'Open website in a new tab' }))),
+      })),
+  ],
+
+  enquire: t => [
+    card('Tab content',
+      field(t, 'intro', { type: 'textarea', label: 'Text under the heading', rows: 3 }),
+      grid('two',
+        field(t, 'buttonText', { label: 'Button text' }),
+        field(t, 'successMessage', { label: 'Thank-you message (form service only)' }))),
+    card('Where enquiries go',
+      field(t, 'method', {
+        type: 'select', label: 'When a visitor presses the button',
+        options: [
+          ['email', 'Open their email app with a message to you'],
+          ['whatsapp', 'Open WhatsApp with a message to your number'],
+          ['form', 'Send it to a form service (e.g. Formspree)'],
+        ],
+        onChange: () => renderPage('enquire'),
+      }),
+      t.method === 'email' && field(t, 'email', { type: 'email', label: 'Your email address', placeholder: 'you@example.com' }),
+      t.method === 'whatsapp' && field(t, 'whatsapp', { type: 'tel', label: 'Your WhatsApp number', placeholder: '919876543210', hint: 'With country code, digits only (91 for India).' }),
+      t.method === 'form' && field(t, 'formUrl', {
+        type: 'url', label: 'Form service address', placeholder: 'https://formspree.io/f/…',
+        hint: 'Create a free form at formspree.io and paste its address here. Enquiries then arrive in your email without the visitor needing an email app.',
+      })),
+    card('Form fields',
+      hint('Choose which boxes visitors see, rename them, and mark which must be filled in.'),
+      t.fields.map(f => h('div', { class: 'section-item' },
+        field(f, 'label', { label: `Box name (${f.key})` }),
+        h('div', { class: 'row', style: 'margin-top:0' },
+          field(f, 'show', { type: 'checkbox', label: 'Show' }),
+          field(f, 'required', { type: 'checkbox', label: 'Required' }))))),
+  ],
+
+  contact: t => [
+    card('Tab content',
+      field(t, 'intro', { type: 'textarea', label: 'Text under the heading', rows: 3 }),
+      field(t, 'address', { type: 'textarea', label: 'Address', rows: 3 }),
+      grid('three',
+        field(t, 'phone', { type: 'tel', label: 'Phone' }),
+        field(t, 'email', { type: 'email', label: 'Email' }),
+        field(t, 'whatsapp', { type: 'tel', label: 'WhatsApp number', hint: 'With country code, e.g. 919876543210' })),
+      field(t, 'hours', { type: 'textarea', label: 'Opening hours', rows: 3, placeholder: 'Mon–Sat: 9am – 7pm' }),
+      hint('Anything left empty is not shown on the site.'),
+      sub('Map'),
+      field(t, 'showMap', { type: 'checkbox', label: 'Show a Google map' }),
+      field(t, 'mapUrl', {
+        label: 'Google Maps embed link (optional)', placeholder: 'https://www.google.com/maps/embed?pb=…',
+        hint: 'Leave empty to show the address on the map. For an exact pin: Google Maps → Share → Embed a map → copy only the link inside src="…".',
+      })),
+  ],
+};
+
+function tabPage(id) {
+  return [tabSettings(id), ...tabContent[id](content.tabs[id])];
+}
+
+// ---------- Page: Publish ----------
+function publishPage() {
+  const repo = h('input', { id: 'repo', value: store.get('adminRepo') || guessRepo(), placeholder: 'owner/name' });
+  const token = h('input', { id: 'token', type: 'password', value: store.get('adminToken') || '', placeholder: 'github_pat_…' });
+  const msgEl = h('p', { id: 'publishMsg', class: 'msg' });
+  return [
+    card('Publish',
+      h('p', { class: 'muted' },
+        'Publishing saves all your changes, including new images, to the GitHub repository so the live site updates. ',
+        'It needs a GitHub fine-grained token with "Contents: read and write" access to this repository only. The token is kept in this browser.'),
+      grid('two',
+        h('div', { class: 'field' }, h('label', { htmlFor: 'repo' }, 'Repository (owner/name)'), repo),
+        h('div', { class: 'field' }, h('label', { htmlFor: 'token' }, 'GitHub token'), token)),
+      h('div', { class: 'row' },
+        h('button', { id: 'publishBtn', type: 'button', onclick: publish }, 'Publish to site'),
+        h('button', { type: 'button', class: 'secondary', onclick: download }, 'Download content.json'),
+        h('button', { type: 'button', class: 'danger', onclick: discard }, 'Discard unpublished changes')),
+      msgEl,
+      hint('Your changes are kept automatically in this browser until you publish.')),
+  ];
+}
+
+function msg(text, isError = false) {
+  const el = $('publishMsg');
+  if (!el) return;
+  el.textContent = text;
+  el.className = 'msg' + (isError ? ' error' : '');
 }
 
 function guessRepo() {
-  // On GitHub Pages: <owner>.github.io/<repo>/
   const m = location.hostname.match(/^([^.]+)\.github\.io$/);
   const repo = location.pathname.split('/').filter(Boolean)[0];
   return m && repo && repo !== 'admin' ? `${m[1]}/${repo}` : 'sureshkumargranixian/my-website';
 }
 
-// ---------- Render ----------
-function fillRatioSelects() {
-  document.querySelectorAll('select[data-ratio]').forEach(sel => {
-    if (sel.options.length) return;
-    RATIOS.forEach(([v, t]) => sel.add(new Option(t, v)));
-  });
-}
-
-function setRatio(id, value) {
-  const known = RATIOS.some(([v]) => v === value && v !== 'custom');
-  $(id).value = known ? value : 'custom';
-  $(id + 'Custom').value = known ? '' : value;
-  $(id + 'Custom').hidden = known;
-}
-
-function getRatio(id) {
-  return $(id).value === 'custom' ? $(id + 'Custom').value.trim() : $(id).value;
-}
-
-function render() {
-  for (const k of ['siteName', 'tagline', 'about', 'contactEmail']) $(k).value = content[k];
-  const s = content.slider;
-  $('sliderEnabled').checked = s.enabled !== false;
-  $('sliderInterval').value = s.interval;
-  $('sliderFit').value = s.fit === 'contain' ? 'contain' : 'cover';
-  $('maxHeight').value = s.maxHeight;
-  $('maxWidth').value = s.maxWidth;
-  setRatio('arDesktop', s.aspectDesktop);
-  setRatio('arTablet', s.aspectTablet);
-  setRatio('arMobile', s.aspectMobile);
-  const t = content.ticker;
-  $('tickerEnabled').checked = t.enabled !== false;
-  const speeds = [...$('tickerSpeed').options].map(o => +o.value);
-  const nearest = speeds.reduce((a, b) => Math.abs(b - t.speed) < Math.abs(a - t.speed) ? b : a);
-  $('tickerSpeed').value = String(nearest);
-  $('tickerBg').value = t.background;
-  $('tickerFg').value = t.textColor;
-  showColors();
-  renderTicker();
-  renderSlides();
-  renderSections();
-  updatePreview();
-  updateTickerPreview();
-}
-
-function showColors() {
-  $('tickerBgVal').textContent = $('tickerBg').value;
-  $('tickerFgVal').textContent = $('tickerFg').value;
-}
-
-function renderTicker() {
-  const list = $('tickerList');
-  list.innerHTML = '';
-  $('tickerCount').textContent = content.ticker.items.length;
-  content.ticker.items.forEach((it, i) => {
-    const item = document.createElement('div');
-    item.className = 'section-item';
-    item.dataset.i = i;
-    item.innerHTML = `
-      <div class="slide-head">
-        <h3>Offer ${i + 1}</h3>
-        <div class="row" style="margin:0">
-          <button class="secondary" data-act="up" aria-label="Move up">↑</button>
-          <button class="secondary" data-act="down" aria-label="Move down">↓</button>
-          <button class="danger" data-act="del">Delete</button>
-        </div>
-      </div>
-      <div class="grid two">
-        <div>
-          <label>Text</label>
-          <input data-f="text" placeholder="e.g. 20% off this week!">
-        </div>
-        <div>
-          <label>Link when clicked (optional)</label>
-          <input data-f="link" placeholder="https://example.com or about.html">
-        </div>
-      </div>
-      <label class="check"><input type="checkbox" data-f="newTab"> Open link in a new tab</label>`;
-    item.querySelector('[data-f="text"]').value = it.text || '';
-    item.querySelector('[data-f="link"]').value = it.link || '';
-    item.querySelector('[data-f="newTab"]').checked = !!it.newTab;
-    list.append(item);
-  });
-}
-
-let tickerTimer;
-function updateTickerPreview() {
-  clearTimeout(tickerTimer);
-  tickerTimer = setTimeout(() => {
-    destroyTickerPreview();
-    destroyTickerPreview = SiteTicker($('tickerPreview'), content.ticker, { preview: true });
-  }, 250);
-}
-
-function imgSrc(src) {
-  return /^(data:|https?:|\/)/i.test(src) ? src : '../' + src;
-}
-
-function renderSlides() {
-  const list = $('slideList');
-  list.innerHTML = '';
-  $('slideCount').textContent = content.slider.slides.length;
-  content.slider.slides.forEach((s, i) => {
-    const item = document.createElement('div');
-    item.className = 'section-item';
-    item.innerHTML = `
-      <div class="slide-head">
-        <h3>Image ${i + 1}</h3>
-        <div class="row" style="margin:0">
-          <button class="secondary" data-act="up" aria-label="Move up">↑</button>
-          <button class="secondary" data-act="down" aria-label="Move down">↓</button>
-          <button class="danger" data-act="del">Delete</button>
-        </div>
-      </div>
-      <div class="slide-item" style="margin-top:12px">
-        <div>
-          <img class="slide-thumb" alt="">
-          <label class="btn secondary" style="margin-top:8px;text-align:center;width:100%">
-            Choose image<input type="file" accept="image/*" data-act="file" hidden>
-          </label>
-          <p class="hint" data-role="status"></p>
-        </div>
-        <div>
-          <label>Image address (filled in automatically when you choose an image)</label>
-          <input data-f="image" placeholder="https://… or assets/slides/…">
-          <label>Link when clicked (optional)</label>
-          <input data-f="link" placeholder="https://example.com or about.html">
-          <label class="check"><input type="checkbox" data-f="newTab"> Open link in a new tab</label>
-          <div class="grid two">
-            <div>
-              <label>Description (for screen readers)</label>
-              <input data-f="alt" placeholder="What the image shows">
-            </div>
-            <div>
-              <label>Time for this image (seconds)</label>
-              <input data-f="duration" type="number" min="1" max="120" step="0.5" placeholder="Default">
-            </div>
-          </div>
-        </div>
-      </div>`;
-    item.dataset.i = i;
-    const thumb = item.querySelector('.slide-thumb');
-    if (s.image) thumb.src = imgSrc(s.image);
-    const imageInput = item.querySelector('[data-f="image"]');
-    imageInput.value = s.image.startsWith('data:') ? '' : s.image;
-    if (s.image.startsWith('data:')) {
-      imageInput.placeholder = 'New image – uploads when you publish';
-      item.querySelector('[data-role="status"]').textContent = 'New image, not published yet.';
-    }
-    item.querySelector('[data-f="link"]').value = s.link || '';
-    item.querySelector('[data-f="newTab"]').checked = !!s.newTab;
-    item.querySelector('[data-f="alt"]').value = s.alt || '';
-    item.querySelector('[data-f="duration"]').value = s.duration || '';
-    list.append(item);
-  });
-}
-
-function renderSections() {
-  const list = $('sectionList');
-  list.innerHTML = '';
-  content.sections.forEach((s, i) => {
-    const item = document.createElement('div');
-    item.className = 'section-item';
-    item.dataset.i = i;
-    item.innerHTML = `
-      <label>Title</label><input data-f="title">
-      <label>Text</label><textarea data-f="body"></textarea>
-      <div class="row">
-        <button class="secondary" data-act="up" aria-label="Move up">↑</button>
-        <button class="secondary" data-act="down" aria-label="Move down">↓</button>
-        <button class="danger" data-act="del">Delete</button>
-      </div>`;
-    item.querySelector('[data-f="title"]').value = s.title;
-    item.querySelector('[data-f="body"]').value = s.body;
-    list.append(item);
-  });
-}
-
-let previewTimer;
-function updatePreview() {
-  clearTimeout(previewTimer);
-  previewTimer = setTimeout(() => {
-    destroyPreview();
-    destroyPreview = SiteSlider($('sliderPreview'), content.slider, { base: '../', preview: true });
-  }, 250);
-}
-
-// ---------- Collect form values ----------
-function collect() {
-  for (const k of ['siteName', 'tagline', 'about', 'contactEmail']) content[k] = $(k).value.trim();
-  const s = content.slider;
-  s.enabled = $('sliderEnabled').checked;
-  s.interval = Math.max(1, +$('sliderInterval').value || 5);
-  s.fit = $('sliderFit').value;
-  s.maxHeight = Math.max(0, +$('maxHeight').value || 0);
-  s.maxWidth = Math.max(0, +$('maxWidth').value || 0);
-  s.aspectDesktop = getRatio('arDesktop') || '16:9';
-  s.aspectTablet = getRatio('arTablet') || s.aspectDesktop;
-  s.aspectMobile = getRatio('arMobile') || s.aspectTablet;
-
-  document.querySelectorAll('#slideList > .section-item').forEach(item => {
-    const slide = s.slides[+item.dataset.i];
-    const typed = item.querySelector('[data-f="image"]').value.trim();
-    if (typed || !slide.image.startsWith('data:')) slide.image = typed;
-    slide.link = item.querySelector('[data-f="link"]').value.trim();
-    slide.newTab = item.querySelector('[data-f="newTab"]').checked;
-    slide.alt = item.querySelector('[data-f="alt"]').value.trim();
-    const d = +item.querySelector('[data-f="duration"]').value;
-    slide.duration = d > 0 ? d : '';
-  });
-
-  const t = content.ticker;
-  t.enabled = $('tickerEnabled').checked;
-  t.speed = +$('tickerSpeed').value || 60;
-  t.background = $('tickerBg').value;
-  t.textColor = $('tickerFg').value;
-  document.querySelectorAll('#tickerList > .section-item').forEach(item => {
-    const it = t.items[+item.dataset.i];
-    it.text = item.querySelector('[data-f="text"]').value.trim();
-    it.link = item.querySelector('[data-f="link"]').value.trim();
-    it.newTab = item.querySelector('[data-f="newTab"]').checked;
-  });
-
-  document.querySelectorAll('#sectionList > .section-item').forEach(item => {
-    const sec = content.sections[+item.dataset.i];
-    sec.title = item.querySelector('[data-f="title"]').value;
-    sec.body = item.querySelector('[data-f="body"]').value;
-  });
-  return content;
-}
-
-// ---------- Events ----------
-document.querySelectorAll('select[data-ratio]').forEach(sel => {
-  sel.addEventListener('change', () => {
-    $(sel.id + 'Custom').hidden = sel.value !== 'custom';
-  });
-});
-
-// Any edit in the ticker card refreshes its preview.
-$('tickerCard').addEventListener('input', () => { collect(); showColors(); updateTickerPreview(); });
-$('tickerCard').addEventListener('change', () => { collect(); showColors(); updateTickerPreview(); });
-
-$('tickerList').addEventListener('click', e => {
-  const act = e.target.dataset.act;
-  if (!['up', 'down', 'del'].includes(act)) return;
-  collect();
-  const i = +e.target.closest('.section-item').dataset.i;
-  if (moveOrDelete(content.ticker.items, i, act, 'offer')) { renderTicker(); updateTickerPreview(); }
-});
-
-$('addTicker').addEventListener('click', () => {
-  collect();
-  content.ticker.items.push({ text: '', link: '', newTab: false });
-  renderTicker();
-  const last = $('tickerList').lastElementChild;
-  last.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  last.querySelector('[data-f="text"]').focus({ preventScroll: true });
-});
-
-// Any edit in the slider card refreshes the preview.
-$('dashView').addEventListener('input', e => {
-  if (e.target.closest('#slideList') || e.target.closest('.card')?.contains($('sliderPreview'))) {
-    collect();
-    updatePreview();
-  }
-});
-$('dashView').addEventListener('change', e => {
-  if (e.target.matches('[data-ratio], #sliderEnabled, #sliderFit, [data-f="newTab"]')) {
-    collect();
-    updatePreview();
-  }
-});
-
-function moveOrDelete(arr, i, act, what) {
-  if (act === 'del') {
-    if (!confirm(`Delete this ${what}?`)) return false;
-    arr.splice(i, 1);
-  } else {
-    const j = i + (act === 'up' ? -1 : 1);
-    if (j < 0 || j >= arr.length) return false;
-    [arr[i], arr[j]] = [arr[j], arr[i]];
-  }
-  return true;
-}
-
-$('slideList').addEventListener('click', e => {
-  const act = e.target.dataset.act;
-  if (!['up', 'down', 'del'].includes(act)) return;
-  collect();
-  const i = +e.target.closest('.section-item').dataset.i;
-  if (moveOrDelete(content.slider.slides, i, act, 'image')) { renderSlides(); updatePreview(); }
-});
-
-$('slideList').addEventListener('change', async e => {
-  if (e.target.dataset.act !== 'file' || !e.target.files[0]) return;
-  const item = e.target.closest('.section-item');
-  const status = item.querySelector('[data-role="status"]');
-  status.textContent = 'Preparing image…';
-  try {
-    collect();
-    const slide = content.slider.slides[+item.dataset.i];
-    slide.image = await processImage(e.target.files[0]);
-    if (!slide.alt) slide.alt = e.target.files[0].name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
-    renderSlides();
-    updatePreview();
-  } catch (err) {
-    status.textContent = err.message;
-  }
-});
-
-$('addSlide').addEventListener('click', () => {
-  collect();
-  content.slider.slides.push({ image: '', link: '', newTab: false, alt: '', duration: '' });
-  renderSlides();
-  $('slideList').lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'center' });
-});
-
-$('sectionList').addEventListener('click', e => {
-  const act = e.target.dataset.act;
-  if (!['up', 'down', 'del'].includes(act)) return;
-  collect();
-  const i = +e.target.closest('.section-item').dataset.i;
-  if (moveOrDelete(content.sections, i, act, 'section')) renderSections();
-});
-
-$('addSection').addEventListener('click', () => {
-  collect();
-  content.sections.push({ title: 'New section', body: '' });
-  renderSections();
-});
-
-$('saveDraftBtn').addEventListener('click', () => {
-  const ok = store.set('adminDraft', JSON.stringify(collect()));
-  msg(ok ? 'Draft saved in this browser (not live yet).'
-         : 'Draft too large to save in the browser (new images take space). Publish instead.', !ok);
-});
-
-$('downloadBtn').addEventListener('click', () => {
-  const blob = new Blob([JSON.stringify(collect(), null, 2) + '\n'], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'content.json';
+function download() {
+  const blob = new Blob([JSON.stringify(content, null, 2) + '\n'], { type: 'application/json' });
+  const a = h('a', { href: URL.createObjectURL(blob), download: 'content.json' });
   a.click();
   URL.revokeObjectURL(a.href);
-});
+}
 
-// Resize big photos and convert to JPEG so the site stays fast.
-function processImage(file) {
+async function discard() {
+  if (!confirm('Throw away all unpublished changes and reload what is live on the site?')) return;
+  store.del('adminDraft');
+  content = await loadPublished();
+  $('saveState').hidden = true;
+  renderPage('publish');
+  msg('Unpublished changes discarded.');
+}
+
+// Resize big photos so the site stays fast.
+function processImage(file, maxWidth, keepTransparency) {
   return new Promise((resolve, reject) => {
     if (!file.type.startsWith('image/')) return reject(new Error('Please choose an image file.'));
     const url = URL.createObjectURL(file);
     const img = new Image();
     img.onload = () => {
-      const scale = Math.min(1, MAX_IMAGE_WIDTH / img.naturalWidth);
-      const c = document.createElement('canvas');
-      c.width = Math.round(img.naturalWidth * scale);
-      c.height = Math.round(img.naturalHeight * scale);
+      const scale = Math.min(1, maxWidth / img.naturalWidth);
+      const c = h('canvas', { width: Math.round(img.naturalWidth * scale), height: Math.round(img.naturalHeight * scale) });
       const ctx = c.getContext('2d');
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, c.width, c.height);
+      if (!keepTransparency) { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height); }
       ctx.drawImage(img, 0, 0, c.width, c.height);
       URL.revokeObjectURL(url);
-      resolve(c.toDataURL('image/jpeg', 0.85));
+      resolve(keepTransparency ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.85));
     };
     img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Could not read that image.')); };
     img.src = url;
   });
 }
 
+// Find every new (not yet uploaded) image anywhere in the content.
+function collectNewImages(obj, found = []) {
+  for (const [k, v] of Object.entries(obj)) {
+    if (typeof v === 'string' && v.startsWith('data:image/')) found.push([obj, k]);
+    else if (v && typeof v === 'object') collectNewImages(v, found);
+  }
+  return found;
+}
+
+function problems() {
+  const out = [];
+  if (!content.tabOrder.some(id => content.tabs[id].enabled)) out.push('Turn on at least one tab.');
+  content.slider.slides.forEach((s, i) => { if (!s.image) out.push(`Slider image ${i + 1} has no picture.`); });
+  return out;
+}
+
 // ---------- Publish via GitHub API (one commit with images + content) ----------
-$('publishBtn').addEventListener('click', async () => {
+async function publish() {
   const repo = $('repo').value.trim();
   const token = $('token').value.trim();
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return msg('Enter the repository as owner/name.', true);
   if (!token) return msg('Enter a GitHub token to publish.', true);
-  collect();
-  content.ticker.items = content.ticker.items.filter(i => i.text);
-  const missing = content.slider.slides.findIndex(s => !s.image);
-  if (missing >= 0) return msg(`Image ${missing + 1} has no picture. Choose one or delete it.`, true);
+  const issues = problems();
+  if (issues.length) return msg('Please fix first: ' + issues.join(' '), true);
   store.set('adminRepo', repo);
   store.set('adminToken', token);
 
@@ -499,27 +608,29 @@ $('publishBtn').addEventListener('click', async () => {
     method: 'POST', body: JSON.stringify({ content: b64, encoding: 'base64' }),
   })).sha;
 
-  $('publishBtn').disabled = true;
+  const btn = $('publishBtn');
+  btn.disabled = true;
   try {
     msg('Publishing…');
     const ref = await gh(`/git/ref/heads/${BRANCH}`);
     const baseCommit = await gh(`/git/commits/${ref.object.sha}`);
 
     const out = structuredClone(content);
+    out.ticker.items = out.ticker.items.filter(i => String(i.text || '').trim());
     const tree = [];
     const stamp = Date.now();
-    const pending = out.slider.slides.filter(s => s.image.startsWith('data:'));
-    let n = 0;
-    for (const s of out.slider.slides) {
-      if (!s.image.startsWith('data:')) continue;
-      msg(`Uploading image ${++n} of ${pending.length}…`);
-      const path = `${SLIDE_DIR}/${stamp}-${n}.jpg`;
-      tree.push({ path, mode: '100644', type: 'blob', sha: await blob(s.image.split(',')[1]) });
-      s.image = path;
+    const images = collectNewImages(out);
+    for (const [n, [obj, key]] of images.entries()) {
+      msg(`Uploading image ${n + 1} of ${images.length}…`);
+      const ext = obj[key].startsWith('data:image/png') ? 'png' : 'jpg';
+      const path = `${UPLOAD_DIR}/${stamp}-${n + 1}.${ext}`;
+      tree.push({ path, mode: '100644', type: 'blob', sha: await blob(obj[key].split(',')[1]) });
+      obj[key] = path;
     }
-    const json = JSON.stringify(out, null, 2) + '\n';
-    const b64 = btoa(String.fromCharCode(...new TextEncoder().encode(json)));
-    tree.push({ path: CONTENT_PATH, mode: '100644', type: 'blob', sha: await blob(b64) });
+    const bytes = new TextEncoder().encode(JSON.stringify(out, null, 2) + '\n');
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    tree.push({ path: CONTENT_PATH, mode: '100644', type: 'blob', sha: await blob(btoa(bin)) });
 
     msg('Saving…');
     const newTree = await gh('/git/trees', {
@@ -533,18 +644,13 @@ $('publishBtn').addEventListener('click', async () => {
 
     content = normalize(out);
     store.del('adminDraft');
-    render();
+    $('saveState').hidden = true;
     msg('Published! The live site updates within a minute or two.');
   } catch (err) {
     msg('Publish failed. ' + err.message, true);
   } finally {
-    $('publishBtn').disabled = false;
+    btn.disabled = false;
   }
-});
-
-function msg(text, isError = false) {
-  $('publishMsg').textContent = text;
-  $('publishMsg').className = 'msg' + (isError ? ' error' : '');
 }
 
 // Stay logged in for this browser tab.

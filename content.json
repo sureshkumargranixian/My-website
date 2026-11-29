@@ -1,17 +1,27 @@
 {
   "siteName": "My Website",
-  "tagline": "Welcome to my website",
-  "about": "This is the about section. Log in to the admin panel to change this text.",
-  "contactEmail": "",
+  "logo": "",
   "ticker": {
     "enabled": true,
     "speed": 60,
     "background": "#1d2433",
     "textColor": "#ffffff",
     "items": [
-      { "text": "Special offer: 20% off this week!", "link": "", "newTab": false },
-      { "text": "Free delivery on orders above ₹999", "link": "", "newTab": false },
-      { "text": "Contact us today", "link": "", "newTab": false }
+      {
+        "text": "Special offer: 20% off this week!",
+        "link": "",
+        "newTab": false
+      },
+      {
+        "text": "Free delivery on orders above ₹999",
+        "link": "",
+        "newTab": false
+      },
+      {
+        "text": "Contact us today",
+        "link": "#/contact",
+        "newTab": false
+      }
     ]
   },
   "slider": {
@@ -24,15 +34,170 @@
     "maxWidth": 0,
     "fit": "cover",
     "slides": [
-      { "image": "assets/slides/sample-1.svg", "link": "", "newTab": false, "alt": "Sample image 1", "duration": "" },
-      { "image": "assets/slides/sample-2.svg", "link": "", "newTab": false, "alt": "Sample image 2", "duration": "" },
-      { "image": "assets/slides/sample-3.svg", "link": "", "newTab": false, "alt": "Sample image 3", "duration": "" }
-    ]
+      {
+        "image": "assets/samples/slide-1.svg",
+        "link": "",
+        "newTab": false,
+        "alt": "Sample image 1",
+        "duration": ""
+      },
+      {
+        "image": "assets/samples/slide-2.svg",
+        "link": "",
+        "newTab": false,
+        "alt": "Sample image 2",
+        "duration": ""
+      },
+      {
+        "image": "assets/samples/slide-3.svg",
+        "link": "",
+        "newTab": false,
+        "alt": "Sample image 3",
+        "duration": ""
+      }
+    ],
+    "showOn": "home"
   },
-  "sections": [
-    {
-      "title": "What I do",
-      "body": "Describe your work, services or interests here."
+  "tabOrder": [
+    "home",
+    "products",
+    "companies",
+    "enquire",
+    "contact"
+  ],
+  "tabs": {
+    "home": {
+      "label": "Home",
+      "enabled": true,
+      "title": "Welcome to My Website",
+      "subtitle": "Quality products from trusted companies",
+      "aboutTitle": "About us",
+      "about": "Write a few lines about your business here. Change this text in the admin panel.",
+      "sections": [
+        {
+          "title": "What I do",
+          "body": "Describe your work, services or interests here."
+        }
+      ]
+    },
+    "products": {
+      "label": "Products",
+      "enabled": true,
+      "title": "Our products",
+      "intro": "Browse our range. Tap Enquire to ask about any product.",
+      "enquireButton": true,
+      "items": [
+        {
+          "name": "Product 1",
+          "price": "",
+          "description": "Short description of this product.",
+          "image": "assets/samples/product-1.svg",
+          "link": "",
+          "newTab": false
+        },
+        {
+          "name": "Product 2",
+          "price": "",
+          "description": "Short description of this product.",
+          "image": "assets/samples/product-2.svg",
+          "link": "",
+          "newTab": false
+        },
+        {
+          "name": "Product 3",
+          "price": "",
+          "description": "Short description of this product.",
+          "image": "assets/samples/product-3.svg",
+          "link": "",
+          "newTab": false
+        }
+      ]
+    },
+    "companies": {
+      "label": "Companies we deal",
+      "enabled": true,
+      "title": "Companies we deal with",
+      "intro": "We work with these trusted companies.",
+      "items": [
+        {
+          "name": "Company A",
+          "description": "",
+          "logo": "assets/samples/company-1.svg",
+          "link": "",
+          "newTab": true
+        },
+        {
+          "name": "Company B",
+          "description": "",
+          "logo": "assets/samples/company-2.svg",
+          "link": "",
+          "newTab": true
+        },
+        {
+          "name": "Company C",
+          "description": "",
+          "logo": "assets/samples/company-3.svg",
+          "link": "",
+          "newTab": true
+        }
+      ]
+    },
+    "enquire": {
+      "label": "Enquire now",
+      "enabled": true,
+      "title": "Enquire now",
+      "intro": "Fill in the form and we will get back to you.",
+      "method": "email",
+      "email": "",
+      "whatsapp": "",
+      "formUrl": "",
+      "buttonText": "Send enquiry",
+      "successMessage": "Thank you! We will get back to you soon.",
+      "fields": [
+        {
+          "key": "name",
+          "label": "Your name",
+          "show": true,
+          "required": true
+        },
+        {
+          "key": "phone",
+          "label": "Phone number",
+          "show": true,
+          "required": true
+        },
+        {
+          "key": "email",
+          "label": "Email",
+          "show": true,
+          "required": false
+        },
+        {
+          "key": "product",
+          "label": "Product",
+          "show": true,
+          "required": false
+        },
+        {
+          "key": "message",
+          "label": "Message",
+          "show": true,
+          "required": false
+        }
+      ]
+    },
+    "contact": {
+      "label": "Contact us",
+      "enabled": true,
+      "title": "Contact us",
+      "intro": "We'd love to hear from you.",
+      "address": "",
+      "phone": "",
+      "email": "",
+      "whatsapp": "",
+      "hours": "",
+      "showMap": true,
+      "mapUrl": ""
     }
-  ]
+  }
 }
