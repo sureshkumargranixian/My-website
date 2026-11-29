@@ -2,6 +2,10 @@
 
 Good motion is felt, not noticed. It guides attention, confirms actions and makes the site feel crafted.
 
+## House rule for this site
+
+Only ONE automatic animation: the measuring tape pulling out on the home page (`.home .tape`, ~1s). Sections render immediately (the `.reveal` class is neutralised), cards do not lift on hover. Use the recipes below for motion that answers a person's action – toasts, cart updates, accordions, dialogs, page transitions – not for decorative entrances. Recipes 1, 2, 5 and 7 are kept for other projects only.
+
 ## Principles
 
 - **Duration**: micro-interactions 150–250ms; entrances 500–700ms; never above 800ms.

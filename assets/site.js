@@ -94,7 +94,7 @@
     return {
       key: 'p-' + p.id + (variant ? '-' + slug(variant) : ''),
       name: p.name,
-      detail: [p.brand, p.model && 'Model ' + p.model, variant].filter(Boolean).join(' · '),
+      detail: [p.brand, p.model && 'Model ' + p.model, variant].filter(Boolean).join(', '),
       url: '#/products/' + encodeURIComponent(p.id),
     };
   }
@@ -223,7 +223,7 @@
     });
     products().forEach(p => {
       if (hit([p.name, p.brand, p.model, p.description, p.subcategory, catById(p.category)?.name].join(' ')))
-        out.push({ type: 'Product', title: p.name, sub: [p.brand, p.model].filter(Boolean).join(' · '), href: '#/products/' + encodeURIComponent(p.id), image: p.image });
+        out.push({ type: 'Product', title: p.name, sub: [p.brand, p.model].filter(Boolean).join(', '), href: '#/products/' + encodeURIComponent(p.id), image: p.image });
     });
     if (tabOn('companies')) c.tabs.companies.items.forEach(b => {
       if (b.name && hit(b.name + ' ' + b.description)) out.push({ type: 'Brand', title: b.name, sub: 'View products', href: '#/products?brand=' + encodeURIComponent(b.name), image: b.logo });
@@ -280,15 +280,24 @@
   // ---------- Reusable blocks ----------
   function sectionHead(eyebrow, heading, intro, link) {
     return h('div', { class: 'sec-head reveal' + (link ? '' : ' center') },
-      h('div', {}, eyebrow && h('p', { class: 'ab-eyebrow' }, eyebrow), h('h2', {}, heading), intro && h('p', { class: 'sec-intro' }, intro)),
+      h('div', {}, h('h2', {}, heading), intro && h('p', { class: 'sec-intro' }, intro)),
       link);
   }
-  const viewAll = (href, text = 'View all') => h('a', { class: 'text-link', href }, text, icon('arrow'));
+  const viewAll = (href, text = 'View all') => h('a', { class: 'text-link', href }, text);
 
   function promise(items) {
     const list = items.filter(x => x.text);
     return list.length ? h('div', { class: 'ab-wrap' }, h('ul', { class: 'ab-promise reveal' },
       list.map(b => h('li', {}, icon(b.icon, 'icon round'), h('span', {}, b.text))))) : null;
+  }
+
+  // Signature element: a gold measuring tape carrying the three promises as its marks.
+  function tape(items) {
+    const list = items.filter(x => x.text);
+    if (!list.length) return null;
+    return h('div', { class: 'tape', role: 'list', 'aria-label': 'Our promises' },
+      h('span', { class: 'tape-hook', 'aria-hidden': 'true' }),
+      list.map(x => h('div', { class: 'tape-mark', role: 'listitem' }, icon(x.icon), h('span', {}, x.text))));
   }
 
   function cardsGrid(cards, cls = '') {
@@ -311,7 +320,7 @@
         x.subcategories.length && h('ul', { class: 'cat-subs' }, x.subcategories.slice(0, 5).map(s => h('li', {}, s)),
           x.subcategories.length > 5 && h('li', {}, `+${x.subcategories.length - 5} more`)),
         h('div', { class: 'cat-foot' },
-          h('a', { class: 'btn', href: '#/products?cat=' + x.id }, 'Explore Products', icon('arrow')),
+          h('a', { class: 'btn', href: '#/products?cat=' + x.id }, 'Explore Products'),
           count > 0 && h('span', { class: 'cat-count' }, `${count} product${count > 1 ? 's' : ''}`))));
   }
 
@@ -354,7 +363,7 @@
         h('div', { class: 'brand-actions' },
           h('a', { class: 'btn sm', href: '#/products?brand=' + encodeURIComponent(b.name) }, 'Explore Products'),
           !compact && h('a', { class: 'btn outline sm', href: '#/contact?form=1&type=3&products=' + encodeURIComponent(b.name + ' products') }, 'Enquire'),
-          !compact && link && h('a', { class: 'text-link', ...link }, 'Brand website', icon('arrow')))));
+          !compact && link && h('a', { class: 'text-link', ...link }, 'Brand website'))));
   }
 
   function mapSection(eyebrow, heading, body, cream = true) {
@@ -419,7 +428,7 @@
         kicker && h('p', { class: 'ct-kicker reveal' }, icon('pin'), kicker),
         h('h1', { class: 'reveal' }, t),
         parts.length > 1
-          ? h('p', { class: 'ab-sub reveal' }, parts.map((x, i) => [i ? h('span', { class: 'sep', 'aria-hidden': 'true' }, '•') : null, h('span', {}, x)]))
+          ? h('ul', { class: 'hero-points reveal' }, parts.map(x => h('li', {}, x)))
           : sub && h('p', { class: 'ct-sub reveal' }, sub),
         desc && h('p', { class: 'ab-lead reveal' }, desc),
         buttons && h('div', { class: 'btn-row reveal' }, buttons),
@@ -448,8 +457,8 @@
         h('h1', { class: 'reveal' }, t.title || c.siteName),
         t.subtitle && h('p', { class: 'home-lead reveal' }, t.subtitle),
         t.description && h('p', { class: 'home-sub reveal' }, t.description),
-        h('div', { class: 'btn-row reveal' }, btn(t.buttonText, t.buttonLink, 'gold lg'), btn(t.button2Text, t.button2Link, 'outline lg')))));
-      out.push(promise(t.highlights));
+        h('div', { class: 'btn-row reveal' }, btn(t.buttonText, t.buttonLink, 'gold lg'), btn(t.button2Text, t.button2Link, 'outline lg')),
+        tape(t.highlights))));
 
       if (t.categories.show && tabOn('products') && cats().length) {
         out.push(h('section', { class: 'ab-section' }, h('div', { class: 'ab-wrap' },
@@ -849,7 +858,7 @@
               icon(ic, 'icon round'),
               h('h3', {}, label),
               value ? h('p', { class: 'pre ct-value' }, value) : h('p', { class: 'ct-value placeholder' }, 'Coming soon'),
-              value && href && h('a', { class: 'text-link', href, target: /^https/.test(href) ? '_blank' : null, rel: 'noopener' }, action, icon('arrow'))))),
+              value && href && h('a', { class: 'text-link', href, target: /^https/.test(href) ? '_blank' : null, rel: 'noopener' }, action)))),
           mapSrc && h('div', { class: 'ct-mapframe reveal' },
             h('iframe', { src: mapSrc, title: 'Google Map – ' + mapQ, loading: 'lazy', referrerPolicy: 'no-referrer-when-downgrade', allowFullscreen: true }),
             h('a', { class: 'btn gold', href: mapsLink, target: '_blank', rel: 'noopener' }, icon('pin'), 'Open in Google Maps')))));
@@ -937,8 +946,8 @@
         c.logoFull && h('img', { src: c.logoFull, alt: c.siteName + ' logo' }),
         h('div', {},
           h('h1', {}, c.siteName + ' – Product Catalogue'),
-          h('p', {}, [c.footerSubtitle, c.footerLocation].filter(Boolean).join(' · ')),
-          h('p', {}, [ct.phone && 'Phone: ' + ct.phone, ct.whatsapp && 'WhatsApp: ' + ct.whatsapp, ct.email].filter(Boolean).join(' · ')))),
+          h('p', {}, [c.footerSubtitle, c.footerLocation].filter(Boolean).join(', ')),
+          h('p', {}, [ct.phone && 'Phone: ' + ct.phone, ct.whatsapp && 'WhatsApp: ' + ct.whatsapp, ct.email].filter(Boolean).join(', ')))),
       cats().map(x => {
         const list = products().filter(p => p.category === x.id);
         return h('section', { class: 'pc-cat' },
@@ -947,7 +956,7 @@
           list.length
             ? h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Product'), h('th', {}, 'Brand'), h('th', {}, 'Model'), h('th', {}, 'Details'))),
                 h('tbody', {}, list.map(p => h('tr', {}, h('td', {}, p.name), h('td', {}, p.brand || '—'), h('td', {}, p.model || '—'),
-                  h('td', {}, [p.specs.filter(s => s.label && s.value).map(s => `${s.label}: ${s.value}`).join('; '), p.variants && 'Variants: ' + String(p.variants).replace(/\n/g, ', ')].filter(Boolean).join(' · ') || '—')))))
+                  h('td', {}, [p.specs.filter(s => s.label && s.value).map(s => `${s.label}: ${s.value}`).join('; '), p.variants && 'Variants: ' + String(p.variants).replace(/\n/g, ', ')].filter(Boolean).join(', ') || '—')))))
             : h('p', { class: 'pc-subs' }, x.subcategories.length ? 'Range: ' + x.subcategories.join(', ') : 'Ask us for the full range.'));
       }),
       h('p', { class: 'pc-foot' }, 'Small quantity orders welcome · New distributors supported · Supply across Tamil Nadu. Prices on enquiry.'));
@@ -988,7 +997,7 @@
           h('p', { class: 'field-error', id: id + '-err' }));
       })),
       h('div', { class: 'form-actions' },
-        h('button', { type: 'submit', class: 'submit-btn' }, icon('arrow'), spec.buttonText || 'Send Enquiry'),
+        h('button', { type: 'submit', class: 'submit-btn' }, spec.buttonText || 'Send Enquiry'),
         spec.whatsapp && waNumber() && h('button', { type: 'button', class: 'btn wa wa-send' }, icon('chat'), 'Send on WhatsApp')),
       h('p', { class: 'form-note' }, 'No online payment needed. We use your details only to reply to your enquiry.'),
       status);

@@ -20,27 +20,27 @@ Rules: gold text is only allowed on plum or as `--gold-ink` on light backgrounds
 
 ## Type
 
-- Headings: `var(--font-head)` (Plus Jakarta Sans 600–800), `letter-spacing: -0.01em`, `line-height: 1.1–1.25`.
-- Body: `var(--font-body)` (Inter 400–600), 16px base, line-height 1.6–1.7.
+- One family: **Archivo** (variable, width 62–125). Headings: weight 800, `font-stretch: 118%`, `letter-spacing: -0.015em`, line-height ~1.04, sentence case. Body: weight 400, normal width, 17px, line-height 1.6. Buttons, labels and h3: weight 700, normal width.
+- Added neutral: `--steel` #5F6770 for rules and secondary text; `--ink` #26171F for body text.
 - Fluid sizes – always `clamp()`:
   - Display (hero h1): `clamp(2.1rem, 6.4vw, 3.9rem)`
   - Page h1: `clamp(1.8rem, 5vw, 2.8rem)`
   - Section h2: `clamp(1.6rem, 4vw, 2.4rem)`
   - Card h3: `1.1–1.3rem`
-  - Eyebrow: `.8rem`, uppercase, `letter-spacing: .14em`, weight 700, `--gold-ink`
+  - No all-caps eyebrow labels (they are hidden site-wide).
 - Inputs are at least 16px (prevents iOS zoom).
 
 ## Space & layout
 
-- Container: `.ab-wrap` (max 1160px) or `.page` (max 1200px) with side padding `clamp(16px, 4vw, 32px)`.
+- Container: `.ab-wrap` / `.page` (max 1320px, same left edge as the header logo) with side padding `clamp(16px, 4vw, 32px)`.
 - Section padding: `clamp(56px, 9vw, 104px) 0`.
 - Grids: `repeat(auto-fill, minmax(min(100%, 260–300px), 1fr))` so cards reflow without breakpoints; two-column splits switch at 900px.
 - Breakpoints in use: 480, 600, 640, 760, 900, 1024, 1200px. Header collapses to the menu button below 1200px; the sticky mobile bar appears below 768px.
 
 ## Shape & depth
 
-- Radius: buttons 999px (pill); inputs 12px; cards 18–22px; feature panels 24–28px.
-- Shadow: `var(--shadow)` = `0 12px 32px rgba(69,40,63,.10)`; hover lift adds it. Overlapping strips use `0 14px 36px rgba(69,40,63,.14)`.
+- Radius: buttons and inputs 4px; cards and panels 6px (`var(--radius)`); chips 3px.
+- No floating shadows on cards; structure comes from 1px rules. Shadows only for things that truly float (dialogs, toasts, sticky bars).
 - Borders: `1px solid var(--line)`; dashed borders mean "placeholder / coming soon".
 
 ## Components (reuse)
