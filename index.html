@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+  <div id="slider" hidden></div>
   <header class="hero">
     <h1 id="siteName">My Website</h1>
     <p id="tagline"></p>
@@ -25,11 +26,13 @@
   <footer class="footer">
     <span id="year"></span> · <a href="admin/">Admin</a>
   </footer>
+  <script src="assets/slider.js"></script>
   <script>
     document.getElementById('year').textContent = '© ' + new Date().getFullYear();
     fetch('content.json', { cache: 'no-store' })
       .then(r => r.json())
       .then(c => {
+        SiteSlider(document.getElementById('slider'), c.slider);
         document.title = c.siteName;
         document.getElementById('siteName').textContent = c.siteName;
         document.getElementById('tagline').textContent = c.tagline;

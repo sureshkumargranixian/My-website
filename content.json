@@ -3,6 +3,21 @@
   "tagline": "Welcome to my website",
   "about": "This is the about section. Log in to the admin panel to change this text.",
   "contactEmail": "",
+  "slider": {
+    "enabled": true,
+    "interval": 5,
+    "aspectDesktop": "16:9",
+    "aspectTablet": "16:9",
+    "aspectMobile": "4:3",
+    "maxHeight": 0,
+    "maxWidth": 0,
+    "fit": "cover",
+    "slides": [
+      { "image": "assets/slides/sample-1.svg", "link": "", "newTab": false, "alt": "Sample image 1", "duration": "" },
+      { "image": "assets/slides/sample-2.svg", "link": "", "newTab": false, "alt": "Sample image 2", "duration": "" },
+      { "image": "assets/slides/sample-3.svg", "link": "", "newTab": false, "alt": "Sample image 3", "duration": "" }
+    ]
+  },
   "sections": [
     {
       "title": "What I do",
