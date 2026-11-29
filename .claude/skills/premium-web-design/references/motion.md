@@ -4,7 +4,7 @@ Good motion is felt, not noticed. It guides attention, confirms actions and make
 
 ## House rule for this site
 
-Only ONE automatic animation: the measuring tape pulling out on the home page (`.home .tape`, ~1s). Sections render immediately (the `.reveal` class is neutralised), cards do not lift on hover. Use the recipes below for motion that answers a person's action – toasts, cart updates, accordions, dialogs, page transitions – not for decorative entrances. Recipes 1, 2, 5 and 7 are kept for other projects only.
+The owner wants a lively, trendy feel: staggered scroll reveals, hover lift and image zoom on cards, glowing buttons, floating badges, the brand marquee and the measuring tape. Use the recipes below freely, keep durations under ~800ms (ambient loops slow and subtle), and always provide the reduced-motion fallback. For reveals use an animation with `backwards` fill (not transitions) so hover transforms keep working.
 
 ## Principles
 

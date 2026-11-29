@@ -39,8 +39,8 @@ Rules: gold text is only allowed on plum or as `--gold-ink` on light backgrounds
 
 ## Shape & depth
 
-- Radius: buttons and inputs 4px; cards and panels 6px (`var(--radius)`); chips 3px.
-- No floating shadows on cards; structure comes from 1px rules. Shadows only for things that truly float (dialogs, toasts, sticky bars).
+- Radius: buttons/chips pill (999px); inputs 14px; cards 24px (`--radius`); panels and sections 32–40px (`--r-lg`, `--r-xl`).
+- Depth: `--sh-soft` at rest, `--sh-lift` on hover, `--sh-gold` under gold buttons; gradients `--g-plum`, `--g-gold`.
 - Borders: `1px solid var(--line)`; dashed borders mean "placeholder / coming soon".
 
 ## Components (reuse)

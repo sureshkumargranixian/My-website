@@ -453,13 +453,20 @@
     // HOME
     home(t) {
       const out = [];
-      out.push(h('section', { class: 'home-intro' }, h('div', { class: 'ab-wrap center' },
-        t.eyebrow && h('p', { class: 'ab-eyebrow center reveal' }, t.eyebrow),
-        h('h1', { class: 'reveal' }, t.title || c.siteName),
-        t.subtitle && h('p', { class: 'home-lead reveal' }, t.subtitle),
-        t.description && h('p', { class: 'home-sub reveal' }, t.description),
-        h('div', { class: 'btn-row reveal' }, btn(t.buttonText, t.buttonLink, 'gold lg'), btn(t.button2Text, t.button2Link, 'outline lg')),
-        tape(t.highlights))));
+      const pics = (t.heroImages || []).filter(x => x.image).slice(0, 3);
+      const hl = t.highlights.filter(x => x.text);
+      out.push(h('section', { class: 'home-intro' }, h('div', { class: 'ab-wrap hero-grid' + (pics.length ? '' : ' no-media') },
+        h('div', { class: 'hero-copy' },
+          t.eyebrow && h('p', { class: 'hero-pill reveal' }, h('span', { class: 'dot', 'aria-hidden': 'true' }), t.eyebrow),
+          h('h1', { class: 'reveal' }, t.title || c.siteName),
+          t.subtitle && h('p', { class: 'home-lead reveal' }, t.subtitle),
+          t.description && h('p', { class: 'home-sub reveal' }, t.description),
+          h('div', { class: 'btn-row reveal' }, btn(t.buttonText, t.buttonLink, 'gold lg'), btn(t.button2Text, t.button2Link, 'outline lg'))),
+        pics.length > 0 && h('div', { class: 'hero-media', 'aria-hidden': 'true' },
+          pics.map((x, i) => h('figure', { class: 'hm hm' + (i + 1) }, h('img', { src: x.image, alt: '', loading: i ? 'lazy' : 'eager' }))),
+          hl[0] && h('div', { class: 'float-badge fb1' }, icon(hl[0].icon, 'icon round'), h('span', {}, hl[0].text)),
+          hl[2] && h('div', { class: 'float-badge fb2' }, icon(hl[2].icon, 'icon round'), h('span', {}, hl[2].text)))),
+        h('div', { class: 'ab-wrap' }, tape(t.highlights))));
 
       if (t.howto.show && t.howto.steps.length) {
         out.push(h('section', { class: 'ab-section howto' }, h('div', { class: 'ab-wrap' },
@@ -498,8 +505,11 @@
       const brands = c.tabs.companies.items.filter(b => b.name);
       if (t.brands.show && tabOn('companies') && brands.length) {
         out.push(h('section', { class: 'ab-section' }, h('div', { class: 'ab-wrap' },
-          sectionHead('Our brands', t.brands.heading, t.brands.intro, viewAll('#/companies', 'All brands')),
-          h('div', { class: 'brand-grid compact' }, brands.slice(0, 8).map(b => brandCard(b, true))))));
+          sectionHead('Our brands', t.brands.heading, t.brands.intro, viewAll('#/companies', 'All brands'))),
+          h('div', { class: 'marquee', 'aria-label': 'Brands we supply' },
+            h('div', { class: 'marquee-track' }, [0, 1].map(k => h('ul', { class: 'marquee-group', 'aria-hidden': k ? 'true' : null },
+              brands.map(b => h('li', {}, h('a', { href: '#/products?brand=' + encodeURIComponent(b.name), tabIndex: k ? -1 : 0 },
+                b.logo ? h('img', { src: b.logo, alt: b.name }) : b.name)))))))));
       }
 
       if (tabOn('products')) {
@@ -1221,6 +1231,9 @@
       if (en.isIntersecting) { en.target.classList.add('in'); observer.unobserve(en.target); }
     }), { rootMargin: '0px 0px -8% 0px' });
     els.forEach(e => observer.observe(e));
+    // stagger siblings in grids so they flow in one after another
+    root.querySelectorAll('.cat-grid, .ab-cards, .prod-grid, .brand-grid, .ct-cards, .range-grid, .review-grid, .howto-steps, .steps, .gal-grid').forEach(g =>
+      [...g.children].forEach((el, i) => el.style.setProperty('--i', i % 8)));
   }
 
   let defaultDescription = '';
@@ -1313,6 +1326,10 @@
     renderHeader();
     render(false);
     window.addEventListener('hashchange', () => render(true));
+    const hdr = $('siteHeader');
+    const onScroll = () => hdr.classList.toggle('scrolled', window.scrollY > 30);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
     window.addEventListener('storage', e => { if (e.key === CART_KEY) { loadCart(); updateCartBadges(); } });
     $('navToggle').addEventListener('click', () => setMenu(!$('siteHeader').classList.contains('open')));
     document.addEventListener('keydown', e => {

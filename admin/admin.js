@@ -605,6 +605,8 @@ const tabContent = {
       grid('two',
         field(t, 'button2Text', { label: 'Second button text' }),
         field(t, 'button2Link', { label: 'Second button link' })),
+      sub('Hero photo collage (up to 3)'),
+      listEditor(t.heroImages, { name: 'Photo', blank: () => ({ image: '' }), fields: x => field(x, 'image', { type: 'image', label: 'Photo' }) }),
       sub('Three highlight boxes'),
       listEditor(t.highlights, {
         name: 'Highlight',

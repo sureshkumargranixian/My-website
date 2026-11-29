@@ -28,7 +28,7 @@ window.SiteDefaults = (function () {
         seoTitle: '', metaDescription: '',
         buttonText: 'Explore Products', buttonLink: '#/products',
         button2Text: 'Become a Distributor', button2Link: '#/distributor',
-        highlights: [],
+        highlights: [], heroImages: [],
         howto: { show: true, heading: 'How Ordering Works', intro: '', steps: [] },
         categories: { show: true, heading: 'Our Product Categories', intro: '' },
         why: { show: true, heading: '', cards: [] },
@@ -166,6 +166,7 @@ window.SiteDefaults = (function () {
 
     mergeSections(T.home, D.home, ['howto', 'categories', 'why', 'promo', 'coverage', 'brands', 'featured', 'newArrivals', 'offers', 'testimonials', 'cta']);
     T.home.highlights = arr(T.home.highlights);
+    T.home.heroImages = arr(T.home.heroImages);
     T.home.howto.steps = arr(T.home.howto.steps);
     T.home.why.cards = arr(T.home.why.cards);
     T.home.testimonials.items = arr(T.home.testimonials.items);
