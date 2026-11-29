@@ -436,8 +436,9 @@
   }
 
   function page(t, crumbs, ...body) {
+    const img = pageMeta?.image || t.headerImage;
     return h('div', { class: 'brand-page' },
-      h('header', { class: 'page-head' }, h('div', { class: 'page-head-inner' },
+      h('header', { class: 'page-head' + (img ? ' has-img' : ''), style: bgStyle(img) }, h('div', { class: 'page-head-inner' },
         h('nav', { class: 'crumb', 'aria-label': 'Breadcrumb' },
           [[c.tabs[enabledTabs()[0]]?.label || 'Home', '#/'], ...(crumbs || [[t.label]])].map(([label, href], i, a) => [
             href && i < a.length - 1 ? h('a', { href }, label) : h('span', {}, label),
@@ -460,18 +461,19 @@
         h('div', { class: 'btn-row reveal' }, btn(t.buttonText, t.buttonLink, 'gold lg'), btn(t.button2Text, t.button2Link, 'outline lg')),
         tape(t.highlights))));
 
+      if (t.howto.show && t.howto.steps.length) {
+        out.push(h('section', { class: 'ab-section howto' }, h('div', { class: 'ab-wrap' },
+          sectionHead('', t.howto.heading, t.howto.intro),
+          h('ol', { class: 'howto-steps' }, t.howto.steps.filter(x => x.title).map((x, i) => h('li', {},
+            h('span', { class: 'howto-no', 'aria-hidden': 'true' }, String(i + 1)),
+            h('div', {}, h('h3', {}, x.title), x.text && h('p', {}, x.text),
+              x.linkText && h('a', { class: 'text-link', href: safeLink(x.link) || '#/products' }, x.linkText))))))));
+      }
+
       if (t.categories.show && tabOn('products') && cats().length) {
         out.push(h('section', { class: 'ab-section' }, h('div', { class: 'ab-wrap' },
           sectionHead('What we supply', t.categories.heading, t.categories.intro, viewAll('#/products', 'All products')),
           h('div', { class: 'cat-grid' }, cats().map(categoryCard)))));
-      }
-
-      if (tabOn('products') && cats().some(x => x.subcategories.length)) {
-        out.push(h('section', { class: 'ab-section range' }, h('div', { class: 'ab-wrap' },
-          sectionHead('Our full range', 'Products We Supply Wholesale', 'Tap a product type to see what we have and send an enquiry.'),
-          h('div', { class: 'range-grid' }, cats().filter(x => x.subcategories.length).map(x => h('div', { class: 'range-col reveal' },
-            h('h3', {}, h('a', { href: '#/products?cat=' + x.id }, x.name)),
-            h('ul', {}, x.subcategories.map(sname => h('li', {}, h('a', { href: `#/products?cat=${x.id}&sub=${encodeURIComponent(sname)}` }, sname))))))))));
       }
 
       if (t.why.show && t.why.cards.length) {
@@ -482,6 +484,16 @@
 
       if (t.promo.show && t.promo.heading) out.push(promoBlock(t.promo));
       if (t.coverage.show && t.coverage.heading) out.push(mapSection('Our reach', t.coverage.heading, t.coverage.body));
+
+      if (tabOn('products') && cats().some(x => x.subcategories.length)) {
+        out.push(h('section', { class: 'ab-section range' }, h('div', { class: 'ab-wrap' },
+          sectionHead('Our full range', 'Products We Supply Wholesale', 'Tap a product type to see what we have and send an enquiry.'),
+          h('div', { class: 'range-grid' }, cats().filter(x => x.subcategories.length).map(x => h('details', { class: 'range-col', open: window.matchMedia('(min-width: 700px)').matches },
+            h('summary', {}, h('span', { class: 'range-name' }, x.name), h('span', { class: 'range-count' }, String(x.subcategories.length))),
+            h('ul', {},
+              h('li', {}, h('a', { class: 'range-all', href: '#/products?cat=' + x.id }, 'All ' + x.name)),
+              x.subcategories.map(sname => h('li', {}, h('a', { href: `#/products?cat=${x.id}&sub=${encodeURIComponent(sname)}` }, sname))))))))));
+      }
 
       const brands = c.tabs.companies.items.filter(b => b.name);
       if (t.brands.show && tabOn('companies') && brands.length) {
@@ -618,7 +630,7 @@
       if (cat) {
         crumbs.push([cat.name, '#/products?cat=' + cat.id]);
         if (sub) crumbs.push([sub]);
-        pageMeta = sub ? seoInfo(c, 'sub', { cat, sub }) : seoInfo(c, 'cat', cat);
+        pageMeta = { ...(sub ? seoInfo(c, 'sub', { cat, sub }) : seoInfo(c, 'cat', cat)), image: cat.image };
         body.push(h('div', { class: 'cat-head' },
           cat.image && h('img', { src: cat.image, alt: cat.name + ' – wholesale', class: 'cat-head-img' }),
           h('div', {}, h('h2', {}, sub || cat.name), h('p', {}, sub ? `${cat.name} · ${list.length ? list.length + ' product' + (list.length > 1 ? 's' : '') : 'Enquire for availability'}` : cat.description))),

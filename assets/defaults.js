@@ -29,6 +29,7 @@ window.SiteDefaults = (function () {
         buttonText: 'Explore Products', buttonLink: '#/products',
         button2Text: 'Become a Distributor', button2Link: '#/distributor',
         highlights: [],
+        howto: { show: true, heading: 'How Ordering Works', intro: '', steps: [] },
         categories: { show: true, heading: 'Our Product Categories', intro: '' },
         why: { show: true, heading: '', cards: [] },
         promo: { show: true, heading: '', body: '', buttonText: '', buttonLink: '#/distributor', image: '' },
@@ -163,8 +164,9 @@ window.SiteDefaults = (function () {
     for (const id of TAB_IDS) out.tabs[id] = { ...d.tabs[id], ...obj(tabsIn[id]) };
     const T = out.tabs, D = d.tabs;
 
-    mergeSections(T.home, D.home, ['categories', 'why', 'promo', 'coverage', 'brands', 'featured', 'newArrivals', 'offers', 'testimonials', 'cta']);
+    mergeSections(T.home, D.home, ['howto', 'categories', 'why', 'promo', 'coverage', 'brands', 'featured', 'newArrivals', 'offers', 'testimonials', 'cta']);
     T.home.highlights = arr(T.home.highlights);
+    T.home.howto.steps = arr(T.home.howto.steps);
     T.home.why.cards = arr(T.home.why.cards);
     T.home.testimonials.items = arr(T.home.testimonials.items);
 

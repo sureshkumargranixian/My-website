@@ -457,6 +457,7 @@ function tabSettings(id) {
     grid('two',
       field(t, 'label', { label: 'Tab name (in the menu)', onChange: renderTabsBar }),
       field(t, 'title', { label: 'Page heading' })),
+    ['products', 'companies', 'gallery', 'enquire'].includes(id) && field(t, 'headerImage', { type: 'image', label: 'Header photo (behind the page heading)', hint: 'Shown with a purple tint so the heading stays readable.' }),
     id === content.tabOrder.find(x => content.tabs[x].enabled) &&
       hint('This is the first tab that is switched on, so it is the page visitors see first.'));
 }
@@ -592,6 +593,15 @@ const tabContent = {
         name: 'Highlight',
         blank: () => ({ icon: 'check', text: '' }),
         fields: b => grid('two', field(b, 'text', { label: 'Text' }), field(b, 'icon', { type: 'select', label: 'Icon', options: ICON_OPTIONS })),
+      })),
+    sectionCard('1b. How ordering works', t.howto,
+      field(t.howto, 'heading', { label: 'Heading' }),
+      field(t.howto, 'intro', { label: 'Text' }),
+      listEditor(t.howto.steps, {
+        name: 'Step',
+        blank: () => ({ title: '', text: '', linkText: '', link: '' }),
+        fields: x => [field(x, 'title', { label: 'Title' }), field(x, 'text', { type: 'textarea', rows: 2, label: 'Text' }),
+          grid('two', field(x, 'linkText', { label: 'Link text (optional)' }), field(x, 'link', { label: 'Link', hint: LINK_HINT }))],
       })),
     sectionCard('2. Product categories', t.categories,
       field(t.categories, 'heading', { label: 'Heading' }),

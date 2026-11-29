@@ -1374,3 +1374,61 @@ body.site { font-size: 17px; font-variation-settings: "wdth" 100; color: var(--i
 .pc-head > div { min-width: 0; flex: 1 1 220px; }
 .pc-head h1 { overflow-wrap: anywhere; }
 @media (max-width: 479px) { .pc-head img { width: 80px; height: 80px; } }
+
+/* ---------- v5: photos and a clearer flow ---------- */
+/* Photo page headers (plum tint keeps text readable) */
+.site .page-head.has-img { background-size: cover; background-position: center; }
+.site .page-head.has-img::after {
+  content: ""; position: absolute; inset: 0; width: auto; height: auto; border: 0; border-radius: 0; right: 0; top: 0;
+  background: linear-gradient(100deg, rgba(42, 24, 38, .94) 0%, rgba(69, 40, 63, .86) 45%, rgba(69, 40, 63, .55) 100%);
+}
+.site .page-head .page-head-inner { position: relative; z-index: 1; }
+.site .page-head { min-height: clamp(200px, 26vw, 300px); display: flex; align-items: center; }
+.site .page-head .page-head-inner { width: 100%; }
+
+/* How ordering works – a real sequence, so it is numbered */
+.howto { border-bottom: 1px solid var(--line); }
+.howto-steps { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 0; grid-template-columns: 1fr; border-top: 2px solid var(--plum); }
+@media (min-width: 860px) { .howto-steps { grid-template-columns: repeat(3, 1fr); } }
+.howto-steps li { display: grid; grid-template-columns: auto 1fr; gap: 16px; padding: 24px 24px 24px 0; border-bottom: 1px solid var(--line); }
+@media (min-width: 860px) { .howto-steps li { border-bottom: 0; border-right: 1px solid var(--line); padding: 26px 28px 6px 0; } .howto-steps li + li { padding-left: 28px; } .howto-steps li:last-child { border-right: 0; } }
+.howto-no {
+  font-family: var(--font-head); font-weight: 800; font-stretch: 118%; font-variation-settings: "wdth" 118;
+  font-size: 2.6rem; line-height: .9; color: var(--gold-ink);
+}
+.howto-steps h3 { margin: 4px 0 6px !important; color: var(--plum); font-size: 1.2rem; }
+.howto-steps p { margin: 0 0 10px !important; color: var(--muted); }
+
+/* Photo category cards */
+.site .cat-media { aspect-ratio: 3 / 2; }
+.site .cat-media img { object-fit: cover; }
+
+/* Hero images on About / Contact / Distributor */
+.site .ab-hero { background-position: center; background-size: cover; }
+.site .ab-hero::before { background: linear-gradient(100deg, rgba(42, 24, 38, .95) 0%, rgba(69, 40, 63, .88) 50%, rgba(69, 40, 63, .6) 100%); }
+.site .ct-promo-art img { object-fit: cover; aspect-ratio: 5 / 4; width: 100%; max-width: none; }
+.site .ab-photo::before { display: none; }
+
+/* Full range index: collapsible groups (open on larger screens) */
+.range-col summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  font-family: var(--font-head); font-weight: 700; color: var(--plum); font-size: 1.08rem; padding: 2px 0 10px; }
+.range-col summary::-webkit-details-marker { display: none; }
+.range-count { font-size: .8rem; color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 2px 8px; }
+.range-col .range-all { background: var(--plum) !important; color: #fff !important; }
+@media (max-width: 699px) {
+  .range-grid { gap: 8px; }
+  .range-col { padding: 12px 16px; }
+  .range-col summary { padding: 4px 0; }
+  .range-col[open] summary { padding-bottom: 10px; }
+}
+
+/* Phones: categories as a compact two-column photo grid */
+@media (max-width: 639px) {
+  .site .cat-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .site .cat-body { padding: 10px 12px 12px; gap: 0; }
+  .site .cat-body h3 { font-size: .98rem; line-height: 1.2; }
+  .site .cat-body > p, .site .cat-subs, .site .cat-foot .btn { display: none; }
+  .site .cat-foot { padding-top: 4px; }
+  .site .cat-card { position: relative; }
+  .site .cat-body h3 a::after { content: ""; position: absolute; inset: 0; }
+}

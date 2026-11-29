@@ -41,30 +41,30 @@
     "interval": 5,
     "aspectDesktop": "3:1",
     "aspectTablet": "2:1",
-    "aspectMobile": "4:3",
+    "aspectMobile": "16:10",
     "maxHeight": 0,
     "maxWidth": 0,
     "fit": "cover",
     "slides": [
       {
-        "image": "assets/about/warehouse.svg",
-        "link": "#/about",
-        "newTab": false,
-        "alt": "Our warehouse in Avinashi",
-        "duration": ""
-      },
-      {
-        "image": "assets/about/transport.svg",
-        "link": "#/about",
-        "newTab": false,
-        "alt": "Goods transport across Tamil Nadu",
-        "duration": ""
-      },
-      {
-        "image": "assets/about/packing.svg",
+        "image": "assets/photos/slide-warehouse-aisle.jpg",
         "link": "#/products",
         "newTab": false,
-        "alt": "Packing and dispatch of orders",
+        "alt": "Warehouse aisle with stocked racks",
+        "duration": ""
+      },
+      {
+        "image": "assets/photos/slide-tools-wall.jpg",
+        "link": "#/products?cat=hand-tools",
+        "newTab": false,
+        "alt": "Hand tools arranged on a wall",
+        "duration": ""
+      },
+      {
+        "image": "assets/photos/slide-truck.jpg",
+        "link": "#/about",
+        "newTab": false,
+        "alt": "Goods transport by road",
         "duration": ""
       }
     ],
@@ -162,7 +162,7 @@
         "highlight": "Small Orders Welcome | New Distributors Welcome | Let's Grow Together",
         "buttonText": "Become a Distributor",
         "buttonLink": "#/distributor",
-        "image": "assets/contact/start-small.svg"
+        "image": "assets/photos/measuring-start.jpg"
       },
       "coverage": {
         "show": true,
@@ -200,6 +200,31 @@
         "text": "Whether you are an established retailer or just starting your distribution business, we welcome you to Sri Velmurugan Traders.\n\nLet's build a successful business relationship.",
         "buttonText": "Contact Us",
         "buttonLink": "#/contact"
+      },
+      "howto": {
+        "show": true,
+        "heading": "How Ordering Works",
+        "intro": "Three simple steps – no online payment, no minimum bulk quantity.",
+        "steps": [
+          {
+            "title": "Choose your products",
+            "text": "Browse by category or search by product name, brand or model number.",
+            "linkText": "Browse products",
+            "link": "#/products"
+          },
+          {
+            "title": "Add them to your enquiry",
+            "text": "Add each item with the quantity you need. Small quantities are welcome, and you can type in items that are not listed.",
+            "linkText": "Open enquiry cart",
+            "link": "#/enquire"
+          },
+          {
+            "title": "Get prices and dispatch",
+            "text": "Send your enquiry. We get back to you with prices and arrange transport to your location in Tamil Nadu.",
+            "linkText": "Contact us",
+            "link": "#/contact"
+          }
+        ]
       }
     },
     "about": {
@@ -214,7 +239,7 @@
         "description": "At Sri Velmurugan Traders, we believe every business deserves an opportunity to grow. Whether you are an established distributor or just starting your business, we are here to support you.",
         "buttonText": "Contact Us",
         "buttonLink": "#/contact",
-        "image": "assets/about/hero.svg",
+        "image": "assets/photos/hero-warehouse.jpg",
         "badges": [
           {
             "icon": "box",
@@ -234,9 +259,9 @@
         "show": true,
         "heading": "Welcome to Sri Velmurugan Traders!",
         "body": "Sri Velmurugan Traders is a wholesale trading and distribution company based in Avinashi, Tamil Nadu. We are committed to making product sourcing simple, convenient and reliable for businesses across Tamil Nadu.\n\nWe believe that every business, whether big or small, deserves the right support and opportunity to grow.\n\nWith our warehouse in Avinashi, we arrange goods transportation to customers throughout Tamil Nadu.\n\n! What makes us different is our approach to business. We welcome smaller quantity orders and proudly support new distributors who are taking their first steps in the wholesale business.\n\nWe don't believe that you need to be a big business to work with us. Every customer matters, every order matters and every business relationship is valuable to us.\n\nWe believe in making commitments we can fulfil, standing by our word and building relationships based on trust.\n\nOur goal is simple – to support your business today and grow together tomorrow.",
-        "image": "assets/about/exterior.svg",
-        "imageAlt": "Sri Velmurugan Traders warehouse in Avinashi",
-        "caption": "Our warehouse in Avinashi"
+        "image": "assets/photos/warehouse-racks.jpg",
+        "imageAlt": "Warehouse racks with stocked cartons",
+        "caption": ""
       },
       "why": {
         "show": true,
@@ -286,20 +311,20 @@
         "body": "Our warehouse in Avinashi serves as our operational base for managing stock and coordinating customer orders.",
         "gallery": [
           {
-            "image": "assets/about/warehouse.svg",
-            "caption": "Our warehouse"
+            "image": "assets/photos/warehouse-aisle.jpg",
+            "caption": "Warehouse storage"
           },
           {
-            "image": "assets/about/stock.svg",
-            "caption": "Stock and inventory"
+            "image": "assets/photos/parcels.jpg",
+            "caption": "Packing for dispatch"
           },
           {
-            "image": "assets/about/packing.svg",
-            "caption": "Packing and dispatch"
+            "image": "assets/photos/box-handover.jpg",
+            "caption": "Order handover"
           },
           {
-            "image": "assets/about/transport.svg",
-            "caption": "Transport across Tamil Nadu"
+            "image": "assets/photos/truck-road.jpg",
+            "caption": "Road transport"
           }
         ]
       },
@@ -345,14 +370,14 @@
           "id": "machineries",
           "name": "Machineries",
           "description": "Workshop and industrial machinery for businesses and workshops. Ask us about the machines you need.",
-          "image": "assets/categories/machineries.svg",
+          "image": "assets/photos/cat-machineries.jpg",
           "subcategories": []
         },
         {
           "id": "hand-tools",
           "name": "Hand Tools",
           "description": "Spanners, screwdrivers, pliers, cutters, testers, measuring tapes, hammers, hand saws, hacksaw frames, try squares, C clamps, plumb bobs and putty blades.",
-          "image": "assets/categories/hand-tools.svg",
+          "image": "assets/photos/cat-hand-tools.jpg",
           "subcategories": [
             "Spanners",
             "T Spanners",
@@ -375,7 +400,7 @@
           "id": "power-tools",
           "name": "Power Tools",
           "description": "Drill machines, battery (cordless) machines, breakers, grinders, wall cutters, wood cutters, drill bits and power tool accessories.",
-          "image": "assets/categories/power-tools.svg",
+          "image": "assets/photos/cat-power-tools.jpg",
           "subcategories": [
             "Drill Machines",
             "Battery Machines",
@@ -392,7 +417,7 @@
           "id": "abrasives",
           "name": "Abrasives",
           "description": "Cutting wheels, flap discs, grinding wheels, emery sheets and dry rolls for cutting, grinding and finishing.",
-          "image": "assets/categories/abrasives.svg",
+          "image": "assets/photos/cat-abrasives.jpg",
           "subcategories": [
             "Cutting Wheels",
             "Flap Discs",
@@ -405,7 +430,7 @@
           "id": "rollers",
           "name": "Rollers & Brushes",
           "description": "Paint rollers, paint brushes, Sadha brushes (Uttar Pradesh make), roller covers, roller maskers, paint trays and extension sticks.",
-          "image": "assets/categories/rollers.svg",
+          "image": "assets/photos/cat-rollers.jpg",
           "subcategories": [
             "Paint Rollers",
             "Roller Covers",
@@ -420,7 +445,7 @@
           "id": "paint",
           "name": "Paint",
           "description": "Emulsion, enamel, distemper, spray paints, gold, water gold, silver and copper paints, putty and masking tapes.",
-          "image": "assets/categories/paint.svg",
+          "image": "assets/photos/cat-paint.jpg",
           "subcategories": [
             "Emulsion Paints",
             "Enamel Paints",
@@ -438,7 +463,7 @@
           "id": "adhesives-plumbing",
           "name": "Adhesives, Sealants & Plumbing",
           "description": "Silicone guns, silicone paste, flashing tapes, PVC and CPVC paste, Teflon tape and wood adhesives.",
-          "image": "assets/categories/adhesives-plumbing.svg",
+          "image": "assets/photos/cat-adhesives-plumbing.jpg",
           "subcategories": [
             "Silicone Guns",
             "Silicone Paste",
@@ -453,7 +478,7 @@
           "id": "hardware-cleaning",
           "name": "Hardware, Fasteners & Cleaning",
           "description": "Aligarh-make locks, steel nails, drywall screws, self drilling screws, tiles cleaners, sink cleaners and drain cleaners.",
-          "image": "assets/categories/hardware-cleaning.svg",
+          "image": "assets/photos/cat-hardware.jpg",
           "subcategories": [
             "Aligarh Locks",
             "Steel Nails",
@@ -465,7 +490,8 @@
           ]
         }
       ],
-      "items": []
+      "items": [],
+      "headerImage": "assets/photos/head-products.jpg"
     },
     "companies": {
       "label": "Brands",
@@ -693,7 +719,8 @@
           ],
           "description": "Water gold, silver and copper paints."
         }
-      ]
+      ],
+      "headerImage": "assets/photos/head-brands.jpg"
     },
     "enquire": {
       "label": "Request Quote",
@@ -765,7 +792,8 @@
           "show": true,
           "required": false
         }
-      ]
+      ],
+      "headerImage": "assets/photos/parcels.jpg"
     },
     "contact": {
       "label": "Contact Us",
@@ -785,7 +813,7 @@
         "show": true,
         "subheading": "Looking for a Reliable Wholesale Partner?",
         "description": "Whether you are an established distributor or just starting your business, we are here to support you. Small quantity orders are welcome.",
-        "image": "assets/about/packing.svg",
+        "image": "assets/photos/box-handover.jpg",
         "button1Text": "Contact Us",
         "button2Text": "Become a Distributor",
         "button2Link": "#/distributor"
@@ -855,7 +883,7 @@
         "body": "Every successful business has a beginning. You don't have to start big. We welcome small quantity orders and support new distributors as they build their businesses.",
         "highlight": "Small Orders Welcome | New Distributors Welcome | Let's Grow Together.",
         "buttonText": "Start Your Business Journey",
-        "image": "assets/contact/start-small.svg",
+        "image": "assets/photos/measuring-start.jpg",
         "buttonLink": "#/distributor"
       },
       "coverage": {
@@ -884,7 +912,7 @@
       "enabled": true,
       "title": "Every Big Business Starts Small.",
       "subheading": "We Welcome and Support New Distributors.",
-      "image": "assets/about/warehouse.svg",
+      "image": "assets/photos/handshake.jpg",
       "seoTitle": "Become a Distributor – Start Small | Sri Velmurugan Traders, Tamil Nadu",
       "metaDescription": "Start your tools and hardware distribution business with Sri Velmurugan Traders, Avinashi. Small quantity orders welcome; new distributors supported across Tamil Nadu.",
       "body": "Want to start your own distribution business?\n\nWe understand that starting a business requires the right products, a dependable supplier and the flexibility to grow at your own pace.\n\nAt Sri Velmurugan Traders, we welcome new distributors and support small businesses through smaller quantity orders.\n\nYou don't have to begin with a large investment in stock to start building your business.\n\nOur aim is to create long-term business relationships and grow together.",
@@ -1001,7 +1029,8 @@
         "Dispatch and Transportation",
         "Business Activities"
       ],
-      "photos": []
+      "photos": [],
+      "headerImage": "assets/photos/warehouse-aisle.jpg"
     }
   },
   "footerSubtitle": "Wholesale Trading & Distribution",
