@@ -107,7 +107,7 @@ window.SiteDefaults = (function () {
       contact: {
         label: 'Contact Us', enabled: true, title: 'Contact us', intro: '',
         address: '', phone: '', email: '', whatsapp: '', hours: '', openingHours: '', showMap: true, mapUrl: '',
-        gst: '', established: '', owner: '', ownerTitle: 'Proprietor', showOwner: true, paymentTerms: '', dispatchTerms: '',
+        gst: '', established: '', owner: '', ownerTitle: 'Proprietor', showOwner: true, paymentTerms: '', dispatchTerms: '', billTerms: '',
         seoTitle: '', metaDescription: '',
         hero: { show: true, subheading: '', description: '', image: '', button1Text: 'Contact Us', button2Text: 'Become a Distributor', button2Link: '#/distributor' },
         form: {

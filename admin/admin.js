@@ -20,7 +20,7 @@ const RATIOS = [
 const LINK_HINT = 'Full web address (https://…), or a page of this site: #/about, #/products, #/products?cat=hand-tools, #/companies, #/distributor, #/gallery, #/contact, #/enquire';
 
 const ICON_OPTIONS = [
-  ['verified', 'Verified seal'], ['calendar', 'Calendar (since)'], ['receipt', 'Bill / GST'],
+  ['verified', 'Verified seal'], ['calendar', 'Calendar (since)'], ['receipt', 'Bill / GST'], ['rupee', 'Rupee (payment)'],
   ['box', 'Box (small orders)'], ['sprout', 'Sprout (new / growing)'], ['truck', 'Truck (transport)'],
   ['pin', 'Map pin (location)'], ['warehouse', 'Warehouse'], ['shield', 'Shield (trust)'],
   ['handshake', 'Handshake (relationships)'], ['users', 'People'], ['star', 'Star'], ['check', 'Tick'], ['grid', 'Grid (categories)'], ['tag', 'Tag (offers)'], ['list', 'List (enquiry)'], ['phone', 'Phone'], ['mail', 'Email'], ['chat', 'Chat'], ['clock', 'Clock'],
@@ -1238,6 +1238,7 @@ const tabContent = {
         grid('two',
           field(t, 'paymentTerms', { label: 'Payment terms', placeholder: 'e.g. Advance payment only – no credit period', hint: 'Shown on every product page and the Contact page.' }),
           field(t, 'dispatchTerms', { label: 'Dispatch time', placeholder: 'e.g. Same-day dispatch after payment', hint: 'Shown on every product page and the Contact page.' })),
+        field(t, 'billTerms', { label: 'Billing', placeholder: 'e.g. GST bill with every order', hint: 'Shown on every product page and the Contact page.' }),
         field(t, 'showMap', { type: 'checkbox', label: 'Show a Google map' }),
         field(t, 'mapUrl', { label: 'Google Maps embed link (optional)', placeholder: 'https://www.google.com/maps/embed?pb=…', hint: 'For an exact pin: Google Maps → Share → Embed a map → copy only the link inside src="…". Empty = map of the address.' })),
       card('1. Top banner',

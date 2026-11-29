@@ -52,6 +52,7 @@
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
     verified: '<path d="M12 2.5l2.4 1.8 3-.2.9 2.9 2.4 1.8-1 2.8 1 2.8-2.4 1.8-.9 2.9-3-.2L12 21.5l-2.4-1.8-3 .2-.9-2.9-2.4-1.8 1-2.8-1-2.8 2.4-1.8.9-2.9 3 .2z"/><path d="m8.6 12 2.3 2.3 4.5-4.6"/>',
+    rupee: '<path d="M7 4h10M7 8.5h10M7 4h3.5a4.5 4.5 0 0 1 0 9H7l7.5 7"/>',
     calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
     arrow: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
     users: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.2" cy="9" r="2.5"/><path d="M16.5 14.1c2.6.3 4.5 2.4 4.5 5"/>',
@@ -1249,7 +1250,7 @@
           ['mail', 'Email', ct.email, ct.email && 'mailto:' + ct.email, 'Send an email'],
           ['warehouse', 'Warehouse address', ct.address, mapsLink, 'Get directions'],
           ['clock', 'Working hours', ct.hours, '', ''],
-          (ct.paymentTerms || ct.dispatchTerms) && ['truck', 'Payment & dispatch', [ct.paymentTerms, ct.dispatchTerms].filter(Boolean).join('\n'), '', ''],
+          (ct.paymentTerms || ct.dispatchTerms) && ['truck', 'Payment & dispatch', [ct.paymentTerms, ct.dispatchTerms, ct.billTerms].filter(Boolean).join('\n'), '', ''],
           ct.gst && ['receipt', 'GST number (GSTIN)', ct.gst, '', ''],
         ].filter(Boolean);
         let mapSrc = '';
@@ -1352,7 +1353,8 @@
               h('div', { class: 'field pd-qty' }, h('label', { htmlFor: 'pd-qty' }, 'Quantity'), qty),
               h('p', { class: 'pd-small' }, icon('box'), 'Small quantity orders are welcome.'),
               c.tabs.contact.dispatchTerms && h('p', { class: 'pd-small' }, icon('truck'), c.tabs.contact.dispatchTerms + '.'),
-              c.tabs.contact.paymentTerms && h('p', { class: 'pd-small' }, icon('receipt'), c.tabs.contact.paymentTerms + '.')),
+              c.tabs.contact.paymentTerms && h('p', { class: 'pd-small' }, icon('rupee'), c.tabs.contact.paymentTerms + '.'),
+              c.tabs.contact.billTerms && h('p', { class: 'pd-small' }, icon('receipt'), c.tabs.contact.billTerms + '.')),
             tabOn('enquire') && h('div', { class: 'btn-row left pd-actions' },
               h('button', { type: 'button', class: 'btn gold lg', onclick: () => addAndToast(item(), +qty.value || 1, true) }, 'Enquire for Price'),
               h('button', { type: 'button', class: 'btn outline lg', onclick: () => addAndToast(item(), +qty.value || 1) }, icon('plus'), 'Add to Enquiry Cart'),

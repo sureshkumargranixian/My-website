@@ -800,7 +800,11 @@
         },
         {
           "icon": "shield",
-          "text": "Advance payment after order confirmation"
+          "text": "Advance payment by UPI or bank transfer"
+        },
+        {
+          "icon": "check",
+          "text": "GST bill with every order"
         }
       ],
       "fields": [
@@ -969,8 +973,9 @@
       "owner": "S. Surreshkumar",
       "ownerTitle": "Proprietor",
       "showOwner": true,
-      "paymentTerms": "Advance payment only – no credit period",
-      "dispatchTerms": "Same-day dispatch for payments received before 5:00 PM – after 5 PM, dispatched the next working day"
+      "paymentTerms": "Advance payment by UPI or bank transfer – no credit period",
+      "dispatchTerms": "Same-day dispatch for payments received before 5:00 PM – after 5 PM, dispatched the next working day",
+      "billTerms": "GST bill with every order"
     },
     "distributor": {
       "label": "New Distributor",
@@ -1132,11 +1137,19 @@
     },
     {
       "q": "What are your payment terms?",
-      "a": "We work on advance payment only – we do not offer a credit period. After we confirm your order and prices by WhatsApp or phone, you pay in advance and we dispatch your goods."
+      "a": "We work on advance payment only – we do not offer a credit period. After we confirm your order and prices by WhatsApp or phone, you pay in advance by UPI or bank transfer, and we dispatch your goods with a GST bill."
     },
     {
       "q": "How quickly do you dispatch orders?",
       "a": "Orders paid before 5:00 PM are dispatched the same day. Payments received after 5 PM are dispatched the next working day (we work Monday to Saturday). We arrange goods transport to your location across Tamil Nadu."
+    },
+    {
+      "q": "Do you give a GST bill?",
+      "a": "Yes. Every order comes with a GST bill. Our GSTIN is 33EZHPS2762F1Z7."
+    },
+    {
+      "q": "Are your products original?",
+      "a": "Yes. We supply original branded products from the brands we deal in, such as Bosch, Norton, CUMI, Freemans and Nerolac."
     },
     {
       "q": "How can I become a distributor?",
@@ -1528,13 +1541,13 @@
     "items": [
       {
         "icon": "verified",
-        "title": "GST Registered",
-        "detail": "GSTIN {gst}"
+        "title": "Original Brand Products",
+        "detail": "From {brands} brands we deal in"
       },
       {
-        "icon": "calendar",
-        "title": "Since {since}",
-        "detail": "Wholesale supply in Tamil Nadu"
+        "icon": "receipt",
+        "title": "GST Bill on Every Order",
+        "detail": "GSTIN {gst}"
       },
       {
         "icon": "truck",
@@ -1542,14 +1555,14 @@
         "detail": "Payments before {cutoff}"
       },
       {
-        "icon": "star",
-        "title": "{brands} Brands",
-        "detail": "{brandnames} & more"
+        "icon": "rupee",
+        "title": "UPI & Bank Transfer",
+        "detail": "Advance payment, no credit"
       },
       {
-        "icon": "warehouse",
-        "title": "Avinashi Warehouse",
-        "detail": "Stock & dispatch base"
+        "icon": "calendar",
+        "title": "Since {since}",
+        "detail": "Wholesale supply in Tamil Nadu"
       },
       {
         "icon": "pin",
