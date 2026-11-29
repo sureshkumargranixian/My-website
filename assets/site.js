@@ -477,6 +477,35 @@
     return { '@type': 'PostalAddress', streetAddress: street || undefined, addressLocality: 'Avinashi', addressRegion: 'Tamil Nadu', postalCode: pin ? pin.replace(/\s/g, '') : undefined, addressCountry: 'IN' };
   };
 
+  // ---------- Visitor analytics (GoatCounter, only when a site code is set in the admin panel) ----------
+  let gcReady = false; const gcQueue = [];
+  function gcCode() { return String(c.analytics.goatcounter || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\.goatcounter\.com.*$/, '').replace(/[^a-z0-9-]/g, ''); }
+  function analyticsInit() {
+    const code = gcCode();
+    if (!code || /^(localhost|127\.)/.test(location.hostname) || location.protocol === 'file:') return;
+    window.goatcounter = { no_onload: true };
+    const s = h('script', { async: true, src: 'https://gc.zgo.at/count.js' });
+    s.dataset.goatcounter = `https://${code}.goatcounter.com/count`;
+    s.addEventListener('load', () => { gcReady = true; gcQueue.splice(0).forEach(f => f()); });
+    document.head.append(s);
+    // count calls, WhatsApp links and downloads anywhere on the site
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a');
+      if (!a) return;
+      const href = a.getAttribute('href') || '';
+      if (href.startsWith('tel:')) track('call-click', 'Phone call tapped');
+      else if (/wa\.me\//.test(href)) track('whatsapp-click', 'WhatsApp chat opened');
+      else if (a.classList.contains('doc-dl')) track('download', 'Download: ' + (a.getAttribute('aria-label') || href));
+    }, true);
+  }
+  function gcSend(o) { const run = () => { try { window.goatcounter.count(o); } catch {} }; if (gcReady) run(); else gcQueue.push(run); }
+  function track(event, title) { if (gcCode()) gcSend({ path: event, title, event: true }); }
+  function trackPage() {
+    if (!gcCode()) return;
+    const route = (location.hash || '#/').replace(/^#\/?/, '');
+    gcSend({ path: '/' + (route || ''), title: document.title });
+  }
+
   // ---------- Trust tags (filled from real business details; a tag hides when its detail is missing) ----------
   function trustItems() {
     if (!c.trust.show) return [];
@@ -550,6 +579,7 @@
       onclick: e => { e.preventDefault(); e.stopPropagation(); openShare(p); } }, icon('share'), cls.includes('labelled') && h('span', {}, 'Share'));
   }
   function openShare(p) {
+    track('share', 'Share: ' + p.name);
     const S = c.share, url = shareLink(p), text = shareText(p);
     const both = text ? text + '\n' + url : url;
     const enc = encodeURIComponent;
@@ -1625,6 +1655,7 @@
   // Sends an enquiry using the delivery settings in the Request Quote tab.
   // Returns 'sent' (delivered), 'handoff' (WhatsApp/email app opened), 'error' or 'unset'.
   async function deliverEnquiry(data, text, subject) {
+    track('enquiry-sent', 'Enquiry: ' + (subject || 'form'));
     const e = c.tabs.enquire;
     if (e.method === 'form' && /^https:\/\//i.test(e.formUrl)) {
       try {
@@ -1649,6 +1680,7 @@
 
   // Opens WhatsApp in a new tab; falls back to the same tab if pop-ups are blocked.
   function openExternal(url) {
+    if (/wa\.me\//.test(url)) track('whatsapp-click', 'WhatsApp chat opened');
     const w = window.open(url, '_blank');
     if (w) w.opener = null; else location.href = url;
   }
@@ -2018,6 +2050,7 @@
 
   // ---------- Router ----------
   function render(scroll) {
+    setTimeout(trackPage, 0);
     const { id, rest, params } = route();
     setMenu(false);
     document.querySelectorAll('#navLinks a, .hdr-quote').forEach(a => {
@@ -2060,6 +2093,7 @@
       c = normalize({});
     }
     loadCart();
+    analyticsInit();
     addBusinessSchema();
     SiteTicker($('ticker'), c.ticker);
     renderHeader();

@@ -50,7 +50,8 @@ async function sha256(text) {
 $('loginForm').addEventListener('submit', async e => {
   e.preventDefault();
   const hash = await sha256($('user').value.trim() + ':' + $('pass').value);
-  if (hash === CREDENTIAL_HASH) {
+  const pub = await loadPublished();
+  if (hash === (pub.adminHash || CREDENTIAL_HASH)) {
     store.set('adminAuth', '1', sessionStorage);
     $('pass').value = '';
     showDashboard();
@@ -59,6 +60,8 @@ $('loginForm').addEventListener('submit', async e => {
   }
 });
 
+$('navBtn').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+$('navScrim').addEventListener('click', () => document.body.classList.remove('nav-open'));
 $('publishTop').addEventListener('click', () => { renderPage('publish'); window.scrollTo({ top: 0 }); });
 $('logoutBtn').addEventListener('click', () => {
   store.del('adminAuth', sessionStorage);
@@ -78,12 +81,13 @@ async function showDashboard() {
   $('loginView').hidden = true;
   $('dashView').hidden = false;
   const draft = store.get('adminDraft');
-  content = draft ? normalize(JSON.parse(draft)) : await loadPublished();
+  published = await loadPublished();
+  content = draft ? normalize(JSON.parse(draft)) : structuredClone(published);
   $('saveState').hidden = !draft;
-  const saved = store.get('adminPage');
-  currentPage = pageIds().includes(saved) ? saved : 'site';
+  currentPage = 'dashboard';
   renderTabsBar();
   renderPage(currentPage);
+  ghInfo(true).then(() => { if (currentPage === 'dashboard') renderPage('dashboard', true); else updateHeaderTime(); });
 }
 
 // ---------- Change tracking (auto-saved draft) ----------
@@ -97,7 +101,28 @@ function flushDraft() {
 window.addEventListener('pagehide', flushDraft);
 document.addEventListener('visibilitychange', () => { if (document.hidden) flushDraft(); });
 
+// ---------- Activity log (what was edited, when) ----------
+let published = null;
+let lastField = '';
+document.addEventListener('focusin', e => {
+  const f = e.target.closest && e.target.closest('.field, label.check, .img-field');
+  if (!f) return;
+  const l = f.querySelector('label, .lbl');
+  lastField = (f.matches('label.check') ? f.textContent : l ? l.textContent : '').trim().slice(0, 60);
+});
+const ACT_KEY = 'adminActivity';
+function activity() { try { return JSON.parse(store.get(ACT_KEY) || '[]'); } catch { return []; } }
+function logActivity(what) {
+  const list = activity();
+  const now = Date.now();
+  const page = pageLabel(currentPage).replace(' (off)', '');
+  const top = list[0];
+  if (top && !top.published && top.page === page && top.what === what && now - top.t < 90000) top.t = now;
+  else list.unshift({ t: now, page, pageId: currentPage, what });
+  store.set(ACT_KEY, JSON.stringify(list.slice(0, 60)));
+}
 function changed() {
+  logActivity(lastField || 'Edited');
   $('saveState').hidden = false;
   $('saveState').textContent = 'Unpublished changes';
   clearTimeout(draftTimer);
@@ -117,9 +142,10 @@ function drawPreviews() {
 }
 
 // ---------- Admin tabs ----------
-const pageIds = () => ['site', ...content.tabOrder, 'seo', 'publish'];
+const pageIds = () => ['dashboard', ...content.tabOrder, 'site', 'seo', 'publish'];
 
 function pageLabel(id) {
+  if (id === 'dashboard') return 'Dashboard';
   if (id === 'site') return 'Site & top';
   if (id === 'publish') return 'Publish';
   if (id === 'seo') return 'SEO';
@@ -133,25 +159,52 @@ const NAV_ICONS = {
   gallery: 'M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4', contact: 'M4 6h16v12H4zM4 7l8 6 8-6', enquire: 'M7 3h10v18H7zM10 8h4M10 12h4M10 16h2',
   seo: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4', publish: 'M12 16V4M7 9l5-5 5 5M5 20h14',
 };
-const NAV_SUB = { site: 'Logo, slider, ticker, trust tags', seo: 'Google keywords & pages', publish: 'Make changes live' };
+NAV_ICONS.dashboard = 'M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z';
+const NAV_SUB = { dashboard: 'Overview & activity', site: 'Logo, slider, ticker, trust tags', seo: 'Google keywords & pages', publish: 'Make changes live' };
+const PAGE_INFO = {
+  dashboard: 'Your website at a glance: content counts, visitors, enquiries, recent changes and things to finish.',
+  site: 'Settings used on every page: site name and logos, top slider, running offer text, trust tags, watermark and footer.',
+  seo: 'Help customers find you on Google: keywords, page titles and descriptions, and a to-do list for each product page.',
+  publish: 'Send all your changes to the live website. Changes stay in this browser until you publish.',
+  home: 'The first page visitors see: introduction, facts, offers, best sellers, how ordering works, categories, brands and reviews.',
+  about: 'Your company story: who you are, mission and vision, why choose you, warehouse photos and the proprietor.',
+  products: 'Your catalogue: categories, product types and every product with photos, brand, offers, best sellers and share links.',
+  companies: 'The brands you deal in, their logos, product categories and downloadable catalogues / price lists.',
+  distributor: 'The "Become a distributor" page: benefits, simple steps and the registration form.',
+  gallery: 'Photos of your warehouse, stock, packing and dispatch, grouped by category.',
+  contact: 'Phone, WhatsApp, email, address, hours, GST, payment & dispatch terms, map, FAQ and the WhatsApp chat button.',
+  enquire: 'The enquiry cart / Request Quote page and where enquiries are delivered (WhatsApp, email or form).',
+};
+const NAV_GROUPS = [['Overview', ['dashboard']], ['Website pages', null], ['Settings', ['site', 'seo']], ['', ['publish']]];
 function renderTabsBar() {
   const bar = $('adminTabs');
   bar.innerHTML = '';
-  pageIds().forEach(id => {
+  const ids = pageIds();
+  const groupOf = id => NAV_GROUPS.findIndex(([, list]) => (list ? list.includes(id) : TAB_IDS.includes(id)));
+  let lastGroup = -1;
+  ids.forEach(id => {
+    const g = groupOf(id);
+    if (g !== lastGroup) { lastGroup = g; if (NAV_GROUPS[g][0]) bar.append(h('p', { class: 'nav-group' }, NAV_GROUPS[g][0])); }
     const off = TAB_IDS.includes(id) && !content.tabs[id].enabled;
     bar.append(h('button', {
       type: 'button', role: 'tab', class: 'tab-btn' + (off ? ' off' : '') + (id === 'publish' ? ' is-publish' : ''),
       'aria-selected': String(id === currentPage),
-      onclick: () => { renderPage(id); window.scrollTo({ top: 0 }); },
+      onclick: () => { document.body.classList.remove('nav-open'); renderPage(id); window.scrollTo({ top: 0 }); },
     },
       h('span', { class: 'nav-ico', innerHTML: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${NAV_ICONS[id] || NAV_ICONS.site}"/></svg>` }),
       h('span', { class: 'nav-txt' }, h('span', {}, pageLabel(id).replace(' (off)', '')), off ? h('small', {}, 'Hidden on site') : NAV_SUB[id] ? h('small', {}, NAV_SUB[id]) : null)));
+    // sections of the open page, for quick jumps
+    if (id === currentPage) {
+      const secs = [...document.querySelectorAll('#page > .card > h2')].map(x => x.closest('.card'));
+      if (secs.length > 1) bar.append(h('div', { class: 'nav-secs' }, secs.map(sec => h('button', { type: 'button', class: 'nav-sec', onclick: () => { document.body.classList.remove('nav-open'); sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, sec.querySelector('h2').textContent))));
+    }
   });
   // on phones the tab row scrolls sideways: keep the open tab in view
   requestAnimationFrame(() => { const on = bar.querySelector('[aria-selected="true"]'); if (on && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: on.offsetLeft - bar.clientWidth / 2 + on.offsetWidth / 2, behavior: 'smooth' }); });
 }
 
-function renderPage(id) {
+function renderPage(id, keepScroll) {
+  const y = window.scrollY;
   currentPage = id;
   store.set('adminPage', id);
   destroyers.forEach(f => f());
@@ -159,12 +212,240 @@ function renderPage(id) {
   previews = [];
   const main = $('page');
   main.innerHTML = '';
-  const build = { site: sitePage, publish: publishPage, seo: seoPage }[id] || tabPage;
-  main.append(...[build(id)].flat().filter(Boolean));
+  const build = { dashboard: dashboardPage, site: sitePage, publish: publishPage, seo: seoPage }[id] || tabPage;
+  main.append(pageHeader(id), ...[build(id)].flat().filter(Boolean));
   renderTabsBar();
+  if (keepScroll) window.scrollTo({ top: y });
   drawPreviews();
   const sel = $('adminTabs').querySelector('[aria-selected="true"]');
   if (sel) sel.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+
+// ---------- Time helpers ----------
+const fmtTime = t => new Date(t).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+function ago(t) {
+  const s = Math.round((Date.now() - new Date(t).getTime()) / 1000);
+  if (s < 60) return 'just now';
+  if (s < 3600) return Math.round(s / 60) + ' min ago';
+  if (s < 86400) return Math.round(s / 3600) + ' h ago';
+  if (s < 86400 * 30) return Math.round(s / 86400) + ' days ago';
+  return fmtTime(t);
+}
+
+// ---------- GitHub: change history and live-site status ----------
+let ghData = null; // { commits, run, at, error }
+async function ghInfo(force) {
+  if (ghData && !force && Date.now() - ghData.at < 120000) return ghData;
+  const repo = store.get('adminRepo') || guessRepo();
+  const token = store.get('adminToken');
+  const headers = { Accept: 'application/vnd.github+json', ...(token ? { Authorization: 'Bearer ' + token } : {}) };
+  const get = path => fetch(`https://api.github.com/repos/${repo}${path}`, { headers }).then(r => (r.ok ? r.json() : Promise.reject(new Error(r.status === 403 ? 'GitHub limit reached – try again in a few minutes' : 'GitHub returned ' + r.status))));
+  try {
+    const [commits, runs] = await Promise.all([get('/commits?per_page=15'), get('/actions/runs?per_page=1').catch(() => null)]);
+    ghData = { commits, run: runs && runs.workflow_runs && runs.workflow_runs[0], at: Date.now() };
+  } catch (e) {
+    ghData = { commits: [], run: null, at: Date.now(), error: e.message || 'Could not reach GitHub' };
+  }
+  return ghData;
+}
+function updateHeaderTime() {
+  const el = document.querySelector('.ph-live');
+  if (el && ghData && ghData.commits[0]) el.textContent = 'Live site last updated ' + ago(ghData.commits[0].commit.committer.date);
+}
+
+// ---------- Counts used on the dashboard and page headers ----------
+function stats(c = content) {
+  const T = c.tabs, P = T.products;
+  const items = P.items.filter(p => p.name);
+  const brands = T.companies.items.filter(b => b.name);
+  return {
+    products: items.length, categories: P.categories.length, types: P.categories.reduce((n, k) => n + (k.subcategories || []).length, 0),
+    offers: items.filter(p => p.isOffer).length, best: items.filter(p => p.isBestSeller).length, newp: items.filter(p => p.isNew).length,
+    brands: brands.length, logos: brands.filter(b => b.logo).length, downloads: brands.reduce((n, b) => n + (b.docs || []).filter(d => d.file || d.link).length, 0),
+    reviews: (T.home.testimonials.items || []).filter(r => r && (r.text || r.quote)).length, faq: (c.faq || []).length,
+    gallery: (T.gallery.photos || []).filter(g => g.image).length, slides: c.slider.slides.filter(x => x.image).length,
+    missingPhoto: items.filter(p => !p.image).length, keywords: (c.seo.keywords || []).length,
+  };
+}
+
+// ---------- Page header (every admin page) ----------
+function pageHeader(id) {
+  const st = stats();
+  const chips = {
+    dashboard: [], site: [`${st.slides} slider pictures`, `${(content.trust.items || []).length} trust tags`],
+    home: [`${st.offers} offers`, `${st.best} best sellers`, `${st.reviews} reviews`],
+    about: [], products: [`${st.products} products`, `${st.categories} categories`, `${st.types} product types`],
+    companies: [`${st.brands} brands`, `${st.logos} logos`, `${st.downloads} downloads`], distributor: [], gallery: [`${st.gallery} photos`],
+    contact: [`${st.faq} FAQs`], enquire: [`Sent by ${content.tabs.enquire.method || 'whatsapp'}`], seo: [`${st.keywords} keywords`], publish: [],
+  }[id] || [];
+  const tab = TAB_IDS.includes(id) && content.tabs[id];
+  const site = tab ? `../#/${id}` : id === 'site' ? '../' : '';
+  return h('header', { class: 'page-head-admin' },
+    h('div', {},
+      h('h1', {}, pageLabel(id).replace(' (off)', '')),
+      h('p', {}, PAGE_INFO[id] || ''),
+      h('div', { class: 'ph-meta' },
+        tab && h('span', { class: 'ph-chip ' + (tab.enabled ? 'on' : 'off') }, tab.enabled ? '● Shown on site' : '○ Hidden on site'),
+        chips.map(x => h('span', { class: 'ph-chip' }, x)),
+        h('span', { class: 'ph-live' }, ghData && ghData.commits[0] ? 'Live site last updated ' + ago(ghData.commits[0].commit.committer.date) : ''))),
+    site && h('a', { class: 'btn secondary', href: site, target: '_blank', rel: 'noopener' }, 'View on site ↗'));
+}
+
+// ---------- Dashboard ----------
+function dashboardPage() {
+  const st = stats();
+  const pending = activity().filter(a => !a.published);
+  const stat = (n, label, sub, go) => h('button', { type: 'button', class: 'dash-stat', onclick: () => go && renderPage(go) }, h('strong', {}, String(n)), h('span', {}, label), sub && h('small', {}, sub));
+  const checks = [
+    [st.products > 0, st.products ? `${st.products} products added` : 'Add your products (none yet)', 'products'],
+    [st.missingPhoto === 0, st.missingPhoto ? `${st.missingPhoto} product(s) need a main photo` : 'Every product has a photo', 'products'],
+    [st.logos === st.brands, `${st.logos} of ${st.brands} brands have a logo`, 'companies'],
+    [st.reviews > 0, st.reviews ? `${st.reviews} customer reviews shown` : 'Add customer reviews (none yet)', 'home'],
+    [st.gallery > 0, st.gallery ? `${st.gallery} gallery photos` : 'Add real warehouse / stock photos to the Gallery', 'gallery'],
+    [!!content.tabs.contact.mapUrl, content.tabs.contact.mapUrl ? 'Exact Google Maps location set' : 'Add your exact Google Maps location', 'contact'],
+    [content.tabs.products.categories.every(k => (k.subcategories || []).length), (() => { const e = content.tabs.products.categories.filter(k => !(k.subcategories || []).length).map(k => k.name); return e.length ? `Add product types for: ${e.join(', ')}` : 'Every category has product types'; })(), 'products'],
+    [!!content.seo.googleVerification, content.seo.googleVerification ? 'Google Search Console connected' : 'Connect Google Search Console', 'seo'],
+    [!!(content.analytics.goatcounter), content.analytics.goatcounter ? 'Visitor counting is on' : 'Turn on visitor counting (see below)', 'dashboard'],
+    [!!published.adminHash, published.adminHash ? 'Admin password changed' : 'Change the default admin password', 'dashboard'],
+  ];
+  const done = checks.filter(c => c[0]).length;
+  const reviews = (content.tabs.home.testimonials.items || []).filter(r => r && (r.text || r.quote)).slice(0, 3);
+  const actList = h('ul', { class: 'act-list' });
+  const drawAct = () => {
+    actList.innerHTML = '';
+    const local = activity().slice(0, 12).map(a => ({ t: a.t, title: `${a.page}: ${a.what}`, tag: a.published ? 'Published' : 'Not published', cls: a.published ? 'pub' : 'draft' }));
+    const remote = (ghData && ghData.commits || []).slice(0, 12).map(cm => ({ t: cm.commit.committer.date, title: cm.commit.message.split('\n')[0], tag: 'Live', cls: 'live', by: cm.author ? cm.author.login : cm.commit.author.name }));
+    const all = [...local, ...remote].sort((a, b) => new Date(b.t) - new Date(a.t)).slice(0, 14);
+    if (!all.length) actList.append(h('li', { class: 'muted' }, ghData && ghData.error ? 'Could not load the change history: ' + ghData.error : 'No changes yet.'));
+    all.forEach(a => actList.append(h('li', {},
+      h('span', { class: 'act-dot ' + a.cls }),
+      h('div', {}, h('strong', {}, a.title), h('small', {}, `${fmtTime(a.t)} · ${ago(a.t)}${a.by ? ' · ' + a.by : ''}`)),
+      h('span', { class: 'act-tag ' + a.cls }, a.tag))));
+  };
+  drawAct();
+  const run = ghData && ghData.run;
+  const live = run
+    ? (run.status !== 'completed' ? ['busy', 'Updating the live site…', 'Started ' + ago(run.created_at)]
+      : run.conclusion === 'success' ? ['ok', 'Live site is up to date', 'Last update ' + ago(run.updated_at) + ' · ' + fmtTime(run.updated_at)]
+        : ['bad', 'Last live-site update failed', 'Open GitHub → Actions to see why · ' + ago(run.updated_at)])
+    : ['idle', ghData && ghData.error ? 'Live-site status unavailable' : 'Checking live site…', ghData && ghData.error ? ghData.error : ''];
+
+  return [
+    h('section', { class: 'dash-top' },
+      h('div', { class: 'dash-live ' + live[0] }, h('span', { class: 'live-dot' }), h('div', {}, h('strong', {}, live[1]), h('small', {}, live[2]))),
+      h('div', { class: 'dash-live ' + (pending.length ? 'busy' : 'ok') }, h('span', { class: 'live-dot' }),
+        h('div', {}, h('strong', {}, pending.length ? `${pending.length} unpublished change${pending.length > 1 ? 's' : ''}` : 'No unpublished changes'),
+          h('small', {}, pending.length ? 'Last edit ' + ago(pending[0].t) : 'Everything is live'))),
+      pending.length ? h('button', { type: 'button', onclick: () => renderPage('publish') }, 'Publish now') : h('a', { class: 'btn secondary', href: '../', target: '_blank', rel: 'noopener' }, 'Open website ↗')),
+    card('Your website in numbers',
+      h('div', { class: 'dash-stats' },
+        stat(st.products, 'Products', `${st.offers} on offer · ${st.best} best sellers`, 'products'),
+        stat(st.brands, 'Brands', `${st.logos} with logo`, 'companies'),
+        stat(st.categories, 'Categories', `${st.types} product types`, 'products'),
+        stat(st.downloads, 'Catalogues & price lists', 'from brands', 'companies'),
+        stat(st.reviews, 'Customer reviews', 'shown on home page', 'home'),
+        stat(st.gallery, 'Gallery photos', '', 'gallery'),
+        stat(st.faq, 'FAQs', '', 'contact'),
+        stat(st.keywords, 'SEO keywords', '', 'seo'))),
+    analyticsCard(),
+    h('div', { class: 'dash-two' },
+      card('Recent activity', hint('Changes made in this browser and every update that went live, with date and time.'), actList,
+        h('div', { class: 'row' }, h('button', { type: 'button', class: 'secondary', onclick: async () => { await ghInfo(true); drawAct(); } }, 'Refresh'))),
+      card(`Finish your website (${done}/${checks.length})`,
+        h('div', { class: 'progress' }, h('span', { style: `width:${Math.round(done / checks.length * 100)}%` })),
+        h('ul', { class: 'check-list' }, checks.map(([ok, text, go]) => h('li', { class: ok ? 'ok' : 'todo' },
+          h('span', { class: 'ck' }, ok ? '✓' : '!'), h('span', {}, text),
+          !ok && go !== 'dashboard' && h('button', { type: 'button', class: 'secondary', onclick: () => renderPage(go) }, 'Fix')))))),
+    h('div', { class: 'dash-two' },
+      card('Customer reviews',
+        reviews.length ? h('ul', { class: 'rev-list' }, reviews.map(r => h('li', {}, h('p', {}, '“' + String(r.text || r.quote).slice(0, 160) + '”'), h('small', {}, [r.name, r.business || r.place].filter(Boolean).join(' · ')))))
+          : hint('No reviews yet. Ask 3–5 regular customers for a line about your service (with their permission) and add them under Home → reviews.'),
+        h('div', { class: 'row' }, h('button', { type: 'button', class: 'secondary', onclick: () => renderPage('home') }, 'Manage reviews'))),
+      card('Quick actions',
+        h('div', { class: 'quick' },
+          [['Add a product', 'products'], ['Brand catalogues', 'companies'], ['Edit offers ticker', 'site'], ['Contact details', 'contact'], ['SEO check', 'seo'], ['Publish changes', 'publish']]
+            .map(([t, go]) => h('button', { type: 'button', class: 'secondary', onclick: () => renderPage(go) }, t))))),
+    passwordCard(),
+  ];
+}
+
+// ---------- Visitors & enquiries (GoatCounter – free, privacy-friendly) ----------
+function analyticsCard() {
+  const A = content.analytics;
+  const code = () => String(A.goatcounter || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\.goatcounter\.com.*$/, '').replace(/[^a-z0-9-]/g, '');
+  const box = h('div', { class: 'an-box' });
+  const tokenIn = h('input', { type: 'password', value: store.get('gcToken') || '', placeholder: 'API token (kept only in this browser)', onchange: e => { store.set('gcToken', e.target.value.trim()); load(); } });
+  const day = d => d.toISOString().slice(0, 10);
+  async function load() {
+    box.innerHTML = '';
+    if (!code()) { box.append(hint('Visitor counting is off. Follow the steps below to turn it on – it is free.')); return; }
+    const tok = store.get('gcToken');
+    const base = `https://${code()}.goatcounter.com`;
+    if (!tok) { box.append(hint('Counting is on for the live site. Add an API token below to see the numbers here, or '), h('a', { href: base, target: '_blank', rel: 'noopener' }, 'open your GoatCounter dashboard ↗')); return; }
+    box.append(hint('Loading visitor numbers…'));
+    const end = new Date(Date.now() + 86400000), start = new Date(Date.now() - 29 * 86400000);
+    const q = `start=${day(start)}&end=${day(end)}`;
+    const get = path => fetch(base + path, { headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' } }).then(r => (r.ok ? r.json() : Promise.reject(new Error('status ' + r.status))));
+    try {
+      const [tot, hits] = await Promise.all([get('/api/v0/stats/total?' + q), get('/api/v0/stats/hits?' + q + '&limit=100').catch(() => ({}))]);
+      const days = new Map();
+      const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') { if (o.day && typeof o.daily === 'number') days.set(String(o.day).slice(0, 10), (days.get(String(o.day).slice(0, 10)) || 0) + o.daily); Object.values(o).forEach(v => typeof v === 'object' && walk(v)); } };
+      walk(tot);
+      const series = [];
+      for (let i = 29; i >= 0; i--) { const d = day(new Date(Date.now() - i * 86400000)); series.push([d, days.get(d) || 0]); }
+      const sum = n => series.slice(-n).reduce((a, [, v]) => a + v, 0);
+      const ev = {};
+      (hits.hits || []).forEach(x => { const p = String(x.path || '').replace(/^\//, ''); const n = x.count || x.count_unique || 0; const k = p.startsWith('download') ? 'download' : p; ev[k] = (ev[k] || 0) + n; });
+      const max = Math.max(1, ...series.map(([, v]) => v));
+      box.innerHTML = '';
+      box.append(
+        h('div', { class: 'an-kpis' },
+          [['Today', series[29][1]], ['Last 7 days', sum(7)], ['Last 30 days', typeof tot.total === 'number' ? tot.total : sum(30)],
+            ['Enquiries (30 days)', ev['enquiry-sent'] || 0], ['WhatsApp chats', ev['whatsapp-click'] || 0], ['Calls tapped', ev['call-click'] || 0], ['Downloads', ev.download || 0], ['Shares', ev.share || 0]]
+            .map(([l, n]) => h('div', { class: 'an-kpi' }, h('strong', {}, String(n)), h('span', {}, l)))),
+        h('div', { class: 'an-chart', role: 'img', 'aria-label': 'Website visits per day, last 30 days' },
+          series.map(([d, v]) => h('span', { class: 'bar', style: `--h:${Math.round(v / max * 100)}%`, title: `${new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}: ${v} visit${v === 1 ? '' : 's'}` }, h('i', {})))),
+        h('div', { class: 'an-axis' }, h('span', {}, new Date(series[0][0]).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })), h('span', {}, 'Visits per day'), h('span', {}, 'Today')),
+        h('p', { class: 'hint' }, h('a', { href: base, target: '_blank', rel: 'noopener' }, 'Full analytics on GoatCounter ↗')));
+    } catch (e) {
+      box.innerHTML = '';
+      box.append(h('p', { class: 'status-box warn' }, `Could not load visitor numbers (${e.message}). Check the site code and API token, or `, h('a', { href: base, target: '_blank', rel: 'noopener' }, 'open GoatCounter directly ↗'), '.'));
+    }
+  }
+  load();
+  return card('Visitors & enquiries',
+    box,
+    h('details', { class: 'an-setup', open: !A.goatcounter },
+      h('summary', {}, A.goatcounter ? 'Visitor counting settings' : 'Turn on visitor counting (free, 5 minutes)'),
+      h('ol', { class: 'seo-steps' },
+        h('li', {}, 'Create a free account at goatcounter.com and choose a site code, e.g. ', h('code', {}, 'srivelmurugan'), '.'),
+        h('li', {}, 'Type the site code below and press Publish – the website then counts visits, enquiries, WhatsApp chats, calls, downloads and shares (no cookies, no personal data).'),
+        h('li', {}, 'To see the numbers here: in GoatCounter go to Settings → API, create a token with "Read statistics" permission and paste it below.')),
+      grid('two',
+        field(A, 'goatcounter', { label: 'GoatCounter site code', placeholder: 'e.g. srivelmurugan', onChange: () => setTimeout(load, 600) }),
+        h('div', { class: 'field' }, h('label', {}, 'API token (this browser only)'), tokenIn))));
+}
+
+// ---------- Change the admin login password ----------
+function passwordCard() {
+  const u = h('input', { value: 'Admin', autocomplete: 'username' });
+  const p1 = h('input', { type: 'password', autocomplete: 'new-password', placeholder: 'At least 8 characters' });
+  const p2 = h('input', { type: 'password', autocomplete: 'new-password' });
+  const note = h('p', { class: 'hint' });
+  return card('Login & security',
+    hint(published.adminHash ? 'You are using your own password.' : 'You are still using the default password (Admin@1234). Change it here.'),
+    grid('two', h('div', { class: 'field' }, h('label', {}, 'Username'), u), h('div', { class: 'field' }, h('label', {}, 'New password'), p1)),
+    grid('two', h('div', { class: 'field' }, h('label', {}, 'Repeat new password'), p2), h('div', {})),
+    h('div', { class: 'row' }, h('button', { type: 'button', onclick: async () => {
+      if (p1.value.length < 8) { note.textContent = 'Use at least 8 characters.'; return; }
+      if (p1.value !== p2.value) { note.textContent = 'The two passwords are different.'; return; }
+      content.adminHash = await sha256(u.value.trim() + ':' + p1.value);
+      changed(); logActivity('Login password changed'); flushDraft();
+      p1.value = p2.value = '';
+      note.textContent = 'Saved. Press Publish – the new password works from then on (the old one stops working).';
+    } }, 'Change password')),
+    note,
+    hint('Publishing still needs your GitHub token, so nobody can change the live site with the password alone.'));
 }
 
 // ---------- Form building blocks ----------
@@ -1666,6 +1947,19 @@ function msg(text, isError = false) {
   el.className = 'msg' + (isError ? ' error' : '');
 }
 
+// Commit message that says what changed, e.g. "Admin: updated Products, Brands · 2 new files"
+function changeSummary(out, files) {
+  const was = published || {};
+  const names = [];
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  for (const id of TAB_IDS) if (!same(out.tabs[id], was.tabs && was.tabs[id])) names.push(out.tabs[id].label || id);
+  if (['siteName', 'logo', 'logoFull', 'slider', 'ticker', 'trust', 'watermark', 'footerText', 'footerSubtitle', 'footerLocation', 'share', 'analytics'].some(k => !same(out[k], was[k]))) names.push('Site settings');
+  if (!same(out.seo, was.seo)) names.push('SEO');
+  if (!same(out.faq, was.faq)) names.push('FAQ');
+  if (out.adminHash !== was.adminHash) names.push('login password');
+  return `Admin: updated ${names.length ? names.join(', ') : 'content'}${files ? ` · ${files} new file${files > 1 ? 's' : ''}` : ''}`;
+}
+
 function guessRepo() {
   const m = location.hostname.match(/^([^.]+)\.github\.io$/);
   const repo = location.pathname.split('/').filter(Boolean)[0];
@@ -1794,11 +2088,15 @@ async function publish() {
     });
     const commit = await gh('/git/commits', {
       method: 'POST',
-      body: JSON.stringify({ message: 'Update site content from admin panel', tree: newTree.sha, parents: [ref.object.sha] }),
+      body: JSON.stringify({ message: changeSummary(out, images.length), tree: newTree.sha, parents: [ref.object.sha] }),
     });
     await gh(`/git/refs/heads/${BRANCH}`, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha }) });
 
     content = normalize(out);
+    published = structuredClone(content);
+    store.set(ACT_KEY, JSON.stringify(activity().map(x => ({ ...x, published: true }))));
+    logActivity('Published to the live site');
+    ghData = null;
     store.del('adminDraft');
     $('saveState').hidden = true;
     msg('Published! The live site updates within a minute or two.');

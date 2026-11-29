@@ -30,6 +30,7 @@
   <!-- Dashboard -->
   <div id="dashView" hidden>
     <header class="topbar">
+      <button id="navBtn" class="nav-btn" type="button" aria-label="Menu" aria-controls="adminTabs"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <div class="tb-brand"><img src="../assets/brand/favicon-64.png" alt="" width="28" height="28"><strong>Admin Panel</strong><span class="tb-site">Sri Velmurugan Traders</span></div>
       <span id="saveState" class="pill" hidden>Unpublished changes</span>
       <div class="tb-actions">
@@ -40,6 +41,7 @@
     </header>
     <div class="admin-shell">
       <nav class="admin-tabs" id="adminTabs" role="tablist" aria-label="Admin sections"></nav>
+      <div class="nav-scrim" id="navScrim"></div>
       <main class="container dash-wide" id="page"></main>
     </div>
   </div>
