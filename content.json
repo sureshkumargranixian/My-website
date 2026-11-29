@@ -20,7 +20,7 @@
         "newTab": false
       },
       {
-        "text": "Power Tools · Hand Tools · Abrasives · Rollers · Paint · Adhesives · Hardware",
+        "text": "Power Tools · Hand Tools · Abrasives · Rollers & Brushes · Paint · Adhesives · Fasteners",
         "link": "#/products",
         "newTab": false
       },
@@ -111,7 +111,7 @@
       "categories": {
         "show": true,
         "heading": "Our Product Categories",
-        "intro": "Power tools, hand tools, abrasives, rollers, paint, adhesives, plumbing and hardware – all from our warehouse in Avinashi."
+        "intro": "Power tools, hand tools, abrasives, rollers and brushes, paint, adhesives, plumbing items, fasteners and hardware – all from our warehouse in Avinashi."
       },
       "why": {
         "show": true,
@@ -339,7 +339,7 @@
       "title": "Our Products",
       "intro": "Power tools, hand tools, abrasives, paint rollers, paints, adhesives, plumbing items and hardware – wholesale for retailers, hardware shops, dealers and distributors across Tamil Nadu. Small quantity orders are welcome.",
       "seoTitle": "Tools & Hardware Wholesale – Power Tools, Hand Tools, Paint, Rollers | Sri Velmurugan Traders",
-      "metaDescription": "Wholesale power tools, hand tools, spanners, cutting pliers, drill bits, cutting wheels, flap discs, paint rollers, emulsion, enamel, distemper, silicone, PVC paste and more from Avinashi, Tamil Nadu.",
+      "metaDescription": "Wholesale power tools, hand tools, drill bits, cutting wheels, flap discs, paint rollers, brushes, emulsion, distemper, spray paints, silicone, drywall screws, Aligarh locks and more from Avinashi, Tamil Nadu.",
       "categories": [
         {
           "id": "machineries",
@@ -351,7 +351,7 @@
         {
           "id": "hand-tools",
           "name": "Hand Tools",
-          "description": "Spanners, screwdrivers, pliers, cutters, testers, measuring tapes, hand saws and putty blades for workshops, hardware shops and site work.",
+          "description": "Spanners, screwdrivers, pliers, cutters, testers, measuring tapes, hammers, hand saws, hacksaw frames, try squares, C clamps, plumb bobs and putty blades.",
           "image": "assets/categories/hand-tools.svg",
           "subcategories": [
             "Spanners",
@@ -364,7 +364,11 @@
             "Measuring Tapes",
             "Hand Saws",
             "Putty Blades",
-            "Hammers"
+            "Hammers",
+            "Try Squares",
+            "C Clamps",
+            "Hacksaw Frames",
+            "Plumb Bobs"
           ]
         },
         {
@@ -387,33 +391,35 @@
         {
           "id": "abrasives",
           "name": "Abrasives",
-          "description": "Cutting wheels, flap discs, grinding wheels and emery sheets for cutting, grinding and finishing.",
+          "description": "Cutting wheels, flap discs, grinding wheels, emery sheets and dry rolls for cutting, grinding and finishing.",
           "image": "assets/categories/abrasives.svg",
           "subcategories": [
             "Cutting Wheels",
             "Flap Discs",
             "Grinding Wheels",
-            "Emery Sheets"
+            "Emery Sheets",
+            "Dry Rolls"
           ]
         },
         {
           "id": "rollers",
-          "name": "Rollers",
-          "description": "Paint rollers, dry rolls, roller covers, roller maskers, paint trays and extension sticks for painting work.",
+          "name": "Rollers & Brushes",
+          "description": "Paint rollers, paint brushes, Sadha brushes (Uttar Pradesh make), roller covers, roller maskers, paint trays and extension sticks.",
           "image": "assets/categories/rollers.svg",
           "subcategories": [
             "Paint Rollers",
-            "Dry Rolls",
             "Roller Covers",
             "Roller Maskers",
             "Paint Trays",
-            "Extension Sticks"
+            "Extension Sticks",
+            "Paint Brushes",
+            "Sadha Brushes (UP Make)"
           ]
         },
         {
           "id": "paint",
           "name": "Paint",
-          "description": "Emulsion, enamel, distemper, spray paints, gold and water gold paints, putty and masking tapes.",
+          "description": "Emulsion, enamel, distemper, spray paints, gold, water gold, silver and copper paints, putty and masking tapes.",
           "image": "assets/categories/paint.svg",
           "subcategories": [
             "Emulsion Paints",
@@ -423,13 +429,15 @@
             "Gold Paints",
             "Water Gold Paints",
             "Putty & Putty Mixtures",
-            "Masking Tapes"
+            "Masking Tapes",
+            "Silver Paints",
+            "Copper Paints"
           ]
         },
         {
           "id": "adhesives-plumbing",
           "name": "Adhesives, Sealants & Plumbing",
-          "description": "Silicone guns, silicone paste, PVC and CPVC paste, Teflon tape and wood adhesives.",
+          "description": "Silicone guns, silicone paste, flashing tapes, PVC and CPVC paste, Teflon tape and wood adhesives.",
           "image": "assets/categories/adhesives-plumbing.svg",
           "subcategories": [
             "Silicone Guns",
@@ -437,17 +445,20 @@
             "PVC Paste",
             "CPVC Paste",
             "Teflon Tape",
-            "Wood Adhesives"
+            "Wood Adhesives",
+            "Flashing Tapes"
           ]
         },
         {
           "id": "hardware-cleaning",
-          "name": "Hardware & Cleaning",
-          "description": "Locks, steel nails, tiles cleaners, sink cleaners and drain cleaners.",
+          "name": "Hardware, Fasteners & Cleaning",
+          "description": "Aligarh-make locks, steel nails, drywall screws, self drilling screws, tiles cleaners, sink cleaners and drain cleaners.",
           "image": "assets/categories/hardware-cleaning.svg",
           "subcategories": [
-            "Locks",
+            "Aligarh Locks",
             "Steel Nails",
+            "Drywall Screws",
+            "Self Drilling Screws",
             "Tiles Cleaners",
             "Sink Cleaners",
             "Drain Cleaners"
@@ -467,7 +478,7 @@
         {
           "name": "Bosch",
           "logo": "",
-          "description": "",
+          "description": "Power tools.",
           "categories": [
             "power-tools"
           ],
@@ -487,7 +498,7 @@
         {
           "name": "CUMI",
           "logo": "",
-          "description": "",
+          "description": "Abrasives.",
           "categories": [
             "abrasives"
           ],
@@ -528,7 +539,7 @@
         {
           "name": "King Kobra",
           "logo": "",
-          "description": "",
+          "description": "Steel nails.",
           "categories": [
             "hardware-cleaning"
           ],
@@ -538,9 +549,9 @@
         {
           "name": "Starckee",
           "logo": "",
-          "description": "",
+          "description": "Abrasives.",
           "categories": [
-            "rollers"
+            "abrasives"
           ],
           "link": "",
           "newTab": true
@@ -565,6 +576,122 @@
           ],
           "link": "",
           "newTab": true
+        },
+        {
+          "logo": "",
+          "link": "",
+          "newTab": true,
+          "name": "Itzu",
+          "categories": [
+            "rollers"
+          ],
+          "description": "Rollers and brushes."
+        },
+        {
+          "logo": "",
+          "link": "",
+          "newTab": true,
+          "name": "Calex",
+          "categories": [
+            "hardware-cleaning",
+            "power-tools"
+          ],
+          "description": "Drywall screws, power tools and accessories."
+        },
+        {
+          "logo": "",
+          "link": "",
+          "newTab": true,
+          "name": "Nerolac",
+          "categories": [
+            "paint",
+            "rollers"
+          ],
+          "description": "Paint, distemper, masking tapes and rollers."
+        },
+        {
+          "logo": "",
+          "link": "",
+          "newTab": true,
+          "name": "Sumax",
+          "categories": [
+            "paint"
+          ],
+          "description": "Masking tapes."
+        },
+        {
+          "logo": "",
+          "link": "",
+          "newTab": true,
+          "name": "Tek Bond",
+          "categories": [
+            "abrasives",
+            "paint",
+            "adhesives-plumbing"
+          ],
+          "description": "Abrasives, spray paints and silicone pastes."
+        },
+        {
+          "logo": "",
+          "link": "",
+          "newTab": true,
+          "name": "Singa",
+          "categories": [
+            "adhesives-plumbing",
+            "paint"
+          ],
+          "description": "Silicone paste, silicone guns, flashing tapes and spray paints."
+        },
+        {
+          "logo": "",
+          "link": "",
+          "newTab": true,
+          "name": "Matrix",
+          "categories": [
+            "hardware-cleaning"
+          ],
+          "description": "Drywall screws and self drilling screws."
+        },
+        {
+          "logo": "",
+          "link": "",
+          "newTab": true,
+          "name": "Jon Bhandari",
+          "categories": [
+            "power-tools",
+            "hand-tools"
+          ],
+          "description": "Drill bits, power tool accessories and hand tools."
+        },
+        {
+          "logo": "",
+          "link": "",
+          "newTab": true,
+          "name": "Sony",
+          "categories": [
+            "hand-tools"
+          ],
+          "description": "Hand tools, hammers, try squares, C clamps and hacksaw frames."
+        },
+        {
+          "logo": "",
+          "link": "",
+          "newTab": true,
+          "name": "Metro",
+          "categories": [
+            "hand-tools"
+          ],
+          "description": "Plumb bobs and try squares."
+        },
+        {
+          "logo": "",
+          "link": "",
+          "newTab": true,
+          "name": "Artist Gold",
+          "categories": [
+            "paint"
+          ],
+          "description": "Water gold, silver and copper paints."
         }
       ]
     },
@@ -986,7 +1113,39 @@
       "Freemans Hand Tools",
       "Venus Hand Tools",
       "Ajax Abrasives",
-      "Polymac Power Tools"
+      "Polymac Power Tools",
+      "Itzu Rollers",
+      "Itzu Brushes",
+      "Calex Drywall Screws",
+      "Nerolac Paint",
+      "Nerolac Distemper",
+      "Sumax Masking Tape",
+      "Tek Bond Spray Paint",
+      "Tek Bond Silicone",
+      "Singa Silicone",
+      "Singa Spray Paint",
+      "Flashing Tape",
+      "Matrix Drywall Screws",
+      "Self Drilling Screws",
+      "Drywall Screws",
+      "Jon Bhandari Drill Bits",
+      "Sony Hand Tools",
+      "Hammer",
+      "Try Square",
+      "C Clamp",
+      "Hacksaw Frame",
+      "Plumb Bob",
+      "Metro Plumb Bob",
+      "Artist Gold Paint",
+      "Silver Paint",
+      "Copper Paint",
+      "Paint Brushes",
+      "Sadha Brushes",
+      "Aligarh Locks",
+      "Starckee Abrasives",
+      "CUMI Abrasives",
+      "Bosch Power Tools",
+      "King Kobra Steel Nails"
     ],
     "pages": {}
   }

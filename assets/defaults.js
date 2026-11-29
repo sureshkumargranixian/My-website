@@ -252,9 +252,9 @@ window.SiteDefaults = (function () {
       key = `sub:${cat.id}/${slug(sub)}`; path = `products/${cat.id}/${slug(sub)}/`;
       title = `${sub} Wholesale Supplier in Tamil Nadu | ${site}`;
       if (title.length > 70) title = `${sub} Wholesale – Tamil Nadu | ${site}`;
-      description = `Buy ${lc(sub)} wholesale from ${site}, Avinashi${brands.length ? ' – ' + brands.slice(0, 4).join(', ') : ''}. Supply to hardware shops, dealers and distributors ${reach}. Small quantity orders welcome.`;
+      description = `Buy ${sub} wholesale from ${site}, Avinashi${brands.length ? ' – ' + brands.slice(0, 4).join(', ') : ''}. Supply to hardware shops, dealers and distributors ${reach}. Small quantity orders welcome.`;
       h1 = `${sub} – Wholesale Supplier in Tamil Nadu`;
-      intro = `Looking for ${lc(sub)} at wholesale? ${site} supplies ${lc(sub)}${brands.length ? ' from brands such as ' + brands.join(', ') : ''} from our warehouse in Avinashi to retailers, hardware shops, dealers and distributors ${reach}. You don't have to buy in bulk – small quantity orders are welcome. Add the items you need to your enquiry cart or call us for prices.`;
+      intro = `Looking for ${sub} at wholesale? ${site} supplies ${sub}${brands.length ? ' from brands such as ' + brands.join(', ') : ''} from our warehouse in Avinashi to retailers, hardware shops, dealers and distributors ${reach}. You don't have to buy in bulk – small quantity orders are welcome. Add the items you need to your enquiry cart or call us for prices.`;
     } else if (kind === 'brand') {
       const cats = (x.categories || []).map(id => P.categories.find(k => k.id === id)).filter(Boolean).map(k => k.name);
       key = 'brand:' + slug(x.name); path = `brands/${slug(x.name)}/`;
