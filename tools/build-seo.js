@@ -77,6 +77,7 @@ const orgLd = () => {
   if (ct.email) d.email = ct.email;
   if (ct.openingHours) d.openingHours = ct.openingHours;
   if (ct.gst) d.taxID = ct.gst;
+  if (ct.mapLink) d.hasMap = ct.mapLink;
   if (ct.established) d.foundingDate = String(ct.established);
   if (ct.owner) d.founder = { '@type': 'Person', name: ct.owner };
   if (c.logoFull || c.logo) d.logo = abs(c.logoFull || c.logo);

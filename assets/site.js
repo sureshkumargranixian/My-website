@@ -152,7 +152,7 @@
     const ct = c.tabs.contact;
     const wa = digits(ct.whatsapp);
     const contactLines = [
-      ct.address && h('li', {}, icon('pin'), h('span', { class: 'pre' }, ct.address)),
+      ct.address && h('li', {}, icon('pin'), ct.mapLink ? h('a', { class: 'pre', href: safeLink(ct.mapLink), target: '_blank', rel: 'noopener' }, ct.address) : h('span', { class: 'pre' }, ct.address)),
       ct.phone && h('li', {}, icon('phone'), h('a', { href: telHref(ct.phone) }, ct.phone)),
       wa && h('li', {}, icon('chat'), h('a', { href: 'https://wa.me/' + wa, target: '_blank', rel: 'noopener' }, 'WhatsApp ' + ct.whatsapp)),
       ct.email && h('li', {}, icon('mail'), h('a', { href: 'mailto:' + ct.email }, ct.email)),
@@ -1318,7 +1318,7 @@
 
       if (info.show) {
         const mapQ = String(ct.address || 'Avinashi, Tamil Nadu').replace(/\s*\n\s*/g, ' ').replace(/,\s*,/g, ',').trim();
-        const mapsLink = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mapQ);
+        const mapsLink = safeLink(ct.mapLink) || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mapQ);
         const wa = digits(ct.whatsapp);
         const cards = [
           ['phone', 'Phone', ct.phone, ct.phone && telHref(ct.phone), 'Call now'],
@@ -2043,6 +2043,7 @@
     if (ct.email) data.email = ct.email;
     if (ct.openingHours) data.openingHours = ct.openingHours;
     if (ct.gst) data.taxID = ct.gst;
+    if (ct.mapLink) data.hasMap = ct.mapLink;
     if (ct.established) data.foundingDate = String(ct.established);
     if (ct.owner) data.founder = { '@type': 'Person', name: ct.owner };
     if (c.logoFull || c.logo) data.logo = new URL(c.logoFull || c.logo, location.href).href;

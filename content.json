@@ -975,7 +975,8 @@
       "showOwner": true,
       "paymentTerms": "Advance payment by UPI or bank transfer – no credit period",
       "dispatchTerms": "Same-day dispatch for payments received before 5:00 PM – after 5 PM, dispatched the next working day",
-      "billTerms": "GST bill with every order"
+      "billTerms": "GST bill with every order",
+      "mapLink": "https://maps.app.goo.gl/2wK9NZX9JraqhPXAA"
     },
     "distributor": {
       "label": "New Distributor",
