@@ -20,7 +20,7 @@
         "newTab": false
       },
       {
-        "text": "Same-day dispatch after payment",
+        "text": "Same-day dispatch for payments before 5 PM",
         "link": "#/contact",
         "newTab": false
       },
@@ -224,8 +224,8 @@
             "link": "#/enquire"
           },
           {
-            "title": "Pay in advance – we dispatch the same day",
-            "text": "We confirm prices and the total by WhatsApp or phone. Once your advance payment is received, your order is dispatched the same day, with transport arranged to your location in Tamil Nadu.",
+            "title": "Pay in advance – fast dispatch",
+            "text": "We confirm prices and the total by WhatsApp or phone. Payments received before 5:00 PM are dispatched the same day; after 5 PM, the next working day. Transport is arranged to your location in Tamil Nadu.",
             "linkText": "Contact us",
             "link": "#/contact"
           }
@@ -796,7 +796,7 @@
         },
         {
           "icon": "truck",
-          "text": "Same-day dispatch after payment"
+          "text": "Same-day dispatch for payments before 5 PM"
         },
         {
           "icon": "shield",
@@ -970,7 +970,7 @@
       "ownerTitle": "Proprietor",
       "showOwner": true,
       "paymentTerms": "Advance payment only – no credit period",
-      "dispatchTerms": "Same-day dispatch after payment"
+      "dispatchTerms": "Same-day dispatch for payments received before 5:00 PM – after 5 PM, dispatched the next working day"
     },
     "distributor": {
       "label": "New Distributor",
@@ -1136,7 +1136,7 @@
     },
     {
       "q": "How quickly do you dispatch orders?",
-      "a": "Orders are dispatched the same day once your payment is received. We arrange goods transport to your location across Tamil Nadu."
+      "a": "Orders paid before 5:00 PM are dispatched the same day. Payments received after 5 PM are dispatched the next working day (we work Monday to Saturday). We arrange goods transport to your location across Tamil Nadu."
     },
     {
       "q": "How can I become a distributor?",
