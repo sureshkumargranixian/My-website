@@ -1552,34 +1552,52 @@
   }
 
   // ---------- Tamil Nadu map ----------
-  const TN_MAP = {
-    w: 470, h: 590,
-    outline: 'M440.0 25.0 L415.0 25.0 L395.0 35.0 L365.0 47.0 L345.0 60.0 L320.0 70.0 L295.0 80.0 L270.0 85.0 L250.0 98.0 L230.0 108.0 L205.0 98.0 L180.0 108.0 L165.0 125.0 L155.0 155.0 L172.0 175.0 L185.0 185.0 L160.0 200.0 L135.0 205.0 L110.0 215.0 L85.0 205.0 L60.0 210.0 L35.0 230.0 L45.0 255.0 L65.0 275.0 L85.0 290.0 L95.0 315.0 L110.0 340.0 L130.0 360.0 L135.0 385.0 L130.0 415.0 L125.0 445.0 L125.0 475.0 L135.0 505.0 L140.0 535.0 L155.0 560.0 L165.0 572.0 L185.0 565.0 L210.0 545.0 L225.0 505.0 L245.0 475.0 L285.0 460.0 L325.0 455.0 L315.0 435.0 L330.0 400.0 L345.0 355.0 L395.0 350.0 L395.0 305.0 L395.0 265.0 L390.0 225.0 L390.0 195.0 L400.0 170.0 L420.0 135.0 L435.0 100.0 L440.0 70.0 L442.0 45.0 Z',
-    avinashi: [137.0, 261.0],
-    cities: [['Chennai', 437.0, 72.0], ['Coimbatore', 106.0, 278.0], ['Salem', 225.0, 214.0], ['Tiruchirappalli', 279.0, 300.0], ['Madurai', 222.0, 387.0], ['Tirunelveli', 180.0, 509.0], ['Vellore', 323.0, 88.0]],
-  };
+  // Real map of Tamil Nadu (assets/maps/tamil-nadu.svg, built from Natural Earth data by tools/make-tn-map.py).
+  // Towns are placed by latitude / longitude with the same projection.
+  const TN_PROJ = { lon0: 75.6, lat0: 13.9, k: 100, cos: Math.cos(10.8 * Math.PI / 180), w: 521, h: 620 };
+  const tnXY = (lat, lon) => [(lon - TN_PROJ.lon0) * TN_PROJ.k * TN_PROJ.cos, (TN_PROJ.lat0 - lat) * TN_PROJ.k];
+  const AVINASHI = [11.1925, 77.2686];
+  // name, lat, lon, label side (r = right, l = left, b = below, a = above)
+  const TN_TOWNS = [
+    ['Chennai', 13.0827, 80.2707, 'l'], ['Vellore', 12.9165, 79.1325, 'r'], ['Hosur', 12.7409, 77.8253, 'r'],
+    ['Salem', 11.6643, 78.1460, 'r'], ['Erode', 11.3410, 77.7172, 'r'], ['Tiruppur', 11.1085, 77.3411, 'b'],
+    ['Coimbatore', 11.0168, 76.9558, 'l'], ['Karur', 10.9601, 78.0766, 'b'], ['Tiruchirappalli', 10.7905, 78.7047, 'c'],
+    ['Thanjavur', 10.7870, 79.1378, 'r'], ['Dindigul', 10.3673, 77.9803, 'r'], ['Madurai', 9.9252, 78.1198, 'r'],
+    ['Tirunelveli', 8.7139, 77.7567, 'r'], ['Nagercoil', 8.1833, 77.4119, 'r'],
+  ];
   let mapId = 0;
   function tnMap() {
-    const [ax, ay] = TN_MAP.avinashi;
-    const pid = 'tnDots' + ++mapId;
-    let s = `<svg viewBox="0 0 ${TN_MAP.w} ${TN_MAP.h}" role="img" aria-label="Map of Tamil Nadu with our Avinashi warehouse highlighted">`;
-    s += `<defs><pattern id="${pid}" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#45283F" fill-opacity=".12"/></pattern></defs>`;
-    s += `<path d="${TN_MAP.outline}" fill="#ffffff" stroke="#45283F" stroke-width="2.5" stroke-linejoin="round"/>`;
-    s += `<path d="${TN_MAP.outline}" fill="url(#${pid})"/>`;
-    TN_MAP.cities.forEach(([, x, y], i) => {
-      const mx = (ax + x) / 2 + (y - ay) * 0.12, my = (ay + y) / 2 - (x - ax) * 0.12;
-      s += `<path class="route" style="animation-delay:${i * 0.25}s" d="M${ax} ${ay} Q${mx} ${my} ${x} ${y}" fill="none" stroke="#E8B84A" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>`;
+    const { w, h: H } = TN_PROJ;
+    const [ax, ay] = tnXY(...AVINASHI);
+    const n = ++mapId, still = reduceMotion();
+    let s = `<svg viewBox="0 0 ${w} ${H}" aria-hidden="true" class="tn-overlay"><defs>
+      <radialGradient id="tnGlow${n}"><stop offset="0" stop-color="#E8B84A" stop-opacity=".55"/><stop offset="1" stop-color="#E8B84A" stop-opacity="0"/></radialGradient></defs>`;
+    s += `<circle cx="${ax}" cy="${ay}" r="70" fill="url(#tnGlow${n})"/>`;
+    TN_TOWNS.forEach(([, lat, lon], i) => {
+      const [x, y] = tnXY(lat, lon);
+      if (Math.hypot(x - ax, y - ay) < 30) return;
+      // bend each route towards the middle of the state so it stays over land
+      const [cx, cy] = tnXY(10.9, 78.5);
+      const opts = [1, -1].map(k => [(ax + x) / 2 + (y - ay) * 0.14 * k, (ay + y) / 2 - (x - ax) * 0.14 * k]);
+      const [mx, my] = opts.sort((p, q) => Math.hypot(p[0] - cx, p[1] - cy) - Math.hypot(q[0] - cx, q[1] - cy))[0];
+      const d = `M${ax.toFixed(1)} ${ay.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`;
+      s += `<path class="route" style="animation-delay:${(i * 0.18).toFixed(2)}s" d="${d}" fill="none" stroke="#C9962F" stroke-width="1.6" stroke-dasharray="4 5" stroke-linecap="round" opacity=".85"/>`;
+      if (!still) s += `<circle r="3.2" fill="#45283F" stroke="#fff" stroke-width="1.2"><animateMotion dur="${(3.2 + (i % 4) * 0.6).toFixed(1)}s" begin="${(i * 0.45).toFixed(2)}s" repeatCount="indefinite" path="${d}" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .55 1"/></circle>`;
     });
-    TN_MAP.cities.forEach(([name, x, y]) => {
-      const left = x > TN_MAP.w - 90;
-      s += `<circle cx="${x}" cy="${y}" r="5" fill="#45283F"/><text x="${left ? x - 9 : x + 9}" y="${y + 4}" text-anchor="${left ? 'end' : 'start'}" font-size="13" font-weight="600" fill="#5E4F5A" font-family="Inter, system-ui, sans-serif">${name}</text>`;
+    TN_TOWNS.forEach(([name, lat, lon, side]) => {
+      const [x, y] = tnXY(lat, lon);
+      const pos = { r: [x + 8, y + 4, 'start'], l: [x - 8, y + 4, 'end'], b: [x + 2, y + 17, 'start'], a: [x, y - 9, 'middle'], c: [x, y + 19, 'middle'] }[side];
+      s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="#fff" stroke="#45283F" stroke-width="2"/>`;
+      s += `<text x="${pos[0].toFixed(1)}" y="${pos[1].toFixed(1)}" text-anchor="${pos[2]}" class="tn-town">${name}</text>`;
     });
-    s += `<circle class="pulse" cx="${ax}" cy="${ay}" r="14" fill="#E8B84A" fill-opacity=".35"/>`;
-    s += `<path d="M${ax} ${ay} c-12 -14 -18 -22 -18 -32 a18 18 0 1 1 36 0 c0 10 -6 18 -18 32z" fill="#45283F" stroke="#E8B84A" stroke-width="2.5"/><circle cx="${ax}" cy="${ay - 32}" r="7" fill="#E8B84A"/>`;
-    s += `<g transform="translate(${ax - 70} ${ay - 92})"><rect width="140" height="40" rx="20" fill="#45283F"/><text x="70" y="17" text-anchor="middle" font-size="13" font-weight="800" fill="#E8B84A" font-family="Plus Jakarta Sans, system-ui, sans-serif">AVINASHI</text><text x="70" y="31" text-anchor="middle" font-size="10.5" fill="#fff" font-family="Inter, system-ui, sans-serif">Our warehouse</text></g>`;
+    s += `<circle class="pulse" cx="${ax}" cy="${ay}" r="12" fill="#E8B84A" fill-opacity=".45"/>`;
+    s += `<g class="tn-pin" transform="translate(${ax.toFixed(1)} ${ay.toFixed(1)})"><path d="M0 0c-9-11-14-17-14-25a14 14 0 1 1 28 0c0 8-5 14-14 25z" fill="#45283F" stroke="#F3D27C" stroke-width="2"/><circle cy="-25" r="5.5" fill="#F3D27C"/></g>`;
+    s += `<g transform="translate(${(ax - 62).toFixed(1)} ${(ay - 78).toFixed(1)})"><rect width="124" height="36" rx="18" fill="#45283F"/><rect x="1" y="1" width="122" height="34" rx="17" fill="none" stroke="#F3D27C" stroke-opacity=".5"/>
+      <text x="62" y="16" text-anchor="middle" class="tn-badge-a">AVINASHI</text><text x="62" y="28" text-anchor="middle" class="tn-badge-b">Our warehouse</text></g>`;
     s += '</svg>';
-    const wrap = h('div', { class: 'tn-map' });
-    wrap.innerHTML = s;
+    const wrap = h('div', { class: 'tn-map', role: 'img', 'aria-label': 'Map of Tamil Nadu showing our warehouse in Avinashi and goods transport to towns across the state' },
+      h('img', { src: 'assets/maps/tamil-nadu.svg', alt: '', loading: 'lazy', decoding: 'async', width: w, height: H }));
+    wrap.insertAdjacentHTML('beforeend', s);
     return wrap;
   }
 
