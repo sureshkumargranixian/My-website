@@ -212,7 +212,8 @@ window.SiteDefaults = (function () {
     });
 
     T.companies.items = arr(T.companies.items).filter(x => x && typeof x === 'object')
-      .map(x => ({ name: '', logo: '', description: '', link: '', newTab: true, ...x, categories: arr(x.categories) }));
+      .map(x => ({ name: '', logo: '', description: '', link: '', newTab: true, ...x, categories: arr(x.categories),
+        docs: arr(x.docs).filter(d => d && typeof d === 'object').slice(0, 5).map(d => ({ title: '', kind: 'catalogue', file: '', link: '', date: '', size: 0, fileName: '', ...d })) }));
 
     mergeSections(T.distributor, D.distributor, ['steps', 'form']);
     T.distributor.benefits = arr(T.distributor.benefits);

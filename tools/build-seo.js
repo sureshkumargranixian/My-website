@@ -246,6 +246,7 @@ if (on('companies')) {
       ld: [breadcrumbLd([['Home', ''], ['Brands', 'brands/'], [b.name, info.path]])],
       body: crumbs([['Home', './'], ['Brands', 'brands/'], [b.name]]) + `<h1>${esc(info.h1)}</h1>${b.logo ? `<img src="${esc(b.logo)}" alt="${esc(b.name)} logo" width="200">` : ''}<p>${esc(info.intro)}</p>
         ${bcats.length ? `<h2>${esc(b.name)} product categories</h2>${list(bcats.map(k => li(`products/${k.id}/`, k.name)))}` : ''}
+        ${b.docs.filter(d => d.file || d.link).length ? `<h2>${esc(b.name)} catalogues &amp; price lists</h2>${list(b.docs.filter(d => d.file || d.link).map(d => `<li><a href="${esc(d.file || d.link)}">${esc(d.title || d.kind)}</a>${d.date ? ' – ' + esc(d.date) : ''}</li>`))}` : ''}
         ${items.length ? `<h2>${esc(b.name)} products</h2>${list(items.map(productLi))}` : `<p>Ask us about ${esc(b.name)} products and quantities you need.</p>`}${contactBlock()}`,
     });
   }

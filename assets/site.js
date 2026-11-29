@@ -708,6 +708,36 @@
       h('div', { class: 'prod-grid' }, list.map(productCard)))) : null;
   }
 
+  // ---------- Brand downloads (catalogues / price lists / brochures) ----------
+  const DOC_LABEL = { catalogue: 'Catalogue', pricelist: 'Price list', brochure: 'Brochure', other: 'Document' };
+  const docHref = d => d.file || safeLink(d.link) || '';
+  function docRow(d, brand) {
+    const href = docHref(d);
+    if (!href) return null;
+    const ext = ((href.split('?')[0].match(/\.([a-z0-9]{2,4})$/i) || [])[1] || (d.file ? '' : 'link')).toLowerCase();
+    const size = d.size > 1048576 ? (d.size / 1048576).toFixed(1) + ' MB' : d.size ? Math.max(1, Math.round(d.size / 1024)) + ' KB' : '';
+    const local = !!d.file;
+    // plain ASCII file name (Chrome ignores names with some characters such as an en dash)
+    const title = d.title || DOC_LABEL[d.kind] || 'Document';
+    const base = (title.toLowerCase().includes(brand.toLowerCase()) ? title : `${brand} - ${title}`)
+      .normalize('NFKD').replace(/[–—]/g, '-').replace(/[^\w .()&+-]+/g, '').replace(/\s+/g, ' ').trim();
+    const name = base + (ext && ext !== 'link' ? '.' + ext : '');
+    return h('li', { class: 'doc-row kind-' + (d.kind || 'other') },
+      h('span', { class: 'doc-ico', 'aria-hidden': 'true' }, h('span', {}, ext === 'link' ? 'LINK' : (ext || 'FILE').toUpperCase())),
+      h('span', { class: 'doc-txt' },
+        h('strong', {}, d.title || DOC_LABEL[d.kind] || 'Document'),
+        h('small', {}, [DOC_LABEL[d.kind] || 'Document', d.date, size].filter(Boolean).join(' · '))),
+      h('a', { class: 'doc-dl', href, ...(local ? { download: name } : { target: '_blank', rel: 'noopener' }), 'aria-label': `Download ${d.title || DOC_LABEL[d.kind]} (${brand})` },
+        icon(local ? 'download' : 'arrow'), h('span', {}, local ? 'Download' : 'Open')));
+  }
+  function brandDocs(b, opts = {}) {
+    const docs = (b.docs || []).filter(docHref);
+    if (!docs.length) return null;
+    return h('div', { class: 'brand-docs' + (opts.panel ? ' panel' : '') },
+      h(opts.panel ? 'h2' : 'p', { class: 'docs-head' }, icon('download'), opts.panel ? `${b.name} catalogues & price lists` : 'Catalogues & price lists'),
+      h('ul', { class: 'doc-list' }, docs.map(d => docRow(d, b.name))));
+  }
+
   function brandCard(b, compact) {
     const bCats = b.categories.map(catById).filter(Boolean);
     const count = products().filter(p => p.brand && p.brand.toLowerCase() === b.name.toLowerCase()).length;
@@ -719,6 +749,7 @@
         !compact && b.description && h('p', {}, b.description),
         bCats.length && h('ul', { class: 'chip-row' }, bCats.map(x => h('li', {}, h('a', { class: 'chip', href: '#/products?cat=' + x.id }, x.name)))),
         !compact && count > 0 && h('p', { class: 'muted' }, `${count} product${count > 1 ? 's' : ''} listed`),
+        !compact && brandDocs(b),
         h('div', { class: 'brand-actions' },
           h('a', { class: 'btn sm', href: '#/products?brand=' + encodeURIComponent(b.name) }, 'Explore Products'),
           !compact && h('a', { class: 'btn outline sm', href: '#/contact?form=1&type=3&products=' + encodeURIComponent(b.name + ' products') }, 'Enquire'),
@@ -1032,6 +1063,9 @@
         crumbs.push([q ? `Search: “${q}”` : brand ? brand : show === 'new' ? 'New arrivals' : show === 'bestsellers' ? 'Best sellers' : 'Special offers']);
         if (brand) pageMeta = seoInfo(c, 'brand', c.tabs.companies.items.find(b => b.name.toLowerCase() === brand.toLowerCase()) || { name: brand, categories: [] });
       }
+      // a brand's catalogues & price lists sit above its products
+      const brandObj = brand && c.tabs.companies.items.find(b => b.name.toLowerCase() === brand.toLowerCase());
+      if (brandObj) body.push(brandDocs(brandObj, { panel: true }));
 
       if (!filtering) {
         body.push(h('section', { class: 'cat-section' },
@@ -1063,9 +1097,20 @@
     // BRANDS
     companies(t) {
       const items = t.items.filter(b => b.name);
+      const withDocs = items.filter(b => (b.docs || []).some(docHref));
+      const nDocs = withDocs.reduce((n, b) => n + b.docs.filter(docHref).length, 0);
       return page(t, null,
         items.length
-          ? h('div', { class: 'brand-grid' }, items.map(b => brandCard(b, false)))
+          ? h('div', {},
+              nDocs > 0 && h('div', { class: 'docs-jump' }, icon('download'),
+                h('span', {}, `${nDocs} catalogue${nDocs > 1 ? 's' : ''} & price list${nDocs > 1 ? 's' : ''} from ${withDocs.length} brand${withDocs.length > 1 ? 's' : ''}`),
+                h('a', { class: 'btn gold sm', href: '#all-downloads', onclick: e => { e.preventDefault(); scrollToId('all-downloads'); } }, 'View downloads')),
+              h('div', { class: 'brand-grid' }, items.map(b => brandCard(b, false))),
+              nDocs > 0 && h('section', { class: 'all-downloads', id: 'all-downloads' },
+                h('h2', {}, 'All catalogues & price lists'),
+                h('div', { class: 'all-docs-grid' }, withDocs.map(b => h('div', { class: 'all-docs-brand' },
+                  h('h3', {}, b.logo ? h('img', { src: b.logo, alt: '', loading: 'lazy' }) : null, b.name),
+                  h('ul', { class: 'doc-list' }, b.docs.map(d => docRow(d, b.name))))))))
           : h('div', { class: 'empty-state' },
               icon('tag', 'icon round big'),
               h('h2', {}, 'Our brand list is being updated'),

@@ -519,6 +519,31 @@ function gstField(t) {
   return h('div', { class: 'field' }, h('label', { htmlFor: id }, 'GST number (GSTIN)'), input, note);
 }
 
+// Up to 5 downloads per brand: catalogues, price lists, brochures (PDF / Excel / Word / image, or a link)
+const DOC_KINDS = [['catalogue', 'Catalogue'], ['pricelist', 'Price list'], ['brochure', 'Brochure'], ['other', 'Other document']];
+function brandDocsEditor(b) {
+  b.docs = Array.isArray(b.docs) ? b.docs : [];
+  const fmtSize = n => (n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : n ? Math.max(1, Math.round(n / 1024)) + ' KB' : '');
+  return h('div', { class: 'brand-docs-admin' },
+    h('p', { class: 'lbl' }, `Catalogues, price lists & brochures (up to 5)`),
+    hint('Visitors can download these from the Brands page and from this brand\'s products page. PDF, Excel, Word or image files up to 15 MB – or paste a link (Google Drive, brand website).'),
+    listEditor(b.docs, {
+      name: 'Download', max: 5,
+      blank: () => ({ title: '', kind: 'catalogue', file: '', link: '', date: '', size: 0, fileName: '' }),
+      summary: d => [d.title || 'New download', (DOC_KINDS.find(k => k[0] === d.kind) || [])[1], d.date].filter(Boolean).join(' · '),
+      fields: d => { const titleF = field(d, 'title', { label: 'Title', placeholder: `e.g. ${b.name || 'Brand'} Price List 2026` }); return h('div', {},
+        grid('two',
+          titleF,
+          field(d, 'kind', { type: 'select', label: 'Type', options: DOC_KINDS })),
+        fileField(d, 'file', { label: 'File', button: 'Choose file', accept: '.pdf,.xlsx,.xls,.docx,.doc,.jpg,.jpeg,.png,.webp',
+          onFile: f => { d.size = f.size; d.fileName = f.name; d.brandName = b.name; if (!d.title) { d.title = f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' '); titleF.querySelector('input').value = d.title; } },
+          hint: d.size ? `${d.fileName || ''} ${fmtSize(d.size)}`.trim() : '' }),
+        grid('two',
+          field(d, 'link', { label: 'Or a link instead of a file', placeholder: 'https://…', hint: 'Used only when no file is uploaded.' }),
+          field(d, 'date', { label: 'Valid from / updated (optional)', placeholder: 'e.g. April 2026' }))); },
+    }));
+}
+
 function fileField(obj, key, o) {
   const status = h('p', { class: 'hint' });
   const show = () => {
@@ -534,7 +559,7 @@ function fileField(obj, key, o) {
       if (!f) return;
       if (f.size > 15 * 1024 * 1024) { status.textContent = 'This file is larger than 15 MB. Please make it smaller first.'; return; }
       const r = new FileReader();
-      r.onload = () => { obj[key] = r.result; show(); changed(); };
+      r.onload = () => { obj[key] = r.result; if (o.onFile) o.onFile(f); show(); changed(); };
       r.readAsDataURL(f);
     },
   });
@@ -1122,7 +1147,8 @@ const tabContent = {
             field(x, 'name', { label: 'Brand name', hint: 'Use exactly the same spelling as in your products.' }),
             field(x, 'description', { type: 'textarea', label: 'Short description', rows: 2 }),
             field(x, 'categories', { type: 'checks', label: 'Product categories', options: content.tabs.products.categories.map(c => [c.id || slug(c.name), c.name]) }),
-            field(x, 'link', { label: 'Brand website (optional)', placeholder: 'https://…' }))),
+            field(x, 'link', { label: 'Brand website (optional)', placeholder: 'https://…' }),
+            brandDocsEditor(x))),
       })),
   ],
 
@@ -1611,9 +1637,16 @@ function processImage(file, maxWidth, keepTransparency) {
 }
 
 // Find every new (not yet uploaded) image anywhere in the content.
+function fileExt(dataUrl) {
+  const mime = (String(dataUrl).match(/^data:([^;,]+)/) || [])[1] || '';
+  return { 'application/pdf': 'pdf', 'image/png': 'png', 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/gif': 'gif',
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'xlsx', 'application/vnd.ms-excel': 'xls',
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx', 'application/msword': 'doc' }[mime] || 'jpg';
+}
+
 function collectNewImages(obj, found = []) {
   for (const [k, v] of Object.entries(obj)) {
-    if (typeof v === 'string' && /^data:(image\/|application\/pdf)/.test(v)) found.push([obj, k]);
+    if (typeof v === 'string' && /^data:(image\/|application\/(pdf|vnd\.|msword))/.test(v)) found.push([obj, k]);
     else if (v && typeof v === 'object') collectNewImages(v, found);
   }
   return found;
@@ -1669,8 +1702,10 @@ async function publish() {
     const images = collectNewImages(out);
     for (const [n, [obj, key]] of images.entries()) {
       msg(`Uploading file ${n + 1} of ${images.length}…`);
-      const ext = obj[key].startsWith('data:application/pdf') ? 'pdf' : obj[key].startsWith('data:image/png') ? 'png' : obj[key].startsWith('data:image/webp') ? 'webp' : 'jpg';
-      const path = `${UPLOAD_DIR}/${stamp}-${n + 1}.${ext}`;
+      const ext = fileExt(obj[key]);
+      // readable file names for downloads, e.g. 1712345678-3-bosch-price-list.pdf
+      const nice = obj.title ? '-' + slug([obj.brandName, obj.title].filter(Boolean).join(' ')).slice(0, 60) : '';
+      const path = `${UPLOAD_DIR}/${stamp}-${n + 1}${nice}.${ext}`;
       tree.push({ path, mode: '100644', type: 'blob', sha: await blob(obj[key].split(',')[1]) });
       obj[key] = path;
     }
