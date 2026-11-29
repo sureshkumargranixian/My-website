@@ -5,6 +5,7 @@ window.SiteDefaults = (function () {
   const defaults = () => ({
     siteName: 'My Website',
     logo: '',
+    footerText: '',
     ticker: {
       enabled: true, speed: 60, background: '#1d2433', textColor: '#ffffff', items: [],
     },
@@ -16,8 +17,13 @@ window.SiteDefaults = (function () {
     tabOrder: [...TAB_IDS],
     tabs: {
       home: {
-        label: 'Home', enabled: true, title: 'Welcome', subtitle: '',
-        aboutTitle: 'About us', about: '', sections: [],
+        label: 'Home', enabled: true, title: 'Welcome', subtitle: '', eyebrow: '',
+        buttonText: '', buttonLink: '#/enquire', button2Text: '', button2Link: '#/about',
+        highlights: [],
+        aboutTitle: 'About us', about: '', aboutLinkText: 'Read more about us', sections: [],
+        showProducts: true, productsHeading: 'Our products', productCount: 3,
+        showCompanies: true, companiesHeading: 'Companies we deal with',
+        cta: { show: true, heading: '', text: '', buttonText: 'Enquire Now', buttonLink: '#/enquire' },
       },
       about: {
         label: 'About us', enabled: true, title: 'Your Growth Is Our Commitment.',
@@ -39,6 +45,7 @@ window.SiteDefaults = (function () {
       enquire: {
         label: 'Enquire now', enabled: true, title: 'Enquire now', intro: '',
         method: 'email', email: '', whatsapp: '', formUrl: '',
+        sideHeading: '', sidePoints: [],
         buttonText: 'Send enquiry',
         successMessage: 'Thank you! We will get back to you soon.',
         fields: [
@@ -73,6 +80,7 @@ window.SiteDefaults = (function () {
     const out = {
       siteName: c.siteName ?? d.siteName,
       logo: c.logo || '',
+      footerText: c.footerText || '',
       ticker: { ...d.ticker, ...(c.ticker || {}) },
       slider: { ...d.slider, ...(c.slider || {}) },
       tabs: {},
@@ -82,6 +90,9 @@ window.SiteDefaults = (function () {
 
     for (const id of TAB_IDS) out.tabs[id] = { ...d.tabs[id], ...((c.tabs || {})[id] || {}) };
     out.tabs.home.sections = arr(out.tabs.home.sections);
+    out.tabs.home.highlights = arr(out.tabs.home.highlights);
+    out.tabs.home.cta = { ...d.tabs.home.cta, ...(out.tabs.home.cta || {}) };
+    out.tabs.enquire.sidePoints = arr(out.tabs.enquire.sidePoints);
     const ab = out.tabs.about, dab = d.tabs.about;
     for (const k of ['hero', 'who', 'why', 'infra', 'philosophy', 'cta']) ab[k] = { ...dab[k], ...(ab[k] || {}) };
     ab.hero.badges = arr(ab.hero.badges);
@@ -125,7 +136,7 @@ window.SiteDefaults = (function () {
       else e.setAttribute(k, v === true ? '' : v);
     }
     for (const kid of kids.flat(Infinity)) {
-      if (kid == null || kid === false || kid === '') continue;
+      if (kid == null || kid === false || kid === '' || kid === 0) continue; // 0 comes from `list.length && …`
       e.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
     }
     return e;

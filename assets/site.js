@@ -29,12 +29,49 @@
     const nav = $('navLinks');
     nav.innerHTML = '';
     enabledTabs().forEach(id => {
-      nav.append(h('li', {}, h('a', { href: '#/' + id, 'data-tab': id }, c.tabs[id].label)));
+      nav.append(h('li', {}, h('a', { href: '#/' + id, 'data-tab': id, class: id === 'enquire' ? 'nav-cta' : null }, c.tabs[id].label)));
     });
     $('navToggle').hidden = enabledTabs().length < 2;
+    renderFooter();
+    renderFloat();
+  }
 
-    $('footer').innerHTML = '';
-    $('footer').append(`© ${new Date().getFullYear()} ${c.siteName} · `, h('a', { href: 'admin/' }, 'Admin'));
+  function renderFooter() {
+    const ct = c.tabs.contact;
+    const wa = digits(ct.whatsapp);
+    const contactLines = [
+      ct.address && h('li', {}, icon('pin'), h('span', { class: 'pre' }, ct.address)),
+      ct.phone && h('li', {}, icon('phone'), h('a', { href: 'tel:' + ct.phone.replace(/[^\d+]/g, '') }, ct.phone)),
+      ct.email && h('li', {}, icon('mail'), h('a', { href: 'mailto:' + ct.email }, ct.email)),
+      wa && h('li', {}, icon('chat'), h('a', { href: 'https://wa.me/' + wa, target: '_blank', rel: 'noopener' }, 'WhatsApp ' + ct.whatsapp)),
+    ].filter(Boolean);
+    const f = $('footer');
+    f.innerHTML = '';
+    f.append(
+      h('div', { class: 'ft-inner' },
+        h('div', { class: 'ft-brand' },
+          h('a', { class: 'ft-logo', href: '#/' }, c.logo && h('img', { src: c.logo, alt: '' }), h('span', {}, c.siteName)),
+          c.footerText && h('p', {}, c.footerText)),
+        h('nav', { class: 'ft-col', 'aria-label': 'Footer' },
+          h('h2', {}, 'Quick links'),
+          h('ul', {}, enabledTabs().map(id => h('li', {}, h('a', { href: '#/' + id }, c.tabs[id].label))))),
+        ct.enabled && contactLines.length && h('div', { class: 'ft-col' },
+          h('h2', {}, c.tabs.contact.label),
+          h('ul', { class: 'ft-contact' }, contactLines))),
+      h('div', { class: 'ft-bottom' },
+        h('span', {}, `© ${new Date().getFullYear()} ${c.siteName}. All rights reserved.`),
+        h('a', { href: 'admin/' }, 'Admin')));
+  }
+
+  // Floating WhatsApp button (only when a number is set)
+  function renderFloat() {
+    const wa = digits(c.tabs.contact.whatsapp);
+    let b = $('waFloat');
+    if (!wa) { if (b) b.remove(); return; }
+    if (!b) { b = h('a', { id: 'waFloat', class: 'wa-float', target: '_blank', rel: 'noopener', 'aria-label': 'Chat on WhatsApp' }); document.body.append(b); }
+    b.href = 'https://wa.me/' + wa;
+    b.innerHTML = '';
+    b.append(icon('chat'));
   }
 
   function setMenu(open) {
@@ -53,6 +90,11 @@
     warehouse: '<path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-7h10v7"/><path d="M7 17.5h10"/>',
     star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9l-5.3 2.7 1-5.8-4.2-4.1 5.9-.9z"/>',
     check: '<circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/>',
+    phone: '<path d="M5 4h3.5l1.8 4.4-2.3 1.4a11 11 0 0 0 6.2 6.2l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5C10.5 20 4 13.5 3.5 5.6A1.5 1.5 0 0 1 5 4z"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/>',
+    chat: '<path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.5a8.4 8.4 0 1 1 15.4-4.4z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    arrow: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
     users: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.2" cy="9" r="2.5"/><path d="M16.5 14.1c2.6.3 4.5 2.4 4.5 5"/>',
   };
   function icon(name, cls = 'icon') {
@@ -141,31 +183,65 @@
     },
 
     home(t) {
-      return [
-        h('section', { class: 'hero' }, h('h1', {}, t.title || c.siteName), t.subtitle && h('p', {}, t.subtitle)),
-        h('div', { class: 'container' },
-          t.about && h('section', { class: 'card' }, t.aboutTitle && h('h2', {}, t.aboutTitle), pre(t.about)),
-          t.sections.map(s => h('section', { class: 'card' }, s.title && h('h2', {}, s.title), pre(s.body)))),
-      ];
+      const tabOn = id => c.tabs[id].enabled;
+      const products = c.tabs.products.items.filter(p => p.name || p.image).slice(0, Math.max(1, +t.productCount || 3));
+      const companies = c.tabs.companies.items.filter(x => x.name || x.logo);
+      const highlights = t.highlights.filter(x => x.text);
+      const out = [];
+
+      out.push(h('section', { class: 'home-intro' }, h('div', { class: 'ab-wrap center' },
+        t.eyebrow && h('p', { class: 'ab-eyebrow center reveal' }, t.eyebrow),
+        h('h1', { class: 'reveal' }, t.title || c.siteName),
+        t.subtitle && h('p', { class: 'home-sub reveal' }, t.subtitle),
+        (t.buttonText || t.button2Text) && h('div', { class: 'btn-row reveal' },
+          btn(t.buttonText, t.buttonLink, 'gold lg'), btn(t.button2Text, t.button2Link, 'outline lg')))));
+
+      if (highlights.length) {
+        out.push(h('div', { class: 'ab-wrap' }, h('ul', { class: 'ab-promise home-promise reveal' },
+          highlights.map(b => h('li', {}, icon(b.icon, 'icon round'), h('span', {}, b.text))))));
+      }
+
+      if (t.about || t.sections.length) {
+        out.push(h('section', { class: 'ab-section' }, h('div', { class: 'ab-wrap' },
+          t.about && h('div', { class: 'home-about reveal' },
+            t.aboutTitle && h('h2', {}, t.aboutTitle),
+            paragraphs(t.about).map(p => h('p', {}, p)),
+            tabOn('about') && t.aboutLinkText && h('a', { class: 'text-link', href: '#/about' }, t.aboutLinkText, icon('arrow'))),
+          t.sections.length && h('div', { class: 'home-sections' }, t.sections.map(s =>
+            h('section', { class: 'ab-card reveal' }, s.title && h('h3', {}, s.title), pre(s.body)))))));
+      }
+
+      if (t.showProducts && tabOn('products') && products.length) {
+        out.push(h('section', { class: 'ab-section ab-cream' }, h('div', { class: 'ab-wrap' },
+          h('div', { class: 'sec-head reveal' },
+            h('h2', {}, t.productsHeading || c.tabs.products.label),
+            h('a', { class: 'text-link', href: '#/products' }, 'View all', icon('arrow'))),
+          h('div', { class: 'cards' }, products.map(productCard)))));
+      }
+
+      if (t.showCompanies && tabOn('companies') && companies.length) {
+        out.push(h('section', { class: 'ab-section' }, h('div', { class: 'ab-wrap' },
+          h('div', { class: 'sec-head reveal' },
+            h('h2', {}, t.companiesHeading || c.tabs.companies.label),
+            h('a', { class: 'text-link', href: '#/companies' }, 'View all', icon('arrow'))),
+          h('ul', { class: 'logo-strip reveal' }, companies.map(x => h('li', { title: x.name || '' },
+            x.logo ? h('img', { src: x.logo, alt: x.name || '', loading: 'lazy' }) : h('span', {}, x.name)))))));
+      }
+
+      if (t.cta.show && t.cta.heading) {
+        out.push(h('section', { class: 'ab-philosophy home-cta' }, h('div', { class: 'ab-wrap ab-narrow center' },
+          h('h2', { class: 'reveal' }, t.cta.heading),
+          t.cta.text && h('p', { class: 'reveal' }, t.cta.text),
+          h('div', { class: 'reveal' }, btn(t.cta.buttonText, t.cta.buttonLink, 'gold lg')))));
+      }
+      return h('div', { class: 'about home' }, out);
     },
 
     products(t) {
       const items = t.items.filter(p => p.name || p.image);
-      const canEnquire = t.enquireButton && c.tabs.enquire.enabled;
       return page(t,
         items.length
-          ? h('div', { class: 'cards' }, items.map(p => {
-              const link = linkAttrs(p.link, p.newTab);
-              return h('article', { class: 'item-card' },
-                p.image && h('img', { class: 'item-img', src: p.image, alt: p.name || '', loading: 'lazy' }),
-                h('div', { class: 'item-body' },
-                  p.name && h('h2', {}, p.name),
-                  p.price && h('p', { class: 'price' }, p.price),
-                  pre(p.description),
-                  (canEnquire || link) && h('div', { class: 'item-actions' },
-                    canEnquire && h('a', { class: 'btn', href: '#/enquire?product=' + encodeURIComponent(p.name || '') }, 'Enquire'),
-                    link && h('a', { class: 'btn secondary', ...link }, 'View details'))));
-            }))
+          ? h('div', { class: 'cards' }, items.map(productCard))
           : h('p', { class: 'muted' }, 'Products will be listed here soon.'));
     },
 
@@ -250,17 +326,27 @@
           show('Enquiries are not set up yet. Please contact us directly.', true);
         }
       });
-      return page(t, form);
+      const ct = c.tabs.contact;
+      const wa = digits(ct.whatsapp);
+      const points = t.sidePoints.filter(x => x.text);
+      const side = (t.sideHeading || points.length || ct.phone || wa) && h('aside', { class: 'side-panel' },
+        t.sideHeading && h('h2', {}, t.sideHeading),
+        points.length && h('ul', { class: 'tick-list' }, points.map(x => h('li', {}, icon(x.icon || 'check'), h('span', {}, x.text)))),
+        (ct.phone || wa) && h('div', { class: 'side-contact' },
+          h('p', {}, 'Prefer to talk?'),
+          ct.phone && h('a', { class: 'btn gold', href: 'tel:' + ct.phone.replace(/[^\d+]/g, '') }, icon('phone'), 'Call ' + ct.phone),
+          wa && h('a', { class: 'btn outline-light', href: 'https://wa.me/' + wa, target: '_blank', rel: 'noopener' }, icon('chat'), 'WhatsApp us')));
+      return page(t, h('div', { class: 'enquire-layout' + (side ? '' : ' single') }, form, side));
     },
 
     contact(t) {
       const wa = digits(t.whatsapp);
       const info = [
-        ['Address', t.address],
-        ['Phone', t.phone, t.phone && 'tel:' + t.phone.replace(/[^\d+]/g, '')],
-        ['Email', t.email, t.email && 'mailto:' + t.email],
-        ['WhatsApp', t.whatsapp, wa && 'https://wa.me/' + wa],
-        ['Opening hours', t.hours],
+        ['Address', t.address, null, 'pin'],
+        ['Phone', t.phone, t.phone && 'tel:' + t.phone.replace(/[^\d+]/g, ''), 'phone'],
+        ['Email', t.email, t.email && 'mailto:' + t.email, 'mail'],
+        ['WhatsApp', t.whatsapp, wa && 'https://wa.me/' + wa, 'chat'],
+        ['Opening hours', t.hours, null, 'clock'],
       ].filter(([, v]) => v);
 
       let mapSrc = '';
@@ -269,8 +355,8 @@
         else if (t.address) mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(t.address)}&output=embed`;
       }
       return page(t,
-        info.length && h('div', { class: 'info-grid' }, info.map(([label, value, href]) =>
-          h('div', { class: 'card info' }, h('h2', {}, label),
+        info.length && h('div', { class: 'info-grid' }, info.map(([label, value, href, ic]) =>
+          h('div', { class: 'card info' }, icon(ic, 'icon round'), h('h2', {}, label),
             href ? h('a', { href, target: label === 'WhatsApp' ? '_blank' : null, rel: 'noopener' }, value) : pre(value)))),
         mapSrc && h('div', { class: 'map' }, h('iframe', {
           src: mapSrc, title: 'Map', loading: 'lazy', referrerPolicy: 'no-referrer-when-downgrade', allowFullscreen: true,
@@ -324,7 +410,26 @@
   }
 
   function page(t, ...body) {
-    return h('div', { class: 'page' }, h('h1', {}, t.title || t.label), pre(t.intro, 'lead'), body);
+    return h('div', { class: 'brand-page' },
+      h('header', { class: 'page-head' }, h('div', { class: 'page-head-inner' },
+        h('p', { class: 'crumb' }, h('a', { href: '#/' }, c.tabs[enabledTabs()[0]]?.label || 'Home'), h('span', { 'aria-hidden': 'true' }, ' / '), t.label),
+        h('h1', {}, t.title || t.label),
+        pre(t.intro, 'lead'))),
+      h('div', { class: 'page' }, body));
+  }
+
+  function productCard(p) {
+    const canEnquire = c.tabs.products.enquireButton && c.tabs.enquire.enabled;
+    const link = linkAttrs(p.link, p.newTab);
+    return h('article', { class: 'item-card' },
+      p.image && h('div', { class: 'item-media' }, h('img', { class: 'item-img', src: p.image, alt: p.name || '', loading: 'lazy' })),
+      h('div', { class: 'item-body' },
+        p.name && h('h3', {}, p.name),
+        p.price && h('p', { class: 'price' }, p.price),
+        pre(p.description),
+        (canEnquire || link) && h('div', { class: 'item-actions' },
+          canEnquire && h('a', { class: 'btn', href: '#/enquire?product=' + encodeURIComponent(p.name || '') }, 'Enquire'),
+          link && h('a', { class: 'btn secondary', ...link }, 'View details'))));
   }
 
   function render(scroll) {
