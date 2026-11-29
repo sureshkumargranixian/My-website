@@ -773,7 +773,8 @@
     const count = products().filter(p => p.brand && p.brand.toLowerCase() === b.name.toLowerCase()).length;
     const link = linkAttrs(b.link, b.newTab);
     return h('article', { class: 'brand-card reveal' },
-      h('div', { class: 'brand-logo' }, b.logo ? h('img', { src: b.logo, alt: b.name + ' logo', loading: 'lazy' }) : h('span', {}, b.name)),
+      b.logo ? h('div', { class: 'brand-logo' }, h('img', { src: b.logo, alt: b.name + ' logo', loading: 'lazy' }))
+        : h('div', { class: 'brand-logo no-logo', 'aria-hidden': 'true' }, h('span', { class: 'mono' }, b.name.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase() || b.name.slice(0, 2).toUpperCase())),
       h('div', { class: 'brand-body' },
         h('h3', {}, b.name),
         !compact && b.description && h('p', {}, b.description),
@@ -1550,7 +1551,7 @@
       h('div', { class: 'form-actions' },
         h('button', { type: 'submit', class: 'submit-btn' }, spec.buttonText || 'Send Enquiry'),
         spec.whatsapp && waNumber() && h('button', { type: 'button', class: 'btn wa wa-send' }, icon('chat'), 'Send on WhatsApp')),
-      h('p', { class: 'form-note' }, 'No online payment needed. We use your details only to reply to your enquiry.'),
+      h('p', { class: 'form-note' }, 'No payment on the website. We use your details only to reply to your enquiry.'),
       status);
 
     const value = key => {

@@ -2636,3 +2636,187 @@ body.admin .an-setup summary { cursor: pointer; font-size: 13px; font-weight: 70
 }
 @media (min-width: 1024px) { body.admin .nav-scrim { display: none; } }
 @media (max-width: 520px) { body.admin .tb-brand strong { display: none; } body.admin .tb-actions button { padding: 6px 10px; } }
+
+/* ======================================================================
+   Audit fixes – text size, line length, alignment, tap targets
+   ====================================================================== */
+/* admin: content column can never be pushed wider than the screen */
+@media (max-width: 1023px) { body.admin .admin-shell { grid-template-columns: minmax(0, 1fr); } }
+body.admin main.dash-wide, body.admin .card, body.admin .field, body.admin .grid > * { min-width: 0; }
+body.admin .preview-box { max-width: 100%; overflow: hidden; }
+/* admin: readable line length for help text */
+body.admin .hint, body.admin .muted, body.admin .page-head-admin p { max-width: 78ch; }
+/* admin: minimum text sizes */
+body.admin .nav-group { font-size: 11.5px; }
+body.admin .nav-txt small { font-size: 11.5px; }
+body.admin .act-tag { font-size: 11.5px; padding: 2px 9px; }
+body.admin .li-txt small, body.admin .an-kpi span, body.admin .an-axis, body.admin .ph-live, body.admin .ph-chip { font-size: 12px; }
+body.admin .dash-stat small { font-size: 12px; }
+/* admin: colour picker the same height as other inputs */
+body.admin .field input[type="color"] { min-height: 36px; height: 36px; padding: 2px; width: 56px; border-radius: 8px; }
+/* admin phones: 16px fields (no zoom) and comfortable tap targets */
+@media (max-width: 767px) {
+  body.admin .prompt-text, body.admin .list-search, body.admin .sh-link input { font-size: 16px !important; }
+  body.admin .item-actions-row button, body.admin .slide-head button, body.admin .img-actions .btn, body.admin .img-actions button,
+  body.admin .prompt-actions button, body.admin .prompt-actions .btn, body.admin .check-list button { min-height: 38px; min-width: 40px; font-size: 13px; }
+}
+/* site: badges readable */
+.site .pbadge { font-size: .78rem; }
+/* site: comfortable reading width for long paragraphs */
+.site .faq-a p, .site .cat-head p, .site .ab-wrap > p, .site .sec-intro, .site .ab-narrow p, .site .center-text p { max-width: 72ch; }
+.site .ab-wrap.center > p, .site .center-text p, .site .ab-narrow.center p { margin-left: auto; margin-right: auto; }
+@media (max-width: 600px) { .slider-dot { width: 36px; height: 36px; } }
+.site .trust-head { max-width: none; }
+body.admin .seo-cat { overflow-x: auto; }
+body.admin .seo-link a, body.admin .seo-todo, body.admin .seo-table td { overflow-wrap: anywhere; }
+@media (max-width: 767px) { body.admin .seo-table { min-width: 520px; } body.admin .seo-table-wrap, body.admin .seo-cat { -webkit-overflow-scrolling: touch; } }
+
+/* Brand without a logo: a neat monogram instead of an empty box */
+.site .brand-logo.no-logo { aspect-ratio: auto; height: 96px; padding: 0; background: linear-gradient(135deg, #FBF6EC, #F3E7D0); }
+.site .brand-logo.no-logo .mono { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--g-plum); color: #F3D27C;
+  font: 800 1.15rem var(--font-head); letter-spacing: .04em; box-shadow: inset 0 0 0 2px rgba(243, 210, 124, .45), var(--sh-soft); }
+
+/* ======================================================================
+   PHONE LAYOUT (≤ 767px) – one 14px gutter, aligned edges, calm spacing
+   ====================================================================== */
+@media (max-width: 767px) {
+  :root { --gut: 14px; }
+  .site { font-size: 15.5px; }
+  .site p, .site li { line-height: 1.6; }
+  .site h1, .site .page-head h1, .site .ab-hero h1 { font-size: clamp(1.75rem, 8vw, 2.1rem) !important; line-height: 1.12 !important; }
+  .site .home-intro h1 { font-size: clamp(1.9rem, 9vw, 2.3rem) !important; }
+  .site h2 { font-size: clamp(1.45rem, 6.4vw, 1.7rem) !important; line-height: 1.18 !important; }
+  .site h3 { font-size: 1.08rem; }
+  .site .sec-intro, .site .ab-lead, .site .home-lead { font-size: 1rem !important; }
+
+  /* one gutter for every container */
+  .site .ab-wrap, .site .container, .site .page, .site .nav-inner, .site .ft-inner { padding-left: var(--gut) !important; padding-right: var(--gut) !important; }
+  .site .page-head, .site .ab-hero, .site .mc-section, .site .ab-philosophy, .site #slider:not([hidden]), .site .ab-cream {
+    margin-left: var(--gut) !important; margin-right: var(--gut) !important; width: auto !important; border-radius: 22px !important; }
+  .site .page-head .page-head-inner, .site .ab-hero .ab-hero-inner { padding-left: 18px !important; padding-right: 18px !important; }
+  .site .ab-cream > .ab-wrap, .site .ab-philosophy > .ab-wrap, .site .mc-section > .ab-wrap { padding-left: 18px !important; padding-right: 18px !important; }
+  .site .mc-section .mc-viewport { margin-left: -18px; margin-right: -18px; }
+  .site .mc-section .mc-track { padding-left: 18px; padding-right: 18px; scroll-padding: 0 18px; }
+
+  /* calmer vertical rhythm */
+  .site .ab-section { padding-top: 40px !important; padding-bottom: 40px !important; }
+  .site .ab-cream, .site .mc-section, .site .ab-philosophy { margin-top: 8px !important; margin-bottom: 8px !important; }
+  .site .page-head { min-height: 0 !important; padding: 26px 0 !important; margin-top: 10px !important; }
+  .site .page { padding-top: 18px !important; }
+  .site .sec-head { flex-direction: column; align-items: flex-start !important; gap: 8px; margin-bottom: 18px; }
+  .site .sec-head .text-link, .site .sec-head .mc-head-actions { margin: 0; }
+
+  /* ticker & header */
+  .site .ticker { font-size: 13px; }
+  .site .ticker a { text-decoration: none !important; }
+  .site .site-header { padding: 8px var(--gut) 0 !important; top: 6px; }
+  .site .nav-inner { min-height: 58px; padding-top: 6px !important; padding-bottom: 6px !important; padding-left: 12px !important; padding-right: 8px !important; border-radius: 18px !important; }
+  .site .brand img { height: 36px !important; }
+  .site .brand span { font-size: 15px !important; line-height: 1.15; }
+  .site .header-actions .hdr-icon, .site .nav-toggle { width: 40px !important; height: 40px !important; min-height: 0 !important; }
+
+  /* home intro */
+  .site .home-intro { padding-top: 26px !important; padding-bottom: 30px !important; }
+  .site .hero-pill { display: inline-flex; flex-wrap: wrap; gap: 4px 8px; font-size: 12.5px !important; padding: 6px 12px !important; line-height: 1.35; }
+  .hero-pill .since { margin-left: 0; padding-left: 8px; }
+  .site .home-intro .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .site .home-intro .btn-row .btn { width: 100%; padding-left: 10px; padding-right: 10px; font-size: .95rem; }
+  .site .hero-media { margin-top: 22px; gap: 10px !important; }
+
+  /* trust tags: equal two-column grid, titles only */
+  .trust-section { padding: 22px 0 6px; }
+  .trust-tags.strip { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .trust-tags.strip .trust-tag { padding: 9px 10px; gap: 9px; border-radius: 14px; }
+  .trust-tags.strip .tt-ico { width: 32px; height: 32px; }
+  .trust-tags.strip .tt-ico .icon svg { width: 16px; height: 16px; }
+  .trust-tags.strip .tt-txt strong { font-size: .84rem; line-height: 1.25; }
+  .trust-tags.strip .tt-txt small { display: none; }
+  .trust-tags.compact { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .trust-tags.compact .trust-tag { border-radius: 12px; padding: 7px 8px; min-width: 0; }
+  .trust-tags.compact .tt-txt strong { font-size: .78rem; line-height: 1.25; white-space: normal; }
+  .site .page > div > .trust-wrap.compact, .trust-wrap.compact { margin-top: 4px; margin-bottom: 14px; }
+
+  /* cards & grids */
+  .site .prod-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .site .prod-card .prod-body { padding: 12px !important; }
+  .site .prod-card h3 { font-size: .95rem; }
+  .site .prod-actions { flex-wrap: wrap; }
+  .site .prod-actions .btn { flex: 1 1 100%; font-size: .85rem; padding-left: 8px; padding-right: 8px; }
+  .site .cat-grid, .site .home-cats { gap: 12px !important; }
+  .site .brand-grid { grid-template-columns: 1fr; gap: 12px; }
+  .site .brand-logo { aspect-ratio: 5 / 2; padding: 14px; }
+  .site .brand-logo.no-logo { height: 72px; }
+  .site .brand-logo.no-logo .mono { width: 46px; height: 46px; font-size: 1rem; }
+  .site .brand-body { padding: 14px 16px 16px !important; }
+  .site .brand-body p { margin: 4px 0 8px; }
+  .site .brand-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .site .brand-actions .btn { width: 100%; }
+  .site .brand-actions .text-link { grid-column: 1 / -1; justify-self: start; }
+
+  /* product page */
+  .site .pd-grid { gap: 18px !important; }
+  .site .pd-info h1 { font-size: 1.6rem !important; }
+  .site .pd-small { align-items: flex-start; font-size: .9rem; font-weight: 600; color: #5E4F5A; margin-top: 8px; line-height: 1.45; }
+  .site .pd-small .icon { flex: 0 0 auto; color: var(--gold-ink); margin-top: 2px; }
+  .site .pd-actions { display: grid !important; grid-template-columns: 1fr; gap: 10px; }
+  .site .pd-actions .btn { width: 100%; }
+  .site .pd-share { width: 100%; justify-content: center; }
+
+  /* forms */
+  .site .cart-layout, .site .ct-form-wrap { gap: 16px !important; }
+  .site .cart-panel, .site .cart-form, .site .ct-form-card { padding: 18px !important; border-radius: 20px !important; }
+
+  /* watermarks sit behind content on phones, never over cards */
+  .decor { z-index: 0 !important; }
+  .site main, .site .site-footer { position: relative; z-index: 1; }
+  .dk { opacity: .045 !important; }
+  .dk-tape { display: none; }
+
+  /* floating WhatsApp + bottom bar: smaller, never covering text */
+  .wa-chat { right: 12px !important; bottom: calc(80px + env(safe-area-inset-bottom)) !important; }
+  .wa-fab { width: 50px !important; height: 50px !important; }
+  .wa-fab svg { width: 26px !important; height: 26px !important; }
+  .mobile-bar { left: 10px !important; right: 10px !important; bottom: calc(8px + env(safe-area-inset-bottom)) !important; padding: 5px !important; border-radius: 18px !important; }
+  .mobile-bar a, .mobile-bar button { padding: 5px 2px !important; font-size: .72rem !important; gap: 1px !important; }
+  .mobile-bar .icon svg { width: 20px !important; height: 20px !important; }
+  body.site { padding-bottom: 92px !important; }
+
+  /* footer: compact logo, links in two columns */
+  .site .site-footer { margin: 18px 0 0 !important; border-radius: 26px 26px 0 0 !important; }
+  .site .ft-inner { gap: 22px !important; padding-top: 30px !important; }
+  .site .ft-logo-full img { width: 96px !important; height: 96px !important; }
+  .site .ft-col ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+  .site .ft-col h2 { margin-bottom: 4px; }
+  .site .ft-contact { grid-template-columns: 1fr !important; }
+  .trust-wrap.footer { padding-left: var(--gut); padding-right: var(--gut); }
+  .trust-tags.footer { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .trust-tags.footer .trust-tag { min-width: 0; }
+  .trust-tags.footer .tt-txt strong { font-size: .74rem; }
+  .site .ft-bottom { flex-direction: column; align-items: flex-start; gap: 6px; padding-left: var(--gut) !important; padding-right: var(--gut) !important; }
+}
+@media (max-width: 767px) {
+  .site .home-intro .btn-row { grid-template-columns: 1fr; }
+  .site .brand-actions .btn { font-size: .86rem; padding-left: 10px; padding-right: 10px; white-space: nowrap; }
+  .site .prod-actions { display: grid !important; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+  .site .prod-actions .btn { flex: none; width: 100%; white-space: nowrap; font-size: .8rem; padding-left: 6px; padding-right: 6px; }
+  .site .prod-actions .icon-btn { width: 40px; height: 40px; min-height: 0; }
+  .site .prod-badges { flex-wrap: wrap; gap: 4px; max-width: calc(100% - 52px); }
+  .site .prod-card .pbadge { font-size: .68rem; padding: 3px 7px; }
+  .site .cart-add-row { display: grid !important; grid-template-columns: 1fr 72px auto; gap: 8px; }
+  .site .cart-add-row > :first-child { grid-column: 1 / -1; }
+}
+/* phone polish round 2 */
+.site .mv-card.dark { background: var(--g-plum) !important; border-color: transparent !important; }
+.site .mv-card.dark h2 { color: #F3D27C !important; }
+.site .mv-card.dark p { color: rgba(255, 255, 255, .88) !important; }
+@media (max-width: 767px) {
+  .site .ab-two, .site .ct-coverage, .site .ct-form-wrap, .site .mv-grid { grid-template-columns: 1fr !important; }
+  .site .ct-cards { grid-template-columns: 1fr !important; gap: 10px; margin-top: 18px; }
+  .site .ct-cards > * { padding: 16px 18px !important; }
+  .site .ct-cards a[href^="mailto"], .site .ct-value { overflow-wrap: break-word; word-break: normal; font-size: .98rem; }
+  .site .prod-actions { grid-template-columns: 1fr !important; }
+  .site .prod-actions .icon-btn { display: none; }
+  .site .prod-actions .btn { font-size: .82rem; }
+  .site .prod-card .pbadge.new { display: none; }
+  .site .prod-badges { top: 8px; left: 8px; flex-direction: column; align-items: flex-start; }
+}
