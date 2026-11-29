@@ -1473,6 +1473,7 @@
     };
     if (ct.phone) data.telephone = ct.phone;
     if (ct.email) data.email = ct.email;
+    if (ct.openingHours) data.openingHours = ct.openingHours;
     if (c.logoFull || c.logo) data.logo = new URL(c.logoFull || c.logo, location.href).href;
     setSchema('business', data);
   }

@@ -102,7 +102,7 @@ window.SiteDefaults = (function () {
       },
       contact: {
         label: 'Contact Us', enabled: true, title: 'Contact us', intro: '',
-        address: '', phone: '', email: '', whatsapp: '', hours: '', showMap: true, mapUrl: '',
+        address: '', phone: '', email: '', whatsapp: '', hours: '', openingHours: '', showMap: true, mapUrl: '',
         seoTitle: '', metaDescription: '',
         hero: { show: true, subheading: '', description: '', image: '', button1Text: 'Contact Us', button2Text: 'Become a Distributor', button2Link: '#/distributor' },
         form: {

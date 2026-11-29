@@ -913,6 +913,7 @@ const tabContent = {
         grid('two',
           field(t, 'email', { type: 'email', label: 'Email address' }),
           field(t, 'hours', { type: 'textarea', rows: 2, label: 'Working hours', placeholder: 'Mon – Sat: 9:00 AM – 7:00 PM' })),
+        field(t, 'openingHours', { label: 'Working hours for Google (code)', placeholder: 'Mo-Sa 09:30-18:00', hint: 'Same hours in Google\'s short format: days Mo Tu We Th Fr Sa Su, 24-hour times. Example: Mo-Sa 09:30-18:00' }),
         field(t, 'address', { type: 'textarea', rows: 3, label: 'Warehouse address', hint: 'Used for the map and "Get directions" too.' }),
         field(t, 'showMap', { type: 'checkbox', label: 'Show a Google map' }),
         field(t, 'mapUrl', { label: 'Google Maps embed link (optional)', placeholder: 'https://www.google.com/maps/embed?pb=…', hint: 'For an exact pin: Google Maps → Share → Embed a map → copy only the link inside src="…". Empty = map of the address.' })),

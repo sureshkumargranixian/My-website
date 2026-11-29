@@ -71,6 +71,7 @@ const orgLd = () => {
   };
   if (ct.phone) d.telephone = ct.phone;
   if (ct.email) d.email = ct.email;
+  if (ct.openingHours) d.openingHours = ct.openingHours;
   if (c.logoFull || c.logo) d.logo = abs(c.logoFull || c.logo);
   if (brands.length) d.brand = brands.map(b => ({ '@type': 'Brand', name: b.name }));
   return d;
