@@ -187,7 +187,7 @@
     bar.innerHTML = '';
     bar.append(
       ct.phone && h('a', { href: telHref(ct.phone) }, icon('phone'), 'Call'),
-      wa && h('a', { href: 'https://wa.me/' + wa + '?text=' + encodeURIComponent(`Hello ${c.siteName}, I would like to enquire about your products.`), target: '_blank', rel: 'noopener' }, icon('chat'), 'WhatsApp'),
+      tabOn('products') && h('button', { type: 'button', onclick: () => openSearch() }, icon('search'), 'Search'),
       tabOn('enquire') && h('a', { href: '#/enquire', class: 'mb-cart' }, h('span', { class: 'mb-ico' }, icon('list'), h('span', { class: 'badge', 'data-cart-count': '' })), 'Cart'),
       tabOn('enquire')
         ? h('a', { href: '#/enquire', class: 'mb-quote' }, icon('quote'), 'Get Quote')
@@ -310,7 +310,15 @@
     let hinted = false;
     try { hinted = sessionStorage.getItem('svt-wa-hint') === '1'; } catch {}
     nudge.hidden = true;
-    if (!hinted) setTimeout(() => { if (panel.hidden) { nudge.hidden = false; try { sessionStorage.setItem('svt-wa-hint', '1'); } catch {} setTimeout(() => { nudge.hidden = true; }, 6000); } }, 4000);
+    const hideNudge = () => { nudge.hidden = true; window.removeEventListener('scroll', hideNudge); document.removeEventListener('pointerdown', hideNudge); };
+    if (!hinted) setTimeout(() => {
+      if (!panel.hidden || window.scrollY > 200) return;
+      nudge.hidden = false;
+      try { sessionStorage.setItem('svt-wa-hint', '1'); } catch {}
+      window.addEventListener('scroll', hideNudge, { passive: true });
+      document.addEventListener('pointerdown', hideNudge);
+      setTimeout(hideNudge, 5000);
+    }, 3500);
   }
 
   function setMenu(open) {
@@ -671,7 +679,6 @@
     home(t) {
       const out = [];
       const pics = (t.heroImages || []).filter(x => x.image).slice(0, 3);
-      const hl = t.highlights.filter(x => x.text);
       out.push(h('section', { class: 'home-intro' }, h('div', { class: 'ab-wrap hero-grid' + (pics.length ? '' : ' no-media') },
         h('div', { class: 'hero-copy' },
           t.eyebrow && h('p', { class: 'hero-pill reveal' }, h('span', { class: 'dot', 'aria-hidden': 'true' }), t.eyebrow),
@@ -681,9 +688,7 @@
           t.description && h('p', { class: 'home-sub reveal' }, t.description),
           h('div', { class: 'btn-row reveal' }, btn(t.buttonText, t.buttonLink, 'gold lg'), btn(t.button2Text, t.button2Link, 'outline lg'))),
         pics.length > 0 && h('div', { class: 'hero-media', 'aria-hidden': 'true' },
-          pics.map((x, i) => h('figure', { class: 'hm hm' + (i + 1) }, h('img', { src: x.image, alt: '', loading: i ? 'lazy' : 'eager' }))),
-          hl[0] && h('div', { class: 'float-badge fb1' }, icon(hl[0].icon, 'icon round'), h('span', {}, hl[0].text)),
-          hl[2] && h('div', { class: 'float-badge fb2' }, icon(hl[2].icon, 'icon round'), h('span', {}, hl[2].text)))),
+          pics.map((x, i) => h('figure', { class: 'hm hm' + (i + 1) }, h('img', { src: x.image, alt: '', loading: i ? 'lazy' : 'eager', decoding: 'async' }))))),
         h('div', { class: 'ab-wrap' }, tape(t.highlights))));
 
       // Facts band – real numbers taken from the catalogue (never invented statistics)
@@ -737,7 +742,8 @@
             h('summary', {}, h('span', { class: 'range-name' }, x.name), h('span', { class: 'range-count' }, String(x.subcategories.length))),
             h('ul', {},
               h('li', {}, h('a', { class: 'range-all', href: '#/products?cat=' + x.id }, 'All ' + x.name)),
-              x.subcategories.map(sname => h('li', {}, h('a', { href: `#/products?cat=${x.id}&sub=${encodeURIComponent(sname)}` }, sname))))))))));
+              x.subcategories.slice(0, 6).map(sname => h('li', {}, h('a', { href: `#/products?cat=${x.id}&sub=${encodeURIComponent(sname)}` }, sname))),
+              x.subcategories.length > 6 && h('li', {}, h('a', { class: 'range-more', href: '#/products?cat=' + x.id }, `+ ${x.subcategories.length - 6} more`)))))))));
       }
 
       const brands = c.tabs.companies.items.filter(b => b.name);
