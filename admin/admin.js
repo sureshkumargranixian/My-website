@@ -211,45 +211,208 @@ function field(obj, key, o = {}) {
   return h('div', { class: 'field' }, h('label', { htmlFor: id }, o.label), input, o.hint && hint(o.hint));
 }
 
+// Recommended pixel sizes for each place a photo is shown (width × height)
+const IMG_SIZES = {
+  slide: () => { const [a, b] = String(content.slider.aspectDesktop || '16:9').split(':').map(Number); return [1920, Math.round(1920 * (b || 9) / (a || 16))]; },
+  banner: [1920, 640], hero: [1920, 800], portrait: [1000, 1250], wide: [1200, 800],
+  gallery: [1200, 900], promo: [1250, 1000], product: [1200, 1200], category: [1200, 800],
+  logo: [600, 200], logoFull: [800, 800], brandLogo: [600, 400],
+};
+const ratioName = (w, h) => { const g = (a, b) => (b ? g(b, a % b) : a); const d = g(w, h); return `${w / d}:${h / d}`; };
+
+// Photo framing editor: drag to move, zoom with slider / wheel / pinch; saves exactly the bright area
+function openCropper(src, o) {
+  return new Promise((resolve, reject) => {
+    const [RW, RH] = o.rec;
+    const allowFit = !!o.contain;
+    const img = new Image();
+    img.onload = () => {
+      const iw = img.naturalWidth, ih = img.naturalHeight;
+      const stage = h('div', { class: 'crop-stage' });
+      const frame = h('div', { class: 'crop-frame' }, h('span', { class: 'crop-grid' }));
+      const pic = h('img', { class: 'crop-img', src, alt: '', draggable: false });
+      stage.append(pic, frame);
+      const zoom = h('input', { type: 'range', min: 0, max: 1000, value: 0, 'aria-label': 'Zoom' });
+      const small = iw < RW || ih < RH;
+      const info = h('p', { class: 'crop-info' },
+        h('span', {}, `Your photo: ${iw} × ${ih} px`), ' · ', h('span', {}, `Recommended: ${RW} × ${RH} px (${ratioName(RW, RH)})`),
+        small ? h('span', { class: 'crop-warn' }, ' – smaller than recommended, it may look a little soft') : h('span', { class: 'crop-ok' }, ' ✓ good size'));
+      const out = h('p', { class: 'hint crop-out' });
+      const dlg = h('dialog', { class: 'crop-dlg', 'aria-label': 'Adjust photo' },
+        h('div', { class: 'crop-head' }, h('h2', {}, 'Adjust the photo'), h('p', { class: 'hint' }, 'Drag the photo to choose what is shown. Zoom with the slider, mouse wheel or two fingers. Only the bright area is saved.')),
+        info, stage,
+        h('div', { class: 'crop-zoom' }, h('span', { 'aria-hidden': 'true' }, '−'), zoom, h('span', { 'aria-hidden': 'true' }, '+')),
+        out,
+        h('div', { class: 'row crop-actions' },
+          h('button', { type: 'button', class: 'secondary', onclick: () => finish(null) }, 'Cancel'),
+          allowFit && h('button', { type: 'button', class: 'secondary', onclick: () => { st.s = minS(); centre(); } }, 'Show whole photo'),
+          h('button', { type: 'button', class: 'secondary', onclick: () => { st.s = coverS(); centre(); } }, 'Fill the frame'),
+          h('button', { type: 'button', onclick: () => finish(render()) }, 'Use this')));
+      document.body.append(dlg);
+      dlg.showModal();
+      dlg.addEventListener('cancel', e => { e.preventDefault(); finish(null); });
+
+      let FW = 0, FH = 0;
+      const st = { s: 1, x: 0, y: 0 };
+      const coverS = () => Math.max(FW / iw, FH / ih);
+      const minS = () => (allowFit ? Math.min(FW / iw, FH / ih) : coverS());
+      const maxS = () => Math.max(coverS() * 4, minS() * 4);
+      const layout = () => {
+        const sw = stage.clientWidth, sh = stage.clientHeight;
+        const k = Math.min((sw - 40) / RW, (sh - 40) / RH);
+        FW = RW * k; FH = RH * k;
+        frame.style.width = FW + 'px'; frame.style.height = FH + 'px';
+      };
+      const clamp = () => {
+        st.s = Math.min(maxS(), Math.max(minS(), st.s));
+        const w = iw * st.s, hh = ih * st.s;
+        st.x = w >= FW ? Math.min(0, Math.max(FW - w, st.x)) : (FW - w) / 2;
+        st.y = hh >= FH ? Math.min(0, Math.max(FH - hh, st.y)) : (FH - hh) / 2;
+      };
+      const draw = () => {
+        clamp();
+        const ox = (stage.clientWidth - FW) / 2, oy = (stage.clientHeight - FH) / 2;
+        pic.style.width = iw * st.s + 'px'; pic.style.height = ih * st.s + 'px';
+        pic.style.transform = `translate(${ox + st.x}px, ${oy + st.y}px)`;
+        const t = (Math.log(st.s) - Math.log(minS())) / (Math.log(maxS()) - Math.log(minS()) || 1);
+        zoom.value = Math.round(t * 1000);
+        const srcW = Math.round(FW / st.s);
+        const ow = Math.min(RW, srcW);
+        out.textContent = `Will be saved at ${ow} × ${Math.round(ow * RH / RW)} px` + (ow < RW * 0.6 ? ' – zoomed in a lot, the photo may look blurry' : '');
+      };
+      const centre = () => { clamp(); st.x = (FW - iw * st.s) / 2; st.y = (FH - ih * st.s) / 2; draw(); };
+      const zoomTo = (ns, cx, cy) => {
+        const r = stage.getBoundingClientRect();
+        const fx = cx - r.left - (stage.clientWidth - FW) / 2, fy = cy - r.top - (stage.clientHeight - FH) / 2;
+        const k = Math.min(maxS(), Math.max(minS(), ns)) / st.s;
+        st.x = fx - (fx - st.x) * k; st.y = fy - (fy - st.y) * k; st.s *= k; draw();
+      };
+      const mid = () => { const r = stage.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+      zoom.addEventListener('input', () => { const t = zoom.value / 1000; zoomTo(Math.exp(Math.log(minS()) + t * (Math.log(maxS()) - Math.log(minS()))), ...mid()); });
+      stage.addEventListener('wheel', e => { e.preventDefault(); zoomTo(st.s * Math.exp(-e.deltaY * 0.0022), e.clientX, e.clientY); }, { passive: false });
+      const pts = new Map(); let last = null, pinch = null;
+      stage.addEventListener('pointerdown', e => {
+        stage.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+        if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), s: st.s }; last = null; } else last = [e.clientX, e.clientY];
+        stage.classList.add('dragging');
+      });
+      stage.addEventListener('pointermove', e => {
+        if (!pts.has(e.pointerId)) return;
+        pts.set(e.pointerId, [e.clientX, e.clientY]);
+        if (pinch && pts.size === 2) { const [a, b] = [...pts.values()]; zoomTo(pinch.s * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); }
+        else if (last) { st.x += e.clientX - last[0]; st.y += e.clientY - last[1]; last = [e.clientX, e.clientY]; draw(); }
+      });
+      const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) { last = null; stage.classList.remove('dragging'); } };
+      stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+      // arrow keys nudge, + / - zoom
+      dlg.addEventListener('keydown', e => {
+        const m = { ArrowLeft: [8, 0], ArrowRight: [-8, 0], ArrowUp: [0, 8], ArrowDown: [0, -8] }[e.key];
+        if (m && e.target === stage) { e.preventDefault(); st.x += m[0]; st.y += m[1]; draw(); }
+        if (e.key === '+' || e.key === '=') zoomTo(st.s * 1.15, ...mid());
+        if (e.key === '-') zoomTo(st.s / 1.15, ...mid());
+      });
+      stage.tabIndex = 0;
+      const onResize = () => { const cx = (st.x - FW / 2) / FW, cy = (st.y - FH / 2) / FH, rel = st.s / coverS(); layout(); st.s = rel * coverS(); st.x = cx * FW + FW / 2; st.y = cy * FH + FH / 2; draw(); };
+      window.addEventListener('resize', onResize);
+      requestAnimationFrame(() => { layout(); st.s = coverS(); centre(); });
+
+      function render() {
+        const srcW = FW / st.s;
+        const ow = Math.max(1, Math.round(Math.min(RW, srcW))), oh = Math.max(1, Math.round(ow * RH / RW));
+        const k = ow / FW;
+        const cv = h('canvas', { width: ow, height: oh });
+        const ctx = cv.getContext('2d');
+        ctx.imageSmoothingQuality = 'high';
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, ow, oh);
+        ctx.drawImage(img, st.x * k, st.y * k, iw * st.s * k, ih * st.s * k);
+        const webp = cv.toDataURL('image/webp', 0.82);
+        return webp.startsWith('data:image/webp') ? webp : cv.toDataURL('image/jpeg', 0.86);
+      }
+      function finish(v) {
+        window.removeEventListener('resize', onResize);
+        dlg.close(); dlg.remove();
+        resolve(v);
+      }
+    };
+    img.onerror = () => reject(new Error('Could not read that image.'));
+    img.src = src;
+  });
+}
+
 function imageField(obj, key, o) {
   const id = nextId();
+  const rec = typeof o.rec === 'function' ? o.rec() : o.rec || (typeof IMG_SIZES[o.size] === 'function' ? IMG_SIZES[o.size]() : IMG_SIZES[o.size]);
+  const canCrop = !!rec && !o.keepTransparency;
   const thumb = h('img', { class: 'thumb' + (o.contain ? ' contain' : ''), alt: '' });
+  if (rec && canCrop) thumb.style.aspectRatio = `${rec[0]} / ${rec[1]}`;
   const status = h('p', { class: 'hint' });
+  const dims = h('p', { class: 'hint img-dims' });
   const url = h('input', {
     id, placeholder: 'https://… (or choose an image above)',
     oninput: e => { obj[key] = e.target.value.trim(); show(false); changed(); },
   });
+  const crop = async src => {
+    try {
+      const v = await openCropper(src, { rec, contain: o.contain });
+      if (v) { obj[key] = v; show(true); changed(); }
+    } catch (err) { status.textContent = err.message; }
+  };
   const file = h('input', {
     type: 'file', accept: 'image/*', hidden: true,
     onchange: async e => {
       const f = e.target.files[0];
       e.target.value = '';
       if (!f) return;
+      if (!f.type.startsWith('image/')) { status.textContent = 'Please choose an image file.'; return; }
       status.textContent = 'Preparing image…';
       try {
-        obj[key] = await processImage(f, o.maxWidth || MAX_IMAGE_WIDTH, o.keepTransparency);
-        show(true);
-        changed();
+        if (canCrop) {
+          // read the file, then let the admin frame it at the right shape
+          const data = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(new Error('Could not read that image.')); r.readAsDataURL(f); });
+          status.textContent = '';
+          await crop(data);
+        } else {
+          obj[key] = await processImage(f, o.maxWidth || MAX_IMAGE_WIDTH, o.keepTransparency);
+          show(true);
+          changed();
+        }
       } catch (err) {
         status.textContent = err.message;
       }
     },
   });
+  const adjust = h('button', { type: 'button', class: 'secondary', onclick: () => obj[key] && crop(adminSrc(obj[key])) }, 'Adjust framing');
   const remove = h('button', { type: 'button', class: 'secondary', onclick: () => { obj[key] = ''; show(true); changed(); } }, 'Remove');
   function show(updateUrl) {
     const v = obj[key] || '';
     thumb.hidden = !v;
-    if (v) thumb.src = adminSrc(v);
+    dims.textContent = '';
+    if (v) {
+      thumb.src = adminSrc(v);
+      thumb.onload = () => {
+        const w = thumb.naturalWidth, hh = thumb.naturalHeight;
+        if (!rec) { dims.textContent = `Size: ${w} × ${hh} px`; return; }
+        const off = Math.abs(w / hh - rec[0] / rec[1]) > 0.03;
+        dims.textContent = `Size: ${w} × ${hh} px` + (w < rec[0] * 0.6 ? ' – smaller than recommended' : '') + (canCrop && off ? ' – different shape, use “Adjust framing” to choose the area shown' : '');
+        dims.classList.toggle('warn', w < rec[0] * 0.6 || (canCrop && off));
+      };
+    }
     if (updateUrl) url.value = v.startsWith('data:') ? '' : v;
     status.textContent = v.startsWith('data:') ? 'New image – uploads when you publish.' : '';
     remove.hidden = !v;
+    adjust.hidden = !v || !canCrop;
   }
   show(true);
-  return h('div', { class: 'field' },
+  const recText = rec
+    ? (canCrop
+      ? `Recommended: ${rec[0]} × ${rec[1]} px (${ratioName(rec[0], rec[1])}${rec[0] === rec[1] ? ', square' : rec[0] > rec[1] ? ', landscape' : ', portrait'}). Any size works – after choosing, drag to set the area shown.`
+      : `Recommended: about ${rec[0]} × ${rec[1]} px, PNG with a transparent background. Shown at its own shape, never cropped.`)
+    : (o.contain ? 'Any size or shape works – it is fitted without cropping.' : 'Any size or shape works – it is resized and cropped to fit automatically.');
+  return h('div', { class: 'field img-field' },
     h('label', { htmlFor: id }, o.label || 'Image'),
-    h('p', { class: 'hint', style: 'margin-top:0' }, o.contain ? 'Any size or shape works – it is fitted without cropping.' : 'Any size or shape works – it is resized and cropped to fit automatically.'),
-    thumb,
-    h('div', { class: 'row', style: 'margin-top:8px' }, h('label', { class: 'btn secondary' }, 'Choose image', file), remove),
+    h('p', { class: 'hint img-rec', style: 'margin-top:0' }, recText),
+    thumb, dims,
+    h('div', { class: 'row', style: 'margin-top:8px' }, h('label', { class: 'btn secondary' }, 'Choose image', file), adjust, remove),
     url, status, o.hint && hint(o.hint));
 }
 
@@ -374,8 +537,8 @@ function sitePage() {
     card('Site',
       grid('two',
         field(content, 'siteName', { label: 'Site name (shown in the menu bar)' }),
-        field(content, 'logo', { type: 'image', label: 'Small logo (menu bar)', maxWidth: 600, keepTransparency: true, contain: true, hint: 'Shown next to the site name at the top of every page.' })),
-      field(content, 'logoFull', { type: 'image', label: 'Full logo (footer)', maxWidth: 1200, keepTransparency: true, contain: true, hint: 'Shown as it is, at its own shape, in the footer.' }),
+        field(content, 'logo', { type: 'image', size: 'logo', label: 'Small logo (menu bar)', maxWidth: 600, keepTransparency: true, contain: true, hint: 'Shown next to the site name at the top of every page.' })),
+      field(content, 'logoFull', { type: 'image', size: 'logoFull', label: 'Full logo (footer)', maxWidth: 1200, keepTransparency: true, contain: true, hint: 'Shown as it is, at its own shape, in the footer.' }),
       grid('three',
         field(content, 'footerSubtitle', { label: 'Footer line 1', placeholder: 'Wholesale Trading & Distribution' }),
         field(content, 'footerLocation', { label: 'Footer line 2 (location)', placeholder: 'Avinashi, Tamil Nadu' }),
@@ -429,7 +592,7 @@ function sitePage() {
         name: 'Image',
         blank: () => ({ image: '', link: '', newTab: false, alt: '', duration: '' }),
         fields: s => h('div', { class: 'slide-item' },
-          field(s, 'image', { type: 'image', label: 'Picture' }),
+          field(s, 'image', { type: 'image', size: 'slide', label: 'Picture' }),
           h('div', {},
             field(s, 'link', { label: 'Link when clicked (optional)', placeholder: 'https://… or #/products', hint: LINK_HINT }),
             field(s, 'newTab', { type: 'checkbox', label: 'Open link in a new tab' }),
@@ -476,7 +639,7 @@ function tabSettings(id) {
     grid('two',
       field(t, 'label', { label: 'Tab name (in the menu)', onChange: renderTabsBar }),
       field(t, 'title', { label: 'Page heading' })),
-    ['products', 'companies', 'gallery', 'enquire'].includes(id) && field(t, 'headerImage', { type: 'image', label: 'Header photo (behind the page heading)', hint: 'Shown with a purple tint so the heading stays readable.' }),
+    ['products', 'companies', 'gallery', 'enquire'].includes(id) && field(t, 'headerImage', { type: 'image', size: 'banner', label: 'Header photo (behind the page heading)', hint: 'Shown with a purple tint so the heading stays readable.' }),
     id === content.tabOrder.find(x => content.tabs[x].enabled) &&
       hint('This is the first tab that is switched on, so it is the page visitors see first.'));
 }
@@ -528,7 +691,7 @@ const tabContent = {
       grid('two',
         field(t.hero, 'buttonText', { label: 'Button text' }),
         field(t.hero, 'buttonLink', { label: 'Button link', placeholder: '#/contact', hint: LINK_HINT })),
-      field(t.hero, 'image', { type: 'image', label: 'Background photo (warehouse or partnership)', hint: 'Shown behind a purple tint so the text stays readable.' }),
+      field(t.hero, 'image', { type: 'image', size: 'hero', label: 'Background photo (warehouse or partnership)', hint: 'Shown behind a purple tint so the text stays readable.' }),
       sub('Highlight boxes under the banner'),
       listEditor(t.hero.badges, {
         name: 'Highlight',
@@ -541,7 +704,7 @@ const tabContent = {
       field(t.who, 'heading', { label: 'Heading' }),
       field(t.who, 'body', { type: 'textarea', rows: 12, label: 'Text', hint: PARA_HINT }),
       h('div', { class: 'slide-item' },
-        field(t.who, 'image', { type: 'image', label: 'Photo (shown on the right)' }),
+        field(t.who, 'image', { type: 'image', size: 'portrait', label: 'Photo (shown on the right)' }),
         h('div', {},
           field(t.who, 'imageAlt', { label: 'Photo description (for screen readers)' }),
           field(t.who, 'caption', { label: 'Label on the photo', placeholder: 'Our warehouse in Avinashi' })))),
@@ -575,7 +738,7 @@ const tabContent = {
         name: 'Photo',
         blank: () => ({ image: '', caption: '' }),
         fields: g => h('div', { class: 'slide-item' },
-          field(g, 'image', { type: 'image', label: 'Photo' }),
+          field(g, 'image', { type: 'image', size: 'wide', label: 'Photo' }),
           field(g, 'caption', { label: 'Caption' })),
       })),
     sectionCard('7. Our distribution network (Tamil Nadu map)', t.network,
@@ -608,7 +771,7 @@ const tabContent = {
         field(t, 'button2Text', { label: 'Second button text' }),
         field(t, 'button2Link', { label: 'Second button link' })),
       sub('Hero photo collage (up to 3)'),
-      listEditor(t.heroImages, { name: 'Photo', blank: () => ({ image: '' }), fields: x => field(x, 'image', { type: 'image', label: 'Photo' }) }),
+      listEditor(t.heroImages, { name: 'Photo', blank: () => ({ image: '' }), fields: x => field(x, 'image', { type: 'image', size: 'portrait', label: 'Photo' }) }),
       sub('Three highlight boxes'),
       listEditor(t.highlights, {
         name: 'Highlight',
@@ -649,7 +812,7 @@ const tabContent = {
       field(t.promo, 'body', { type: 'textarea', rows: 4, label: 'Text' }),
       field(t.promo, 'highlight', { label: 'Highlights', hint: 'Separate with | to show them as gold badges.' }),
       grid('two', field(t.promo, 'buttonText', { label: 'Button text' }), field(t.promo, 'buttonLink', { label: 'Button link' })),
-      field(t.promo, 'image', { type: 'image', label: 'Picture' })),
+      field(t.promo, 'image', { type: 'image', size: 'promo', label: 'Picture' })),
     sectionCard('5. Tamil Nadu map', t.coverage,
       field(t.coverage, 'heading', { label: 'Heading' }),
       field(t.coverage, 'body', { type: 'textarea', rows: 3, label: 'Text' })),
@@ -743,7 +906,7 @@ const tabContent = {
         fields: p => [
           h('div', { class: 'slide-item' },
             h('div', {},
-              field(p, 'image', { type: 'image', label: 'Main photo * (required)', maxWidth: 1600, contain: true }),
+              field(p, 'image', { type: 'image', size: 'product', label: 'Main photo * (required)', maxWidth: 1600, contain: true }),
               !p.image && h('p', { class: 'status-box warn', style: 'margin-top:6px' }, 'A main photo is required before this product can be published.')),
             h('div', {},
               field(p, 'name', { label: 'Product name *', placeholder: 'e.g. Cordless Drill Machine 13 mm' }),
@@ -756,7 +919,7 @@ const tabContent = {
           listEditor(p.images || (p.images = []), {
             name: 'Photo', max: 3,
             blank: () => ({ image: '' }),
-            fields: g => field(g, 'image', { type: 'image', label: 'Photo', maxWidth: 1600, contain: true }),
+            fields: g => field(g, 'image', { type: 'image', size: 'product', label: 'Photo', maxWidth: 1600, contain: true }),
           }),
           field(p, 'description', { type: 'textarea', rows: 3, label: 'Description' }),
           sub('Technical specifications'),
@@ -788,7 +951,7 @@ const tabContent = {
           name: 'Category',
           blank: () => ({ id: '', name: '', description: '', image: '', subcategories: [] }),
           fields: x => h('div', { class: 'slide-item' },
-            field(x, 'image', { type: 'image', label: 'Category photo', maxWidth: 1200 }),
+            field(x, 'image', { type: 'image', size: 'category', label: 'Category photo', maxWidth: 1200 }),
             h('div', {},
               field(x, 'name', { label: 'Category name', onChange: v => {
                 const used = t.items.some(p => p.category === x.id && x.id);
@@ -827,7 +990,7 @@ const tabContent = {
         name: 'Brand',
         blank: () => ({ name: '', description: '', logo: '', categories: [], link: '', newTab: true }),
         fields: x => h('div', { class: 'slide-item' },
-          field(x, 'logo', { type: 'image', label: 'Official logo', maxWidth: 800, keepTransparency: true, contain: true, hint: 'Shown at its own shape (square, oval or round).' }),
+          field(x, 'logo', { type: 'image', size: 'brandLogo', label: 'Official logo', maxWidth: 800, keepTransparency: true, contain: true, hint: 'Shown at its own shape (square, oval or round).' }),
           h('div', {},
             field(x, 'name', { label: 'Brand name', hint: 'Use exactly the same spelling as in your products.' }),
             field(x, 'description', { type: 'textarea', label: 'Short description', rows: 2 }),
@@ -842,7 +1005,7 @@ const tabContent = {
       hint('The main heading is the "Page heading" in Tab settings above.'),
       field(t, 'subheading', { label: 'Sub-heading' }),
       field(t, 'ctaText', { label: 'Button text (goes to the form)' }),
-      field(t, 'image', { type: 'image', label: 'Background photo' })),
+      field(t, 'image', { type: 'image', size: 'hero', label: 'Background photo' })),
     card('2. Introduction & benefits',
       field(t, 'body', { type: 'textarea', rows: 8, label: 'Text', hint: 'The first paragraph is shown as a heading. Leave an empty line between paragraphs.' }),
       sub('Benefits'),
@@ -879,7 +1042,7 @@ const tabContent = {
         name: 'Photo',
         blank: () => ({ image: '', caption: '', category: t.categories[0] || '' }),
         fields: g => h('div', { class: 'slide-item' },
-          field(g, 'image', { type: 'image', label: 'Photo' }),
+          field(g, 'image', { type: 'image', size: 'gallery', label: 'Photo' }),
           h('div', {},
             field(g, 'category', { type: 'select', label: 'Category', options: t.categories.map(x => [x, x]) }),
             field(g, 'caption', { label: 'Caption (optional)' }))),
@@ -949,7 +1112,7 @@ const tabContent = {
           field(t.hero, 'button1Text', { label: 'First button (goes to the form)' }),
           field(t.hero, 'button2Text', { label: 'Second button text' })),
         field(t.hero, 'button2Link', { label: 'Second button link', placeholder: '#/distributor' }),
-        field(t.hero, 'image', { type: 'image', label: 'Background photo (warehouse / dispatch)' }),
+        field(t.hero, 'image', { type: 'image', size: 'hero', label: 'Background photo (warehouse / dispatch)' }),
         hint('Call Now and WhatsApp buttons appear automatically once the numbers are filled in.')),
       card('2. Enquiry form',
         field(t.form, 'show', { type: 'checkbox', label: 'Show this section' }),
@@ -975,7 +1138,7 @@ const tabContent = {
         grid('two',
           field(t.promo, 'buttonText', { label: 'Button text' }),
           field(t.promo, 'buttonLink', { label: 'Button link', placeholder: '#/distributor' })),
-        field(t.promo, 'image', { type: 'image', label: 'Picture' })),
+        field(t.promo, 'image', { type: 'image', size: 'promo', label: 'Picture' })),
       card('4. Tamil Nadu map',
         field(t.coverage, 'show', { type: 'checkbox', label: 'Show this section' }),
         field(t.coverage, 'heading', { label: 'Heading' }),
