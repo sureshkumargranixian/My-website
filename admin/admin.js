@@ -300,12 +300,27 @@ function ratioField(obj, key, o) {
 }
 
 // Repeating list (images, offers, products…) with add / move / delete.
-function listEditor(arr, { name, fields, blank, only }) {
+function listEditor(arr, { name, fields, blank, only, summary, isOpen, onToggle }) {
   const wrap = h('div');
   function render() {
     wrap.innerHTML = '';
     arr.forEach((item, i) => {
       if (only && !only(item)) return;
+      if (summary) {
+        const d = h('details', { class: 'section-item collapsible', open: isOpen ? isOpen(item) : false },
+          h('summary', {}, summary(item, i)),
+          h('div', { class: 'row item-actions-row' },
+            h('button', { type: 'button', class: 'secondary', 'aria-label': 'Move up', onclick: () => move(i, -1) }, '↑'),
+            h('button', { type: 'button', class: 'secondary', 'aria-label': 'Move down', onclick: () => move(i, 1) }, '↓'),
+            h('button', {
+              type: 'button', class: 'danger',
+              onclick: () => { if (confirm(`Delete ${name.toLowerCase()} ${i + 1}?`)) { arr.splice(i, 1); render(); changed(); } },
+            }, 'Delete')),
+          fields(item, i, arr));
+        if (onToggle) d.addEventListener('toggle', () => onToggle(item, d.open));
+        wrap.append(d);
+        return;
+      }
       wrap.append(h('div', { class: 'section-item' },
         h('div', { class: 'slide-head' },
           h('h3', {}, `${name} ${i + 1}`),
@@ -318,11 +333,13 @@ function listEditor(arr, { name, fields, blank, only }) {
             }, 'Delete'))),
         fields(item, i, arr)));
     });
-    if (!arr.length) wrap.append(hint(`No ${name.toLowerCase()}s yet.`));
+    if (!arr.length || (only && !arr.some(only))) wrap.append(hint(`No ${name.toLowerCase()}s ${arr.length ? 'match the filters' : 'yet'}.`));
     wrap.append(h('div', { class: 'row' }, h('button', {
       type: 'button', class: 'secondary',
       onclick: () => {
-        arr.push(blank());
+        const item = blank();
+        arr.push(item);
+        if (onToggle) onToggle(item, true);
         render();
         changed();
         const items = wrap.querySelectorAll('.section-item');
@@ -661,30 +678,59 @@ const tabContent = {
   ],
 
   products: t => {
-    const catOptions = () => t.categories.map(x => [x.id || slug(x.name), x.name || '(unnamed)']);
-    const brandNames = () => [...new Set([...content.tabs.companies.items.map(b => b.name), ...t.items.map(p => p.brand)].filter(Boolean))];
-    const subNames = p => (t.categories.find(x => (x.id || slug(x.name)) === p.category)?.subcategories) || [];
-    let filter = store.get('adminProdFilter', sessionStorage) || '';
+    const catId = x => x.id || slug(x.name);
+    const catOptions = () => t.categories.map(x => [catId(x), x.name || '(unnamed)']);
+    const catName = id => (t.categories.find(x => catId(x) === id) || {}).name || 'No category';
+    const brandList = () => content.tabs.companies.items.map(b => b.name).filter(Boolean);
+    const subNames = p => (t.categories.find(x => catId(x) === p.category)?.subcategories) || [];
+    const f = JSON.parse(store.get('adminProdFilters', sessionStorage) || '{}');
+    const saveF = () => store.set('adminProdFilters', JSON.stringify(f), sessionStorage);
+    const opened = new WeakSet();
     const missing = t.items.filter(p => !p.image || !p.brand || !p.model).length;
     const prodList = h('div');
-    const drawProducts = () => {
+    const countEl = h('p', { class: 'hint' });
+    const matches = p => (!f.cat || p.category === f.cat)
+      && (!f.brand || (f.brand === '-' ? !p.brand : (p.brand || '').toLowerCase() === f.brand.toLowerCase()))
+      && (!f.q || [p.name, p.model, p.brand, p.subcategory].join(' ').toLowerCase().includes(f.q.toLowerCase()));
+
+    const brandSelect = p => {
+      const opts = [['', '— Select brand —'], ...brandList().map(b => [b, b])];
+      if (p.brand && !brandList().some(b => b.toLowerCase() === p.brand.toLowerCase())) opts.push([p.brand, p.brand + ' (not in Brands tab)']);
+      return field(p, 'brand', { type: 'select', label: 'Brand name', options: opts, onChange: drawProducts,
+        hint: 'The list comes from the Brands tab – add a new brand there first.' });
+    };
+    const subSelect = p => {
+      const subs = subNames(p);
+      const opts = [['', '— Select subcategory —'], ...subs.map(x => [x, x])];
+      if (p.subcategory && !subs.includes(p.subcategory)) opts.push([p.subcategory, p.subcategory + ' (not in this category)']);
+      return field(p, 'subcategory', { type: 'select', label: 'Subcategory (product type)', options: opts, onChange: drawProducts });
+    };
+
+    function drawProducts() {
       prodList.innerHTML = '';
-      const shown = filter ? t.items.filter(p => p.category === filter) : t.items;
+      const shown = t.items.filter(matches).length;
+      countEl.textContent = `Showing ${shown} of ${t.items.length} product${t.items.length === 1 ? '' : 's'}.`;
       prodList.append(listEditor(t.items, {
         name: 'Product',
-        only: filter ? p => p.category === filter : null,
-        blank: () => ({ id: '', name: '', category: filter || (t.categories[0]?.id || ''), subcategory: '', brand: '', model: '', description: '', specs: [], variants: '', image: '', isNew: false, isFeatured: false, offer: '' }),
+        only: matches,
+        isOpen: p => opened.has(p),
+        onToggle: (p, open) => { if (open) opened.add(p); else opened.delete(p); },
+        summary: p => h('span', { class: 'prod-sum' },
+          p.image ? h('img', { src: adminSrc(p.image), alt: '' }) : h('span', { class: 'prod-sum-img' }),
+          h('span', { class: 'prod-sum-text' },
+            h('strong', {}, p.name || 'New product'),
+            h('small', {}, [p.brand || 'No brand', catName(p.category), p.subcategory, p.model && 'Model ' + p.model].filter(Boolean).join(' · '))),
+          (!p.image || !p.brand || !p.model) && h('span', { class: 'seo-pill warn' }, 'Incomplete')),
+        blank: () => ({ id: '', name: '', category: f.cat || (t.categories[0] ? catId(t.categories[0]) : ''), subcategory: '', brand: f.brand && f.brand !== '-' ? f.brand : '', model: '', description: '', specs: [], variants: '', image: '', isNew: false, isFeatured: false, offer: '' }),
         fields: p => [
           h('div', { class: 'slide-item' },
             field(p, 'image', { type: 'image', label: 'Product photo', maxWidth: 1200, contain: true }),
             h('div', {},
-              field(p, 'name', { label: 'Product name *' }),
+              field(p, 'name', { label: 'Product name *', placeholder: 'e.g. Cordless Drill Machine 13 mm' }),
+              grid('two', brandSelect(p), field(p, 'model', { label: 'Model number' })),
               grid('two',
-                field(p, 'category', { type: 'select', label: 'Category *', options: catOptions() }),
-                field(p, 'subcategory', { label: 'Subcategory', suggest: () => subNames(p) })),
-              grid('two',
-                field(p, 'brand', { label: 'Brand', suggest: brandNames, hint: 'Only brands you actually supply.' }),
-                field(p, 'model', { label: 'Model number' })))),
+                field(p, 'category', { type: 'select', label: 'Category *', options: catOptions(), onChange: () => { p.subcategory = ''; drawProducts(); } }),
+                subSelect(p)))),
           field(p, 'description', { type: 'textarea', rows: 3, label: 'Description' }),
           sub('Technical specifications'),
           listEditor(p.specs, {
@@ -699,8 +745,7 @@ const tabContent = {
             field(p, 'offer', { label: 'Special offer text (optional)', placeholder: 'e.g. Special price this month' })),
         ],
       }));
-      if (filter && !shown.length) prodList.prepend(hint('No products in this category yet.'));
-    };
+    }
     drawProducts();
     return [
       seoCard(t),
@@ -724,10 +769,20 @@ const tabContent = {
       card('Products',
         missing ? h('p', { class: 'status-box warn' }, `${missing} product(s) are missing a photo, brand or model number – these show as "to be updated" on the site.`) : null,
         hint('Add only real products you supply. Each product gets its own page with "Enquire for Price", "Add to Enquiry Cart" and WhatsApp buttons.'),
-        h('div', { class: 'field' }, h('label', { htmlFor: 'prodFilter' }, 'Show products in'),
-          h('select', { id: 'prodFilter', onchange: e => { filter = e.target.value; store.set('adminProdFilter', filter, sessionStorage); drawProducts(); } },
-            h('option', { value: '' }, `All categories (${t.items.length})`),
-            catOptions().map(([v, l]) => h('option', { value: v, selected: v === filter }, `${l} (${t.items.filter(p => p.category === v).length})`)))),
+        h('div', { class: 'prod-filters' },
+          h('div', { class: 'field' }, h('label', { htmlFor: 'pfCat' }, 'Category'),
+            h('select', { id: 'pfCat', onchange: e => { f.cat = e.target.value; saveF(); drawProducts(); } },
+              h('option', { value: '' }, `All categories (${t.items.length})`),
+              catOptions().map(([v, l]) => h('option', { value: v, selected: v === f.cat }, `${l} (${t.items.filter(p => p.category === v).length})`)))),
+          h('div', { class: 'field' }, h('label', { htmlFor: 'pfBrand' }, 'Brand'),
+            h('select', { id: 'pfBrand', onchange: e => { f.brand = e.target.value; saveF(); drawProducts(); } },
+              h('option', { value: '' }, 'All brands'),
+              brandList().map(b => h('option', { value: b, selected: b === f.brand }, `${b} (${t.items.filter(p => (p.brand || '').toLowerCase() === b.toLowerCase()).length})`)),
+              h('option', { value: '-', selected: f.brand === '-' }, `No brand (${t.items.filter(p => !p.brand).length})`))),
+          h('div', { class: 'field' }, h('label', { htmlFor: 'pfQ' }, 'Search'),
+            h('input', { id: 'pfQ', type: 'search', value: f.q || '', placeholder: 'Name, model…', oninput: e => { f.q = e.target.value; saveF(); drawProducts(); } }))),
+        countEl,
+        hint('Tap a product to open and edit it. New products use the category and brand chosen in the filters.'),
         prodList),
     ];
   },

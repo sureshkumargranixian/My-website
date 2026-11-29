@@ -1432,3 +1432,21 @@ body.site { font-size: 17px; font-variation-settings: "wdth" 100; color: var(--i
   .site .cat-card { position: relative; }
   .site .cat-body h3 a::after { content: ""; position: absolute; inset: 0; }
 }
+
+/* Admin: product list */
+body.admin .prod-filters { display: grid; gap: 0 12px; grid-template-columns: 1fr; }
+@media (min-width: 720px) { body.admin .prod-filters { grid-template-columns: 1fr 1fr 1.2fr; } }
+body.admin details.collapsible { padding: 0; }
+body.admin details.collapsible > summary { list-style: none; cursor: pointer; padding: 10px 12px; }
+body.admin details.collapsible > summary::-webkit-details-marker { display: none; }
+body.admin details.collapsible[open] > summary { border-bottom: 1px solid var(--border); }
+body.admin details.collapsible > :not(summary) { margin-left: 12px; margin-right: 12px; }
+body.admin details.collapsible > :last-child { margin-bottom: 12px; }
+body.admin .item-actions-row { margin-top: 10px; }
+body.admin .prod-sum { display: flex; align-items: center; gap: 12px; }
+body.admin .prod-sum img, body.admin .prod-sum-img { width: 48px; height: 48px; object-fit: contain; border-radius: 6px; border: 1px solid var(--border); background: #fff; flex: 0 0 auto; }
+body.admin .prod-sum-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+body.admin .prod-sum-text small { color: var(--muted); }
+
+/* Respect the hidden attribute everywhere in the admin panel */
+body.admin [hidden] { display: none !important; }
