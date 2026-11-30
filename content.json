@@ -558,7 +558,7 @@
         },
         {
           "name": "Freemans",
-          "logo": "",
+          "logo": "assets/brands/freemans.webp",
           "description": "Hand tools, power tool accessories and measuring tapes.",
           "categories": [
             "hand-tools",
@@ -589,7 +589,7 @@
         },
         {
           "name": "King Kobra",
-          "logo": "",
+          "logo": "assets/brands/king-kobra.webp",
           "description": "Steel nails.",
           "categories": [
             "hardware-cleaning"
@@ -629,7 +629,7 @@
           "newTab": true
         },
         {
-          "logo": "",
+          "logo": "assets/brands/itzu.webp",
           "link": "",
           "newTab": true,
           "name": "Itzu",
@@ -704,7 +704,7 @@
           "description": "Drywall screws and self drilling screws."
         },
         {
-          "logo": "",
+          "logo": "assets/brands/jon-bhandari.webp",
           "link": "",
           "newTab": true,
           "name": "Jon Bhandari",
@@ -784,6 +784,17 @@
           "newTab": true,
           "categories": [
             "adhesives-plumbing"
+          ],
+          "docs": []
+        },
+        {
+          "name": "KBS",
+          "logo": "assets/brands/kbs.webp",
+          "description": "Hand tools.",
+          "link": "",
+          "newTab": true,
+          "categories": [
+            "hand-tools"
           ],
           "docs": []
         }
