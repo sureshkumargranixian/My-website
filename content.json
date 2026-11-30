@@ -537,7 +537,7 @@
         },
         {
           "name": "Norton",
-          "logo": "",
+          "logo": "assets/brands/norton.webp",
           "description": "",
           "categories": [
             "abrasives"
@@ -649,7 +649,7 @@
           "description": "Drywall screws, power tools and accessories."
         },
         {
-          "logo": "",
+          "logo": "assets/brands/nerolac.webp",
           "link": "",
           "newTab": true,
           "name": "Nerolac",
@@ -693,7 +693,7 @@
           "description": "Silicone paste, silicone guns, flashing tapes and spray paints."
         },
         {
-          "logo": "",
+          "logo": "assets/brands/matrix.webp",
           "link": "",
           "newTab": true,
           "name": "Matrix",
@@ -762,6 +762,15 @@
           ],
           "link": "",
           "newTab": true
+        },
+        {
+          "name": "Mechtec",
+          "logo": "assets/brands/mechtec.webp",
+          "description": "",
+          "link": "",
+          "newTab": true,
+          "categories": [],
+          "docs": []
         }
       ],
       "headerImage": "assets/photos/head-brands.webp"
