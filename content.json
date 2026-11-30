@@ -495,7 +495,8 @@
             "CPVC Paste",
             "Teflon Tape",
             "Wood Adhesives",
-            "Flashing Tapes"
+            "Flashing Tapes",
+            "Packing Tapes"
           ]
         },
         {
@@ -766,10 +767,24 @@
         {
           "name": "Mechtec",
           "logo": "assets/brands/mechtec.webp",
-          "description": "",
+          "description": "Power tools and hand tools.",
           "link": "",
           "newTab": true,
-          "categories": [],
+          "categories": [
+            "power-tools",
+            "hand-tools"
+          ],
+          "docs": []
+        },
+        {
+          "name": "Wonder",
+          "logo": "assets/brands/wonder.webp",
+          "description": "Packing tapes.",
+          "link": "",
+          "newTab": true,
+          "categories": [
+            "adhesives-plumbing"
+          ],
           "docs": []
         }
       ],
@@ -1283,7 +1298,10 @@
       "Wood Hole Saw",
       "Granite Core Bit",
       "Yking",
-      "Yorker"
+      "Yorker",
+      "packing tape",
+      "brown tape",
+      "wonder packing tape"
     ],
     "pages": {
       "sub:power-tools/drill-machines": {
