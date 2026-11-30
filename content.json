@@ -762,10 +762,12 @@
         {
           "name": "Eastman",
           "logo": "assets/brands/eastman.webp",
-          "description": "",
+          "description": "Hand tools.",
           "link": "",
           "newTab": true,
-          "categories": [],
+          "categories": [
+            "hand-tools"
+          ],
           "docs": []
         }
       ],
@@ -1278,7 +1280,8 @@
       "wonder packing tape",
       "starcke dry rolls",
       "Polymak",
-      "Polymak Power Tools"
+      "Polymak Power Tools",
+      "eastman hand tools"
     ],
     "pages": {
       "sub:power-tools/drill-machines": {
