@@ -569,7 +569,7 @@
         },
         {
           "name": "Venus",
-          "logo": "",
+          "logo": "assets/brands/venus.webp",
           "description": "Hand tools.",
           "categories": [
             "hand-tools"
@@ -598,8 +598,8 @@
           "newTab": true
         },
         {
-          "name": "Starckee",
-          "logo": "",
+          "name": "Starcke",
+          "logo": "assets/brands/starcke.webp",
           "description": "Abrasives.",
           "categories": [
             "abrasives"
@@ -661,7 +661,7 @@
           "description": "Paint, distemper, masking tapes and rollers."
         },
         {
-          "logo": "",
+          "logo": "assets/brands/sumax.webp",
           "link": "",
           "newTab": true,
           "name": "Sumax",
@@ -683,7 +683,7 @@
           "description": "Abrasives, spray paints and silicone pastes."
         },
         {
-          "logo": "",
+          "logo": "assets/brands/singa.webp",
           "link": "",
           "newTab": true,
           "name": "Singa",
@@ -790,6 +790,17 @@
         {
           "name": "KBS",
           "logo": "assets/brands/kbs.webp",
+          "description": "Hand tools.",
+          "link": "",
+          "newTab": true,
+          "categories": [
+            "hand-tools"
+          ],
+          "docs": []
+        },
+        {
+          "name": "Taparia",
+          "logo": "assets/brands/taparia.webp",
           "description": "Hand tools.",
           "link": "",
           "newTab": true,
@@ -1312,7 +1323,8 @@
       "Yorker",
       "packing tape",
       "brown tape",
-      "wonder packing tape"
+      "wonder packing tape",
+      "starcke dry rolls"
     ],
     "pages": {
       "sub:power-tools/drill-machines": {
