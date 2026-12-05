@@ -131,7 +131,27 @@
 
     const nav = $('navLinks');
     nav.innerHTML = '';
-    navTabs().forEach(id => nav.append(h('li', {}, h('a', { href: '#/' + id, 'data-tab': id }, c.tabs[id].label))));
+    navTabs().forEach(id => {
+      const m = navMenu(id);
+      if (!m) { nav.append(h('li', {}, h('a', { href: '#/' + id, 'data-tab': id }, c.tabs[id].label))); return; }
+      const li = h('li', { class: 'has-dd' });
+      const panelId = 'dd-' + id;
+      const toggle = h('button', { type: 'button', class: 'dd-toggle', 'aria-expanded': 'false', 'aria-controls': panelId, 'aria-label': 'Show ' + c.tabs[id].label + ' sections',
+        onclick: e => { e.stopPropagation(); const open = !li.classList.contains('dd-open'); closeDropdowns(); li.classList.toggle('dd-open', open); toggle.setAttribute('aria-expanded', String(open)); } },
+        h('span', { class: 'dd-chev', 'aria-hidden': 'true', innerHTML: '<svg viewBox="0 0 24 24" width="14" height="14"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' }));
+      li.append(h('div', { class: 'dd-head' }, h('a', { href: '#/' + id, 'data-tab': id }, c.tabs[id].label), toggle), dropdownPanel(id, m, panelId));
+      // desktop: open on hover with a short delay so it does not flicker
+      let t;
+      li.addEventListener('mouseenter', () => { if (!hoverNav()) return; clearTimeout(t); t = setTimeout(() => { closeDropdowns(li); li.classList.add('dd-open'); toggle.setAttribute('aria-expanded', 'true'); }, 60); });
+      li.addEventListener('mouseleave', () => { if (!hoverNav()) return; clearTimeout(t); t = setTimeout(() => { li.classList.remove('dd-open'); toggle.setAttribute('aria-expanded', 'false'); }, 160); });
+      li.addEventListener('keydown', e => { if (e.key === 'Escape') { li.classList.remove('dd-open'); toggle.setAttribute('aria-expanded', 'false'); toggle.focus(); } });
+      nav.append(li);
+    });
+    if (!window.__ddBound) {
+      window.__ddBound = true;
+      document.addEventListener('click', e => { if (!e.target.closest || !e.target.closest('.has-dd')) closeDropdowns(); });
+      window.addEventListener('scroll', () => { if (hoverNav()) closeDropdowns(); }, { passive: true });
+    }
     $('navToggle').hidden = navTabs().length < 2;
 
     const actions = $('headerActions');
@@ -327,6 +347,104 @@
       document.addEventListener('pointerdown', hideNudge);
       setTimeout(hideNudge, 5000);
     }, 3500);
+  }
+
+  // ---------- Drop-down menus (sections of every tab) ----------
+  const hoverNav = () => window.matchMedia('(min-width: 1200px) and (hover: hover)').matches;
+  function closeDropdowns(except) {
+    document.querySelectorAll('#navLinks .has-dd.dd-open').forEach(li => { if (li !== except) { li.classList.remove('dd-open'); const b = li.querySelector('.dd-toggle'); if (b) b.setAttribute('aria-expanded', 'false'); } });
+  }
+  const secHref = (tab, heading) => heading ? `#/${tab}?sec=${slug(heading)}` : '';
+  function navMenu(id) {
+    const t = c.tabs[id];
+    const it = (label, href, o = {}) => href && label ? { label, href, ...o } : null;
+    const clean = a => a.filter(Boolean);
+    if (id === 'home') {
+      const H = t;
+      return { kind: 'list', items: clean([
+        products().some(p => p.isOffer) && it('Special offers', '#/products?show=offers', { icon: 'tag', sub: 'Limited-period prices' }),
+        products().some(p => p.isBestSeller) && it('Best sellers', '#/products?show=bestsellers', { icon: 'star', sub: 'Customer favourites' }),
+        products().some(p => p.isNew) && it('New arrivals', '#/products?show=new', { icon: 'sprout', sub: 'Just added' }),
+        H.howto.show && it(H.howto.heading, secHref('home', H.howto.heading), { icon: 'list', sub: 'Three simple steps' }),
+        it(H.categories.heading || 'Product categories', secHref('home', H.categories.heading), { icon: 'grid', sub: 'Browse by category' }),
+        H.coverage.show && it(H.coverage.heading, secHref('home', H.coverage.heading), { icon: 'pin', sub: 'Where we supply' }),
+      ]) };
+    }
+    if (id === 'about') {
+      return { kind: 'list', items: clean([
+        t.who.show && it('Who we are', secHref('about', t.who.heading), { icon: 'users', sub: 'Our story' }),
+        t.mission.show && t.mission.text && it('Mission & vision', secHref('about', t.mission.heading), { icon: 'handshake', sub: 'What drives us' }),
+        t.why.show && it('Why choose us', secHref('about', t.why.heading), { icon: 'shield', sub: 'What makes us different' }),
+        t.infra.show && it('Our warehouse', secHref('about', t.infra.heading), { icon: 'warehouse', sub: 'Stock & dispatch in Avinashi' }),
+        t.network.show && it('Distribution network', secHref('about', t.network.heading), { icon: 'truck', sub: 'Supply across Tamil Nadu' }),
+      ]) };
+    }
+    if (id === 'products') {
+      return { kind: 'mega', items: cats().map(x => it(x.name, '#/products?cat=' + x.id, { img: x.image, sub: x.subcategories.length ? `${x.subcategories.length} product types` : '' })),
+        side: clean([
+          products().some(p => p.isOffer) && it('Special offers', '#/products?show=offers', { icon: 'tag' }),
+          products().some(p => p.isBestSeller) && it('Best sellers', '#/products?show=bestsellers', { icon: 'star' }),
+          products().some(p => p.isNew) && it('New arrivals', '#/products?show=new', { icon: 'sprout' }),
+          it('Download catalogue', c.catalogPdf || '#/products?print=1', { icon: 'download' }),
+        ]), foot: it('View all products', '#/products') };
+    }
+    if (id === 'companies') {
+      const brands = c.tabs.companies.items.filter(b => b.name);
+      const docs = brands.some(b => (b.docs || []).some(d => d.file || d.link));
+      return { kind: 'brands', items: brands.map(b => it(b.name, '#/products?brand=' + encodeURIComponent(b.name), { img: b.logo })),
+        foot: docs ? it('Catalogues & price lists', '#/companies?sec=all-downloads') : it('All brands', '#/companies') };
+    }
+    if (id === 'distributor') {
+      return { kind: 'list', items: clean([
+        t.benefits.length && it('What we offer', '#/distributor', { icon: 'sprout', sub: 'Support for new distributors' }),
+        t.steps.show && it(t.steps.heading, secHref('distributor', t.steps.heading), { icon: 'list', sub: 'Simple steps' }),
+        it('Register now', '#/distributor?form=1', { icon: 'handshake', sub: 'Fill the registration form' }),
+      ]) };
+    }
+    if (id === 'gallery') {
+      const cs = (t.categories || []).filter(Boolean);
+      return cs.length ? { kind: 'list', items: [it('All photos', '#/gallery', { icon: 'image' }), ...cs.map(x => it(x, '#/gallery?cat=' + encodeURIComponent(x), { icon: 'image' }))] } : null;
+    }
+    if (id === 'contact') {
+      const ct = t, wa = waNumber();
+      return { kind: 'list', items: clean([
+        it('Send an enquiry', '#/contact?form=1', { icon: 'mail', sub: 'We reply quickly' }),
+        ct.info.show && it(ct.info.heading || 'Contact information', secHref('contact', ct.info.heading), { icon: 'phone', sub: ct.phone || '' }),
+        wa && it('WhatsApp us', 'https://wa.me/' + wa, { icon: 'chat', sub: 'Chat with our team', ext: true }),
+        ct.address && it('Get directions', safeLink(ct.mapLink) || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(String(ct.address).replace(/\s*\n\s*/g, ' ')), { icon: 'pin', sub: 'Avinashi warehouse', ext: true }),
+        ct.faq.show && it('FAQ', '#/contact?sec=faq', { icon: 'quote', sub: 'Common questions' }),
+      ]) };
+    }
+    return null;
+  }
+  function dropdownPanel(id, m, panelId) {
+    const go = (x, i, inner) => h('a', { class: 'dd-item', href: x.href, style: `--i:${i}`, ...(x.ext ? { target: '_blank', rel: 'noopener' } : {}), onclick: () => onDdClick(x.href) }, inner);
+    let body;
+    if (m.kind === 'mega') {
+      body = h('div', { class: 'dd-mega' },
+        h('div', { class: 'dd-cats' }, m.items.filter(Boolean).map((x, i) => go(x, i, [
+          x.img ? h('img', { src: x.img, alt: '', loading: 'lazy' }) : h('span', { class: 'dd-ico' }, icon('box')),
+          h('span', { class: 'dd-txt' }, h('strong', {}, x.label), x.sub && h('small', {}, x.sub))]))),
+        m.side.length > 0 && h('div', { class: 'dd-side' }, h('p', { class: 'dd-label' }, 'Quick links'), m.side.map((x, i) => go(x, i + 4, [h('span', { class: 'dd-ico' }, icon(x.icon)), h('strong', {}, x.label)]))));
+    } else if (m.kind === 'brands') {
+      body = h('div', { class: 'dd-brands' }, m.items.filter(Boolean).map((x, i) => go(x, i, x.img ? h('img', { src: x.img, alt: x.label, loading: 'lazy', title: x.label }) : h('strong', {}, x.label))));
+    } else {
+      body = h('div', { class: 'dd-list' }, m.items.map((x, i) => go(x, i, [h('span', { class: 'dd-ico' }, icon(x.icon || 'arrow')), h('span', { class: 'dd-txt' }, h('strong', {}, x.label), x.sub && h('small', {}, x.sub))])));
+    }
+    return h('div', { class: 'dd dd-k-' + m.kind, id: panelId },
+      h('div', { class: 'dd-inner' }, body, m.foot && h('a', { class: 'dd-foot', href: m.foot.href, onclick: () => onDdClick(m.foot.href) }, m.foot.label, icon('arrow'))));
+  }
+  function onDdClick(href) {
+    closeDropdowns(); setMenu(false);
+    if (href === location.hash) jumpToSection(); // same address: hashchange will not fire
+  }
+  // Scroll to ?sec=… (a section heading turned into an id) after the page renders
+  function jumpToSection() {
+    const sec = new URLSearchParams((location.hash.split('?')[1]) || '').get('sec');
+    if (!sec) return;
+    const el = document.getElementById('sec-' + sec) || document.getElementById(sec);
+    if (!el) return;
+    setTimeout(() => { const y = el.getBoundingClientRect().top + window.scrollY - 96; window.scrollTo({ top: y, behavior: reduceMotion() ? 'auto' : 'smooth' }); }, 120);
   }
 
   function setMenu(open) {
@@ -2077,13 +2195,15 @@
     }
     main.append(...[pages[id](c.tabs[id], params, rest)].flat().filter(Boolean));
     setMeta(id, rest, params);
+    main.querySelectorAll('section h2, .faq-wrap h2').forEach(h2 => { const sec = h2.closest('section'); if (sec && !sec.id) sec.id = 'sec-' + slug(h2.textContent); });
     reveal(main);
     renderDecor(id, params, rest);
     countUp(main);
     tilt(main);
     onScrollFx();
     updateCartBadges();
-    if (scroll) window.scrollTo({ top: 0 });
+    if (params.get('sec')) jumpToSection();
+    else if (scroll) window.scrollTo({ top: 0 });
   }
 
   async function start() {
