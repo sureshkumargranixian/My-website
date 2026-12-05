@@ -50,6 +50,12 @@
     mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/>',
     chat: '<path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.5a8.4 8.4 0 1 1 15.4-4.4z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    fb: '<path d="M14 8h2.5V4.5H14a4 4 0 0 0-4 4V11H7.5v3.5H10V21h3.5v-6.5H16l.5-3.5h-3V9a1 1 0 0 1 1-1z"/>',
+    ig: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8"/>',
+    yt: '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3z"/>',
+    in: '<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 8v.01M11.5 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M11.5 10.5V16"/>',
+    xx: '<path d="M4 4l16 16M20 4 4 20"/>',
+    store: '<path d="M4 9h16l-1.5-4.5h-13z"/><path d="M5 9v11h14V9"/><path d="M10 20v-5h4v5"/>',
     receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
     verified: '<path d="M12 2.5l2.4 1.8 3-.2.9 2.9 2.4 1.8-1 2.8 1 2.8-2.4 1.8-.9 2.9-3-.2L12 21.5l-2.4-1.8-3 .2-.9-2.9-2.4-1.8 1-2.8-1-2.8 2.4-1.8.9-2.9 3 .2z"/><path d="m8.6 12 2.3 2.3 4.5-4.6"/>',
     padlock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
@@ -203,6 +209,7 @@
           h('h2', {}, 'Contact'),
           contactLines.length ? h('ul', { class: 'ft-contact' }, contactLines) : null)),
       c.trust.onFooter && trustTags('footer'),
+      socialRow(),
       h('div', { class: 'ft-bottom' },
         h('span', {}, `© ${new Date().getFullYear()} ${c.siteName}. All rights reserved. · `, h('a', { class: 'ft-admin', href: 'admin/' }, icon('padlock'), 'Admin login'))));
   }
@@ -657,6 +664,16 @@
       h('p', { class: 'trust-head' }, icon('verified'), c.trust.heading || 'Why businesses trust us'), tags));
   }
 
+  // Social / listing links: shown only when the admin has filled them in
+  const SOCIAL = [['facebook', 'Facebook', 'fb'], ['instagram', 'Instagram', 'ig'], ['youtube', 'YouTube', 'yt'], ['linkedin', 'LinkedIn', 'in'], ['x', 'X', 'xx'], ['indiamart', 'IndiaMART', 'store'], ['justdial', 'JustDial', 'store'], ['google', 'Google reviews', 'star']];
+  const socialLinks = () => SOCIAL.map(([k, label, ic]) => [safeLink(c.tabs.contact.social[k]), label, ic]).filter(([u]) => u);
+  function socialRow(cls = '') {
+    const list = socialLinks();
+    if (!list.length) return null;
+    return h('nav', { class: 'social-row ' + cls, 'aria-label': 'Follow us' }, h('span', { class: 'social-label' }, 'Follow us'),
+      list.map(([href, label, ic]) => h('a', { href, target: '_blank', rel: 'noopener', 'aria-label': label, title: label }, icon(ic))));
+  }
+
   // Proprietor's signature block (About page)
   function ownerSign() {
     const ct = c.tabs.contact;
@@ -1011,14 +1028,16 @@
       if (t.stats.show) {
         const nTypes = cats().reduce((n, x) => n + x.subcategories.length, 0);
         const nBrands = c.tabs.companies.items.filter(b => b.name).length;
+        const hide = t.stats.hideCounts || [];
         const facts = [
-          [cats().length, t.stats.categoriesLabel],
-          [nTypes, t.stats.typesLabel],
-          nBrands && [nBrands, t.stats.brandsLabel],
-          products().length && [products().length, t.stats.productsLabel],
+          ...t.stats.custom.map(x => [parseInt(x.value, 10) || 0, x.label, x.suffix || '']),
+          !hide.includes('categories') && [cats().length, t.stats.categoriesLabel],
+          !hide.includes('types') && [nTypes, t.stats.typesLabel],
+          !hide.includes('brands') && nBrands && [nBrands, t.stats.brandsLabel],
+          !hide.includes('products') && products().length && [products().length, t.stats.productsLabel],
         ].filter(Boolean).filter(([n, l]) => n && l);
         if (facts.length) out.push(h('section', { class: 'facts' }, h('div', { class: 'ab-wrap' }, h('ul', { class: 'facts-row', style: `--n:${facts.length + (t.stats.extra ? 1 : 0)}` },
-          facts.map(([n, l]) => h('li', { class: 'reveal' }, h('strong', { class: 'count', 'data-to': n }, String(n)), h('span', {}, l))),
+          facts.map(([n, l, suf]) => h('li', { class: 'reveal' }, h('strong', { class: 'count', 'data-to': n, 'data-suffix': suf || '' }, String(n) + (suf || '')), h('span', {}, l))),
           t.stats.extra && h('li', { class: 'reveal fact-text' }, h('strong', {}, icon('truck')), h('span', {}, t.stats.extra))))));
       }
 
@@ -1461,6 +1480,7 @@
               h('h3', {}, label),
               value ? h('p', { class: 'pre ct-value' }, value) : h('p', { class: 'ct-value placeholder' }, 'Coming soon'),
               value && href && h('a', { class: 'text-link', href, target: /^https/.test(href) ? '_blank' : null, rel: 'noopener' }, action)))),
+          socialRow('on-contact'),
           mapSrc && h('div', { class: 'ct-mapframe reveal' },
             h('iframe', { src: mapSrc, title: 'Google Map – ' + mapQ, loading: 'lazy', referrerPolicy: 'no-referrer-when-downgrade', allowFullscreen: true }),
             h('a', { class: 'btn gold', href: mapsLink, target: '_blank', rel: 'noopener' }, icon('pin'), 'Open in Google Maps')))));
@@ -2060,7 +2080,7 @@
       const el = en.target, to = +el.dataset.to, t0 = performance.now(), dur = 1400;
       const step = now => {
         const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-        el.textContent = String(Math.round(to * e)); // exact count, never inflated
+        el.textContent = String(Math.round(to * e)) + (k >= 1 ? (el.dataset.suffix || '') : ''); // exact figure; '+' only where the owner gave it
         if (k < 1) requestAnimationFrame(step);
       };
       el.textContent = '0';
@@ -2163,6 +2183,7 @@
     if (ct.openingHours) data.openingHours = ct.openingHours;
     if (ct.gst) data.taxID = ct.gst;
     if (ct.mapLink) data.hasMap = ct.mapLink;
+    if (socialLinks().length) data.sameAs = socialLinks().map(([u]) => u);
     if (ct.established) data.foundingDate = String(ct.established);
     if (ct.owner) data.founder = { '@type': 'Person', name: ct.owner };
     if (c.logoFull || c.logo) data.logo = new URL(c.logoFull || c.logo, location.href).href;

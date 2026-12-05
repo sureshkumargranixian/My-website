@@ -78,6 +78,8 @@ const orgLd = () => {
   if (ct.openingHours) d.openingHours = ct.openingHours;
   if (ct.gst) d.taxID = ct.gst;
   if (ct.mapLink) d.hasMap = ct.mapLink;
+  const same = Object.values(ct.social || {}).filter(u => /^https?:\/\//.test(u || ''));
+  if (same.length) d.sameAs = same;
   if (ct.established) d.foundingDate = String(ct.established);
   if (ct.owner) d.founder = { '@type': 'Person', name: ct.owner };
   if (c.logoFull || c.logo) d.logo = abs(c.logoFull || c.logo);

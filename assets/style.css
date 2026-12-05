@@ -3007,3 +3007,12 @@ body.admin .seo-link a, body.admin .seo-todo, body.admin .seo-table td { overflo
   .site .brand { min-width: 0; gap: 8px; }
   .site .brand span { font-size: clamp(.86rem, 3.9vw, 1rem) !important; }
 }
+/* social links (shown only when filled in admin) */
+.site .social-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; padding: 14px clamp(16px, 4vw, 32px) 0; }
+.site .social-label { font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.6); margin-right: 4px; }
+.site .social-row a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.08); color: #FFE6A0 !important; transition: background .2s ease, transform .2s var(--ease); }
+.site .social-row a:hover { background: var(--g-gold); color: #45283F !important; transform: translateY(-2px); }
+.site .social-row .icon svg { width: 19px; height: 19px; }
+.site .social-row.on-contact { justify-content: flex-start; padding: 22px 0 0; }
+.site .social-row.on-contact .social-label { color: var(--muted); }
+.site .social-row.on-contact a { background: #fff; color: var(--plum) !important; box-shadow: var(--surf); }

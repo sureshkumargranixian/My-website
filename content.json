@@ -172,7 +172,7 @@
       "coverage": {
         "show": true,
         "heading": "From Avinashi to Businesses Across Tamil Nadu.",
-        "body": "Our warehouse in Avinashi serves as our operational base. Through transport services, we arrange goods dispatch to customers across Tamil Nadu."
+        "body": "Our warehouse in Avinashi is our base for stock and dispatch. We regularly deliver to Tiruppur, Coimbatore, Erode, Salem, Namakkal, Karur, Trichy and Dindigul – in our own vehicle nearby, and through lorry and transport services further away."
       },
       "brands": {
         "show": true,
@@ -241,7 +241,25 @@
         {
           "image": "assets/photos/cat-abrasives.webp"
         }
-      ]
+      ],
+      "stats": {
+        "custom": [
+          {
+            "value": "20",
+            "suffix": "+",
+            "label": "Years of family trading experience"
+          },
+          {
+            "value": "250",
+            "suffix": "+",
+            "label": "Regular customers"
+          }
+        ],
+        "hideCounts": [
+          "categories",
+          "products"
+        ]
+      }
     },
     "about": {
       "label": "About Us",
@@ -274,7 +292,7 @@
       "who": {
         "show": true,
         "heading": "Welcome to Sri Velmurugan Traders!",
-        "body": "Sri Velmurugan Traders is a wholesale trading and distribution company based in Avinashi, Tamil Nadu. We are committed to making product sourcing simple, convenient and reliable for businesses across Tamil Nadu.\n\nWe believe that every business, whether big or small, deserves the right support and opportunity to grow.\n\nWith our warehouse in Avinashi, we arrange goods transportation to customers throughout Tamil Nadu.\n\n! What makes us different is our approach to business. We welcome smaller quantity orders and proudly support new distributors who are taking their first steps in the wholesale business.\n\nWe don't believe that you need to be a big business to work with us. Every customer matters, every order matters and every business relationship is valuable to us.\n\nWe believe in making commitments we can fulfil, standing by our word and building relationships based on trust.\n\nOur goal is simple – to support your business today and grow together tomorrow.",
+        "body": "Sri Velmurugan Traders is a wholesale trading and distribution company based in Avinashi, Tamil Nadu. We come from a family with over 20 years of experience in trading, and in 2019 we started Sri Velmurugan Traders to bring that experience to tools and hardware wholesale.\n\nToday we supply more than 250 regular customers – mainly hardware shops, paint shops and wholesalers – across Tiruppur, Coimbatore, Erode, Salem, Namakkal, Karur, Trichy and Dindigul.\n\nWith our warehouse on Mangalam Road, Avinashi, we deliver in our own vehicle to nearby areas, send goods by lorry and transport services across Tamil Nadu, and customers can also collect orders from our warehouse.\n\n! What makes us different is our approach to business. We welcome smaller quantity orders and proudly support new distributors who are taking their first steps in the wholesale business.\n\nWe believe in making commitments we can fulfil, standing by our word and building relationships based on trust.\n\nOur goal is simple – to support your business today and grow together tomorrow.",
         "image": "assets/photos/warehouse-racks.webp",
         "imageAlt": "Warehouse racks with stocked cartons",
         "caption": ""
@@ -371,7 +389,7 @@
       "network": {
         "show": true,
         "heading": "Our Distribution Network",
-        "body": "From our warehouse in Avinashi, we arrange goods dispatch through transport services to customers in different parts of Tamil Nadu, helping them receive their supplies conveniently."
+        "body": "From our warehouse in Avinashi we supply customers in Tiruppur, Coimbatore, Erode, Salem, Namakkal, Karur, Trichy and Dindigul. Nearby orders go out in our own vehicle – usually the same or next day – and other towns are served through lorry and transport services, usually within 1–3 days. Customers can also collect their orders from our warehouse."
       }
     },
     "products": {
@@ -385,9 +403,23 @@
         {
           "id": "machineries",
           "name": "Machineries",
-          "description": "Workshop and industrial machinery for businesses and workshops. Ask us about the machines you need.",
+          "description": "Drilling machines, chop saws, cut-off and mitre saws, angle grinders, breaker machines, battery machines, blowers, heat guns, putty mixers, concrete vibrators, chainsaws and brush cutters.",
           "image": "assets/photos/cat-machineries.webp",
-          "subcategories": []
+          "subcategories": [
+            "Drilling Machines",
+            "Chop Saws",
+            "Cut-off Machines",
+            "Mitre Saws",
+            "Angle Grinders",
+            "Breaker Machines",
+            "Battery Machines",
+            "Blowers",
+            "Heat Guns",
+            "Putty Mixer Machines",
+            "Concrete Vibrators",
+            "Chainsaws",
+            "Brush Cutters"
+          ]
         },
         {
           "id": "hand-tools",
@@ -1447,12 +1479,20 @@
       "a": "Our warehouse is at 1/283-2, Senthil Rice Mill Compound, Mangalam Road, Avinashi – 641654, Tamil Nadu. It is our base for stock management and dispatch, and we arrange goods transport to customers across Tamil Nadu."
     },
     {
+      "q": "Can I visit your warehouse?",
+      "a": "Yes, you are welcome to visit our warehouse at 1/283-2, Senthil Rice Mill Compound, Mangalam Road, Avinashi. Please call us before you come (Monday – Saturday, 9:30 AM – 6:00 PM) so we can have your items ready."
+    },
+    {
       "q": "Do you supply products outside Avinashi?",
-      "a": "Yes. We supply customers throughout Tamil Nadu."
+      "a": "Yes. We regularly supply customers in Tiruppur, Coimbatore, Erode, Salem, Namakkal, Karur, Trichy and Dindigul, and arrange goods transport to other parts of Tamil Nadu too."
+    },
+    {
+      "q": "Who do you supply?",
+      "a": "Mainly hardware shops, paint shops and wholesalers. We supply more than 250 regular customers across Tamil Nadu, and we also support new distributors who are just starting out."
     },
     {
       "q": "Do you arrange transport throughout Tamil Nadu?",
-      "a": "Yes. We arrange goods transportation to customers throughout Tamil Nadu through transport services. Share your location with your enquiry and we will discuss dispatch for your order."
+      "a": "Yes. Nearby orders are delivered in our own vehicle, usually the same or next day. Other towns are served through lorry and transport services, usually within 1–3 days. You can also collect your order from our Avinashi warehouse."
     },
     {
       "q": "Do you accept small quantity orders?",
@@ -1499,7 +1539,7 @@
     "siteUrl": "https://sureshkumargranixian.github.io/My-website/",
     "googleVerification": "",
     "bingVerification": "",
-    "areas": "Tiruppur, Coimbatore, Erode",
+    "areas": "Tiruppur, Coimbatore, Erode, Salem, Namakkal, Karur, Trichy, Dindigul",
     "keywords": [
       "Power Tools",
       "Hand Tools",
@@ -1608,7 +1648,15 @@
       "starcke dry rolls",
       "Polymak",
       "Polymak Power Tools",
-      "eastman hand tools"
+      "eastman hand tools",
+      "chop saw",
+      "mitre saw",
+      "heat gun",
+      "blower machine",
+      "concrete vibrator",
+      "chainsaw",
+      "brush cutter",
+      "putty mixer machine"
     ],
     "pages": {
       "sub:power-tools/drill-machines": {
@@ -1887,12 +1935,12 @@
       {
         "icon": "calendar",
         "title": "Since {since}",
-        "detail": "Wholesale supply in Tamil Nadu"
+        "detail": "20+ years family trading experience"
       },
       {
-        "icon": "pin",
-        "title": "All Tamil Nadu",
-        "detail": "Goods transport arranged"
+        "icon": "users",
+        "title": "250+ Customers",
+        "detail": "Shops & wholesalers across TN"
       },
       {
         "icon": "box",

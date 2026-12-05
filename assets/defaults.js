@@ -34,7 +34,7 @@ window.SiteDefaults = (function () {
         button2Text: 'Become a Distributor', button2Link: '#/distributor',
         highlights: [], heroImages: [],
         howto: { show: true, heading: 'How Ordering Works', intro: '', steps: [] },
-        stats: { show: true, categoriesLabel: 'Product categories', typesLabel: 'Product types', brandsLabel: 'Brands', productsLabel: 'Products listed', extra: 'Supply across Tamil Nadu' },
+        stats: { show: true, categoriesLabel: 'Product categories', typesLabel: 'Product types', brandsLabel: 'Brands', productsLabel: 'Products listed', extra: 'Supply across Tamil Nadu', custom: [], hideCounts: [] },
         categories: { show: true, heading: 'Our Product Categories', intro: '' },
         why: { show: true, heading: '', cards: [] },
         promo: { show: true, heading: '', body: '', buttonText: '', buttonLink: '#/distributor', image: '' },
@@ -109,6 +109,7 @@ window.SiteDefaults = (function () {
         label: 'Contact Us', enabled: true, title: 'Contact us', intro: '',
         address: '', phone: '', email: '', whatsapp: '', hours: '', openingHours: '', showMap: true, mapUrl: '', mapLink: '',
         gst: '', established: '', owner: '', ownerTitle: 'Proprietor', showOwner: true, paymentTerms: '', dispatchTerms: '', billTerms: '',
+        social: { facebook: '', instagram: '', youtube: '', linkedin: '', x: '', indiamart: '', justdial: '', google: '' },
         seoTitle: '', metaDescription: '',
         hero: { show: true, subheading: '', description: '', image: '', button1Text: 'Contact Us', button2Text: 'Become a Distributor', button2Link: '#/distributor' },
         form: {
@@ -182,6 +183,9 @@ window.SiteDefaults = (function () {
 
     mergeSections(T.home, D.home, ['howto', 'stats', 'categories', 'why', 'promo', 'coverage', 'brands', 'featured', 'newArrivals', 'offers', 'bestSellers', 'testimonials', 'cta']);
     T.home.highlights = arr(T.home.highlights);
+    T.home.stats.custom = arr(T.home.stats.custom).filter(x => x && x.label);
+    T.home.stats.hideCounts = arr(T.home.stats.hideCounts);
+    T.contact.social = { ...D.contact.social, ...obj(T.contact.social) };
     T.home.heroImages = arr(T.home.heroImages);
     T.home.howto.steps = arr(T.home.howto.steps);
     T.home.why.cards = arr(T.home.why.cards);
