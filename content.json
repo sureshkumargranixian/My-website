@@ -449,16 +449,11 @@
         {
           "id": "power-tools",
           "name": "Power Tools",
-          "description": "Drill machines (10 mm, 13 mm, battery), hammer machines, breakers, impact wrenches, grinders, cutters and accessories – drill bits, chucks, hammering bits, hole saws and core bits.",
+          "description": "Hammer machines, impact wrenches, wall cutters, wood cutters and power tool accessories – drill bits, drill chucks, hammering bits, masonry bits, hole saws and granite core bits.",
           "image": "assets/photos/cat-power-tools-bosch.webp",
           "subcategories": [
-            "Drill Machines",
-            "Battery Machines",
             "Hammer Machines",
-            "Breaker Machines",
             "Impact Wrenches",
-            "Angle Grinders",
-            "Cutting Machines",
             "Wall Cutters",
             "Wood Cutters",
             "Drill Bits",
@@ -630,8 +625,8 @@
         {
           "id": "bosch-professional-impact-drill",
           "name": "Bosch Professional Impact Drill",
-          "category": "power-tools",
-          "subcategory": "Drill Machines",
+          "category": "machineries",
+          "subcategory": "Drilling Machines",
           "brand": "Bosch",
           "model": "",
           "description": "",
@@ -1659,59 +1654,6 @@
       "putty mixer machine"
     ],
     "pages": {
-      "sub:power-tools/drill-machines": {
-        "intro": "Sri Velmurugan Traders supplies drill machines wholesale from our warehouse in Avinashi – 10 mm and 13 mm electric drill machines and battery (cordless) drills from brands including Bosch, Caltex and Polymak. Carpenters, masons, electricians, building contractors and workshops buy from us, along with hardware shops and dealers across Tamil Nadu. We also supply the accessories that go with every drill – drill chucks, drill bits, hammering bits, masonry bits, hole saws and granite core bits. Small quantity orders are welcome.",
-        "description": "10 mm, 13 mm and battery drill machines wholesale – Bosch, Caltex, Polymak – plus drill bits and chucks. Avinashi, supplying Tiruppur, Coimbatore, Erode and all Tamil Nadu.",
-        "supply": [
-          "10 mm drill machines",
-          "13 mm drill machines",
-          "Battery (cordless) drill machines",
-          "Drill chucks and drill bits"
-        ],
-        "brands": [
-          "Bosch",
-          "Caltex",
-          "Polymak"
-        ],
-        "usedBy": [
-          "Carpenters",
-          "Masons",
-          "Electricians",
-          "Building contractors",
-          "Workshops"
-        ],
-        "related": [
-          "Battery Machines",
-          "Hammer Machines",
-          "Drill Bits",
-          "Drill Chucks",
-          "Masonry Bits"
-        ]
-      },
-      "sub:power-tools/battery-machines": {
-        "intro": "Battery (cordless) drill machines for drilling and screwing where there is no power point – on site, on ladders and in finished homes. Sri Velmurugan Traders supplies battery drills from our drill machine range (Bosch, Caltex and Polymak) to electricians, carpenters, contractors and hardware shops across Tamil Nadu. Ask us which models and battery options are in stock. Small quantity orders are welcome.",
-        "description": "Battery (cordless) drill machines wholesale – Bosch, Caltex, Polymak – for electricians, carpenters and contractors. Supply across Tamil Nadu from Avinashi.",
-        "supply": [
-          "Battery (cordless) drill machines",
-          "Drill bits for battery drills"
-        ],
-        "brands": [
-          "Bosch",
-          "Caltex",
-          "Polymak"
-        ],
-        "usedBy": [
-          "Electricians",
-          "Carpenters",
-          "Building contractors",
-          "Workshops"
-        ],
-        "related": [
-          "Drill Machines",
-          "Drill Bits",
-          "Impact Wrenches"
-        ]
-      },
       "sub:power-tools/hammer-machines": {
         "intro": "Hammer machines (rotary hammer drills) for drilling into concrete, brick and stone – for anchors, electrical conduits, plumbing lines and fixing work. Sri Velmurugan Traders supplies hammer machines to masons, electricians, building contractors and hardware shops across Tamil Nadu, together with hammering bits, masonry bits and concrete hole saws. Small quantity orders are welcome.",
         "description": "Hammer machines (rotary hammer drills) wholesale for concrete and masonry drilling, with hammering bits and masonry bits. Bosch, Caltex, Polymak. Tamil Nadu supply.",
@@ -1739,27 +1681,6 @@
           "Breaker Machines"
         ]
       },
-      "sub:power-tools/breaker-machines": {
-        "intro": "Breaker machines (demolition hammers) for breaking concrete, floors and walls during renovation and building work. Sri Velmurugan Traders supplies breaker machines wholesale to building contractors, masons and hardware shops across Tamil Nadu from our Avinashi warehouse. Small quantity orders are welcome.",
-        "description": "Breaker machines (demolition hammers) wholesale for concrete and floor breaking – Bosch, Caltex, Polymak. Supplying contractors and shops across Tamil Nadu.",
-        "supply": [
-          "Breaker machines (demolition hammers)"
-        ],
-        "brands": [
-          "Bosch",
-          "Caltex",
-          "Polymak"
-        ],
-        "usedBy": [
-          "Building contractors",
-          "Masons",
-          "Renovation work"
-        ],
-        "related": [
-          "Hammer Machines",
-          "Hammering Bits"
-        ]
-      },
       "sub:power-tools/impact-wrenches": {
         "intro": "Impact wrenches for fast tightening and loosening of nuts and bolts – used in workshops, fabrication, vehicle service and construction. Sri Velmurugan Traders supplies impact wrenches wholesale to workshops, contractors and hardware shops across Tamil Nadu. Small quantity orders are welcome.",
         "description": "Impact wrenches wholesale for workshops, fabrication and construction – Bosch, Caltex, Polymak. Supply across Tamil Nadu from Avinashi.",
@@ -1777,7 +1698,7 @@
           "Building contractors"
         ],
         "related": [
-          "Drill Machines",
+          "Drilling Machines",
           "Battery Machines"
         ]
       },
@@ -1795,7 +1716,7 @@
           "Workshops"
         ],
         "related": [
-          "Drill Machines",
+          "Drilling Machines",
           "Drill Chucks",
           "Masonry Bits"
         ]
@@ -1813,7 +1734,7 @@
           "Tool service centres"
         ],
         "related": [
-          "Drill Machines",
+          "Drilling Machines",
           "Drill Bits"
         ]
       },
@@ -1847,7 +1768,7 @@
           "Hardware shops"
         ],
         "related": [
-          "Drill Machines",
+          "Drilling Machines",
           "Hammer Machines",
           "Hammering Bits"
         ]
@@ -1882,7 +1803,7 @@
           "Hardware shops"
         ],
         "related": [
-          "Drill Machines",
+          "Drilling Machines",
           "Concrete Hole Saws"
         ]
       },
@@ -1900,6 +1821,80 @@
         "related": [
           "Concrete Hole Saws",
           "Hammer Machines"
+        ]
+      },
+      "sub:machineries/drilling-machines": {
+        "intro": "Sri Velmurugan Traders supplies drill machines wholesale from our warehouse in Avinashi – 10 mm and 13 mm electric drill machines and battery (cordless) drills from brands including Bosch, Caltex and Polymak. Carpenters, masons, electricians, building contractors and workshops buy from us, along with hardware shops and dealers across Tamil Nadu. We also supply the accessories that go with every drill – drill chucks, drill bits, hammering bits, masonry bits, hole saws and granite core bits. Small quantity orders are welcome.",
+        "description": "10 mm, 13 mm and battery drill machines wholesale – Bosch, Caltex, Polymak – plus drill bits and chucks. Avinashi, supplying Tiruppur, Coimbatore, Erode and all Tamil Nadu.",
+        "supply": [
+          "10 mm drill machines",
+          "13 mm drill machines",
+          "Battery (cordless) drill machines",
+          "Drill chucks and drill bits"
+        ],
+        "brands": [
+          "Bosch",
+          "Caltex",
+          "Polymak"
+        ],
+        "usedBy": [
+          "Carpenters",
+          "Masons",
+          "Electricians",
+          "Building contractors",
+          "Workshops"
+        ],
+        "related": [
+          "Battery Machines",
+          "Hammer Machines",
+          "Drill Bits",
+          "Drill Chucks",
+          "Masonry Bits"
+        ]
+      },
+      "sub:machineries/battery-machines": {
+        "intro": "Battery (cordless) drill machines for drilling and screwing where there is no power point – on site, on ladders and in finished homes. Sri Velmurugan Traders supplies battery drills from our drill machine range (Bosch, Caltex and Polymak) to electricians, carpenters, contractors and hardware shops across Tamil Nadu. Ask us which models and battery options are in stock. Small quantity orders are welcome.",
+        "description": "Battery (cordless) drill machines wholesale – Bosch, Caltex, Polymak – for electricians, carpenters and contractors. Supply across Tamil Nadu from Avinashi.",
+        "supply": [
+          "Battery (cordless) drill machines",
+          "Drill bits for battery drills"
+        ],
+        "brands": [
+          "Bosch",
+          "Caltex",
+          "Polymak"
+        ],
+        "usedBy": [
+          "Electricians",
+          "Carpenters",
+          "Building contractors",
+          "Workshops"
+        ],
+        "related": [
+          "Drilling Machines",
+          "Drill Bits",
+          "Impact Wrenches"
+        ]
+      },
+      "sub:machineries/breaker-machines": {
+        "intro": "Breaker machines (demolition hammers) for breaking concrete, floors and walls during renovation and building work. Sri Velmurugan Traders supplies breaker machines wholesale to building contractors, masons and hardware shops across Tamil Nadu from our Avinashi warehouse. Small quantity orders are welcome.",
+        "description": "Breaker machines (demolition hammers) wholesale for concrete and floor breaking – Bosch, Caltex, Polymak. Supplying contractors and shops across Tamil Nadu.",
+        "supply": [
+          "Breaker machines (demolition hammers)"
+        ],
+        "brands": [
+          "Bosch",
+          "Caltex",
+          "Polymak"
+        ],
+        "usedBy": [
+          "Building contractors",
+          "Masons",
+          "Renovation work"
+        ],
+        "related": [
+          "Hammer Machines",
+          "Hammering Bits"
         ]
       }
     }
