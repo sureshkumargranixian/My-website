@@ -17,7 +17,7 @@ const RATIOS = [
   ['16:9', '16:9 – widescreen'], ['3:2', '3:2 – photo'], ['4:3', '4:3 – classic'],
   ['1:1', '1:1 – square'], ['4:5', '4:5 – portrait'], ['custom', 'Custom…'],
 ];
-const LINK_HINT = 'Full web address (https://…), or a page of this site: #/about, #/products, #/products?cat=hand-tools, #/companies, #/distributor, #/gallery, #/contact, #/enquire';
+const LINK_HINT = 'Full web address (https://…), or a page of this site: #/about, #/products, #/products?cat=hand-tools, #/companies, #/gallery, #/contact, #/enquire';
 
 const ICON_OPTIONS = [
   ['verified', 'Verified seal'], ['calendar', 'Calendar (since)'], ['receipt', 'Bill / GST'], ['rupee', 'Rupee (payment)'],
@@ -142,7 +142,8 @@ function drawPreviews() {
 }
 
 // ---------- Admin tabs ----------
-const pageIds = () => ['dashboard', ...content.tabOrder, 'site', 'seo', 'publish'];
+const HIDDEN_TABS = ['distributor']; // removed from the site and the admin panel
+const pageIds = () => ['dashboard', ...content.tabOrder.filter(id => !HIDDEN_TABS.includes(id)), 'site', 'seo', 'publish'];
 
 function pageLabel(id) {
   if (id === 'dashboard') return 'Dashboard';
@@ -1114,6 +1115,7 @@ function menuOrder() {
   function render() {
     wrap.innerHTML = '';
     content.tabOrder.forEach((id, i) => {
+      if (HIDDEN_TABS.includes(id)) return;
       const t = content.tabs[id];
       wrap.append(h('div', { class: 'menu-row' + (t.enabled ? '' : ' off') },
         h('button', { type: 'button', class: 'linklike', onclick: () => renderPage(id) }, t.label || id),
@@ -1631,7 +1633,7 @@ const tabContent = {
         grid('two',
           field(t.hero, 'button1Text', { label: 'First button (goes to the form)' }),
           field(t.hero, 'button2Text', { label: 'Second button text' })),
-        field(t.hero, 'button2Link', { label: 'Second button link', placeholder: '#/distributor' }),
+        field(t.hero, 'button2Link', { label: 'Second button link', placeholder: '#/contact?form=1' }),
         field(t.hero, 'image', { type: 'image', size: 'hero', label: 'Background photo (warehouse / dispatch)' }),
         hint('Call Now and WhatsApp buttons appear automatically once the numbers are filled in.')),
       card('2. Enquiry form',
@@ -1657,7 +1659,7 @@ const tabContent = {
         field(t.promo, 'highlight', { label: 'Highlights', hint: 'Separate with | to show them as gold badges.' }),
         grid('two',
           field(t.promo, 'buttonText', { label: 'Button text' }),
-          field(t.promo, 'buttonLink', { label: 'Button link', placeholder: '#/distributor' })),
+          field(t.promo, 'buttonLink', { label: 'Button link', placeholder: '#/contact?form=1' })),
         field(t.promo, 'image', { type: 'image', size: 'promo', label: 'Picture' })),
       card('4. Tamil Nadu map',
         field(t.coverage, 'show', { type: 'checkbox', label: 'Show this section' }),

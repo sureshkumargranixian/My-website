@@ -61,6 +61,7 @@
     share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
     copy: '<rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V6a3 3 0 0 1 3-3h7"/>',
     list: '<rect x="5" y="3.5" width="14" height="18" rx="2.2"/><path d="M9 3.5h6v3H9z"/><path d="M8.5 11h7M8.5 15h5"/>',
+    cart: '<path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L20.6 8H6.2"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
     minus: '<path d="M5 12h14"/>',
     trash: '<path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 13h9l1-13"/>',
@@ -159,7 +160,7 @@
     const ct = c.tabs.contact;
     actions.append(
       h('button', { type: 'button', class: 'hdr-icon', 'aria-label': 'Search products', onclick: openSearch }, icon('search')),
-      tabOn('enquire') && h('a', { class: 'hdr-icon', href: '#/enquire', 'aria-label': 'Enquiry cart' }, icon('list'), h('span', { class: 'badge', 'data-cart-count': '' })),
+      tabOn('enquire') && h('a', { class: 'hdr-icon', href: '#/enquire', 'aria-label': 'Enquiry cart' }, icon('cart'), h('span', { class: 'badge', 'data-cart-count': '' })),
       ct.phone && h('a', { class: 'hdr-call', href: telHref(ct.phone), 'aria-label': 'Call ' + ct.phone, title: 'Call ' + ct.phone }, icon('phone'), h('span', {}, ct.phone)),
       tabOn('enquire') && h('a', { class: 'btn hdr-quote', href: '#/enquire', 'data-tab': 'enquire' }, c.tabs.enquire.label));
     renderFooter();
@@ -216,7 +217,7 @@
     bar.append(
       ct.phone && h('a', { href: telHref(ct.phone) }, icon('phone'), 'Call'),
       tabOn('products') && h('button', { type: 'button', onclick: () => openSearch() }, icon('search'), 'Search'),
-      tabOn('enquire') && h('a', { href: '#/enquire', class: 'mb-cart' }, h('span', { class: 'mb-ico' }, icon('list'), h('span', { class: 'badge', 'data-cart-count': '' })), 'Cart'),
+      tabOn('enquire') && h('a', { href: '#/enquire', class: 'mb-cart' }, h('span', { class: 'mb-ico' }, icon('cart'), h('span', { class: 'badge', 'data-cart-count': '' })), 'Cart'),
       tabOn('enquire')
         ? h('a', { href: '#/enquire', class: 'mb-quote' }, icon('quote'), 'Get Quote')
         : h('a', { href: '#/contact' }, icon('mail'), 'Contact'));
@@ -1333,7 +1334,7 @@
         list.innerHTML = '';
         if (!cart.length) {
           list.append(h('div', { class: 'cart-empty' },
-            icon('list', 'icon round big'),
+            icon('cart', 'icon round big'),
             h('h3', {}, 'Your enquiry cart is empty'),
             h('p', {}, 'Add products from our catalogue, or type the items you need below.'),
             tabOn('products') && h('a', { class: 'btn', href: '#/products' }, 'Browse products')));

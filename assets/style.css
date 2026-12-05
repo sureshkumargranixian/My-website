@@ -2982,3 +2982,28 @@ body.admin .seo-link a, body.admin .seo-todo, body.admin .seo-table td { overflo
 @media (min-width: 1024px) { .site .ct-cards { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
 @media (min-width: 768px) and (max-width: 1023px) { .site .ct-cards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
 .site .ct-cards > * { min-height: 0; }
+
+/* ======================================================================
+   Slim, professional ticker + single-line company name
+   ====================================================================== */
+.site .ticker { min-height: 0 !important; height: 32px; display: flex; align-items: center; font-size: 12.5px !important; font-weight: 600; letter-spacing: .02em; }
+.site .ticker-track { align-items: center; }
+.site .ticker-item, .site .ticker a.ticker-item { padding: 0 22px !important; line-height: 32px; text-decoration: none !important; color: rgba(255, 255, 255, .9) !important; display: inline-block; }
+.site .ticker a.ticker-item:hover { color: #FFE6A0 !important; }
+.site .ticker-item::after { font-size: 9px; opacity: .7 !important; }
+@media (max-width: 767px) { .site .ticker { height: 28px; font-size: 11.5px !important; } .site .ticker-item, .site .ticker a.ticker-item { line-height: 28px; padding: 0 16px !important; } }
+/* company name on one line */
+.site .brand span { white-space: nowrap !important; max-width: none !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.1; }
+@media (min-width: 1200px) and (max-width: 1599px) {
+  .site .brand span { font-size: .98rem !important; }
+  .site .brand img { height: 40px !important; width: auto; }
+  .site .nav-links > li > a, .site .dd-head > a { padding: 8px 4px 8px 8px !important; font-size: .86rem !important; }
+  .site .header-actions { gap: 6px; }
+  .site .btn.hdr-quote { padding-left: 14px !important; padding-right: 14px !important; font-size: .88rem !important; }
+}
+@media (max-width: 400px) { .site .brand span { font-size: .9rem !important; } .site .brand img { height: 32px !important; } }
+@media (max-width: 767px) {
+  .site .header-actions .hdr-icon:first-child { display: none !important; } /* Search lives in the bottom bar on phones */
+  .site .brand { min-width: 0; gap: 8px; }
+  .site .brand span { font-size: clamp(.86rem, 3.9vw, 1rem) !important; }
+}

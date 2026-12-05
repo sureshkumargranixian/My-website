@@ -16,7 +16,7 @@
       },
       {
         "text": "We support new distributors",
-        "link": "#/distributor",
+        "link": "#/contact?form=1",
         "newTab": false
       },
       {
@@ -97,8 +97,8 @@
       "description": "From our warehouse in Avinashi, we support retailers, dealers and distributors with dependable product supply. Whether you are an established business or just starting out, we welcome you.",
       "buttonText": "Explore Products",
       "buttonLink": "#/products",
-      "button2Text": "Become a Distributor",
-      "button2Link": "#/distributor",
+      "button2Text": "Request a Quote",
+      "button2Link": "#/enquire",
       "highlights": [
         {
           "icon": "box",
@@ -165,8 +165,8 @@
         "heading": "Start Small. Dream Big. Grow With Us.",
         "body": "Starting a distribution business? You don't have to start big. We understand the challenges of a new business and welcome small quantity orders.\n\nWe want to support your journey and grow together.",
         "highlight": "Small Orders Welcome | New Distributors Welcome | Let's Grow Together",
-        "buttonText": "Become a Distributor",
-        "buttonLink": "#/distributor",
+        "buttonText": "Enquire Now",
+        "buttonLink": "#/contact?form=1",
         "image": "assets/photos/measuring-start.webp"
       },
       "coverage": {
@@ -1201,8 +1201,8 @@
         "description": "Whether you are an established distributor or just starting your business, we are here to support you. Small quantity orders are welcome.",
         "image": "assets/photos/box-handover.webp",
         "button1Text": "Contact Us",
-        "button2Text": "Become a Distributor",
-        "button2Link": "#/distributor"
+        "button2Text": "Enquire Now",
+        "button2Link": "#/contact?form=1"
       },
       "form": {
         "show": true,
@@ -1268,9 +1268,9 @@
         "heading": "A Big Dream Can Start With a Small Order.",
         "body": "Every successful business has a beginning. You don't have to start big. We welcome small quantity orders and support new distributors as they build their businesses.",
         "highlight": "Small Orders Welcome | New Distributors Welcome | Let's Grow Together.",
-        "buttonText": "Start Your Business Journey",
+        "buttonText": "Enquire Now",
         "image": "assets/photos/measuring-start.webp",
-        "buttonLink": "#/distributor"
+        "buttonLink": "#/contact?form=1"
       },
       "coverage": {
         "show": true,
@@ -1314,7 +1314,7 @@
     },
     "distributor": {
       "label": "New Distributor",
-      "enabled": true,
+      "enabled": false,
       "title": "Every Big Business Starts Small.",
       "subheading": "We Welcome and Support New Distributors.",
       "image": "assets/photos/handshake.webp",
