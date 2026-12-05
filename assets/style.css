@@ -2928,3 +2928,57 @@ body.admin .seo-link a, body.admin .seo-todo, body.admin .seo-table td { overflo
 .pc-cat table { width: 100%; table-layout: fixed; }
 .pc-cat th, .pc-cat td { overflow-wrap: anywhere; word-break: normal; }
 @media (max-width: 420px) { .pc-cat th, .pc-cat td { padding-left: 4px !important; padding-right: 4px !important; font-size: .8rem; } }
+
+/* ======================================================================
+   v11 – modern surfaces: no hard borders, soft depth, studio image wells
+   ====================================================================== */
+:root {
+  --surf-ring: 0 0 0 1px rgba(69, 40, 63, .06);
+  --surf: 0 0 0 1px rgba(69, 40, 63, .055), 0 1px 2px rgba(42, 24, 38, .04), 0 14px 34px -22px rgba(42, 24, 38, .32);
+  --surf-hover: 0 0 0 1px rgba(201, 150, 47, .38), 0 2px 4px rgba(42, 24, 38, .05), 0 26px 48px -24px rgba(42, 24, 38, .42);
+  --well: radial-gradient(120% 90% at 50% 0%, #FFFFFF 0%, #F8F4EE 70%, #F2EBE1 100%);
+}
+/* cards & content boxes */
+.site .cat-card, .site .prod-card, .site .brand-card, .site .ct-card, .site .ab-card:not(.featured), .site .mv-card:not(.dark), .site .step, .site .review,
+.site .howto-steps li, .site .range-col, .site .sp-block, .site .faq, .site .cart-panel, .site .cart-form, .site .ct-form-card, .site .catalog-bar,
+.site .empty-state, .site .benefit-card, .site .pd-specs, .site .ct-cards > *, .site .all-docs-brand, .site .side-panel, .site .info, .site .ab-tile, .site .gal-tile {
+  border: 0 !important; background-color: #fff; box-shadow: var(--surf) !important; border-radius: 24px !important;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease) !important; }
+.site .cat-card:hover, .site .prod-card:hover, .site .brand-card:hover, .site .ct-card:hover, .site .ab-card:not(.featured):hover, .site .range-col:hover,
+.site .ct-cards > *:hover, .site .all-docs-brand:hover, .site .step:hover, .site .howto-steps li:hover {
+  transform: translateY(-4px) !important; box-shadow: var(--surf-hover) !important; }
+.site .faq[open] { box-shadow: var(--surf-hover) !important; }
+/* product photo: a soft studio well, no inner frame or divider line */
+.site .prod-media, .site .pd-media { border: 0 !important; background: var(--well) !important; border-radius: 20px !important; margin: 8px 8px 0; overflow: hidden; box-shadow: none !important; }
+.site .pd-media { margin: 0; border-radius: 26px !important; box-shadow: var(--surf) !important; }
+.site .prod-media img, .site .prod-media .alt-img { padding: 11% !important; background: transparent !important; mix-blend-mode: multiply; transition: transform .6s var(--ease), opacity .45s ease; }
+.site .pd-media > img { mix-blend-mode: multiply; padding: 6%; }
+.site .prod-card:hover .prod-media img:not(.alt-img) { transform: scale(1.06) !important; }
+.site .prod-body { padding: 14px 16px 16px !important; }
+.site .prod-brand { letter-spacing: .08em; font-size: .72rem !important; }
+/* category cards: full-bleed photo with a soft fade into the card */
+.site .cat-media { border: 0 !important; border-radius: 0 !important; position: relative; }
+.site .cat-media::after { content: ""; position: absolute; inset: auto 0 0; height: 36%; background: linear-gradient(180deg, transparent, rgba(255, 255, 255, .0) 30%, rgba(255, 255, 255, .55)); pointer-events: none; }
+.site .cat-card:hover .cat-media img { transform: scale(1.06) !important; }
+/* brand logo area & thumbnails */
+.site .brand-logo { border: 0 !important; background: var(--well) !important; margin: 8px 8px 0; border-radius: 18px; }
+.site .brand-logo:not(.no-logo) img { mix-blend-mode: multiply; }
+.site .pd-thumb { border: 0 !important; box-shadow: var(--surf-ring) !important; background: var(--well) !important; }
+.site .pd-thumb[aria-selected="true"] { box-shadow: 0 0 0 2px var(--gold), var(--surf) !important; }
+.site .pd-thumb img { mix-blend-mode: multiply; }
+/* gallery / about photo tiles: borderless, gentle zoom */
+.site .ab-tile img, .site .gal-tile img { transition: transform .8s var(--ease) !important; }
+.site .ab-tile:hover img, .site .gal-tile:hover img { transform: scale(1.05) !important; }
+.site .ab-photo img, .site .hero-media .hm { box-shadow: var(--surf) !important; border: 0 !important; }
+/* small framed bits */
+.site .doc-row { border: 0 !important; box-shadow: var(--surf-ring); }
+.site .trust-tag { border-color: transparent !important; box-shadow: var(--surf) !important; }
+.site .brand-docs { border: 0 !important; background: linear-gradient(135deg, #FBF6EC, #F5ECDC) !important; }
+.site .chip, .site .ct-chips li { border-color: rgba(69, 40, 63, .1) !important; }
+.site .facts-row, .site .ab-promise { border: 0 !important; box-shadow: var(--surf) !important; }
+.site input:not([type=checkbox]):not([type=radio]):not([type=range]), .site select, .site textarea { border-color: rgba(69, 40, 63, .12) !important; box-shadow: inset 0 1px 2px rgba(42, 24, 38, .04); }
+.site input:focus, .site select:focus, .site textarea:focus { border-color: var(--gold) !important; box-shadow: 0 0 0 4px rgba(232, 184, 74, .18) !important; }
+@media (prefers-reduced-motion: reduce) { .site .cat-card:hover, .site .prod-card:hover, .site .brand-card:hover, .site .ct-cards > *:hover { transform: none !important; } }
+@media (min-width: 1024px) { .site .ct-cards { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
+@media (min-width: 768px) and (max-width: 1023px) { .site .ct-cards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+.site .ct-cards > * { min-height: 0; }
