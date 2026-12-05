@@ -587,9 +587,10 @@
           p.isOffer && h('span', { class: 'pbadge offer' }, p.offer && p.offer.length <= 16 ? p.offer : 'Offer'),
           p.isBestSeller && h('span', { class: 'pbadge best' }, '★ Best Seller'))),
       h('div', { class: 'prod-body' },
-        p.brand && h('p', { class: 'prod-brand' }, p.brand),
+        (p.brand || p.subcategory) && h('p', { class: 'prod-brand' }, [p.brand, p.subcategory].filter(Boolean).join(' · ')),
         h('h3', {}, h('a', { href: '#/products/' + encodeURIComponent(p.id) }, p.name)),
         p.model && h('p', { class: 'prod-model' }, 'Model: ' + p.model),
+        (() => { const v = String(p.variants || '').split(/\n|,/).map(x => x.trim()).filter(Boolean); return v.length > 1 ? h('p', { class: 'prod-sizes' }, `${v.length} sizes: ${v.slice(0, 3).join(', ')}${v.length > 3 ? '…' : ''}`) : null; })(),
         p.offer && h('p', { class: 'prod-offer' }, icon('tag'), p.offer),
         tabOn('enquire') && h('div', { class: 'prod-actions' },
           h('button', { type: 'button', class: 'btn gold sm', onclick: () => addAndToast(productCartItem(p), 1, true) }, 'Enquire for Price'),
@@ -758,6 +759,63 @@
     dlg.addEventListener('close', () => dlg.remove());
     document.body.append(dlg);
     dlg.showModal();
+  }
+
+  // ---------- Finding products: by product name, brand and job (no ranking of brands) ----------
+  const JOBS = [
+    ['concrete', 'Concrete & masonry', 'disc', ['Hammer Machines', 'Breaker Machines', 'Drilling Machines', 'Masonry Bits', 'Hammering Bits', 'Concrete Hole Saws', 'Granite Core Bits', 'Concrete Vibrators', 'Diamond Saw Blades', 'Wall Cutters', 'Cut-off Machines', 'Steel Nails']],
+    ['wood', 'Woodwork & carpentry', 'hammer', ['Wood Cutters', 'Wood Hole Saws', 'Chop Saws', 'Mitre Saws', 'Hand Saws', 'Chainsaws', 'Wood Adhesives', 'Drill Bits', 'C Clamps', 'Try Squares', 'Hammers', 'Emery Sheets', 'Dry Rolls']],
+    ['metal', 'Metal cutting & grinding', 'spanner', ['Angle Grinders', 'Cut-off Machines', 'Cutting Wheels', 'Grinding Wheels', 'Flap Discs', 'Hacksaw Frames', 'Impact Wrenches', 'Drill Bits', 'Self Drilling Screws']],
+    ['painting', 'Painting & finishing', 'roller', ['Emulsion Paints', 'Enamel Paints', 'Distemper', 'Spray Paints', 'Paint Rollers', 'Roller Covers', 'Roller Maskers', 'Paint Trays', 'Extension Sticks', 'Paint Brushes', 'Sadha Brushes (UP Make)', 'Putty & Putty Mixtures', 'Putty Blades', 'Putty Mixer Machines', 'Masking Tapes', 'Emery Sheets', 'Gold Paints', 'Water Gold Paints', 'Silver Paints', 'Copper Paints', 'Heat Guns']],
+    ['plumbing', 'Plumbing & sealing', 'pipe', ['Pipe Wrenches', 'PVC Paste', 'CPVC Paste', 'Teflon Tape', 'Silicone Paste', 'Silicone Guns', 'Flashing Tapes', 'Drain Cleaners', 'Sink Cleaners']],
+    ['electrical', 'Electrical work', 'screwdriver', ['Testers', 'Screwdrivers', 'Cutting Pliers', 'Wire Cutters', 'Drilling Machines', 'Battery Machines', 'Masonry Bits']],
+    ['fixing', 'Fixing & fastening', 'bolt', ['Drywall Screws', 'Self Drilling Screws', 'Steel Nails', 'Spanners', 'T Spanners', 'Allen Key Sets', 'Screwdrivers', 'Hammers', 'Battery Machines', 'Aligarh Locks']],
+    ['measuring', 'Measuring & marking', 'nut', ['Measuring Tapes', 'Measuring Instruments', 'Try Squares', 'Plumb Bobs']],
+    ['outdoor', 'Garden & outdoor', 'sprout', ['Brush Cutters', 'Chainsaws', 'Blowers']],
+    ['cleaning', 'Cleaning & packing', 'box', ['Tiles Cleaners', 'Sink Cleaners', 'Drain Cleaners', 'Packing Tapes', 'Blowers']],
+  ];
+  // every product type with its category, e.g. [{ cat, sub }]
+  function allTypes() { return cats().flatMap(k => k.subcategories.map(sub => ({ cat: k, sub }))); }
+  const typeHref = ({ cat, sub }) => `#/products?cat=${cat.id}&sub=${encodeURIComponent(sub)}`;
+  function jobTypes(job) { const names = new Set(job[3].map(x => x.toLowerCase())); return allTypes().filter(t => names.has(t.sub.toLowerCase())); }
+  const liveJobs = () => JOBS.filter(j => jobTypes(j).length);
+  function jobGrid() {
+    const jobs = liveJobs();
+    if (!jobs.length) return null;
+    return h('div', { class: 'job-grid' }, jobs.map((j, i) => h('a', { class: 'job-card reveal', style: `--i:${i}`, href: '#/products?job=' + j[0] },
+      h('span', { class: 'job-ico', innerHTML: (ART[j[2]] || ART.box)() }),
+      h('span', { class: 'job-txt' }, h('strong', {}, j[1]), h('small', {}, jobTypes(j).slice(0, 3).map(t => t.sub).join(' · ') + (jobTypes(j).length > 3 ? ' …' : ''))),
+      icon('arrow'))));
+  }
+  // A–Z index of every product type (customers usually ask by product name)
+  function typeIndex() {
+    const types = allTypes().slice().sort((a, b) => a.sub.localeCompare(b.sub));
+    const groups = {};
+    types.forEach(t => { const L = t.sub[0].toUpperCase(); (groups[L] = groups[L] || []).push(t); });
+    const letters = Object.keys(groups);
+    return h('div', { class: 'az' },
+      h('div', { class: 'az-letters', role: 'navigation', 'aria-label': 'Jump to letter' }, letters.map(L => h('a', { href: '#az-' + L, onclick: e => { e.preventDefault(); const el = $('az-' + L); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 110, behavior: reduceMotion() ? 'auto' : 'smooth' }); } }, L))),
+      h('div', { class: 'az-groups' }, letters.map(L => h('div', { class: 'az-group', id: 'az-' + L },
+        h('span', { class: 'az-L' }, L),
+        h('ul', {}, groups[L].map(t => {
+          const n = products().filter(p => p.category === t.cat.id && p.subcategory === t.sub).length;
+          return h('li', {}, h('a', { href: typeHref(t) }, t.sub, h('small', {}, t.cat.name + (n ? ` · ${n}` : ''))));
+        }))))));
+  }
+  // brands available for a category / product type, as filter buttons (alphabetical, never ranked)
+  function brandChips(cat, sub, active, params) {
+    const fromProducts = products().filter(p => p.category === cat.id && (!sub || p.subcategory === sub)).map(p => p.brand).filter(Boolean);
+    const seoBrands = sub ? ((c.seo.pages[`sub:${cat.id}/${slug(sub)}`] || {}).brands || []) : [];
+    const fromBrands = c.tabs.companies.items.filter(b => b.name && (b.categories || []).includes(cat.id)).map(b => b.name);
+    const names = [...new Set([...fromProducts, ...seoBrands, ...(sub ? [] : fromBrands)].map(x => x.trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+    if (!names.length) return null;
+    const link = b => { const q = new URLSearchParams(params); if (b) q.set('brand', b); else q.delete('brand'); return '#/products?' + q.toString(); };
+    const logo = n => (c.tabs.companies.items.find(b => b.name.toLowerCase() === n.toLowerCase()) || {}).logo;
+    return h('div', { class: 'brand-chips', role: 'group', 'aria-label': 'Filter by brand' },
+      h('span', { class: 'bc-label' }, 'Brands available'),
+      h('a', { class: 'bc' + (active ? '' : ' active'), href: link('') }, 'All brands'),
+      names.map(n => h('a', { class: 'bc' + (active && active.toLowerCase() === n.toLowerCase() ? ' active' : ''), href: link(n), title: n },
+        logo(n) ? h('img', { src: logo(n), alt: n, loading: 'lazy' }) : n)));
   }
 
   // Premium tags: a hanging velvet price tag (offers) and a gold award seal (best sellers)
@@ -1057,6 +1115,9 @@
         out.push(h('section', { class: 'ab-section' }, h('div', { class: 'ab-wrap' },
           sectionHead('What we supply', t.categories.heading, t.categories.intro, viewAll('#/products', 'All products')),
           h('div', { class: 'cat-grid' }, cats().map(categoryCard)))));
+        if (liveJobs().length) out.push(h('section', { class: 'ab-section ab-cream' }, h('div', { class: 'ab-wrap' },
+          sectionHead('Shop by job', 'What work are you doing?', 'Pick the job – we show the products and brands for it.', viewAll('#/products?sec=find', 'Find by product name')),
+          jobGrid())));
       }
 
       if (tabOn('products') && t.bestSellers.show) out.push(carousel('best', t.bestSellers.heading, t.bestSellers.intro, products().filter(p => p.isBestSeller).slice(0, 16), '#/products?show=bestsellers'));
@@ -1182,13 +1243,15 @@
       const brand = params.get('brand') || '';
       const q = (params.get('q') || '').trim();
       const show = params.get('show') || '';
-      const filtering = cat || brand || q || show;
+      const job = JOBS.find(j => j[0] === params.get('job'));
+      const filtering = cat || brand || q || show || job;
 
       const brands = [...new Set([...products().map(p => p.brand), ...c.tabs.companies.items.map(b => b.name)].filter(Boolean))].sort();
       let list = products();
       if (cat) list = list.filter(p => p.category === cat.id);
       if (sub) list = list.filter(p => p.subcategory === sub);
       if (brand) list = list.filter(p => p.brand.toLowerCase() === brand.toLowerCase());
+      if (job) { const jt = new Set(jobTypes(job).map(t => t.cat.id + '|' + t.sub)); list = list.filter(p => jt.has(p.category + '|' + p.subcategory)); }
       if (show === 'new') list = list.filter(p => p.isNew);
       if (show === 'offers') list = list.filter(p => p.isOffer);
       if (show === 'bestsellers') list = list.filter(p => p.isBestSeller);
@@ -1227,9 +1290,24 @@
           cat.subcategories.length && h('div', { class: 'chip-row filters', role: 'group', 'aria-label': 'Subcategories' },
             h('a', { class: 'chip' + (sub ? '' : ' active'), href: '#/products?cat=' + cat.id }, 'All'),
             cat.subcategories.map(s => h('a', { class: 'chip' + (s === sub ? ' active' : ''), href: `#/products?cat=${cat.id}&sub=${encodeURIComponent(s)}` }, s))));
+        body.push(brandChips(cat, sub, brand, params));
         if (sub) body.push(subPanel(c.seo.pages[pageMeta.key] || {}, cat, sub));
+      } else if (job) {
+        crumbs.push([job[1]]);
+        pageMeta = { title: `${job[1]} – tools & supplies wholesale | ${c.siteName}`, description: `${job[1]}: ${jobTypes(job).map(t => t.sub).join(', ')} – wholesale from ${c.siteName}, Avinashi.` };
+        body.push(h('div', { class: 'cat-head job-head' },
+          h('span', { class: 'job-ico big', innerHTML: (ART[job[2]] || ART.box)() }),
+          h('div', {}, h('h2', {}, job[1]), h('p', {}, 'Everything we supply for this job. Choose a product to see the brands and sizes available.'))),
+          h('div', { class: 'chip-row filters', role: 'group', 'aria-label': 'Products for this job' }, jobTypes(job).map(t => h('a', { class: 'chip', href: typeHref(t) }, t.sub))));
       } else if (filtering) {
         crumbs.push([q ? `Search: “${q}”` : brand ? brand : show === 'new' ? 'New arrivals' : show === 'bestsellers' ? 'Best sellers' : 'Special offers']);
+        // searching a product name: show the matching product types first
+        if (q) {
+          const terms = q.toLowerCase().split(/\s+/).map(x => x.replace(/s$/, ''));
+          const hits = allTypes().filter(t => terms.every(x => (t.sub + ' ' + t.cat.name).toLowerCase().includes(x)));
+          if (hits.length) body.push(h('div', { class: 'type-hits' }, h('p', { class: 'bc-label' }, 'Product types matching “' + q + '”'),
+            h('div', { class: 'chip-row' }, hits.map(t => h('a', { class: 'chip type-hit', href: typeHref(t) }, t.sub, h('small', {}, t.cat.name))))));
+        }
         if (brand) pageMeta = seoInfo(c, 'brand', c.tabs.companies.items.find(b => b.name.toLowerCase() === brand.toLowerCase()) || { name: brand, categories: [] });
       }
       // a brand's catalogues & price lists sit above its products
@@ -1240,6 +1318,8 @@
         body.push(h('section', { class: 'cat-section' },
           h('div', { class: 'sec-head' }, h('div', {}, h('h2', {}, 'Browse by category')), catalogBtn),
           h('div', { class: 'cat-grid' }, cats().map(categoryCard))));
+        if (liveJobs().length) body.push(h('section', { class: 'cat-section' }, h('div', { class: 'sec-head' }, h('div', {}, h('h2', {}, 'Shop by job'), h('p', { class: 'sec-intro' }, 'Tell us the work – we show everything you need for it.'))), jobGrid()));
+        body.push(h('section', { class: 'cat-section', id: 'find' }, h('div', { class: 'sec-head' }, h('div', {}, h('h2', {}, 'Find by product name'), h('p', { class: 'sec-intro' }, 'Every product type we supply, A to Z.'))), typeIndex()));
         if (list.length) body.push(h('section', { class: 'cat-section' }, h('div', { class: 'sec-head' }, h('h2', {}, 'All products')), h('div', { class: 'prod-grid' }, list.map(productCard))));
       } else if (list.length) {
         body.push(h('p', { class: 'result-count' }, `${list.length} product${list.length > 1 ? 's' : ''}`), h('div', { class: 'prod-grid' }, list.map(productCard)));
@@ -1535,7 +1615,8 @@
     const wa = waNumber();
     const waText = () => `Hello ${c.siteName}, I would like the price for:\n${p.name}${p.brand ? ' – ' + p.brand : ''}${p.model ? ' (Model ' + p.model + ')' : ''}${variantSel ? '\nVariant: ' + variantSel.value : ''}\nQuantity: ${qty.value}`;
     const specs = p.specs.filter(s => s && s.label && s.value);
-    const related = products().filter(x => x.category === p.category && x.id !== p.id).slice(0, 4);
+    const sameType = p.subcategory ? products().filter(x => x.id !== p.id && x.category === p.category && x.subcategory === p.subcategory).sort((a, b) => (a.brand || '').localeCompare(b.brand || '')) : [];
+    const related = products().filter(x => x.category === p.category && x.id !== p.id && !sameType.includes(x)).slice(0, 4);
 
     pageMeta = seoInfo(c, 'product', p);
     const ld = { '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.description || undefined, category: cat?.name };
@@ -1582,6 +1663,7 @@
             ? h('table', {}, h('tbody', {}, specs.map(s => h('tr', {}, h('th', { scope: 'row' }, s.label), h('td', {}, s.value)))))
             : h('p', { class: 'muted' }, 'Specifications will be added soon. Ask us for full details.'),
           variants.length > 0 && [h('h3', {}, 'Available variants'), h('ul', { class: 'chip-row' }, variants.map(v => h('li', { class: 'chip static' }, v)))]),
+        sameType.length > 0 && h('section', { class: 'cat-section' }, h('div', { class: 'sec-head' }, h('div', {}, h('h2', {}, 'Other options for ' + p.subcategory), h('p', { class: 'sec-intro' }, 'Same product from other brands and sizes – ask us which suits your work.')), viewAll(`#/products?cat=${p.category}&sub=${encodeURIComponent(p.subcategory)}`, 'See all')), h('div', { class: 'prod-grid' }, sameType.slice(0, 8).map(productCard))),
         related.length > 0 && h('section', { class: 'cat-section' }, h('div', { class: 'sec-head' }, h('h2', {}, 'More in ' + (cat?.name || 'this category'))), h('div', { class: 'prod-grid' }, related.map(productCard)))));
   }
 
