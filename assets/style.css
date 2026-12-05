@@ -2924,3 +2924,7 @@ body.admin .seo-link a, body.admin .seo-todo, body.admin .seo-table td { overflo
 @media (min-width: 1200px) and (max-width: 1599px) {
   .site .brand span { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; max-width: 128px; line-height: 1.12; font-size: 1rem !important; }
 }
+/* printable catalogue: tables never wider than a small phone */
+.pc-cat table { width: 100%; table-layout: fixed; }
+.pc-cat th, .pc-cat td { overflow-wrap: anywhere; word-break: normal; }
+@media (max-width: 420px) { .pc-cat th, .pc-cat td { padding-left: 4px !important; padding-right: 4px !important; font-size: .8rem; } }
