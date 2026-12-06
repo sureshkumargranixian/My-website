@@ -582,6 +582,7 @@
         img ? h('img', { src: img, alt: '', loading: 'lazy', class: p.image ? '' : 'fallback' }) : icon('box', 'icon'),
         p.image && p.images.find(g => g.image) && h('img', { src: p.images.find(g => g.image).image, alt: '', loading: 'lazy', class: 'alt-img' }),
         h('span', { class: 'prod-badges' },
+          isMain(p.brand) && bestTag('on-card'),
           p.isNew && h('span', { class: 'pbadge new' }, 'New'),
           p.isOffer && h('span', { class: 'pbadge offer' }, p.offer && p.offer.length <= 16 ? p.offer : 'Offer'),
           p.isBestSeller && h('span', { class: 'pbadge best' }, '★ Best Seller'))),
@@ -770,6 +771,8 @@
   // Owner's main brands come first everywhere, the rest alphabetically
   const focusList = () => String(c.tabs.home.focus?.brands || '').split('\n').map(x => x.trim()).filter(Boolean);
   const brandRank = n => { const i = focusList().findIndex(x => x.toLowerCase() === String(n || '').toLowerCase()); return i < 0 ? 999 : i; };
+  const isMain = n => brandRank(n) < 999;
+  const bestTag = (cls = '') => { const t = c.tabs.home.focus?.badge; return t ? h('span', { class: 'best-tag ' + cls }, icon('tag'), h('span', {}, t)) : null; };
   const byBrandRank = (a, b) => brandRank(a) - brandRank(b) || String(a || '').localeCompare(String(b || ''));
   // ---------- Finding products: by product name, brand and job (no ranking of brands) ----------
   const JOBS = [
@@ -977,7 +980,8 @@
     const bCats = b.categories.map(catById).filter(Boolean);
     const count = products().filter(p => p.brand && p.brand.toLowerCase() === b.name.toLowerCase()).length;
     const link = linkAttrs(b.link, b.newTab);
-    return h('article', { class: 'brand-card reveal' },
+    return h('article', { class: 'brand-card reveal' + (isMain(b.name) ? ' is-main' : '') },
+      isMain(b.name) && bestTag('corner'),
       b.logo ? h('div', { class: 'brand-logo' }, h('img', { src: b.logo, alt: b.name + ' logo', loading: 'lazy' }))
         : h('div', { class: 'brand-logo no-logo', 'aria-hidden': 'true' }, h('span', { class: 'mono' }, b.name.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase() || b.name.slice(0, 2).toUpperCase())),
       h('div', { class: 'brand-body' },
@@ -1091,7 +1095,7 @@
         groups.map(g => h('section', { class: 'cg-brand', id: id(g) },
           h('header', { class: 'cg-head' },
             g.b?.logo ? h('span', { class: 'cg-logo' }, h('img', { src: g.b.logo, alt: g.name + ' logo', draggable: 'false', loading: 'lazy' })) : null,
-            h('h2', {}, g.name), h('span', { class: 'cg-count' }, g.list.length + ' product' + (g.list.length > 1 ? 's' : ''))),
+            h('h2', {}, g.name), isMain(g.name) && bestTag('inline'), h('span', { class: 'cg-count' }, g.list.length + ' product' + (g.list.length > 1 ? 's' : ''))),
           h('div', { class: 'cg-grid' }, g.list.map(p => h('a', { class: 'cg-item', href: '#/products/' + encodeURIComponent(p.id) },
             h('span', { class: 'cg-img' }, p.image ? lazy(p.image) : icon('box')),
             h('span', { class: 'cg-txt' },
@@ -1134,6 +1138,7 @@
             const href = '#/products?brand=' + encodeURIComponent(b.name);
             const thumbs = list.filter(p => p.image).slice(0, 3);
             return h('a', { class: 'fb-card reveal', href },
+              bestTag('corner'),
               h('span', { class: 'fb-logo' }, b.logo ? h('img', { src: b.logo, alt: b.name + ' logo', loading: 'lazy' }) : h('strong', {}, b.name)),
               h('span', { class: 'fb-thumbs', 'aria-hidden': 'true' }, thumbs.map(p => h('img', { src: p.image, alt: '', loading: 'lazy' }))),
               h('span', { class: 'fb-foot' }, h('strong', {}, b.name), h('small', {}, list.length + ' product' + (list.length > 1 ? 's' : '')), icon('arrow')));
@@ -1702,7 +1707,7 @@
         h('div', { class: 'pd-grid' },
           productGallery(p, img),
           h('div', { class: 'pd-info' },
-            h('p', { class: 'prod-brand' }, p.brand || placeholder('Brand to be updated')),
+            h('p', { class: 'prod-brand' }, p.brand || placeholder('Brand to be updated'), isMain(p.brand) && bestTag('inline')),
             h('h1', {}, p.name),
             p.model && h('p', { class: 'pd-model' }, 'Model: ', h('strong', {}, p.model)),
             h('div', { class: 'prod-badges inline' }, p.isNew && h('span', { class: 'pbadge new' }, 'New arrival'), p.isOffer && h('span', { class: 'pbadge offer' }, 'Offer'), p.isBestSeller && h('span', { class: 'pbadge best' }, '★ Best Seller')),

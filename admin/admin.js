@@ -1295,6 +1295,7 @@ const tabContent = {
     sectionCard('2. Main brands (shown first, in this order)', t.focus,
       field(t.focus, 'heading', { label: 'Heading' }),
       field(t.focus, 'intro', { label: 'Text (optional)' }),
+      field(t.focus, 'badge', { label: 'Tag on main-brand products', placeholder: 'Best Price', hint: 'Shown as a gold tag on these brands, their products and in the catalogue. Leave empty to hide the tag.' }),
       field(t.focus, 'brands', { type: 'textarea', rows: 8, label: 'Brand names – one per line, in order', hint: 'These brands are shown first on the home page and come first in brand lists, filters and product lists. Names must match the Brands tab.' })),
     sectionCard('3. Product categories and "Shop by job"', t.categories,
       field(t.categories, 'heading', { label: 'Heading' }),

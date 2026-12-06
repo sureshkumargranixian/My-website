@@ -3433,3 +3433,25 @@ body.admin .card.sec-off > h2::after { content: "Hidden"; margin-left: 8px; padd
   .site .cg-img { width: 64px; height: 64px; }
 }
 @media print { body.site .cg-book, body.site .cg-jump { display: none !important; } }
+@media (max-width: 1199px) { .site .nav-links { max-height: calc(100dvh - 200px) !important; overscroll-behavior: contain; scroll-behavior: auto !important; } }
+.site .nav-links, .site .nav-links * { overflow-anchor: none; }
+@media (max-width: 1199px) { .site .nav-links { justify-content: flex-start !important; } }
+
+/* ===== "Best Price" tag for main brands ===== */
+.site .best-tag { position: relative; display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px 3px 8px; border-radius: 999px; overflow: hidden;
+  background: linear-gradient(135deg, #FFE7A3 0%, #F2B843 45%, #D98A1E 100%); color: #3B1F33; font: 800 .7rem/1.3 var(--font-head); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap;
+  box-shadow: 0 4px 12px -4px rgba(217, 138, 30, .65), inset 0 1px 0 rgba(255, 255, 255, .6); }
+.site .best-tag .icon svg { width: 12px !important; height: 12px !important; stroke-width: 2.2; }
+.site .best-tag::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .75), transparent); transform: skewX(-20deg); animation: best-shine 3.2s ease-in-out infinite; }
+@keyframes best-shine { 0%, 55% { left: -60%; } 85%, 100% { left: 130%; } }
+.site .best-tag.corner { position: absolute; top: 10px; right: 10px; z-index: 2; }
+.site .best-tag.inline { margin-left: 8px; vertical-align: middle; }
+.site .best-tag.on-card { padding: 3px 8px 3px 6px; font-size: .62rem; }
+.site .fb-card, .site .brand-card { position: relative; }
+.site .fb-card { box-shadow: var(--surf), 0 0 0 1.5px rgba(242, 184, 67, .45) !important; }
+.site .brand-card.is-main { box-shadow: 0 0 0 1.5px rgba(242, 184, 67, .55), var(--surf) !important; }
+.site .cg-head .best-tag { margin-left: 4px; }
+.site .prod-brand .best-tag { text-transform: uppercase; }
+@media (max-width: 640px) { .site .best-tag.corner { top: 8px; right: 8px; font-size: .6rem; padding: 2px 7px 2px 6px; } }
+@media (prefers-reduced-motion: reduce) { .site .best-tag::after { animation: none; display: none; } }
+@media (max-width: 640px) { .site .fb-card .best-tag.corner { position: relative; top: auto; right: auto; align-self: flex-start; order: -1; margin-bottom: -2px; } .site .fb-logo { height: 34px; } }

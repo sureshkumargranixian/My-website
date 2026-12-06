@@ -287,7 +287,8 @@
         "show": true,
         "heading": "Our Main Brands",
         "intro": "Wholesale stock of these brands is always ready at our Avinashi warehouse.",
-        "brands": "Freemans\nVenus\nNerolac\nCUMI\nStarcke\nNorton\nCaltex\nBosch"
+        "brands": "Freemans\nVenus\nNerolac\nCUMI\nStarcke\nNorton\nCaltex\nBosch",
+        "badge": "Best Price"
       },
       "range": {
         "show": false

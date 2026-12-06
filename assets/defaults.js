@@ -40,7 +40,7 @@ window.SiteDefaults = (function () {
         promo: { show: true, heading: '', body: '', buttonText: '', buttonLink: '#/distributor', image: '' },
         coverage: { show: true, heading: '', body: '' },
         brands: { show: true, heading: 'Brands You Can Trust', intro: '' },
-        focus: { show: true, heading: 'Our Main Brands', intro: '', brands: '' },
+        focus: { show: true, heading: 'Our Main Brands', intro: '', brands: '', badge: 'Best Price' },
         range: { show: true },
         featured: { show: true, heading: 'Featured Products', count: 8 },
         newArrivals: { show: true, heading: 'New Arrivals' },
