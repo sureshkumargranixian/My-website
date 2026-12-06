@@ -1729,13 +1729,13 @@
           "shareLink": ""
         },
         {
-          "id": "rim-lock",
-          "name": "Rim Lock",
+          "id": "nova-rim-lock",
+          "name": "Nova Rim Lock",
           "category": "hardware-cleaning",
           "subcategory": "Rim Locks",
-          "brand": "",
+          "brand": "Nova",
           "model": "",
-          "description": "Round rim lock with keys.",
+          "description": "Nova round rim lock with keys.",
           "specs": [
             {
               "label": "Sizes",
@@ -1743,7 +1743,7 @@
             }
           ],
           "variants": "75 mm\n90 mm",
-          "image": "assets/products/rim-lock.webp",
+          "image": "assets/products/nova-rim-lock.webp",
           "images": [],
           "isNew": true,
           "isFeatured": false,
@@ -2034,6 +2034,17 @@
           "name": "Reckon",
           "logo": "",
           "description": "Padlocks.",
+          "link": "",
+          "newTab": true,
+          "categories": [
+            "hardware-cleaning"
+          ],
+          "docs": []
+        },
+        {
+          "name": "Nova",
+          "logo": "",
+          "description": "Rim locks.",
           "link": "",
           "newTab": true,
           "categories": [
@@ -2606,7 +2617,8 @@
       "meibao lock",
       "reckon lock",
       "rim lock",
-      "long shackle padlock"
+      "long shackle padlock",
+      "nova rim lock"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
