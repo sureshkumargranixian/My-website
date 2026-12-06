@@ -495,6 +495,7 @@
             "Grinding Wheels",
             "Cup Wheels",
             "Polishing Wheels",
+            "Wire Brushes",
             "Emery Sheets",
             "Dry Rolls"
           ]
@@ -3734,6 +3735,134 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "atlas-cutting-wheel",
+          "name": "Atlas Cutting Wheel",
+          "category": "abrasives",
+          "subcategory": "Cutting Wheels",
+          "brand": "Atlas",
+          "model": "",
+          "description": "Atlas (by Norton) thin cutting wheel, 1 mm.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 5\""
+            },
+            {
+              "label": "Thickness",
+              "value": "1 mm"
+            }
+          ],
+          "variants": "4\"\n5\"",
+          "image": "assets/products/atlas-cutting-wheel.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "atlas-tct-wood-cutter",
+          "name": "Atlas TCT Wood Cutter",
+          "category": "abrasives",
+          "subcategory": "Wood Cutting Blades",
+          "brand": "Atlas",
+          "model": "",
+          "description": "Atlas (by Norton) TCT wood cutter for wood and ply.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 5\""
+            }
+          ],
+          "variants": "4\"\n5\"",
+          "image": "assets/products/atlas-tct-wood-cutter.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "atlas-diamond-blade-wall-cutter",
+          "name": "Atlas Diamond Blade – Wall Cutter",
+          "category": "abrasives",
+          "subcategory": "Diamond Saw Blades",
+          "brand": "Atlas",
+          "model": "",
+          "description": "Atlas (by Norton) diamond blade for granite, stone, wall and tile cutting.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 5\", 6\""
+            },
+            {
+              "label": "Use",
+              "value": "Granite, stone, wall, tile"
+            }
+          ],
+          "variants": "4\"\n5\"\n6\"",
+          "image": "assets/products/atlas-diamond-blade-wall-cutter.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "atlas-cup-brush-crimped",
+          "name": "Atlas Cup Brush – Crimped",
+          "category": "abrasives",
+          "subcategory": "Wire Brushes",
+          "brand": "Atlas",
+          "model": "",
+          "description": "Atlas crimped wire cup brush for angle grinders – rust, paint and scale removal.",
+          "specs": [
+            {
+              "label": "Type",
+              "value": "Crimped wire"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/atlas-cup-brush-crimped.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "atlas-cup-brush-twisted",
+          "name": "Atlas Cup Brush – Twisted",
+          "category": "abrasives",
+          "subcategory": "Wire Brushes",
+          "brand": "Atlas",
+          "model": "",
+          "description": "Atlas twisted (knotted) wire cup brush for angle grinders – heavy cleaning and weld scale removal.",
+          "specs": [
+            {
+              "label": "Type",
+              "value": "Twisted (knotted) wire"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/atlas-cup-brush-twisted.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -4033,6 +4162,17 @@
           "newTab": true,
           "categories": [
             "hardware-cleaning"
+          ],
+          "docs": []
+        },
+        {
+          "name": "Atlas",
+          "logo": "assets/brands/atlas.webp",
+          "description": "Atlas by Norton (Saint-Gobain) – cutting wheels, wood cutters, diamond wall cutter blades and wire cup brushes.",
+          "link": "",
+          "newTab": true,
+          "categories": [
+            "abrasives"
           ],
           "docs": []
         }
@@ -4677,7 +4817,11 @@
       "tek bond spray paint",
       "magnetic nut setter",
       "screw bit",
-      "star bit"
+      "star bit",
+      "atlas cutting wheel",
+      "atlas norton",
+      "cup brush",
+      "wire brush"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
