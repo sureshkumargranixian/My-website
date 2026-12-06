@@ -243,7 +243,7 @@
       tabOn('products') && h('button', { type: 'button', onclick: () => openSearch() }, icon('search'), 'Search'),
       waNumber() && h('a', { href: 'https://wa.me/' + waNumber(), target: '_blank', rel: 'noopener', class: 'mb-wa' }, icon('chat'), 'WhatsApp'),
       tabOn('enquire')
-        ? h('a', { href: '#/enquire', class: 'mb-quote' }, icon('quote'), 'Get Quote')
+        ? h('a', { href: '#/enquire', class: 'mb-quote' }, icon('quote'), 'Enquire Now')
         : h('a', { href: '#/contact' }, icon('mail'), 'Contact'));
   }
 
@@ -1596,22 +1596,20 @@
     enquire(t, params) {
       let pre = params.get('products') || '';
       try { const hand = sessionStorage.getItem(PREFILL); if (hand) { pre = pre ? pre + '\n' + hand : hand; sessionStorage.removeItem(PREFILL); } } catch (e) {}
-      const fields = [{ key: 'products', label: 'Products & quantities', show: true, required: true }, ...t.fields];
+      const fields = t.fields;
       const form = enquiryForm({
         id: 'qf', fields, buttonText: t.buttonText, successTitle: t.successTitle, successMessage: t.successMessage,
         subject: 'New wholesale enquiry',
         inputs: {
-          products: { type: 'textarea', rows: 5, full: true, value: pre, placeholder: 'Product names, sizes and quantities, e.g.\nFreemans Pipe Wrench 12" – 10 nos\nBosch Angle Grinder 4" – 2 nos' },
           name: { autocomplete: 'name' }, mobile: { type: 'mobile' }, business: { autocomplete: 'organization' },
           district: { autocomplete: 'address-level2' }, location: { autocomplete: 'address-level2', placeholder: 'Town / area for delivery' },
-          message: { type: 'textarea', rows: 3, full: true },
+          message: { type: 'textarea', rows: 4, full: true, value: pre, placeholder: 'Products, sizes and quantities you need, or any question' },
         },
         whatsapp: true,
       });
       const points = t.sidePoints.filter(x => x.text);
       return page(t, null, h('div', { class: 'enq-wrap' }, c.trust.onEnquire && trustTags('compact'),
-        h('section', { class: 'enq-card' }, form,
-          points.length > 0 && h('ul', { class: 'tick-list cart-points' }, points.map(x => h('li', {}, icon(x.icon || 'check'), h('span', {}, x.text)))))));
+        h('section', { class: 'enq-card' }, form)));
     },
 
     // CONTACT US

@@ -3596,3 +3596,10 @@ body:has(.co-fab) .co-fab { right: 16px; }
 .site .enq-card textarea[name="products"] { min-height: 120px; }
 .site .mobile-bar .mb-wa { color: #128C4A; }
 .site .enq-card .ct-form { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+/* Enquire Now: centred, no tag row above the form */
+.site .enq-wrap { max-width: 720px; margin: 0 auto; }
+.site .enq-wrap > .trust-tags { display: none !important; }
+.site .enq-card { margin: 8px auto 0; }
+.site .enq-card .form-actions { justify-content: center; flex-wrap: wrap; }
+.site .enq-card .form-note, .site .enq-card .form-actions + p { text-align: center; }
+.site .enq-card .ct-form-card { background: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important; }

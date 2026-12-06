@@ -100,10 +100,10 @@
     "home",
     "about",
     "products",
-    "catalogue",
     "companies",
     "distributor",
     "gallery",
+    "catalogue",
     "contact",
     "enquire"
   ],
@@ -119,7 +119,7 @@
       "description": "From our warehouse in Avinashi, we support retailers, dealers and distributors with dependable product supply. Whether you are an established business or just starting out, we welcome you.",
       "buttonText": "Explore Products",
       "buttonLink": "#/products",
-      "button2Text": "Request a Quote",
+      "button2Text": "Enquire Now",
       "button2Link": "#/enquire",
       "highlights": [
         {
@@ -8300,11 +8300,11 @@
       "headerImage": "assets/photos/head-brands.webp"
     },
     "enquire": {
-      "label": "Request Quote",
+      "label": "Enquire Now",
       "enabled": true,
-      "title": "Send an Enquiry",
-      "intro": "Tell us the products and quantities you need. No payment on the website – we confirm prices with you first.",
-      "seoTitle": "Request a Quote – Wholesale Enquiry Cart | Sri Velmurugan Traders",
+      "title": "Enquire Now",
+      "intro": "Tell us what you need. No payment on the website – we confirm prices with you first.",
+      "seoTitle": "Enquire Now – Wholesale Tools & Hardware | Sri Velmurugan Traders",
       "metaDescription": "Request wholesale prices for multiple tools and hardware products in one enquiry. Small quantity orders welcome.",
       "method": "whatsapp",
       "email": "",
@@ -8373,9 +8373,9 @@
         },
         {
           "key": "message",
-          "label": "Additional Message",
+          "label": "Products & Message",
           "show": true,
-          "required": false
+          "required": true
         }
       ],
       "headerImage": "assets/photos/parcels.webp"
@@ -9404,7 +9404,7 @@
     "onHome": true,
     "onProduct": true,
     "onFooter": false,
-    "onEnquire": true,
+    "onEnquire": false,
     "items": [
       {
         "icon": "verified",
