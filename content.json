@@ -417,6 +417,7 @@
             "Blowers",
             "Heat Guns",
             "Putty Mixer Machines",
+            "Drywall Sanders",
             "Concrete Vibrators",
             "Chainsaws",
             "Brush Cutters"
@@ -6541,7 +6542,12 @@
           "brand": "Polymak",
           "model": "",
           "description": "Polymak metal cut-off (chop) saw for pipes, rods and sections.",
-          "specs": [],
+          "specs": [
+            {
+              "label": "Wheel size",
+              "value": "14\""
+            }
+          ],
           "variants": "",
           "image": "assets/products/polymak-chop-saw.webp",
           "images": [],
@@ -6588,8 +6594,13 @@
           "brand": "Polymak",
           "model": "",
           "description": "Polymak electric drill machine for drilling in wood, metal and plastic.",
-          "specs": [],
-          "variants": "",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "10 mm, 13 mm"
+            }
+          ],
+          "variants": "10 mm\n13 mm",
           "image": "assets/products/polymak-drill-machine.webp",
           "images": [],
           "isNew": true,
@@ -6729,6 +6740,25 @@
           ],
           "variants": "Size 7\nSize 8\nSize 9\nSize 10\nSize 11",
           "image": "assets/products/polymak-safety-shoe.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "polymak-drywall-sander",
+          "name": "Polymak Drywall Sander",
+          "category": "machineries",
+          "subcategory": "Drywall Sanders",
+          "brand": "Polymak",
+          "model": "",
+          "description": "Polymak drywall (wall) sander with round sanding head, LED light ring and dust outlet – for smoothing putty, plaster and gypsum walls and ceilings.",
+          "specs": [],
+          "variants": "",
+          "image": "assets/products/polymak-drywall-sander.webp",
           "images": [],
           "isNew": true,
           "isFeatured": false,
@@ -7903,7 +7933,10 @@
       "paint mixer",
       "polymak helmet",
       "polymak gum boot",
-      "polymak safety shoe"
+      "polymak safety shoe",
+      "drywall sander",
+      "wall sander",
+      "polymak drywall sander"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
