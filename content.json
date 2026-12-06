@@ -602,6 +602,20 @@
             "Insulation Tapes",
             "Electrical Springs"
           ]
+        },
+        {
+          "id": "safety",
+          "name": "Safety Products",
+          "description": "Safety helmets, safety shoes, gum boots, welding goggles, welding shields and shield glass.",
+          "image": "assets/photos/cat-safety.webp",
+          "subcategories": [
+            "Safety Helmets",
+            "Safety Shoes",
+            "Gum Boots",
+            "Welding Goggles",
+            "Welding Shields",
+            "Shield Glass"
+          ]
         }
       ],
       "items": [
@@ -5877,6 +5891,289 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "gum-boot-regular",
+          "name": "Gum Boot – Regular",
+          "category": "safety",
+          "subcategory": "Gum Boots",
+          "brand": "",
+          "model": "",
+          "description": "Black PVC gum boot for wet sites, farms, construction and cleaning work.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "8, 9, 10, 11"
+            },
+            {
+              "label": "Colour",
+              "value": "Black"
+            }
+          ],
+          "variants": "Size 8\nSize 9\nSize 10\nSize 11",
+          "image": "assets/products/gum-boot-regular.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "gum-boot-premium",
+          "name": "Gum Boot – Premium",
+          "category": "safety",
+          "subcategory": "Gum Boots",
+          "brand": "",
+          "model": "",
+          "description": "Black PVC gum boot with red anti-slip treaded sole, for wet and muddy sites.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "8, 9, 10, 11"
+            },
+            {
+              "label": "Colour",
+              "value": "Black with red sole"
+            }
+          ],
+          "variants": "Size 8\nSize 9\nSize 10\nSize 11",
+          "image": "assets/products/gum-boot-premium.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "safety-helmet",
+          "name": "Safety Helmet",
+          "category": "safety",
+          "subcategory": "Safety Helmets",
+          "brand": "",
+          "model": "",
+          "description": "Industrial safety helmet with adjustable head harness – for construction sites and factories.",
+          "specs": [
+            {
+              "label": "Colours",
+              "value": "Yellow, White"
+            }
+          ],
+          "variants": "Yellow\nWhite",
+          "image": "assets/products/safety-helmet.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "safety-shoe",
+          "name": "Safety Shoe",
+          "category": "safety",
+          "subcategory": "Safety Shoes",
+          "brand": "",
+          "model": "",
+          "description": "Black leather safety shoe with lace-up ankle and treaded rubber sole.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "7, 8, 9, 10, 11"
+            }
+          ],
+          "variants": "Size 7\nSize 8\nSize 9\nSize 10\nSize 11",
+          "image": "assets/products/safety-shoe.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "shield-glass-black",
+          "name": "Shield Glass – Black",
+          "category": "safety",
+          "subcategory": "Shield Glass",
+          "brand": "",
+          "model": "",
+          "description": "Black (dark) replacement glass for welding shields.",
+          "specs": [
+            {
+              "label": "Colour",
+              "value": "Black"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/shield-glass-black.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "shield-glass-white",
+          "name": "Shield Glass – White",
+          "category": "safety",
+          "subcategory": "Shield Glass",
+          "brand": "",
+          "model": "",
+          "description": "Clear (white) cover glass for welding shields – protects the dark glass from spatter.",
+          "specs": [
+            {
+              "label": "Colour",
+              "value": "White (clear)"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/shield-glass-white.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "welding-goggles-covered-black",
+          "name": "Welding Glass – Covered Type, Black",
+          "category": "safety",
+          "subcategory": "Welding Goggles",
+          "brand": "",
+          "model": "",
+          "description": "Covered-type welding goggles with dark lens and side cover.",
+          "specs": [
+            {
+              "label": "Type",
+              "value": "Covered"
+            },
+            {
+              "label": "Lens",
+              "value": "Black"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/welding-goggles-covered-black.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "welding-goggles-mesh-black",
+          "name": "Welding Glass – Mesh Type, Black",
+          "category": "safety",
+          "subcategory": "Welding Goggles",
+          "brand": "",
+          "model": "",
+          "description": "Mesh-type welding goggles with dark lens.",
+          "specs": [
+            {
+              "label": "Type",
+              "value": "Mesh"
+            },
+            {
+              "label": "Lens",
+              "value": "Black"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/welding-goggles-mesh-black.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "welding-goggles-covered-white",
+          "name": "Welding Glass – Covered Type, White",
+          "category": "safety",
+          "subcategory": "Welding Goggles",
+          "brand": "",
+          "model": "",
+          "description": "Covered-type safety goggles with clear lens – for grinding and cutting.",
+          "specs": [
+            {
+              "label": "Type",
+              "value": "Covered"
+            },
+            {
+              "label": "Lens",
+              "value": "White (clear)"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/welding-goggles-covered-white.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "welding-goggles-mesh-white",
+          "name": "Welding Glass – Mesh Type, White",
+          "category": "safety",
+          "subcategory": "Welding Goggles",
+          "brand": "",
+          "model": "",
+          "description": "Mesh-type safety goggles with clear lens and side shields.",
+          "specs": [
+            {
+              "label": "Type",
+              "value": "Mesh"
+            },
+            {
+              "label": "Lens",
+              "value": "White (clear)"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/welding-goggles-mesh-white.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "welding-shield",
+          "name": "Welding Shield",
+          "category": "safety",
+          "subcategory": "Welding Shields",
+          "brand": "",
+          "model": "",
+          "description": "Hand-held welding shield with glass window – protects the face and eyes during welding.",
+          "specs": [],
+          "variants": "",
+          "image": "assets/products/welding-shield.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -7001,7 +7298,15 @@
       "sony g clamp",
       "g clamp",
       "sony claw hammer",
-      "sony try square"
+      "sony try square",
+      "gum boot",
+      "safety helmet",
+      "safety shoe",
+      "welding goggles",
+      "welding glass",
+      "welding shield",
+      "shield glass",
+      "safety products"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {

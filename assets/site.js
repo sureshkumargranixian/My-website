@@ -779,6 +779,7 @@
     ['fixing', 'Fixing & fastening', 'bolt', ['Screw & Nut Bits', 'Drywall Screws', 'Self Drilling Screws', 'Steel Nails', 'Spanners', 'Adjustable Wrenches', 'T Spanners', 'Sockets & Ratchets', 'Allen Key Sets', 'Screwdrivers', 'Hammers', 'Battery Machines', 'Aligarh Locks', 'Padlocks', 'Rim Locks', 'Grease Guns', 'Rivet Guns', 'Barrel Pumps']],
     ['measuring', 'Measuring & marking', 'nut', ['Measuring Tapes', 'Measuring Instruments', 'Spirit Levels', 'Try Squares', 'Plumb Bobs']],
     ['outdoor', 'Garden & outdoor', 'sprout', ['Brush Cutters', 'Chainsaws', 'Blowers', 'PVC Coated Mesh', 'Flower Cutters & Pruners']],
+    ['safety', 'Safety & welding', 'helmet', ['Safety Helmets', 'Safety Shoes', 'Gum Boots', 'Welding Goggles', 'Welding Shields', 'Shield Glass']],
     ['cleaning', 'Cleaning & packing', 'box', ['Tiles Cleaners', 'Sink Cleaners', 'Drain Cleaners', 'Packing Tapes', 'Blowers', 'Air Blow Guns']],
   ];
   // every product type with its category, e.g. [{ cat, sub }]
@@ -2105,6 +2106,7 @@
     sprout: () => `<svg viewBox="0 0 160 200"><path d="M80 196V86" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><path d="M80 100c0-46 28-74 72-74 0 44-28 74-72 74z" fill="currentColor"/><path d="M80 120C80 84 58 62 10 62c0 36 24 58 70 58z" fill="currentColor" opacity=".8"/></svg>`,
     chat: () => `<svg viewBox="0 0 160 150"><path fill="currentColor" d="M20 10h120a12 12 0 0 1 12 12v74a12 12 0 0 1-12 12H62l-34 30v-30h-8A12 12 0 0 1 8 96V22a12 12 0 0 1 12-12z"/><g fill="#fff" fill-opacity=".55"><circle cx="50" cy="60" r="9"/><circle cx="80" cy="60" r="9"/><circle cx="110" cy="60" r="9"/></g></svg>`,
     clipboard: () => `<svg viewBox="0 0 140 180"><rect x="10" y="20" width="120" height="152" rx="14" fill="currentColor"/><rect x="40" y="6" width="60" height="30" rx="8" fill="currentColor"/><g stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"><path d="M34 70h72M34 100h72M34 130h46"/></g></svg>`,
+    helmet: () => `<svg viewBox="0 0 180 140"><path d="M20 104c0-46 30-80 70-80s70 34 70 80z" fill="currentColor"/><path d="M90 24v80M60 34c-8 20-10 44-10 70M120 34c8 20 10 44 10 70" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="6"/><rect x="6" y="100" width="168" height="18" rx="9" fill="currentColor"/></svg>`,
     lock: () => `<svg viewBox="0 0 140 180"><path d="M36 76V50a34 34 0 0 1 68 0v26" fill="none" stroke="currentColor" stroke-width="14"/><rect x="12" y="74" width="116" height="98" rx="16" fill="currentColor"/><circle cx="70" cy="116" r="12" fill="#fff" fill-opacity=".55"/></svg>`,
     pipe: () => `<svg viewBox="0 0 240 160"><path d="M10 50h120a40 40 0 0 1 40 40v60" fill="none" stroke="currentColor" stroke-width="28"/><rect x="60" y="28" width="22" height="44" rx="4" fill="currentColor"/><rect x="148" y="112" width="44" height="22" rx="4" fill="currentColor"/></svg>`,
   };
