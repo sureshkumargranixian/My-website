@@ -607,7 +607,7 @@
         {
           "id": "safety",
           "name": "Safety Products",
-          "description": "Safety helmets, safety shoes, gum boots, welding goggles, welding shields and shield glass.",
+          "description": "Safety helmets, safety shoes, gum boots, gloves, welding goggles, welding shields and shield glass.",
           "image": "assets/photos/cat-safety.webp",
           "subcategories": [
             "Safety Helmets",
@@ -615,7 +615,8 @@
             "Gum Boots",
             "Welding Goggles",
             "Welding Shields",
-            "Shield Glass"
+            "Shield Glass",
+            "Gloves"
           ]
         }
       ],
@@ -6383,6 +6384,82 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "kbs-finger-gloves",
+          "name": "KBS Finger Gloves",
+          "category": "safety",
+          "subcategory": "Gloves",
+          "brand": "KBS",
+          "model": "",
+          "description": "KBS finger cots (finger gloves) – protect fingertips while handling, sorting, painting and assembly work.",
+          "specs": [
+            {
+              "label": "Type",
+              "value": "Finger cots"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/kbs-finger-gloves.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "kbs-rubber-gloves",
+          "name": "KBS Rubber Gloves",
+          "category": "safety",
+          "subcategory": "Gloves",
+          "brand": "KBS",
+          "model": "",
+          "description": "KBS rubber hand gloves with textured grip – for cleaning, washing and handling chemicals.",
+          "specs": [
+            {
+              "label": "Type",
+              "value": "Rubber, textured grip"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/kbs-rubber-gloves.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "kbs-line-tester",
+          "name": "KBS Line Tester",
+          "category": "hand-tools",
+          "subcategory": "Testers",
+          "brand": "KBS",
+          "model": "",
+          "description": "KBS unbreakable line tester with magnetic tip, 100–250 V AC.",
+          "specs": [
+            {
+              "label": "Types",
+              "value": "Single light, Double light"
+            },
+            {
+              "label": "Voltage",
+              "value": "100–250 V AC"
+            }
+          ],
+          "variants": "Single light\nDouble light",
+          "image": "assets/products/kbs-line-tester.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -6618,7 +6695,8 @@
           "link": "",
           "newTab": true,
           "categories": [
-            "hand-tools"
+            "hand-tools",
+            "safety"
           ],
           "docs": []
         },
@@ -7527,7 +7605,11 @@
       "instant adhesive",
       "neutral silicone sealant",
       "weather proof sealant",
-      "acrylic sealant"
+      "acrylic sealant",
+      "finger gloves",
+      "finger cots",
+      "rubber gloves",
+      "kbs tester"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
