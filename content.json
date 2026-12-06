@@ -562,6 +562,7 @@
             "CPVC Paste",
             "Teflon Tape",
             "Wood Adhesives",
+            "Instant Adhesives",
             "Flashing Tapes",
             "Packing Tapes"
           ]
@@ -6174,6 +6175,214 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "jivanjor-jubibond-cpvc-solvent-cement",
+          "name": "Jivanjor Jubibond CPVC Solvent Cement",
+          "category": "adhesives-plumbing",
+          "subcategory": "CPVC Paste",
+          "brand": "Jivanjor",
+          "model": "",
+          "description": "Jivanjor Jubibond medium bodied CPVC solvent cement for CPVC pipes and fittings – low VOC, fast setting.",
+          "specs": [
+            {
+              "label": "Pack sizes",
+              "value": "50 ml, 100 ml, 200 ml, 500 ml"
+            },
+            {
+              "label": "Body",
+              "value": "Medium bodied"
+            }
+          ],
+          "variants": "50 ml\n100 ml\n200 ml\n500 ml",
+          "image": "assets/products/jivanjor-jubibond-cpvc-solvent-cement.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "jivanjor-jubifix-gp-pro-silicone-sealant",
+          "name": "Jivanjor Jubifix GP Pro Silicone Sealant",
+          "category": "adhesives-plumbing",
+          "subcategory": "Silicone Paste",
+          "brand": "Jivanjor",
+          "model": "",
+          "description": "Jivanjor Jubifix GP Pro acetoxy silicone sealant for general sealing of glass, tiles and joints.",
+          "specs": [
+            {
+              "label": "Colours",
+              "value": "White, Clear, Black"
+            },
+            {
+              "label": "Type",
+              "value": "Acetoxy"
+            }
+          ],
+          "variants": "White\nClear\nBlack",
+          "image": "assets/products/jivanjor-jubifix-gp-pro-silicone-sealant.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "jivanjor-jubiflex-instant-adhesive",
+          "name": "Jivanjor Jubiflex Instant Adhesive",
+          "category": "adhesives-plumbing",
+          "subcategory": "Instant Adhesives",
+          "brand": "Jivanjor",
+          "model": "",
+          "description": "Jivanjor Jubiflex instant adhesive – super strong, super fast bonding.",
+          "specs": [
+            {
+              "label": "Pack",
+              "value": "20 ml"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/jivanjor-jubiflex-instant-adhesive.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "jivanjor-jubifix-neutro-silicone-sealant",
+          "name": "Jivanjor Jubifix Neutro Silicone Sealant",
+          "category": "adhesives-plumbing",
+          "subcategory": "Silicone Paste",
+          "brand": "Jivanjor",
+          "model": "",
+          "description": "Jivanjor Jubifix Neutro neutral cure silicone sealant for interior and exterior use – durable and antifungal.",
+          "specs": [
+            {
+              "label": "Type",
+              "value": "Neutral"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/jivanjor-jubifix-neutro-silicone-sealant.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "jivanjor-jubifill-acro-acrylic-sealant",
+          "name": "Jivanjor Jubifill Acro Acrylic Sealant",
+          "category": "adhesives-plumbing",
+          "subcategory": "Paintable Sealants",
+          "brand": "Jivanjor",
+          "model": "",
+          "description": "Jivanjor Jubifill Acro paintable acrylic sealant for filling cracks and gaps before painting.",
+          "specs": [
+            {
+              "label": "Colour",
+              "value": "PS White"
+            },
+            {
+              "label": "Type",
+              "value": "Acrylic, paintable"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/jivanjor-jubifill-acro-acrylic-sealant.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "jivanjor-jubibond-pvc-solvent-cement",
+          "name": "Jivanjor Jubibond PVC Solvent Cement",
+          "category": "adhesives-plumbing",
+          "subcategory": "PVC Paste",
+          "brand": "Jivanjor",
+          "model": "",
+          "description": "Jivanjor Jubibond regular bodied PVC solvent cement for PVC pipes and fittings – low VOC, fast setting.",
+          "specs": [
+            {
+              "label": "Pack sizes",
+              "value": "50 ml, 100 ml, 200 ml, 500 ml"
+            },
+            {
+              "label": "Body",
+              "value": "Regular bodied"
+            }
+          ],
+          "variants": "50 ml\n100 ml\n200 ml\n500 ml",
+          "image": "assets/products/jivanjor-jubibond-pvc-solvent-cement.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "jivanjor-jubitape-teffo-ptfe-tape",
+          "name": "Jivanjor Jubitape Teffo PTFE Tape",
+          "category": "adhesives-plumbing",
+          "subcategory": "Teflon Tape",
+          "brand": "Jivanjor",
+          "model": "",
+          "description": "Jivanjor Jubitape Teffo PTFE (Teflon) thread seal tape for leak-free plumbing joints.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "1/2\" × 10 m"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/jivanjor-jubitape-teffo-ptfe-tape.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "jivanjor-jubifix-weatho-silicone-sealant",
+          "name": "Jivanjor Jubifix Weatho Silicone Sealant",
+          "category": "adhesives-plumbing",
+          "subcategory": "Silicone Paste",
+          "brand": "Jivanjor",
+          "model": "",
+          "description": "Jivanjor Jubifix Weatho weatherproof silicone sealant for exterior glazing and joints – durable and antifungal.",
+          "specs": [
+            {
+              "label": "Type",
+              "value": "Weather proof"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/jivanjor-jubifix-weatho-silicone-sealant.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -7306,7 +7515,19 @@
       "welding glass",
       "welding shield",
       "shield glass",
-      "safety products"
+      "safety products",
+      "jivanjor cpvc solvent cement",
+      "jubibond",
+      "jubifix",
+      "jubiflex",
+      "jubifill",
+      "jivanjor silicone sealant",
+      "jivanjor pvc solvent cement",
+      "ptfe tape",
+      "instant adhesive",
+      "neutral silicone sealant",
+      "weather proof sealant",
+      "acrylic sealant"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
