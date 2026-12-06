@@ -436,6 +436,7 @@
             "Screwdrivers",
             "Cutting Pliers",
             "Circlip Pliers",
+            "Nose Pliers",
             "Wire Cutters",
             "Bolt Cutters",
             "Testers",
@@ -448,7 +449,9 @@
             "Try Squares",
             "C Clamps",
             "Hacksaw Frames",
-            "Plumb Bobs"
+            "Plumb Bobs",
+            "Tool Boxes",
+            "Oil Cans"
           ]
         },
         {
@@ -2484,6 +2487,110 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "freemans-metal-tool-box",
+          "name": "Freemans Metal Tool Box",
+          "category": "hand-tools",
+          "subcategory": "Tool Boxes",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans metal tool box with cantilever trays and carry handles.",
+          "specs": [
+            {
+              "label": "Material",
+              "value": "Metal"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/freemans-metal-tool-box.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-nose-plier-6",
+          "name": "Freemans Nose Plier 6\"",
+          "category": "hand-tools",
+          "subcategory": "Nose Pliers",
+          "brand": "Freemans",
+          "model": "",
+          "description": "6\" long nose plier with insulated grips.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "6\""
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/freemans-nose-plier-6.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-soft-face-hammer",
+          "name": "Freemans Soft Face Hammer",
+          "category": "hand-tools",
+          "subcategory": "Hammers",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans soft face hammer with acetate (nylon) mallet faces, steel shaft and rubber grip. Spare mallets available.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "20, 25, 30, 40, 50 mm"
+            },
+            {
+              "label": "Codes",
+              "value": "SFH20, SFH25, SFH30, SFH40, SFH50"
+            }
+          ],
+          "variants": "20 mm\n25 mm\n30 mm\n40 mm\n50 mm",
+          "image": "assets/products/freemans-soft-face-hammer.webp",
+          "images": [
+            {
+              "image": "assets/products/freemans-soft-face-hammer-2.webp"
+            }
+          ],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-oil-can",
+          "name": "Freemans Oil Can",
+          "category": "hand-tools",
+          "subcategory": "Oil Cans",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans oil can with fixed spout and thumb lever.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "1/4, 1/2, 3/4, 1 pint"
+            }
+          ],
+          "variants": "1/4 pint\n1/2 pint\n3/4 pint\n1 pint",
+          "image": "assets/products/freemans-oil-can.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -3375,7 +3482,11 @@
       "circlip plier",
       "claw hammer",
       "combination plier",
-      "mallet"
+      "mallet",
+      "tool box",
+      "nose plier",
+      "soft face hammer",
+      "oil can"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
