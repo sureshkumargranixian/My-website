@@ -3471,6 +3471,30 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "king-kobra-steel-nail",
+          "name": "King Kobra Steel Nail (Concrete Nail)",
+          "category": "hardware-cleaning",
+          "subcategory": "Steel Nails",
+          "brand": "King Kobra",
+          "model": "",
+          "description": "King Kobra steel (concrete) nails for fixing into concrete, brick and wood.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "1\", 1.5\", 2\", 2.5\", 3\", 4\", 5\""
+            }
+          ],
+          "variants": "1\"\n1.5\"\n2\"\n2.5\"\n3\"\n4\"\n5\"",
+          "image": "assets/products/king-kobra-steel-nail.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
