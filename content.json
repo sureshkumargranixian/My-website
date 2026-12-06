@@ -6684,6 +6684,58 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "polymak-gum-boot",
+          "name": "Polymak Gum Boot",
+          "category": "safety",
+          "subcategory": "Gum Boots",
+          "brand": "Polymak",
+          "model": "",
+          "description": "Polymak knee-length PVC gum boot with yellow treaded sole – for wet sites, farms and construction.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "8, 9, 10, 11"
+            },
+            {
+              "label": "Colour",
+              "value": "Black with yellow sole"
+            }
+          ],
+          "variants": "Size 8\nSize 9\nSize 10\nSize 11",
+          "image": "assets/products/polymak-gum-boot.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "polymak-safety-shoe",
+          "name": "Polymak Safety Shoe",
+          "category": "safety",
+          "subcategory": "Safety Shoes",
+          "brand": "Polymak",
+          "model": "",
+          "description": "Polymak black leather low-ankle safety shoe with treaded rubber sole.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "7, 8, 9, 10, 11"
+            }
+          ],
+          "variants": "Size 7\nSize 8\nSize 9\nSize 10\nSize 11",
+          "image": "assets/products/polymak-safety-shoe.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -7849,7 +7901,9 @@
       "polymak heat gun",
       "polymak marble cutter",
       "paint mixer",
-      "polymak helmet"
+      "polymak helmet",
+      "polymak gum boot",
+      "polymak safety shoe"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
