@@ -2852,6 +2852,30 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "freemans-tailor-tape-1-5-m",
+          "name": "Freemans Tailor Tape 1.5 m",
+          "category": "hand-tools",
+          "subcategory": "Measuring Tapes",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans flexible tailor tape with inch and centimetre markings.",
+          "specs": [
+            {
+              "label": "Length",
+              "value": "1.5 m"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/freemans-tailor-tape-1-5-m.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -3758,7 +3782,8 @@
       "double side screwdriver",
       "side cutting plier",
       "sledge hammer",
-      "doe spanner"
+      "doe spanner",
+      "tailor tape"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
