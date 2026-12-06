@@ -429,12 +429,14 @@
           "subcategories": [
             "Spanners",
             "Pipe Wrenches",
+            "Adjustable Wrenches",
             "T Spanners",
             "Sockets & Ratchets",
             "Allen Key Sets",
             "Screwdrivers",
             "Cutting Pliers",
             "Wire Cutters",
+            "Bolt Cutters",
             "Testers",
             "Measuring Tapes",
             "Measuring Instruments",
@@ -745,17 +747,26 @@
           "shareLink": ""
         },
         {
-          "id": "allen-key-set-with-case",
-          "name": "Allen Key Set with Case",
+          "id": "freemans-allen-key-set",
+          "name": "Freemans Allen Key Set",
           "category": "hand-tools",
           "subcategory": "Allen Key Sets",
-          "brand": "",
+          "brand": "Freemans",
           "model": "",
-          "description": "",
-          "specs": [],
-          "variants": "",
-          "image": "assets/products/allen-key-set-with-case.webp",
-          "images": [],
+          "description": "Freemans Allen (hex) key set in a red storage case, available in metric (mm) and inch sizes.",
+          "specs": [
+            {
+              "label": "Sets",
+              "value": "Metric (mm), Inch"
+            }
+          ],
+          "variants": "Metric (mm)\nInch",
+          "image": "assets/products/freemans-allen-key-set.webp",
+          "images": [
+            {
+              "image": "assets/products/freemans-allen-key-set-2.webp"
+            }
+          ],
           "isNew": false,
           "isFeatured": false,
           "offer": "",
@@ -2300,6 +2311,78 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "freemans-adjustable-wrench",
+          "name": "Freemans Adjustable Wrench",
+          "category": "hand-tools",
+          "subcategory": "Adjustable Wrenches",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans adjustable wrench.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "6\", 8\", 10\", 12\", 15\""
+            }
+          ],
+          "variants": "6\"\n8\"\n10\"\n12\"\n15\"",
+          "image": "assets/products/freemans-adjustable-wrench.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-ball-pein-hammer",
+          "name": "Freemans Ball Pein Hammer",
+          "category": "hand-tools",
+          "subcategory": "Hammers",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans drop forged ball pein hammer with wooden handle.",
+          "specs": [
+            {
+              "label": "Weights",
+              "value": "100 g, 200 g, 300 g, 500 g, 600 g, 800 g"
+            }
+          ],
+          "variants": "100 g\n200 g\n300 g\n500 g\n600 g\n800 g",
+          "image": "assets/products/freemans-ball-pein-hammer.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-bolt-cutter",
+          "name": "Freemans Bolt Cutter",
+          "category": "hand-tools",
+          "subcategory": "Bolt Cutters",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans bolt cutter with cushioned grips.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "8\", 10\", 12\", 14\", 18\", 24\""
+            }
+          ],
+          "variants": "8\"\n10\"\n12\"\n14\"\n18\"\n24\"",
+          "image": "assets/products/freemans-bolt-cutter.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -3183,7 +3266,11 @@
       "laser line leveler",
       "laser level",
       "open reel measuring tape",
-      "vernier caliper"
+      "vernier caliper",
+      "adjustable wrench",
+      "ball pein hammer",
+      "bolt cutter",
+      "freemans allen key"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
