@@ -1124,6 +1124,17 @@
               p.subcategory && h('small', { class: 'cg-type' }, p.subcategory),
               t.showDescription && p.description && h('span', { class: 'cg-desc' }, short(p.description, g.name)),
               t.showSizes && sizes(p) && h('span', { class: 'cg-sizes' }, sizes(p)))))))));
+      // highlight the brand(s) currently on screen in the jump bar
+      requestAnimationFrame(() => {
+        if (!('IntersectionObserver' in window)) return;
+        const chip = Object.fromEntries([...nav.children].map(a => [a.getAttribute('href').slice(1), a]));
+        const seen = new Set();
+        const spy = new IntersectionObserver(es => {
+          es.forEach(e => { if (e.isIntersecting) seen.add(e.target.id); else seen.delete(e.target.id); });
+          Object.entries(chip).forEach(([k, a]) => a.classList.toggle('on', seen.has(k)));
+        }, { rootMargin: '-180px 0px -35% 0px' });
+        body.querySelectorAll('.cg-brand').forEach(sec => spy.observe(sec));
+      });
       // load images well ahead of the viewport so fast scrolling never shows blanks
       requestAnimationFrame(() => {
         const imgs = body.querySelectorAll('img[data-src]');
