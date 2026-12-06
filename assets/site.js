@@ -108,14 +108,16 @@
     return {
       key: 'p-' + p.id + (variant ? '-' + slug(variant) : ''),
       name: p.name,
-      detail: [p.brand, p.model && 'Model ' + p.model, variant].filter(Boolean).join(', '),
+      detail: [p.brand && !p.name.toLowerCase().includes(p.brand.toLowerCase()) && p.brand, p.model && 'Model ' + p.model, variant].filter(Boolean).join(', '),
       url: '#/products/' + encodeURIComponent(p.id),
     };
   }
-  function addAndToast(item, qty, goToCart) {
-    cartAdd(item, qty);
-    if (goToCart) { location.hash = '#/enquire'; return; }
-    toast(`Added “${item.name}” to your enquiry cart`, { text: 'View cart', href: '#/enquire' });
+  // No cart: "Enquire" opens the enquiry form with this product already typed in
+  const PREFILL = 'svt-enquiry-prefill';
+  function addAndToast(item, qty) {
+    const line = `${item.name}${item.detail ? ' (' + item.detail + ')' : ''} – Qty ${Math.max(1, +qty || 1)}`;
+    try { sessionStorage.setItem(PREFILL, line); } catch (e) {}
+    location.hash = '#/enquire';
   }
 
   let toastTimer;
@@ -183,7 +185,6 @@
     const ct = c.tabs.contact;
     actions.append(
       h('button', { type: 'button', class: 'hdr-icon', 'aria-label': 'Search products', onclick: openSearch }, icon('search')),
-      tabOn('enquire') && h('a', { class: 'hdr-icon', href: '#/enquire', 'aria-label': 'Enquiry cart' }, icon('cart'), h('span', { class: 'badge', 'data-cart-count': '' })),
       ct.phone && h('a', { class: 'hdr-call', href: telHref(ct.phone), 'aria-label': 'Call ' + ct.phone, title: 'Call ' + ct.phone }, icon('phone'), h('span', {}, ct.phone)),
       tabOn('enquire') && h('a', { class: 'btn hdr-quote', href: '#/enquire', 'data-tab': 'enquire' }, c.tabs.enquire.label));
     renderFooter();
@@ -240,7 +241,7 @@
     bar.append(
       ct.phone && h('a', { href: telHref(ct.phone) }, icon('phone'), 'Call'),
       tabOn('products') && h('button', { type: 'button', onclick: () => openSearch() }, icon('search'), 'Search'),
-      tabOn('enquire') && h('a', { href: '#/enquire', class: 'mb-cart' }, h('span', { class: 'mb-ico' }, icon('cart'), h('span', { class: 'badge', 'data-cart-count': '' })), 'Cart'),
+      waNumber() && h('a', { href: 'https://wa.me/' + waNumber(), target: '_blank', rel: 'noopener', class: 'mb-wa' }, icon('chat'), 'WhatsApp'),
       tabOn('enquire')
         ? h('a', { href: '#/enquire', class: 'mb-quote' }, icon('quote'), 'Get Quote')
         : h('a', { href: '#/contact' }, icon('mail'), 'Contact'));
@@ -519,7 +520,7 @@
             h('p', { class: 'muted' }, 'We may still be able to supply it – just ask.'),
             tabOn('enquire') && h('button', {
               type: 'button', class: 'btn gold',
-              onclick: () => { cartAdd({ name: input.value.trim(), detail: 'Searched item' }); dlg.close(); location.hash = '#/enquire'; },
+              onclick: () => { dlg.close(); addAndToast({ name: input.value.trim(), detail: 'Searched item' }, 1); },
             }, icon('plus'), `Enquire about “${input.value.trim()}”`)));
           return;
         }
@@ -617,8 +618,7 @@
           return sp ? h('p', { class: 'prod-sizes' }, `${sp.label}: ${sp.value}`) : null; })(),
         p.offer && h('p', { class: 'prod-offer' }, icon('tag'), p.offer),
         tabOn('enquire') && h('div', { class: 'prod-actions' },
-          h('button', { type: 'button', class: 'btn gold sm', onclick: () => addAndToast(productCartItem(p), 1, true) }, 'Enquire for Price'),
-          h('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Add ' + p.name + ' to enquiry cart', title: 'Add to enquiry cart', onclick: () => addAndToast(productCartItem(p), 1) }, icon('plus')))));
+          h('button', { type: 'button', class: 'btn gold sm', onclick: () => addAndToast(productCartItem(p), 1) }, 'Enquire for Price'))));
   }
 
   const postalAddress = a => {
@@ -914,8 +914,7 @@
             (p.model || p.subcategory) && h('span', { class: 'mc-meta' }, [p.model && 'Model ' + p.model, p.subcategory].filter(Boolean).join(' · ')))),
         kind === 'offer' && p.offer && p.offer.length > 18 && h('p', { class: 'mc-offer' }, icon('tag'), p.offer),
         tabOn('enquire') && h('div', { class: 'mc-actions' },
-          h('button', { type: 'button', class: 'btn gold sm', onclick: () => addAndToast(productCartItem(p), 1, true) }, 'Enquire for Price'),
-          h('button', { type: 'button', class: 'mc-add', 'aria-label': 'Add ' + p.name + ' to enquiry cart', onclick: () => addAndToast(productCartItem(p), 1) }, icon('plus')))));
+          h('button', { type: 'button', class: 'btn gold sm', onclick: () => addAndToast(productCartItem(p), 1) }, 'Enquire for Price'))));
     });
     const step = dir => track.scrollBy({ left: dir * (track.querySelector('.mc-card')?.offsetWidth + 18 || 300), behavior: reduceMotion() ? 'auto' : 'smooth' });
     const prev = h('button', { type: 'button', class: 'mc-nav prev', 'aria-label': 'Previous', onclick: () => step(-1) }, '‹');
@@ -1502,10 +1501,10 @@
           tabOn('enquire') && h('div', { class: 'btn-row' },
             h('button', { type: 'button', class: 'btn gold lg', onclick: () => addAndToast({ name: what, detail: cat && sub ? cat.name : cat ? 'Category enquiry' : '' }, 1, true) }, icon('plus'), `Enquire about ${what}`)),
           cat && !sub && cat.subcategories.length && tabOn('enquire') && h('div', { class: 'sub-enquire' },
-            h('h3', {}, 'Or add specific items to your enquiry'),
+            h('h3', {}, 'Or enquire about a specific item'),
             h('div', { class: 'sub-grid' }, cat.subcategories.map(s => h('div', { class: 'sub-item' },
               h('span', {}, s),
-              h('button', { type: 'button', class: 'icon-btn', 'aria-label': `Add ${s} to enquiry cart`, onclick: () => addAndToast({ name: s, detail: cat.name }, 1) }, icon('plus'))))))));
+              h('button', { type: 'button', class: 'icon-btn', 'aria-label': `Enquire about ${s}`, title: 'Enquire', onclick: () => addAndToast({ name: s, detail: cat.name }, 1) }, icon('mail'))))))));
       }
       return page(t, crumbs, body);
     },
@@ -1593,69 +1592,26 @@
           icon('image', 'icon round'), h('h3', {}, x), h('p', {}, 'Photos coming soon.')))));
     },
 
-    // ENQUIRY CART / REQUEST A QUOTE
-    enquire(t) {
-      const list = h('div', { class: 'cart-list' });
-      const drawList = () => {
-        list.innerHTML = '';
-        if (!cart.length) {
-          list.append(h('div', { class: 'cart-empty' },
-            icon('cart', 'icon round big'),
-            h('h3', {}, 'Your enquiry cart is empty'),
-            h('p', {}, 'Add products from our catalogue, or type the items you need below.'),
-            tabOn('products') && h('a', { class: 'btn', href: '#/products' }, 'Browse products')));
-        } else {
-          list.append(h('ul', { class: 'cart-items' }, cart.map((it, i) => {
-            const qty = h('input', { type: 'number', min: 1, value: it.qty, 'aria-label': 'Quantity for ' + it.name, inputMode: 'numeric',
-              onchange: e => { it.qty = Math.max(1, Math.round(+e.target.value) || 1); e.target.value = it.qty; saveCart(); } });
-            return h('li', { class: 'cart-item' },
-              h('div', { class: 'ci-text' },
-                it.url ? h('a', { href: it.url }, h('strong', {}, it.name)) : h('strong', {}, it.name),
-                it.detail && h('small', {}, it.detail)),
-              h('div', { class: 'qty' },
-                h('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Decrease', onclick: () => { it.qty = Math.max(1, it.qty - 1); qty.value = it.qty; saveCart(); } }, icon('minus')),
-                qty,
-                h('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Increase', onclick: () => { it.qty = +it.qty + 1; qty.value = it.qty; saveCart(); } }, icon('plus'))),
-              h('button', { type: 'button', class: 'icon-btn danger', 'aria-label': 'Remove ' + it.name, onclick: () => { cart.splice(i, 1); saveCart(); drawList(); } }, icon('trash')));
-          })),
-          h('button', { type: 'button', class: 'text-btn', onclick: () => { if (confirm('Remove all items from your enquiry cart?')) { cart = []; saveCart(); drawList(); } } }, 'Clear cart'));
-        }
-        const name = h('input', { placeholder: 'Product name / item you need', 'aria-label': 'Product name' });
-        const qty = h('input', { type: 'number', min: 1, value: 1, 'aria-label': 'Quantity', inputMode: 'numeric' });
-        list.append(h('form', { class: 'cart-add', onsubmit: e => {
-          e.preventDefault();
-          if (!name.value.trim()) { name.focus(); return; }
-          cartAdd({ name: name.value.trim(), detail: 'Added by customer' }, +qty.value || 1);
-          drawList();
-          list.querySelector('.cart-add input').focus();
-        } },
-          h('label', { class: 'cart-add-label' }, 'Add an item'),
-          h('div', { class: 'cart-add-row' }, name, qty, h('button', { type: 'submit', class: 'btn sm' }, icon('plus'), 'Add'))));
-      };
-      drawList();
-
-      const itemsText = () => cart.map((it, i) => `${i + 1}. ${it.name}${it.detail ? ' (' + it.detail + ')' : ''} – Qty ${it.qty}`).join('\n');
+    // REQUEST A QUOTE – one enquiry form (no cart)
+    enquire(t, params) {
+      let pre = params.get('products') || '';
+      try { const hand = sessionStorage.getItem(PREFILL); if (hand) { pre = pre ? pre + '\n' + hand : hand; sessionStorage.removeItem(PREFILL); } } catch (e) {}
+      const fields = [{ key: 'products', label: 'Products & quantities', show: true, required: true }, ...t.fields];
       const form = enquiryForm({
-        id: 'qf', fields: t.fields, buttonText: t.buttonText, successTitle: t.successTitle, successMessage: t.successMessage,
-        subject: 'New wholesale enquiry (cart)',
+        id: 'qf', fields, buttonText: t.buttonText, successTitle: t.successTitle, successMessage: t.successMessage,
+        subject: 'New wholesale enquiry',
         inputs: {
+          products: { type: 'textarea', rows: 5, full: true, value: pre, placeholder: 'Product names, sizes and quantities, e.g.\nFreemans Pipe Wrench 12" – 10 nos\nBosch Angle Grinder 4" – 2 nos' },
           name: { autocomplete: 'name' }, mobile: { type: 'mobile' }, business: { autocomplete: 'organization' },
           district: { autocomplete: 'address-level2' }, location: { autocomplete: 'address-level2', placeholder: 'Town / area for delivery' },
           message: { type: 'textarea', rows: 3, full: true },
         },
-        before: () => cart.length ? '' : 'Please add at least one product to your enquiry cart.',
-        extra: () => ({ 'Product List': itemsText() }),
         whatsapp: true,
-        onSent: () => { cart = []; saveCart(); drawList(); },
       });
-
       const points = t.sidePoints.filter(x => x.text);
-      return page(t, null, h('div', {}, c.trust.onEnquire && trustTags('compact'), h('div', { class: 'cart-layout' },
-        h('section', { class: 'cart-panel', 'aria-label': 'Products in your enquiry' }, h('h2', {}, 'Products & quantities'), list),
-        h('section', { class: 'cart-form' },
-          h('h2', {}, 'Your details'),
-          form,
-          points.length > 0 && h('ul', { class: 'tick-list cart-points' }, points.map(x => h('li', {}, icon(x.icon || 'check'), h('span', {}, x.text))))))));
+      return page(t, null, h('div', { class: 'enq-wrap' }, c.trust.onEnquire && trustTags('compact'),
+        h('section', { class: 'enq-card' }, form,
+          points.length > 0 && h('ul', { class: 'tick-list cart-points' }, points.map(x => h('li', {}, icon(x.icon || 'check'), h('span', {}, x.text)))))));
     },
 
     // CONTACT US
@@ -1754,8 +1710,8 @@
       supply.length > 0 && h('div', { class: 'sp-block sp-supply' },
         h('h2', {}, `${sub} we supply`),
         h('ul', { class: 'sp-list' }, supply.map(x => h('li', {}, icon('check'), h('span', {}, x),
-          tabOn('enquire') && h('button', { type: 'button', class: 'icon-btn', 'aria-label': `Add ${x} to enquiry cart`, title: 'Add to enquiry cart',
-            onclick: () => addAndToast({ name: x, detail: sub }, 1) }, icon('plus')))))),
+          tabOn('enquire') && h('button', { type: 'button', class: 'icon-btn', 'aria-label': `Enquire about ${x}`, title: 'Enquire',
+            onclick: () => addAndToast({ name: x, detail: sub }, 1) }, icon('mail')))))),
       h('div', { class: 'sp-side' },
         brands.length > 0 && h('div', { class: 'sp-block' }, h('h3', {}, 'Brands available'),
           h('ul', { class: 'chip-row' }, brands.map(b => h('li', {}, known(b) ? h('a', { class: 'chip', href: '#/products?brand=' + encodeURIComponent(b) }, b) : h('span', { class: 'chip static' }, b))))),
@@ -1823,8 +1779,7 @@
               c.tabs.contact.paymentTerms && h('p', { class: 'pd-small' }, icon('rupee'), c.tabs.contact.paymentTerms + '.'),
               c.tabs.contact.billTerms && h('p', { class: 'pd-small' }, icon('receipt'), c.tabs.contact.billTerms + '.')),
             tabOn('enquire') && h('div', { class: 'btn-row left pd-actions' },
-              h('button', { type: 'button', class: 'btn gold lg', onclick: () => addAndToast(item(), +qty.value || 1, true) }, 'Enquire for Price'),
-              h('button', { type: 'button', class: 'btn outline lg', onclick: () => addAndToast(item(), +qty.value || 1) }, icon('plus'), 'Add to Enquiry Cart'),
+              h('button', { type: 'button', class: 'btn gold lg', onclick: () => addAndToast(item(), +qty.value || 1) }, 'Enquire for Price'),
               wa && h('button', { type: 'button', class: 'btn wa lg', onclick: () => openExternal(`https://wa.me/${wa}?text=${encodeURIComponent(waText())}`) }, icon('chat'), 'WhatsApp Enquiry')),
             c.trust.onProduct && trustTags('compact'),
             shareBtn(p, 'labelled pd-share'))),

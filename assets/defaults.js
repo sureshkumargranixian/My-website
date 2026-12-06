@@ -98,7 +98,7 @@ window.SiteDefaults = (function () {
         categories: [], photos: [],
       },
       enquire: {
-        label: 'Request Quote', enabled: true, title: 'Enquiry Cart', intro: '',
+        label: 'Request Quote', enabled: true, title: 'Send an Enquiry', intro: '',
         seoTitle: '', metaDescription: '',
         method: 'email', email: '', whatsapp: '', formUrl: '',
         buttonText: 'Send Enquiry',

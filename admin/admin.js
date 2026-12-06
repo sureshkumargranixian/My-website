@@ -175,7 +175,7 @@ const PAGE_INFO = {
   catalogue: 'A view-only catalogue page: every brand one after another with all its products, photos and descriptions. It updates automatically from the Products tab.',
   gallery: 'Photos of your warehouse, stock, packing and dispatch, grouped by category.',
   contact: 'Phone, WhatsApp, email, address, hours, GST, payment & dispatch terms, map, FAQ and the WhatsApp chat button.',
-  enquire: 'The enquiry cart / Request Quote page and where enquiries are delivered (WhatsApp, email or form).',
+  enquire: 'The Request Quote page: one enquiry form (products & quantities plus customer details) and where enquiries are delivered (WhatsApp, email or form).',
 };
 const NAV_GROUPS = [['Overview', ['dashboard']], ['Catalogue', ['products', 'companies', 'catalogue']], ['Website pages', null], ['Settings', ['site', 'seo']], ['', ['publish']]];
 function renderTabsBar() {
@@ -1182,7 +1182,7 @@ function enquiryStatus() {
 
 function enquiryStatusCard() {
   return card('Enquiry forms status', enquiryStatus(),
-    hint('All forms (Contact, New Distributor, Enquiry Cart) use the "Where enquiries go" setting in the Request Quote tab. Best option: a free form service (formspree.io) – every enquiry is stored in your Formspree inbox and emailed to you, and visitors see a thank-you message.'),
+    hint('All forms (Contact, New Distributor, Request Quote) use the "Where enquiries go" setting in the Request Quote tab. Best option: a free form service (formspree.io) – every enquiry is stored in your Formspree inbox and emailed to you, and visitors see a thank-you message.'),
     currentPage !== 'enquire' && h('div', { class: 'row' }, h('button', { type: 'button', class: 'secondary', onclick: () => renderPage('enquire') }, 'Open enquiry settings')));
 }
 
@@ -1491,7 +1491,7 @@ const tabContent = {
         })),
       card('Products',
         missing ? h('p', { class: 'status-box warn' }, `${missing} product(s) are missing a photo, brand or model number – these show as "to be updated" on the site.`) : null,
-        hint('Add only real products you supply. Each product gets its own page with "Enquire for Price", "Add to Enquiry Cart" and WhatsApp buttons.'),
+        hint('Add only real products you supply. Each product gets its own page with "Enquire for Price" and WhatsApp buttons.'),
         h('div', { class: 'prod-filters' },
           h('div', { class: 'field' }, h('label', { htmlFor: 'pfCat' }, 'Category'),
             h('select', { id: 'pfCat', onchange: e => { f.cat = e.target.value; saveF(); drawProducts(); } },
