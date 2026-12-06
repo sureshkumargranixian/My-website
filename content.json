@@ -449,6 +449,8 @@
             "Putty Blades",
             "Scoring Blades & Cutters",
             "Hammers",
+            "Pincers",
+            "Rawl Plug Bits & Holders",
             "Try Squares",
             "C Clamps",
             "Hacksaw Frames",
@@ -3184,6 +3186,106 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "metro-engineering-try-square",
+          "name": "Metro Engineering Try Square",
+          "category": "hand-tools",
+          "subcategory": "Try Squares",
+          "brand": "Metro",
+          "model": "",
+          "description": "Metro engineering try square, made in India.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 6\", 8\", 10\", 12\""
+            }
+          ],
+          "variants": "4\"\n6\"\n8\"\n10\"\n12\"",
+          "image": "assets/products/metro-engineering-try-square.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "metro-pincer-8",
+          "name": "Metro Pincer 8\"",
+          "category": "hand-tools",
+          "subcategory": "Pincers",
+          "brand": "Metro",
+          "model": "",
+          "description": "Metro 8\" pincer (pincher) for pulling nails, with cushioned grips.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "8\""
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/metro-pincer-8.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "metro-double-decker-plumb-bob-steel",
+          "name": "Metro Double Decker Plumb Bob (Steel)",
+          "category": "hand-tools",
+          "subcategory": "Plumb Bobs",
+          "brand": "Metro",
+          "model": "",
+          "description": "Metro double decker steel plumb bob with string, made in India.",
+          "specs": [
+            {
+              "label": "Numbers",
+              "value": "No. 1, No. 2, No. 5, No. 7"
+            },
+            {
+              "label": "No. 2 weight",
+              "value": "250 g (as printed)"
+            }
+          ],
+          "variants": "No. 1\nNo. 2\nNo. 5\nNo. 7",
+          "image": "assets/products/metro-double-decker-plumb-bob-steel.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "metro-rawl-plug-bit-and-holder",
+          "name": "Metro Rawl Plug Bit and Holder",
+          "category": "hand-tools",
+          "subcategory": "Rawl Plug Bits & Holders",
+          "brand": "Metro",
+          "model": "",
+          "description": "Metro rawl plug (rawal) bit and holder for making holes in walls by hand.",
+          "specs": [
+            {
+              "label": "Numbers",
+              "value": "No. 8, 10, 12, 14"
+            }
+          ],
+          "variants": "No. 8\nNo. 10\nNo. 12\nNo. 14",
+          "image": "assets/products/metro-rawl-plug-bit-and-holder.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -3372,7 +3474,7 @@
           "categories": [
             "hand-tools"
           ],
-          "description": "Plumb bobs and try squares."
+          "description": "Hand tools – try squares, plumb bobs, pincers and rawl plug bits & holders."
         },
         {
           "logo": "assets/brands/artist-gold.webp",
@@ -4102,7 +4204,13 @@
       "diamond blade",
       "insulation tape",
       "electrical tape",
-      "pvc insulation tape"
+      "pvc insulation tape",
+      "try square",
+      "engineering square",
+      "plumb bob",
+      "pincer",
+      "rawl plug bit",
+      "rawal bit"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
