@@ -6945,8 +6945,13 @@
           "subcategory": "Brush Cutters",
           "brand": "Mechtec",
           "model": "",
-          "description": "Mechtec brush cutter with cutting blade and guard – for grass, weeds and bushes.",
-          "specs": [],
+          "description": "Mechtec battery-operated brush cutter with cutting blade and guard – for grass, weeds and bushes.",
+          "specs": [
+            {
+              "label": "Power",
+              "value": "Battery operated"
+            }
+          ],
           "variants": "",
           "image": "assets/products/mechtec-battery-brush-cutter.webp",
           "images": [],
@@ -6983,12 +6988,12 @@
         },
         {
           "id": "mechtec-battery-drill-machine",
-          "name": "Mechtec Battery Drill Machine",
+          "name": "Mechtec Battery Screw Driver",
           "category": "machineries",
           "subcategory": "Battery Machines",
           "brand": "Mechtec",
           "model": "",
-          "description": "Mechforce by Mechtec cordless drill driver with Li-ion battery – for drilling and screw driving.",
+          "description": "Mechtec cordless screw driver (drill driver) with Li-ion battery – for screw driving and light drilling.",
           "specs": [
             {
               "label": "Battery",
@@ -7007,12 +7012,12 @@
         },
         {
           "id": "mechtec-battery-impact-wrench",
-          "name": "Mechtec Battery Screw Machine (Impact Wrench)",
+          "name": "Mechtec Battery Impact Wrench",
           "category": "machineries",
           "subcategory": "Battery Machines",
           "brand": "Mechtec",
           "model": "",
-          "description": "Mechforce by Mechtec cordless impact wrench for fast tightening and loosening of nuts and bolts.",
+          "description": "Mechtec cordless impact wrench with 28 V Li-ion battery – for fast tightening and loosening of nuts and bolts.",
           "specs": [
             {
               "label": "Battery",
@@ -7151,7 +7156,7 @@
           "subcategory": "Battery Machines",
           "brand": "Mechtec",
           "model": "",
-          "description": "Mechforce by Mechtec heavy-duty brushless cordless drill with 28 V Li-ion battery.",
+          "description": "Mechtec heavy-duty brushless cordless drill machine with 28 V Li-ion battery.",
           "specs": [
             {
               "label": "Battery",
@@ -8374,7 +8379,10 @@
       "pressure washer",
       "impact wrench",
       "t spanner",
-      "striking screwdriver"
+      "striking screwdriver",
+      "battery screw driver",
+      "cordless screwdriver",
+      "battery impact wrench"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
