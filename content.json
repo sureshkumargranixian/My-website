@@ -571,6 +571,15 @@
             "PVC Coated Mesh",
             "Fibre Mesh"
           ]
+        },
+        {
+          "id": "electrical",
+          "name": "Electrical Items",
+          "description": "Insulation tapes and electrical accessories.",
+          "image": "assets/photos/cat-electrical.webp",
+          "subcategories": [
+            "Insulation Tapes"
+          ]
         }
       ],
       "items": [
@@ -3170,6 +3179,30 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "insulation-tape",
+          "name": "Insulation Tape",
+          "category": "electrical",
+          "subcategory": "Insulation Tapes",
+          "brand": "",
+          "model": "",
+          "description": "PVC insulation tape for electrical wiring work, in five colours.",
+          "specs": [
+            {
+              "label": "Colours",
+              "value": "Red, Blue, Green, Black, Yellow"
+            }
+          ],
+          "variants": "Red\nBlue\nGreen\nBlack\nYellow",
+          "image": "assets/products/insulation-tape.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -4085,7 +4118,10 @@
       "wood cutter blade",
       "marble cutter blade",
       "freemans grinding wheel",
-      "diamond blade"
+      "diamond blade",
+      "insulation tape",
+      "electrical tape",
+      "pvc insulation tape"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
