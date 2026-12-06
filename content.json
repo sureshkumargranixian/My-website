@@ -470,13 +470,15 @@
         {
           "id": "abrasives",
           "name": "Abrasives",
-          "description": "Cutting wheels, diamond saw blades, flap discs, grinding wheels, emery sheets and dry rolls for cutting, grinding and finishing.",
+          "description": "Cutting wheels, diamond saw blades and wall cutter blades, flap discs, sanding and resin discs, grinding wheels, polishing wheels, emery sheets, emery cloth and dry rolls.",
           "image": "assets/photos/cat-abrasives-freemans.webp",
           "subcategories": [
             "Cutting Wheels",
             "Diamond Saw Blades",
             "Flap Discs",
+            "Sanding Discs",
             "Grinding Wheels",
+            "Polishing Wheels",
             "Emery Sheets",
             "Dry Rolls"
           ]
@@ -566,8 +568,17 @@
           "brand": "CUMI",
           "model": "",
           "description": "",
-          "specs": [],
-          "variants": "",
+          "specs": [
+            {
+              "label": "Type",
+              "value": "Silicon carbide water proof paper (water emery)"
+            },
+            {
+              "label": "Grits",
+              "value": "80 to 2000"
+            }
+          ],
+          "variants": "Grit 80\nGrit 100\nGrit 120\nGrit 150\nGrit 180\nGrit 220\nGrit 240\nGrit 280\nGrit 320\nGrit 400\nGrit 600\nGrit 800\nGrit 1000\nGrit 1200\nGrit 1500\nGrit 2000",
           "image": "assets/products/cumi-ajax-silicon-carbide-water-proof-paper.webp",
           "images": [],
           "isNew": false,
@@ -585,8 +596,17 @@
           "brand": "CUMI",
           "model": "",
           "description": "",
-          "specs": [],
-          "variants": "",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "100 mm × 50 m roll"
+            },
+            {
+              "label": "Grits",
+              "value": "36, 50, 60, 80, 100, 120"
+            }
+          ],
+          "variants": "Grit 36\nGrit 50\nGrit 60\nGrit 80\nGrit 100\nGrit 120",
           "image": "assets/products/cumi-sand-master-hand-sander-roll-100-mm-50-m.webp",
           "images": [],
           "isNew": false,
@@ -598,14 +618,19 @@
         },
         {
           "id": "cumi-speed-110-mm-granite-cutting-diamond-saw",
-          "name": "CUMI Speed 110 mm Granite Cutting Diamond Saw",
+          "name": "CUMI Speed Wall Cutter (Granite Cutting Diamond Saw)",
           "category": "abrasives",
           "subcategory": "Diamond Saw Blades",
           "brand": "CUMI",
           "model": "",
-          "description": "",
-          "specs": [],
-          "variants": "",
+          "description": "CUMI Speed granite cutting diamond saw with power bond, for wall cutters and granite cutting.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 5\", 6\", 8\""
+            }
+          ],
+          "variants": "4\"\n5\"\n6\"\n8\"",
           "image": "assets/products/cumi-speed-110-mm-granite-cutting-diamond-saw.webp",
           "images": [],
           "isNew": false,
@@ -1264,6 +1289,210 @@
           ],
           "variants": "",
           "image": "assets/products/taparia-drill-bits.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "cumi-emery-cloth",
+          "name": "CUMI Emery Cloth",
+          "category": "abrasives",
+          "subcategory": "Emery Sheets",
+          "brand": "CUMI",
+          "model": "",
+          "description": "CUMI emery cloth sheets in grades from super fine to extra coarse.",
+          "specs": [
+            {
+              "label": "Grades",
+              "value": "Super fine, extra fine, fine, medium, coarse, extra coarse"
+            }
+          ],
+          "variants": "Super fine\nExtra fine\nFine\nMedium\nCoarse\nExtra coarse",
+          "image": "assets/products/cumi-emery-cloth.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "cumi-zon-cutting-wheel",
+          "name": "CUMI Zon Cutting Wheel",
+          "category": "abrasives",
+          "subcategory": "Cutting Wheels",
+          "brand": "CUMI",
+          "model": "",
+          "description": "CUMI Zon cutting wheel for metal cutting.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 5\", 14\""
+            }
+          ],
+          "variants": "4\"\n5\"\n14\"",
+          "image": "assets/products/cumi-zon-cutting-wheel.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "cumi-concord-flap-disc-4",
+          "name": "CUMI Concord Flap Disc 4\"",
+          "category": "abrasives",
+          "subcategory": "Flap Discs",
+          "brand": "CUMI",
+          "model": "",
+          "description": "CUMI Concord flap disc for grinding and finishing.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "4\" (100 × 16 mm)"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/cumi-concord-flap-disc-4.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "cumi-grinding-wheel",
+          "name": "CUMI Grinding Wheel",
+          "category": "abrasives",
+          "subcategory": "Grinding Wheels",
+          "brand": "CUMI",
+          "model": "",
+          "description": "CUMI bench grinding wheels in 6\" and 8\" diameters, 3/4\" and 1\" thickness, fine, medium and coarse.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "6\" × 3/4\", 8\" × 3/4\", 6\" × 1\", 8\" × 1\""
+            },
+            {
+              "label": "Grades",
+              "value": "Fine, medium, coarse"
+            }
+          ],
+          "variants": "6\" × 3/4\" – Fine\n6\" × 3/4\" – Medium\n6\" × 3/4\" – Coarse\n8\" × 3/4\" – Fine\n8\" × 3/4\" – Medium\n8\" × 3/4\" – Coarse\n6\" × 1\" – Fine\n6\" × 1\" – Medium\n6\" × 1\" – Coarse\n8\" × 1\" – Fine\n8\" × 1\" – Medium\n8\" × 1\" – Coarse",
+          "image": "assets/products/cumi-grinding-wheel.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "cumi-speed-ceramic-zero-chipping-blade-4",
+          "name": "CUMI Speed Ceramic Zero Chipping Blade 4\"",
+          "category": "abrasives",
+          "subcategory": "Diamond Saw Blades",
+          "brand": "CUMI",
+          "model": "",
+          "description": "CUMI Speed Ceramic turbo rim blade for zero-chipping cutting of tiles and ceramics.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "4\" (110 mm)"
+            },
+            {
+              "label": "Rim",
+              "value": "Turbo rim, zero chipping"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/cumi-speed-ceramic-zero-chipping-blade-4.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "cumi-concord-disc-emery-aloxide-resin-disc",
+          "name": "CUMI Concord Disc Emery (Aloxide Resin Disc)",
+          "category": "abrasives",
+          "subcategory": "Sanding Discs",
+          "brand": "CUMI",
+          "model": "",
+          "description": "CUMI Concord aloxide resin fibre disc (disc emery) for grinders.",
+          "specs": [
+            {
+              "label": "Grits",
+              "value": "36, 50, 60, 80, 100, 120"
+            }
+          ],
+          "variants": "Grit 36\nGrit 50\nGrit 60\nGrit 80\nGrit 100\nGrit 120",
+          "image": "assets/products/cumi-concord-disc-emery-aloxide-resin-disc.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "cumi-7-velcro-disc-paper-stick-strip",
+          "name": "CUMI 7\" Velcro Disc (Paper Stick & Strip)",
+          "category": "abrasives",
+          "subcategory": "Sanding Discs",
+          "brand": "CUMI",
+          "model": "",
+          "description": "CUMI paper stick & strip (velcro) disc, 180 mm, best suited for wall sanding.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "7\" (180 mm)"
+            },
+            {
+              "label": "Grits",
+              "value": "80, 100, 120, 150, 180, 220"
+            }
+          ],
+          "variants": "Grit 80\nGrit 100\nGrit 120\nGrit 150\nGrit 180\nGrit 220",
+          "image": "assets/products/cumi-7-velcro-disc-paper-stick-strip.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "cumi-ss-polish-wheel-4",
+          "name": "CUMI SS Polish Wheel 4\"",
+          "category": "abrasives",
+          "subcategory": "Polishing Wheels",
+          "brand": "CUMI",
+          "model": "",
+          "description": "CUMI stainless steel polishing wheel for angle grinders.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "4\""
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/cumi-ss-polish-wheel-4.webp",
           "images": [],
           "isNew": true,
           "isFeatured": false,
@@ -2073,7 +2302,17 @@
       "line tester",
       "socket set",
       "ratchet handle",
-      "hammer drill bit"
+      "hammer drill bit",
+      "cumi cutting wheel",
+      "cumi flap disc",
+      "cumi grinding wheel",
+      "emery cloth",
+      "water emery",
+      "velcro disc",
+      "resin disc",
+      "polishing wheel",
+      "wall cutter blade",
+      "zero chipping blade"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
