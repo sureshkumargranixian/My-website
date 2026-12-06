@@ -446,6 +446,7 @@
             "Spirit Levels",
             "Hand Saws",
             "Putty Blades",
+            "Scoring Blades & Cutters",
             "Hammers",
             "Try Squares",
             "C Clamps",
@@ -2664,6 +2665,97 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "freemans-scoring-blade-cutter",
+          "name": "Freemans Scoring Blade (Cutter)",
+          "category": "hand-tools",
+          "subcategory": "Scoring Blades & Cutters",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans snap-off scoring blade cutter.",
+          "specs": [
+            {
+              "label": "Models",
+              "value": "CL, CS"
+            }
+          ],
+          "variants": "CL\nCS",
+          "image": "assets/products/freemans-scoring-blade-cutter.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-scoring-blade-self-loaded-heavy",
+          "name": "Freemans Scoring Blade – Self Loaded Heavy",
+          "category": "hand-tools",
+          "subcategory": "Scoring Blades & Cutters",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans heavy duty self-loading scoring blade cutter with cushioned grip.",
+          "specs": [
+            {
+              "label": "Type",
+              "value": "Self loaded, heavy duty"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/freemans-scoring-blade-self-loaded-heavy.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-screwdriver-kit",
+          "name": "Freemans Screwdriver Kit",
+          "category": "hand-tools",
+          "subcategory": "Screwdrivers",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans screwdriver kit with interchangeable blades and handle in a storage case.",
+          "specs": [],
+          "variants": "",
+          "image": "assets/products/freemans-screwdriver-kit.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-double-side-screwdriver",
+          "name": "Freemans Double Side Screwdriver",
+          "category": "hand-tools",
+          "subcategory": "Screwdrivers",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans two-in-one double side screwdriver (flat and Phillips).",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 6\", 8\", 10\""
+            }
+          ],
+          "variants": "4\"\n6\"\n8\"\n10\"",
+          "image": "assets/products/freemans-double-side-screwdriver.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -3563,7 +3655,11 @@
       "pipe cutter",
       "pvc pipe cutter",
       "ring spanner",
-      "plastic tool box"
+      "plastic tool box",
+      "scoring blade",
+      "cutter knife",
+      "screwdriver kit",
+      "double side screwdriver"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
