@@ -480,11 +480,12 @@
         {
           "id": "abrasives",
           "name": "Abrasives",
-          "description": "Cutting wheels, diamond saw blades and wall cutter blades, flap discs, sanding and resin discs, grinding wheels, polishing wheels, emery sheets, emery cloth and dry rolls.",
+          "description": "Cutting wheels, diamond saw blades, wall cutter and wood cutting blades, flap discs, sanding and resin discs, grinding wheels, polishing wheels, emery sheets, emery cloth and dry rolls.",
           "image": "assets/photos/cat-abrasives-freemans.webp",
           "subcategories": [
             "Cutting Wheels",
             "Diamond Saw Blades",
+            "Wood Cutting Blades",
             "Flap Discs",
             "Sanding Discs",
             "Abrasive Pads",
@@ -3057,6 +3058,118 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "freemans-power-grinding-wheel-gw125",
+          "name": "Freemans Power Grinding Wheel (GW125)",
+          "category": "abrasives",
+          "subcategory": "Grinding Wheels",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans Power grinding wheel for general steel, stainless steel and cast iron.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 5\""
+            },
+            {
+              "label": "Colours",
+              "value": "Black, green, brown"
+            }
+          ],
+          "variants": "4\" – Black\n4\" – Green\n4\" – Brown\n5\" – Black\n5\" – Green\n5\" – Brown",
+          "image": "assets/products/freemans-power-grinding-wheel-gw125.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-power-cutting-wheel-green-red-cgr105",
+          "name": "Freemans Power Cutting Wheel – Green & Red (CGR105)",
+          "category": "abrasives",
+          "subcategory": "Cutting Wheels",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans Power single net cutting wheel, green and red double colour, for stainless steel cutting.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "4\""
+            },
+            {
+              "label": "Use",
+              "value": "Stainless steel cutting"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/freemans-power-cutting-wheel-green-red-cgr105.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-power-diamond-saw-blade-wall-marble-cutter-mc110",
+          "name": "Freemans Power Diamond Saw Blade – Wall / Marble Cutter (MC110)",
+          "category": "abrasives",
+          "subcategory": "Diamond Saw Blades",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans Power segmented diamond saw blade for wall cutters and marble cutters, dry and wet cutting.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 5\""
+            },
+            {
+              "label": "Cutting",
+              "value": "Dry & wet"
+            }
+          ],
+          "variants": "4\"\n5\"",
+          "image": "assets/products/freemans-power-diamond-saw-blade-wall-marble-cutter-mc110.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-power-wood-cutter-blade",
+          "name": "Freemans Power Wood Cutter Blade",
+          "category": "abrasives",
+          "subcategory": "Wood Cutting Blades",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans Power TCT wood cutter blade for wood, ply and laminate, in 40 and 60 teeth.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 5\", 7\", 8\", 10\", 12\", 14\""
+            },
+            {
+              "label": "Teeth (each size)",
+              "value": "40T, 60T"
+            }
+          ],
+          "variants": "4\" – 40 teeth\n4\" – 60 teeth\n5\" – 40 teeth\n5\" – 60 teeth\n7\" – 40 teeth\n7\" – 60 teeth\n8\" – 40 teeth\n8\" – 60 teeth\n10\" – 40 teeth\n10\" – 60 teeth\n12\" – 40 teeth\n12\" – 60 teeth\n14\" – 40 teeth\n14\" – 60 teeth",
+          "image": "assets/products/freemans-power-wood-cutter-blade.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -3968,7 +4081,11 @@
       "water pump plier",
       "freemans power cutting wheel",
       "freemans flap disc",
-      "stainless steel cutting wheel"
+      "stainless steel cutting wheel",
+      "wood cutter blade",
+      "marble cutter blade",
+      "freemans grinding wheel",
+      "diamond blade"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
