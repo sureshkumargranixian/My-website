@@ -184,34 +184,33 @@
       wa && h('li', {}, icon('chat'), h('a', { href: 'https://wa.me/' + wa, target: '_blank', rel: 'noopener' }, 'WhatsApp ' + ct.whatsapp)),
       ct.email && h('li', {}, icon('mail'), h('a', { href: 'mailto:' + ct.email }, ct.email)),
       ct.hours && h('li', {}, icon('clock'), h('span', { class: 'pre' }, ct.hours)),
-      ct.gst && h('li', {}, icon('receipt'), h('span', {}, 'GSTIN: ', h('strong', { class: 'gst' }, ct.gst))),
     ].filter(Boolean);
     const f = $('footer');
     f.innerHTML = '';
     f.append(
-      h('div', { class: 'ft-inner' },
+      h('div', { class: 'ft-inner ft-neat' },
         h('div', { class: 'ft-brand' },
-          c.logoFull
-            ? h('a', { class: 'ft-logo-full', href: '#/', 'aria-label': c.siteName + ' – home' }, h('img', { src: c.logoFull, alt: c.siteName + ' logo', loading: 'lazy' }))
-            : h('a', { class: 'ft-logo', href: '#/' }, c.logo && h('img', { src: c.logo, alt: '' }), h('span', {}, c.siteName)),
-          h('p', { class: 'ft-name' }, c.siteName),
-          c.footerSubtitle && h('p', { class: 'ft-sub' }, c.footerSubtitle + (ct.established ? ' · Since ' + ct.established : '')),
-          c.footerLocation && h('p', { class: 'ft-sub' }, icon('pin'), c.footerLocation),
-          c.footerText && h('p', { class: 'ft-tag' }, c.footerText)),
+          h('a', { class: 'ft-id', href: '#/', 'aria-label': c.siteName + ' – home' },
+            (c.logo || c.logoFull) && h('img', { src: c.logo || c.logoFull, alt: '', loading: 'lazy' }),
+            h('span', {}, h('strong', {}, c.siteName), c.footerSubtitle && h('small', {}, c.footerSubtitle + (ct.established ? ' · Since ' + ct.established : '')))),
+          c.footerText && h('p', { class: 'ft-tag' }, c.footerText),
+          contactLines.length ? h('ul', { class: 'ft-contact' }, contactLines) : null),
         h('nav', { class: 'ft-col', 'aria-label': 'Quick links' },
           h('h2', {}, 'Quick links'),
           h('ul', {}, navTabs().map(id => h('li', {}, h('a', { href: '#/' + id }, c.tabs[id].label))),
             tabOn('enquire') && h('li', {}, h('a', { href: '#/enquire' }, c.tabs.enquire.label)))),
-        tabOn('products') && cats().length && h('nav', { class: 'ft-col', 'aria-label': 'Product categories' },
-          h('h2', {}, 'Product categories'),
-          h('ul', {}, cats().map(x => h('li', {}, h('a', { href: '#/products?cat=' + x.id }, x.name))))),
-        h('div', { class: 'ft-col' },
-          h('h2', {}, 'Contact'),
-          contactLines.length ? h('ul', { class: 'ft-contact' }, contactLines) : null)),
+        tabOn('products') && focusList().length && h('nav', { class: 'ft-col', 'aria-label': 'Main brands' },
+          h('h2', {}, 'Main brands'),
+          h('ul', {}, focusList().map(n => h('li', {}, h('a', { href: '#/products?brand=' + encodeURIComponent(n) }, n))))),
+        tabOn('products') && cats().length && h('nav', { class: 'ft-col ft-cats', 'aria-label': 'Product categories' },
+          h('h2', {}, 'Products'),
+          h('ul', {}, cats().map(x => h('li', {}, h('a', { href: '#/products?cat=' + x.id }, x.name)))))),
       (c.trust.onFooter && trustTags('footer')) || '',
       socialRow() || '',
       h('div', { class: 'ft-bottom' },
-        h('span', {}, `© ${new Date().getFullYear()} ${c.siteName}. All rights reserved. · `, h('a', { class: 'ft-admin', href: 'admin/' }, icon('padlock'), 'Admin login'))));
+        h('span', {}, `© ${new Date().getFullYear()} ${c.siteName}. All rights reserved.`),
+        ct.gst && h('span', {}, 'GSTIN ' + ct.gst),
+        h('a', { class: 'ft-admin', href: 'admin/' }, icon('padlock'), 'Admin login')));
   }
 
   // Sticky quick-contact bar on phones (Call · WhatsApp · Cart · Quote)

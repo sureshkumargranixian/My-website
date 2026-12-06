@@ -9383,7 +9383,7 @@
     "heading": "Why businesses trust us",
     "onHome": true,
     "onProduct": true,
-    "onFooter": true,
+    "onFooter": false,
     "onEnquire": true,
     "items": [
       {
