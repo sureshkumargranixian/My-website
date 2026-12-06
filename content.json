@@ -4462,6 +4462,186 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "jon-bhandari-grinding-wheel",
+          "name": "Jon Bhandari Grinding Wheel",
+          "category": "abrasives",
+          "subcategory": "Grinding Wheels",
+          "brand": "Jon Bhandari",
+          "model": "",
+          "description": "Jon Bhandari depressed-centre grinding wheel for fast metal removal, very long life.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 5\", 7\""
+            },
+            {
+              "label": "5\" wheel",
+              "value": "125 × 6 × 22 mm"
+            }
+          ],
+          "variants": "4\"\n5\"\n7\"",
+          "image": "assets/products/jon-bhandari-grinding-wheel.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "jon-bhandari-half-round-file",
+          "name": "Jon Bhandari Half Round File",
+          "category": "hand-tools",
+          "subcategory": "Files",
+          "brand": "Jon Bhandari",
+          "model": "",
+          "description": "Half round file with cushioned grip – flat side for flat surfaces, round side for curves and holes.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "6\", 8\", 10\", 12\""
+            }
+          ],
+          "variants": "6\"\n8\"\n10\"\n12\"",
+          "image": "assets/products/jon-bhandari-half-round-file.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "jon-bhandari-hammer-bit",
+          "name": "Jon Bhandari Hammer Bit (SDS)",
+          "category": "power-tools",
+          "subcategory": "Hammering Bits",
+          "brand": "Jon Bhandari",
+          "model": "",
+          "description": "Jon Bhandari SDS hammer drill bit for concrete, brick and stone.",
+          "specs": [
+            {
+              "label": "Diameter range",
+              "value": "6 mm to 25 mm"
+            },
+            {
+              "label": "Length range",
+              "value": "110 mm to 310 mm"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/jon-bhandari-hammer-bit.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "jon-bhandari-hand-saw",
+          "name": "Jon Bhandari Hand Saw",
+          "category": "hand-tools",
+          "subcategory": "Hand Saws",
+          "brand": "Jon Bhandari",
+          "model": "",
+          "description": "Jon Bhandari hand saw with comfortable grip handle – for wood and ply.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "12\", 18\", 24\""
+            }
+          ],
+          "variants": "12\"\n18\"\n24\"",
+          "image": "assets/products/jon-bhandari-hand-saw.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "jon-bhandari-hss-drill-bit",
+          "name": "Jon Bhandari HSS Drill Bit",
+          "category": "power-tools",
+          "subcategory": "Drill Bits",
+          "brand": "Jon Bhandari",
+          "model": "",
+          "description": "Jon Bhandari HSS drill bit for metal, wood and plastic.",
+          "specs": [
+            {
+              "label": "Diameter range",
+              "value": "1 mm to 12 mm · 1/8\" to 1/2\""
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/jon-bhandari-hss-drill-bit.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "johnson-cutting-plier",
+          "name": "Johnson Cutting Plier",
+          "category": "hand-tools",
+          "subcategory": "Cutting Pliers",
+          "brand": "Johnson",
+          "model": "",
+          "description": "Johnson CRV combination cutting plier with insulated grips.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "6\", 8\""
+            },
+            {
+              "label": "Material",
+              "value": "CRV steel"
+            }
+          ],
+          "variants": "6\"\n8\"",
+          "image": "assets/products/johnson-cutting-plier.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "jon-bhandari-silicone-gun-heavy",
+          "name": "Jon Bhandari Silicone Gun – Heavy",
+          "category": "adhesives-plumbing",
+          "subcategory": "Silicone Guns",
+          "brand": "Jon Bhandari",
+          "model": "",
+          "description": "Jon Bhandari heavy-duty silicone (caulking) gun for silicone and sealant cartridges.",
+          "specs": [
+            {
+              "label": "Type",
+              "value": "Heavy duty"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/jon-bhandari-silicone-gun-heavy.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -4640,7 +4820,8 @@
           "categories": [
             "power-tools",
             "hand-tools",
-            "abrasives"
+            "abrasives",
+            "adhesives-plumbing"
           ],
           "description": "Drill bits, power tool accessories and hand tools."
         },
@@ -4780,6 +4961,17 @@
           "name": "Altek",
           "logo": "",
           "description": "Putty blades.",
+          "link": "",
+          "newTab": true,
+          "categories": [
+            "hand-tools"
+          ],
+          "docs": []
+        },
+        {
+          "name": "Johnson",
+          "logo": "",
+          "description": "Hand tools.",
           "link": "",
           "newTab": true,
           "categories": [
@@ -5461,7 +5653,15 @@
       "spade bit",
       "flower cutter",
       "pruning shear",
-      "grease gun"
+      "grease gun",
+      "jon bhandari grinding wheel",
+      "half round file",
+      "sds hammer bit",
+      "jon bhandari hand saw",
+      "hss drill bit",
+      "johnson plier",
+      "johnson cutting plier",
+      "silicone gun heavy"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
