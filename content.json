@@ -521,6 +521,7 @@
           "subcategories": [
             "Silicone Guns",
             "Silicone Paste",
+            "Paintable Sealants",
             "PVC Paste",
             "CPVC Paste",
             "Teflon Tape",
@@ -938,6 +939,137 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "singaseal-gp-multi-purpose-silicone-sealant",
+          "name": "Singaseal GP+ Multi Purpose Silicone Sealant",
+          "category": "adhesives-plumbing",
+          "subcategory": "Silicone Paste",
+          "brand": "Singa",
+          "model": "",
+          "description": "Singaseal GP+ multi purpose silicone sealant in cartridge form, for general sealing jobs.",
+          "specs": [
+            {
+              "label": "Type",
+              "value": "Multi purpose silicone sealant"
+            },
+            {
+              "label": "Colours",
+              "value": "White, Clear, Black"
+            }
+          ],
+          "variants": "White\nClear\nBlack",
+          "image": "assets/products/singaseal-gp-multi-purpose-silicone-sealant.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "singa-silicone-gun",
+          "name": "Singa Silicone Gun",
+          "category": "adhesives-plumbing",
+          "subcategory": "Silicone Guns",
+          "brand": "Singa",
+          "model": "",
+          "description": "Singa silicone gun for applying silicone and sealant cartridges.",
+          "specs": [],
+          "variants": "",
+          "image": "assets/products/singa-silicone-gun.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "singa-flashing-tape",
+          "name": "Singa Flashing Tape",
+          "category": "adhesives-plumbing",
+          "subcategory": "Flashing Tapes",
+          "brand": "Singa",
+          "model": "",
+          "description": "Singa flashing tape available in 2\", 4\" and 6\" widths.",
+          "specs": [
+            {
+              "label": "Widths",
+              "value": "2\", 4\", 6\""
+            }
+          ],
+          "variants": "2\"\n4\"\n6\"",
+          "image": "assets/products/singa-flashing-tape.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "singaseal-ps-paintable-sealant",
+          "name": "Singaseal PS Paintable Sealant",
+          "category": "adhesives-plumbing",
+          "subcategory": "Paintable Sealants",
+          "brand": "Singa",
+          "model": "",
+          "description": "Singaseal PS premium grade paintable sealant, white, in 450 g cartridges.",
+          "specs": [
+            {
+              "label": "Type",
+              "value": "Paintable sealant"
+            },
+            {
+              "label": "Colour",
+              "value": "White"
+            },
+            {
+              "label": "Pack",
+              "value": "450 g cartridge (box of 24)"
+            }
+          ],
+          "variants": "White",
+          "image": "assets/products/singaseal-ps-paintable-sealant.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "singa-quick-drying-acrylic-lacquer-spray-paint",
+          "name": "Singa Quick Drying Acrylic Lacquer Spray Paint",
+          "category": "paint",
+          "subcategory": "Spray Paints",
+          "brand": "Singa",
+          "model": "",
+          "description": "Singa quick drying acrylic lacquer spray paint – all ordinary colours, fluorescent colours, gold and silver, and high temperature spray paint.",
+          "specs": [
+            {
+              "label": "Type",
+              "value": "Acrylic lacquer spray paint, quick drying"
+            },
+            {
+              "label": "Range",
+              "value": "All ordinary colours, fluorescent, gold & silver, high temperature"
+            }
+          ],
+          "variants": "Ordinary colours (all shades)\nFluorescent colours\nGold & Silver\nHigh temperature",
+          "image": "assets/products/singa-quick-drying-acrylic-lacquer-spray-paint.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -1095,7 +1227,7 @@
             "adhesives-plumbing",
             "paint"
           ],
-          "description": "Silicone paste, silicone guns, flashing tapes and spray paints."
+          "description": "Silicone sealants, paintable sealants, silicone guns, flashing tapes and spray paints."
         },
         {
           "logo": "assets/brands/matrix.webp",
@@ -1725,7 +1857,14 @@
       "pvc coated mesh",
       "green mesh",
       "welded mesh",
-      "fibre mesh"
+      "fibre mesh",
+      "singa silicone",
+      "singaseal",
+      "paintable sealant",
+      "flashing tape",
+      "singa spray paint",
+      "high temperature spray paint",
+      "fluorescent spray paint"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
