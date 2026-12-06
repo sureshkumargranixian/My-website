@@ -2194,6 +2194,102 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "freemans-star-measuring-tape-3-m",
+          "name": "Freemans Star Measuring Tape 3 m",
+          "category": "hand-tools",
+          "subcategory": "Measuring Tapes",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans Star pocket measuring tape.",
+          "specs": [
+            {
+              "label": "Length",
+              "value": "3 m"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/freemans-star-measuring-tape-3-m.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-trans-measuring-tape",
+          "name": "Freemans Trans Measuring Tape",
+          "category": "hand-tools",
+          "subcategory": "Measuring Tapes",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans Trans pocket measuring tape with transparent body.",
+          "specs": [
+            {
+              "label": "Lengths",
+              "value": "3 m, 5 m"
+            }
+          ],
+          "variants": "3 m\n5 m",
+          "image": "assets/products/freemans-trans-measuring-tape.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-trueflex-measuring-tape",
+          "name": "Freemans Trueflex Measuring Tape",
+          "category": "hand-tools",
+          "subcategory": "Measuring Tapes",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans Trueflex compact chrome pocket measuring tape.",
+          "specs": [
+            {
+              "label": "Lengths",
+              "value": "2 m, 3 m"
+            }
+          ],
+          "variants": "2 m\n3 m",
+          "image": "assets/products/freemans-trueflex-measuring-tape.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-vernier-caliper-ordinary",
+          "name": "Freemans Vernier Caliper (Ordinary)",
+          "category": "hand-tools",
+          "subcategory": "Measuring Instruments",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans stainless steel vernier caliper (ordinary / non-digital).",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "6\", 8\", 10\""
+            }
+          ],
+          "variants": "6\"\n8\"\n10\"",
+          "image": "assets/products/freemans-vernier-caliper-ordinary.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -3076,7 +3172,8 @@
       "freemans gripp tape",
       "laser line leveler",
       "laser level",
-      "open reel measuring tape"
+      "open reel measuring tape",
+      "vernier caliper"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
