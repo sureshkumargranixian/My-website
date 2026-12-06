@@ -6884,6 +6884,30 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "sumax-masking-tape",
+          "name": "Sumax Masking Tape",
+          "category": "paint",
+          "subcategory": "Masking Tapes",
+          "brand": "Sumax",
+          "model": "",
+          "description": "Sumax masking tape for clean paint lines, edge masking and general purpose holding.",
+          "specs": [
+            {
+              "label": "Widths",
+              "value": "1/2\", 3/4\", 1\", 1.5\", 2\", 3\""
+            }
+          ],
+          "variants": "1/2\"\n3/4\"\n1\"\n1.5\"\n2\"\n3\"",
+          "image": "assets/products/sumax-masking-tape.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -8074,7 +8098,8 @@
       "septic tank cleaner",
       "tile cleaner",
       "cement remover",
-      "toilet cleaner"
+      "toilet cleaner",
+      "sumax masking tape"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
