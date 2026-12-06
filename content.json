@@ -435,6 +435,7 @@
             "Allen Key Sets",
             "Screwdrivers",
             "Cutting Pliers",
+            "Circlip Pliers",
             "Wire Cutters",
             "Bolt Cutters",
             "Testers",
@@ -2383,6 +2384,106 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "freemans-circlip-plier-7",
+          "name": "Freemans Circlip Plier 7\"",
+          "category": "hand-tools",
+          "subcategory": "Circlip Pliers",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans 7\" (175 mm) circlip plier in bent and straight, internal and external types.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "7\" (175 mm)"
+            },
+            {
+              "label": "Types",
+              "value": "Bent internal, bent external, straight internal, straight external"
+            }
+          ],
+          "variants": "Bent internal\nBent external\nStraight internal\nStraight external",
+          "image": "assets/products/freemans-circlip-plier-7.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-claw-hammer",
+          "name": "Freemans Claw Hammer",
+          "category": "hand-tools",
+          "subcategory": "Hammers",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans claw hammer with wooden handle.",
+          "specs": [
+            {
+              "label": "Weights",
+              "value": "3/4 lb, 1 lb"
+            }
+          ],
+          "variants": "3/4 lb\n1 lb",
+          "image": "assets/products/freemans-claw-hammer.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-combination-plier-cutting-plier",
+          "name": "Freemans Combination Plier (Cutting Plier)",
+          "category": "hand-tools",
+          "subcategory": "Cutting Pliers",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans combination plier (cutting plier) with cushioned red and black grips.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "6\", 8\""
+            }
+          ],
+          "variants": "6\"\n8\"",
+          "image": "assets/products/freemans-combination-plier-cutting-plier.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-spare-mallet-heads",
+          "name": "Freemans Spare Mallet Heads",
+          "category": "hand-tools",
+          "subcategory": "Hammers",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans spare (replacement) mallet heads.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "20, 25, 30, 40, 50 mm"
+            }
+          ],
+          "variants": "20 mm\n25 mm\n30 mm\n40 mm\n50 mm",
+          "image": "assets/products/freemans-spare-mallet-heads.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -3270,7 +3371,11 @@
       "adjustable wrench",
       "ball pein hammer",
       "bolt cutter",
-      "freemans allen key"
+      "freemans allen key",
+      "circlip plier",
+      "claw hammer",
+      "combination plier",
+      "mallet"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
