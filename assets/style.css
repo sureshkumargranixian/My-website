@@ -3325,3 +3325,25 @@ body.site { font-size: 15.5px; line-height: 1.5; }
   .site .ab-cards > .ab-card:not(.featured) h3 { font-size: .9rem !important; }
   .site .ab-cards > .ab-card:not(.featured) p { font-size: .8rem !important; }
 }
+
+/* ===== Main brands (home, right after hero) ===== */
+.site .fb-grid { display: grid; gap: 12px; grid-template-columns: repeat(4, 1fr); }
+.site .fb-card { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 20px; background: #fff; box-shadow: var(--surf); text-decoration: none; color: var(--plum); transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+.site .fb-card:hover { transform: translateY(-3px); box-shadow: var(--surf-hover); }
+.site .fb-logo { height: 54px; display: flex; align-items: center; justify-content: flex-start; }
+.site .fb-logo img { max-height: 48px; max-width: 150px; object-fit: contain; }
+.site .fb-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.site .fb-thumbs img { width: 100%; aspect-ratio: 1; object-fit: contain; background: var(--well, #F6EFE2); border-radius: 12px; padding: 6px; mix-blend-mode: multiply; }
+.site .fb-foot { display: flex; align-items: center; gap: 8px; margin-top: auto; }
+.site .fb-foot strong { font: 700 .98rem var(--font-head); }
+.site .fb-foot small { color: var(--muted); font-size: .78rem; }
+.site .fb-foot .icon { margin-left: auto; color: var(--gold-ink); transition: transform .25s var(--ease); }
+.site .fb-card:hover .fb-foot .icon { transform: translateX(4px); }
+@media (max-width: 979px) { .site .fb-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) {
+  .site .fb-grid { gap: 8px; }
+  .site .fb-card { padding: 10px; gap: 8px; border-radius: 16px; }
+  .site .fb-logo { height: 40px; } .site .fb-logo img { max-height: 36px; max-width: 120px; }
+  .site .fb-thumbs { gap: 4px; } .site .fb-thumbs img { border-radius: 8px; padding: 4px; }
+  .site .fb-foot strong { font-size: .88rem; } .site .fb-foot small { font-size: .72rem; }
+}

@@ -397,7 +397,7 @@
         ]), foot: it('View all products', '#/products') };
     }
     if (id === 'companies') {
-      const brands = c.tabs.companies.items.filter(b => b.name);
+      const brands = c.tabs.companies.items.filter(b => b.name).slice().sort((a, b) => byBrandRank(a.name, b.name));
       const docs = brands.some(b => (b.docs || []).some(d => d.file || d.link));
       return { kind: 'brands', items: brands.map(b => it(b.name, '#/products?brand=' + encodeURIComponent(b.name), { img: b.logo })),
         foot: docs ? it('Catalogues & price lists', '#/companies?sec=all-downloads') : it('All brands', '#/companies') };
@@ -644,7 +644,7 @@
   function trustItems() {
     if (!c.trust.show) return [];
     const ct = c.tabs.contact;
-    const brands = c.tabs.companies.items.filter(b => b.name);
+    const brands = c.tabs.companies.items.filter(b => b.name).slice().sort((a, b) => byBrandRank(a.name, b.name));
     const cut = (String(ct.dispatchTerms || '').match(/before\s+([\d:]+\s*[AP]M)/i) || [])[1] || '';
     const tokens = {
       gst: ct.gst, since: ct.established, brands: brands.length || '', brandnames: brands.slice(0, 3).map(b => b.name).join(', '),
@@ -768,6 +768,10 @@
     dlg.showModal();
   }
 
+  // Owner's main brands come first everywhere, the rest alphabetically
+  const focusList = () => String(c.tabs.home.focus?.brands || '').split('\n').map(x => x.trim()).filter(Boolean);
+  const brandRank = n => { const i = focusList().findIndex(x => x.toLowerCase() === String(n || '').toLowerCase()); return i < 0 ? 999 : i; };
+  const byBrandRank = (a, b) => brandRank(a) - brandRank(b) || String(a || '').localeCompare(String(b || ''));
   // ---------- Finding products: by product name, brand and job (no ranking of brands) ----------
   const JOBS = [
     ['concrete', 'Concrete & masonry', 'disc', ['Rawl Plug Bits & Holders', 'Hammer Machines', 'Breaker Machines', 'Drilling Machines', 'Masonry Bits', 'Hammering Bits', 'Concrete Hole Saws', 'Granite Core Bits', 'Concrete Vibrators', 'Diamond Saw Blades', 'Wall Cutters', 'Cut-off Machines', 'Steel Nails', 'Polishing Pads', 'Marble Cutters', 'Wall Plugs']],
@@ -815,7 +819,7 @@
     const fromProducts = products().filter(p => p.category === cat.id && (!sub || p.subcategory === sub)).map(p => p.brand).filter(Boolean);
     const seoBrands = sub ? ((c.seo.pages[`sub:${cat.id}/${slug(sub)}`] || {}).brands || []) : [];
     const fromBrands = c.tabs.companies.items.filter(b => b.name && (b.categories || []).includes(cat.id)).map(b => b.name);
-    const names = [...new Set([...fromProducts, ...seoBrands, ...(sub ? [] : fromBrands)].map(x => x.trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+    const names = [...new Set([...fromProducts, ...seoBrands, ...(sub ? [] : fromBrands)].map(x => x.trim()).filter(Boolean))].sort(byBrandRank);
     if (!names.length) return null;
     const link = b => { const q = new URLSearchParams(params); if (b) q.set('brand', b); else q.delete('brand'); return '#/products?' + q.toString(); };
     const logo = n => (c.tabs.companies.items.find(b => b.name.toLowerCase() === n.toLowerCase()) || {}).logo;
@@ -1088,7 +1092,21 @@
         pics.length > 0 && h('div', { class: 'hero-media', 'aria-hidden': 'true' },
           pics.map((x, i) => h('figure', { class: 'hm hm' + (i + 1) }, h('img', { src: x.image, alt: '', loading: i ? 'lazy' : 'eager', decoding: 'async' }))))),
         h('div', { class: 'ab-wrap' }, tape(t.highlights))));
-      if (c.trust.onHome) out.push(trustTags('strip'));
+      // Main brands, in the owner's chosen order – the fastest way into the products
+      if (t.focus.show && tabOn('products')) {
+        const fb = focusList().map(n => c.tabs.companies.items.find(b => b.name.toLowerCase() === n.toLowerCase()) || { name: n, logo: '' })
+          .map(b => ({ b, list: products().filter(p => (p.brand || '').toLowerCase() === b.name.toLowerCase()) })).filter(x => x.list.length);
+        if (fb.length) out.push(h('section', { class: 'ab-section focus-brands' }, h('div', { class: 'ab-wrap' },
+          sectionHead('Main brands', t.focus.heading, t.focus.intro, viewAll('#/companies', 'All brands')),
+          h('div', { class: 'fb-grid' }, fb.map(({ b, list }) => {
+            const href = '#/products?brand=' + encodeURIComponent(b.name);
+            const thumbs = list.filter(p => p.image).slice(0, 3);
+            return h('a', { class: 'fb-card reveal', href },
+              h('span', { class: 'fb-logo' }, b.logo ? h('img', { src: b.logo, alt: b.name + ' logo', loading: 'lazy' }) : h('strong', {}, b.name)),
+              h('span', { class: 'fb-thumbs', 'aria-hidden': 'true' }, thumbs.map(p => h('img', { src: p.image, alt: '', loading: 'lazy' }))),
+              h('span', { class: 'fb-foot' }, h('strong', {}, b.name), h('small', {}, list.length + ' product' + (list.length > 1 ? 's' : '')), icon('arrow')));
+          })))));
+      }
 
       // Facts band – real numbers taken from the catalogue (never invented statistics)
       if (t.stats.show) {
@@ -1110,15 +1128,6 @@
       // Special offers right after the hero – the first thing to tempt a buyer
       if (tabOn('products') && t.offers.show) out.push(carousel('offer', t.offers.heading, t.offers.intro, products().filter(p => p.isOffer).slice(0, 16), '#/products?show=offers'));
 
-      if (t.howto.show && t.howto.steps.length) {
-        out.push(h('section', { class: 'ab-section howto' }, h('div', { class: 'ab-wrap' },
-          sectionHead('', t.howto.heading, t.howto.intro),
-          h('ol', { class: 'howto-steps' }, t.howto.steps.filter(x => x.title).map((x, i) => h('li', {},
-            h('span', { class: 'howto-no', 'aria-hidden': 'true' }, String(i + 1)),
-            h('div', {}, h('h3', {}, x.title), x.text && h('p', {}, x.text),
-              x.linkText && h('a', { class: 'text-link', href: safeLink(x.link) || '#/products' }, x.linkText))))))));
-      }
-
       if (t.categories.show && tabOn('products') && cats().length) {
         out.push(h('section', { class: 'ab-section' }, h('div', { class: 'ab-wrap' },
           sectionHead('What we supply', t.categories.heading, t.categories.intro, viewAll('#/products', 'All products')),
@@ -1139,7 +1148,7 @@
       if (t.promo.show && t.promo.heading) out.push(promoBlock(t.promo));
       if (t.coverage.show && t.coverage.heading) out.push(mapSection('Our reach', t.coverage.heading, t.coverage.body));
 
-      if (tabOn('products') && cats().some(x => x.subcategories.length)) {
+      if (t.range.show && tabOn('products') && cats().some(x => x.subcategories.length)) {
         out.push(h('section', { class: 'ab-section range' }, h('div', { class: 'ab-wrap' },
           sectionHead('Our full range', 'Products We Supply Wholesale', 'Tap a product type to see what we have and send an enquiry.'),
           h('div', { class: 'range-grid' }, cats().filter(x => x.subcategories.length).map(x => h('details', { class: 'range-col', open: window.matchMedia('(min-width: 700px)').matches },
@@ -1150,7 +1159,7 @@
               x.subcategories.length > 6 && h('li', {}, h('a', { class: 'range-more', href: '#/products?cat=' + x.id }, `+ ${x.subcategories.length - 6} more`)))))))));
       }
 
-      const brands = c.tabs.companies.items.filter(b => b.name);
+      const brands = c.tabs.companies.items.filter(b => b.name).slice().sort((a, b) => byBrandRank(a.name, b.name));
       if (t.brands.show && tabOn('companies') && brands.length) {
         out.push(h('section', { class: 'ab-section' }, h('div', { class: 'ab-wrap' },
           sectionHead('Our brands', t.brands.heading, t.brands.intro, viewAll('#/companies', 'All brands'))),
@@ -1163,8 +1172,19 @@
       if (tabOn('products')) {
         const featured = products().filter(p => p.isFeatured).slice(0, Math.max(1, +t.featured.count || 8));
         if (t.featured.show) out.push(productRail('From our catalogue', t.featured.heading, featured, '#/products'));
-        if (t.newArrivals.show) out.push(productRail('Just added', t.newArrivals.heading, products().filter(p => p.isNew).slice(0, 8), '#/products?show=new'));
+        if (t.newArrivals.show) out.push(productRail('Just added', t.newArrivals.heading, products().filter(p => p.isNew).slice(0, 6), '#/products?show=new'));
       }
+
+      if (t.howto.show && t.howto.steps.length) {
+        out.push(h('section', { class: 'ab-section howto' }, h('div', { class: 'ab-wrap' },
+          sectionHead('', t.howto.heading, t.howto.intro),
+          h('ol', { class: 'howto-steps' }, t.howto.steps.filter(x => x.title).map((x, i) => h('li', {},
+            h('span', { class: 'howto-no', 'aria-hidden': 'true' }, String(i + 1)),
+            h('div', {}, h('h3', {}, x.title), x.text && h('p', {}, x.text),
+              x.linkText && h('a', { class: 'text-link', href: safeLink(x.link) || '#/products' }, x.linkText))))))));
+      }
+
+      if (c.trust.onHome) out.push(trustTags('strip'));
 
       const tm = t.testimonials;
       const reviews = tm.items.filter(x => x.text && x.name && x.permitted);
@@ -1254,7 +1274,7 @@
       const job = JOBS.find(j => j[0] === params.get('job'));
       const filtering = cat || brand || q || show || job;
 
-      const brands = [...new Set([...products().map(p => p.brand), ...c.tabs.companies.items.map(b => b.name)].filter(Boolean))].sort();
+      const brands = [...new Set([...products().map(p => p.brand), ...c.tabs.companies.items.map(b => b.name)].filter(Boolean))].sort(byBrandRank);
       let list = products();
       if (cat) list = list.filter(p => p.category === cat.id);
       if (sub) list = list.filter(p => p.subcategory === sub);
@@ -1264,6 +1284,7 @@
       if (show === 'offers') list = list.filter(p => p.isOffer);
       if (show === 'bestsellers') list = list.filter(p => p.isBestSeller);
       if (q) { const terms = q.toLowerCase().split(/\s+/); list = list.filter(p => terms.every(x => [p.name, p.brand, p.model, p.description, p.subcategory, catById(p.category)?.name].join(' ').toLowerCase().includes(x))); }
+      list = list.slice().sort((a, b) => brandRank(a.brand) - brandRank(b.brand));
 
       const setParam = (k, v) => {
         const p = new URLSearchParams(params);
@@ -1353,7 +1374,7 @@
 
     // BRANDS
     companies(t) {
-      const items = t.items.filter(b => b.name);
+      const items = t.items.filter(b => b.name).slice().sort((a, b) => byBrandRank(a.name, b.name));
       const withDocs = items.filter(b => (b.docs || []).some(docHref));
       const nDocs = withDocs.reduce((n, b) => n + b.docs.filter(docHref).length, 0);
       return page(t, null,
@@ -1626,7 +1647,7 @@
     const wa = waNumber();
     const waText = () => `Hello ${c.siteName}, I would like the price for:\n${p.name}${p.brand ? ' – ' + p.brand : ''}${p.model ? ' (Model ' + p.model + ')' : ''}${chosen() ? '\nSize / variant: ' + chosen() : ''}\nQuantity: ${qty.value}`;
     const specs = p.specs.filter(s => s && s.label && s.value);
-    const sameType = p.subcategory ? products().filter(x => x.id !== p.id && x.category === p.category && x.subcategory === p.subcategory).sort((a, b) => (a.brand || '').localeCompare(b.brand || '')) : [];
+    const sameType = p.subcategory ? products().filter(x => x.id !== p.id && x.category === p.category && x.subcategory === p.subcategory).sort((a, b) => byBrandRank(a.brand, b.brand)) : [];
     const related = products().filter(x => x.category === p.category && x.id !== p.id && !sameType.includes(x)).slice(0, 4);
 
     pageMeta = seoInfo(c, 'product', p);

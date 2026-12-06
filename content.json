@@ -42,7 +42,7 @@
     ]
   },
   "slider": {
-    "enabled": true,
+    "enabled": false,
     "interval": 5,
     "aspectDesktop": "4:1",
     "aspectTablet": "5:2",
@@ -119,7 +119,7 @@
         "intro": "Power tools, hand tools, abrasives, rollers and brushes, paint, adhesives, plumbing items, fasteners and hardware – all from our warehouse in Avinashi."
       },
       "why": {
-        "show": true,
+        "show": false,
         "heading": "Why Businesses Choose Sri Velmurugan Traders",
         "cards": [
           {
@@ -161,7 +161,7 @@
         ]
       },
       "promo": {
-        "show": true,
+        "show": false,
         "heading": "Start Small. Dream Big. Grow With Us.",
         "body": "Starting a distribution business? You don't have to start big. We understand the challenges of a new business and welcome small quantity orders.\n\nWe want to support your journey and grow together.",
         "highlight": "Small Orders Welcome | New Distributors Welcome | Let's Grow Together",
@@ -170,12 +170,12 @@
         "image": "assets/photos/measuring-start.webp"
       },
       "coverage": {
-        "show": true,
+        "show": false,
         "heading": "From Avinashi to Businesses Across Tamil Nadu.",
         "body": "Our warehouse in Avinashi is our base for stock and dispatch. We regularly deliver to Tiruppur, Coimbatore, Erode, Salem, Namakkal, Karur, Trichy and Dindigul – in our own vehicle nearby, and through lorry and transport services further away."
       },
       "brands": {
-        "show": true,
+        "show": false,
         "heading": "Brands You Can Trust",
         "intro": ""
       },
@@ -258,7 +258,17 @@
         "hideCounts": [
           "categories",
           "products"
-        ]
+        ],
+        "show": false
+      },
+      "focus": {
+        "show": true,
+        "heading": "Our Main Brands",
+        "intro": "Wholesale stock of these brands is always ready at our Avinashi warehouse.",
+        "brands": "Freemans\nVenus\nNerolac\nSumax\nStarcke\nNorton\nArtist Gold\nBosch"
+      },
+      "range": {
+        "show": false
       }
     },
     "about": {

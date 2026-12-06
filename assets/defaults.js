@@ -40,6 +40,8 @@ window.SiteDefaults = (function () {
         promo: { show: true, heading: '', body: '', buttonText: '', buttonLink: '#/distributor', image: '' },
         coverage: { show: true, heading: '', body: '' },
         brands: { show: true, heading: 'Brands You Can Trust', intro: '' },
+        focus: { show: true, heading: 'Our Main Brands', intro: '', brands: '' },
+        range: { show: true },
         featured: { show: true, heading: 'Featured Products', count: 8 },
         newArrivals: { show: true, heading: 'New Arrivals' },
         offers: { show: true, heading: 'Special Offers', intro: 'Limited-period prices on selected products. Enquire before they run out.' },
@@ -181,7 +183,7 @@ window.SiteDefaults = (function () {
     for (const id of TAB_IDS) out.tabs[id] = { ...d.tabs[id], ...obj(tabsIn[id]) };
     const T = out.tabs, D = d.tabs;
 
-    mergeSections(T.home, D.home, ['howto', 'stats', 'categories', 'why', 'promo', 'coverage', 'brands', 'featured', 'newArrivals', 'offers', 'bestSellers', 'testimonials', 'cta']);
+    mergeSections(T.home, D.home, ['focus', 'range', 'howto', 'stats', 'categories', 'why', 'promo', 'coverage', 'brands', 'featured', 'newArrivals', 'offers', 'bestSellers', 'testimonials', 'cta']);
     T.home.highlights = arr(T.home.highlights);
     T.home.stats.custom = arr(T.home.stats.custom).filter(x => x && x.label);
     T.home.stats.hideCounts = arr(T.home.stats.hideCounts);
