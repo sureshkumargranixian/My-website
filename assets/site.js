@@ -778,7 +778,7 @@
     ['electrical', 'Electrical work', 'screwdriver', ['Insulation Tapes', 'Testers', 'Screwdrivers', 'Cutting Pliers', 'Circlip Pliers', 'Nose Pliers', 'Wire Cutters', 'Drilling Machines', 'Battery Machines', 'Masonry Bits', 'Electrical Springs', 'Hacksaw Blades']],
     ['fixing', 'Fixing & fastening', 'bolt', ['Screw & Nut Bits', 'Drywall Screws', 'Self Drilling Screws', 'Steel Nails', 'Spanners', 'Adjustable Wrenches', 'T Spanners', 'Sockets & Ratchets', 'Allen Key Sets', 'Screwdrivers', 'Hammers', 'Battery Machines', 'Aligarh Locks', 'Padlocks', 'Rim Locks', 'Grease Guns', 'Rivet Guns', 'Barrel Pumps', 'Instant Adhesives', 'Wall Plugs', 'Double Side Tapes']],
     ['measuring', 'Measuring & marking', 'nut', ['Measuring Tapes', 'Measuring Instruments', 'Spirit Levels', 'Try Squares', 'Plumb Bobs']],
-    ['outdoor', 'Garden & outdoor', 'sprout', ['Brush Cutters', 'Chainsaws', 'Blowers', 'PVC Coated Mesh', 'Flower Cutters & Pruners']],
+    ['outdoor', 'Garden & outdoor', 'sprout', ['Brush Cutters', 'Chainsaws', 'Blowers', 'PVC Coated Mesh', 'Flower Cutters & Pruners', 'Garden Tools']],
     ['safety', 'Safety & welding', 'helmet', ['Safety Helmets', 'Safety Shoes', 'Gum Boots', 'Welding Goggles', 'Welding Shields', 'Shield Glass', 'Gloves']],
     ['cleaning', 'Cleaning & packing', 'box', ['Tiles Cleaners', 'Sink Cleaners', 'Drain Cleaners', 'Packing Tapes', 'Blowers', 'Air Blow Guns', 'Gloves', 'Toilet Cleaners', 'Glass Cleaners', 'Septic Tank Cleaners', 'Car Washers', 'Double Side Tapes']],
   ];

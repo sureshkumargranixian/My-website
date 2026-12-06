@@ -447,6 +447,7 @@
             "Tin Snips",
             "Rivet Guns",
             "Flower Cutters & Pruners",
+            "Garden Tools",
             "Testers",
             "Measuring Tapes",
             "Measuring Instruments",
@@ -7450,6 +7451,440 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "caltex-allen-key-sets",
+          "name": "Caltex Allen Key Sets",
+          "category": "hand-tools",
+          "subcategory": "Allen Key Sets",
+          "brand": "Caltex",
+          "model": "",
+          "description": "Caltex 9-piece long Allen key sets in star (flower), ball point and hex types.",
+          "specs": [
+            {
+              "label": "Types",
+              "value": "Star (flower), Ball point, Hex"
+            },
+            {
+              "label": "Pack",
+              "value": "9 pcs set"
+            }
+          ],
+          "variants": "Star (Flower)\nBall Point\nHex",
+          "image": "assets/products/caltex-allen-key-sets.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "caltex-angle-grinder",
+          "name": "Caltex Angle Grinder",
+          "category": "machineries",
+          "subcategory": "Angle Grinders",
+          "brand": "Caltex",
+          "model": "",
+          "description": "Caltex Gold angle grinder for cutting and grinding metal, tile and stone.",
+          "specs": [],
+          "variants": "",
+          "image": "assets/products/caltex-angle-grinder.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "caltex-battery-screw-drill",
+          "name": "Caltex Battery Screw Drill Machine",
+          "category": "machineries",
+          "subcategory": "Battery Machines",
+          "brand": "Caltex",
+          "model": "",
+          "description": "Caltex 12 V lithium cordless screw driver and drill machine.",
+          "specs": [
+            {
+              "label": "Battery",
+              "value": "12 V Li-ion"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/caltex-battery-screw-drill.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "caltex-hacksaw-frames-blades",
+          "name": "Caltex Hacksaw Frames & Blades",
+          "category": "hand-tools",
+          "subcategory": "Hacksaw Frames",
+          "brand": "Caltex",
+          "model": "",
+          "description": "Caltex hacksaw (axa) frame, mini hacksaw frame and mini (junior) hacksaw blades.",
+          "specs": [
+            {
+              "label": "Items",
+              "value": "Hacksaw frame, Mini hacksaw frame, Mini hacksaw blade"
+            }
+          ],
+          "variants": "Hacksaw Frame\nMini Hacksaw Frame\nMini Hacksaw Blade",
+          "image": "assets/products/caltex-hacksaw-frames-blades.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "caltex-blower",
+          "name": "Caltex Blower",
+          "category": "machineries",
+          "subcategory": "Blowers",
+          "brand": "Caltex",
+          "model": "",
+          "description": "Caltex Gold electric air blower for cleaning dust from machines, workshops and computers.",
+          "specs": [],
+          "variants": "",
+          "image": "assets/products/caltex-blower.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "caltex-breaker",
+          "name": "Caltex Breaker",
+          "category": "machineries",
+          "subcategory": "Breaker Machines",
+          "brand": "Caltex",
+          "model": "",
+          "description": "Caltex demolition hammer (breaker) for chiselling concrete, brick and tiles.",
+          "specs": [
+            {
+              "label": "Weight classes",
+              "value": "5 kg, 11 kg"
+            }
+          ],
+          "variants": "5 kg\n11 kg",
+          "image": "assets/products/caltex-breaker.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "caltex-chain-saw-bar-chain",
+          "name": "Caltex Chain Saw Bar & Chain",
+          "category": "power-tools",
+          "subcategory": "Power Tool Accessories",
+          "brand": "Caltex",
+          "model": "",
+          "description": "Caltex Gold replacement guide bar and saw chain for chain saws.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "18\", 22\""
+            }
+          ],
+          "variants": "18\"\n22\"",
+          "image": "assets/products/caltex-chain-saw-bar-chain.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "caltex-chain-saw",
+          "name": "Caltex Chain Saw",
+          "category": "machineries",
+          "subcategory": "Chainsaws",
+          "brand": "Caltex",
+          "model": "",
+          "description": "Caltex Gold petrol chain saw for cutting logs, trees and timber.",
+          "specs": [],
+          "variants": "",
+          "image": "assets/products/caltex-chain-saw.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "caltex-breaker-bits",
+          "name": "Caltex Breaker Bits",
+          "category": "power-tools",
+          "subcategory": "Hammering Bits",
+          "brand": "Caltex",
+          "model": "",
+          "description": "Caltex breaker (chisel) bits in point and flat types for breaker and hammer machines.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "No. 4; 17 × 280, 17 × 400, 18 × 450, 18 × 600 mm"
+            },
+            {
+              "label": "Types",
+              "value": "Point, Flat"
+            }
+          ],
+          "variants": "No. 4 – Point\nNo. 4 – Flat\n17 × 280 mm – Point\n17 × 280 mm – Flat\n17 × 400 mm – Point\n17 × 400 mm – Flat\n18 × 450 mm – Point\n18 × 450 mm – Flat\n18 × 600 mm – Point\n18 × 600 mm – Flat",
+          "image": "assets/products/caltex-breaker-bits.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "caltex-chop-saw-14",
+          "name": "Caltex Chop Saw 14\"",
+          "category": "machineries",
+          "subcategory": "Chop Saws",
+          "brand": "Caltex",
+          "model": "",
+          "description": "Caltex Gold 14\" metal cut-off (chop) saw for pipes, rods and sections.",
+          "specs": [
+            {
+              "label": "Wheel size",
+              "value": "14\""
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/caltex-chop-saw-14.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "caltex-concrete-hole-saw",
+          "name": "Caltex Concrete Hole Saw with Rod",
+          "category": "power-tools",
+          "subcategory": "Concrete Hole Saws",
+          "brand": "Caltex",
+          "model": "",
+          "description": "Caltex TCT concrete hole saw with extension rod, pilot bit and bolt – for wall holes for pipes and AC lines.",
+          "specs": [
+            {
+              "label": "Includes",
+              "value": "Hole saw, extension rod, pilot drill, bolt"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/caltex-concrete-hole-saw.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "caltex-drill-chuck-carbon-brush",
+          "name": "Caltex Drill Chuck, Chuck Key, Carbon Brush & Adaptor",
+          "category": "power-tools",
+          "subcategory": "Drill Chucks",
+          "brand": "Caltex",
+          "model": "",
+          "description": "Caltex machine spares – key-type drill chuck, spare drill chuck key, carbon brushes and SDS plus adaptor.",
+          "specs": [
+            {
+              "label": "Items",
+              "value": "Drill chuck, Chuck key, Carbon brush, SDS plus adaptor"
+            }
+          ],
+          "variants": "Drill Chuck\nDrill Chuck Key\nCarbon Brush\nSDS Plus Adaptor",
+          "image": "assets/products/caltex-drill-chuck-carbon-brush.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "caltex-drywall-sander",
+          "name": "Caltex Drywall Sander",
+          "category": "machineries",
+          "subcategory": "Drywall Sanders",
+          "brand": "Caltex",
+          "model": "",
+          "description": "Caltex Gold drywall (wall) sander with LED light ring and dust outlet – for smoothing putty and plaster walls and ceilings.",
+          "specs": [],
+          "variants": "",
+          "image": "assets/products/caltex-drywall-sander.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "caltex-garden-tools",
+          "name": "Caltex Garden Tools",
+          "category": "hand-tools",
+          "subcategory": "Garden Tools",
+          "brand": "Caltex",
+          "model": "",
+          "description": "Caltex garden tools – pruning scissors, hedge shears, loppers, trowels, cultivator, fork and weeder.",
+          "specs": [
+            {
+              "label": "Range",
+              "value": "Pruning scissors, hedge shears, loppers, trowels, cultivator, fork, weeder"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/caltex-garden-tools.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "caltex-granite-core-bit",
+          "name": "Caltex Granite Core Bit",
+          "category": "power-tools",
+          "subcategory": "Granite Core Bits",
+          "brand": "Caltex",
+          "model": "",
+          "description": "Caltex diamond granite core bit for drilling holes in granite, marble and tiles – for angle grinders and drilling machines.",
+          "specs": [
+            {
+              "label": "Size range",
+              "value": "All sizes available"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/caltex-granite-core-bit.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "caltex-padlocks",
+          "name": "Caltex Padlocks",
+          "category": "hardware-cleaning",
+          "subcategory": "Padlocks",
+          "brand": "Caltex",
+          "model": "",
+          "description": "Caltex padlocks – brass top-security locks and stainless steel locks (e.g. CTX-265, CTX-160).",
+          "specs": [
+            {
+              "label": "Size range",
+              "value": "All sizes available"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/caltex-padlocks.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "caltex-machine-spare-nuts-bolts",
+          "name": "Caltex Machine Spare Nuts & Bolts",
+          "category": "power-tools",
+          "subcategory": "Power Tool Accessories",
+          "brand": "Caltex",
+          "model": "",
+          "description": "Caltex spare flange nuts, washers and bolts for angle grinders, cutters and other machines.",
+          "specs": [],
+          "variants": "",
+          "image": "assets/products/caltex-machine-spare-nuts-bolts.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "caltex-masonry-bits",
+          "name": "Caltex Masonry Bits",
+          "category": "power-tools",
+          "subcategory": "Masonry Bits",
+          "brand": "Caltex",
+          "model": "",
+          "description": "Caltex masonry drill bits for concrete, brick and stone.",
+          "specs": [
+            {
+              "label": "Size range",
+              "value": "All sizes available"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/caltex-masonry-bits.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "caltex-paint-mixer",
+          "name": "Caltex Paint Mixer",
+          "category": "machineries",
+          "subcategory": "Putty Mixer Machines",
+          "brand": "Caltex",
+          "model": "",
+          "description": "Caltex paint and putty mixer with spiral paddle, side handle and D-handle.",
+          "specs": [],
+          "variants": "",
+          "image": "assets/products/caltex-paint-mixer.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -7580,9 +8015,11 @@
           "name": "Caltex",
           "categories": [
             "hardware-cleaning",
-            "power-tools"
+            "power-tools",
+            "machineries",
+            "hand-tools"
           ],
-          "description": "Drywall screws, power tools and accessories."
+          "description": "Power tools, machines, hand tools, accessories, locks and drywall screws."
         },
         {
           "logo": "assets/brands/nerolac.webp",
@@ -8706,7 +9143,24 @@
       "pye wire cutter",
       "cable cutter",
       "nector sledge hammer",
-      "club hammer"
+      "club hammer",
+      "caltex angle grinder",
+      "caltex breaker",
+      "caltex chain saw",
+      "caltex chop saw",
+      "caltex allen key",
+      "caltex garden tools",
+      "garden tools",
+      "breaker bits",
+      "chisel bit",
+      "concrete hole saw",
+      "granite core bit",
+      "caltex lock",
+      "carbon brush",
+      "drill chuck",
+      "masonry bit",
+      "caltex paint mixer",
+      "caltex drywall sander"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
