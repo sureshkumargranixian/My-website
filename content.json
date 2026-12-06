@@ -579,6 +579,7 @@
             "Steel Nails",
             "Drywall Screws",
             "Self Drilling Screws",
+            "Wall Plugs",
             "Tiles Cleaners",
             "Sink Cleaners",
             "Drain Cleaners"
@@ -6460,6 +6461,229 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "polymak-angle-grinder",
+          "name": "Polymak Angle Grinder",
+          "category": "machineries",
+          "subcategory": "Angle Grinders",
+          "brand": "Polymak",
+          "model": "",
+          "description": "Polymak angle grinder for cutting and grinding metal, tile and stone.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 5\""
+            }
+          ],
+          "variants": "4\"\n5\"",
+          "image": "assets/products/polymak-angle-grinder.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "polymak-blower",
+          "name": "Polymak Blower",
+          "category": "machineries",
+          "subcategory": "Blowers",
+          "brand": "Polymak",
+          "model": "",
+          "description": "Polymak electric air blower for cleaning dust from machines, workshops and computers.",
+          "specs": [],
+          "variants": "",
+          "image": "assets/products/polymak-blower.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "polymak-celo-nylon-plug",
+          "name": "Polymak Celo Nylon Plug",
+          "category": "hardware-cleaning",
+          "subcategory": "Wall Plugs",
+          "brand": "Polymak",
+          "model": "",
+          "description": "Polymak Celo nylon wall plug (rawl plug) for fixing screws in brick and concrete walls.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "6, 8, 10, 12, 14 mm"
+            },
+            {
+              "label": "Material",
+              "value": "Nylon"
+            }
+          ],
+          "variants": "6 mm\n8 mm\n10 mm\n12 mm\n14 mm",
+          "image": "assets/products/polymak-celo-nylon-plug.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "polymak-chop-saw",
+          "name": "Polymak Chop Saw",
+          "category": "machineries",
+          "subcategory": "Chop Saws",
+          "brand": "Polymak",
+          "model": "",
+          "description": "Polymak metal cut-off (chop) saw for pipes, rods and sections.",
+          "specs": [],
+          "variants": "",
+          "image": "assets/products/polymak-chop-saw.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "polymak-cup-brush",
+          "name": "Polymak Cup Brush – Twisted",
+          "category": "abrasives",
+          "subcategory": "Wire Brushes",
+          "brand": "Polymak",
+          "model": "",
+          "description": "Polymak twisted wire cup brush for angle grinders – rust, paint and weld scale removal.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "3\""
+            },
+            {
+              "label": "Type",
+              "value": "Twisted (knotted) wire"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/polymak-cup-brush.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "polymak-drill-machine",
+          "name": "Polymak Drill Machine",
+          "category": "machineries",
+          "subcategory": "Drilling Machines",
+          "brand": "Polymak",
+          "model": "",
+          "description": "Polymak electric drill machine for drilling in wood, metal and plastic.",
+          "specs": [],
+          "variants": "",
+          "image": "assets/products/polymak-drill-machine.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "polymak-heat-gun",
+          "name": "Polymak Heat Gun",
+          "category": "machineries",
+          "subcategory": "Heat Guns",
+          "brand": "Polymak",
+          "model": "",
+          "description": "Polymak heat gun for paint stripping, shrinking, bending PVC and drying.",
+          "specs": [],
+          "variants": "",
+          "image": "assets/products/polymak-heat-gun.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "polymak-marble-cutter",
+          "name": "Polymak Marble Cutter",
+          "category": "machineries",
+          "subcategory": "Marble Cutters",
+          "brand": "Polymak",
+          "model": "",
+          "description": "Polymak marble cutter for granite, marble, tile and concrete.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 5\""
+            }
+          ],
+          "variants": "4\"\n5\"",
+          "image": "assets/products/polymak-marble-cutter.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "polymak-paint-mixer",
+          "name": "Polymak Paint Mixer",
+          "category": "machineries",
+          "subcategory": "Putty Mixer Machines",
+          "brand": "Polymak",
+          "model": "",
+          "description": "Polymak paint and putty mixer with spiral paddle and side handle.",
+          "specs": [],
+          "variants": "",
+          "image": "assets/products/polymak-paint-mixer.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "polymak-safety-helmet",
+          "name": "Polymak Safety Helmet",
+          "category": "safety",
+          "subcategory": "Safety Helmets",
+          "brand": "Polymak",
+          "model": "",
+          "description": "Polymak industrial safety helmet with adjustable harness and chin strap.",
+          "specs": [
+            {
+              "label": "Colour",
+              "value": "Yellow"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/polymak-safety-helmet.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -6551,10 +6775,14 @@
         {
           "name": "Polymak",
           "logo": "assets/brands/polymak.webp",
-          "description": "Hand tools and power tools.",
+          "description": "Power tools, machines, accessories and safety products.",
           "categories": [
             "hand-tools",
-            "power-tools"
+            "power-tools",
+            "machineries",
+            "abrasives",
+            "hardware-cleaning",
+            "safety"
           ],
           "link": "",
           "newTab": true
@@ -7609,7 +7837,19 @@
       "finger gloves",
       "finger cots",
       "rubber gloves",
-      "kbs tester"
+      "kbs tester",
+      "polymak angle grinder",
+      "polymak blower",
+      "celo nylon plug",
+      "nylon plug",
+      "rawl plug",
+      "polymak chop saw",
+      "polymak cup brush",
+      "polymak drill machine",
+      "polymak heat gun",
+      "polymak marble cutter",
+      "paint mixer",
+      "polymak helmet"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
