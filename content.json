@@ -44,8 +44,8 @@
   "slider": {
     "enabled": true,
     "interval": 5,
-    "aspectDesktop": "3:1",
-    "aspectTablet": "2:1",
+    "aspectDesktop": "4:1",
+    "aspectTablet": "5:2",
     "aspectMobile": "16:10",
     "maxHeight": 0,
     "maxWidth": 0,

@@ -1294,7 +1294,7 @@
         pageMeta = { ...(sub ? seoInfo(c, 'sub', { cat, sub }) : seoInfo(c, 'cat', cat)), image: cat.image };
         body.push(h('div', { class: 'cat-head' },
           cat.image && h('img', { src: cat.image, alt: cat.name + ' – wholesale', class: 'cat-head-img' }),
-          h('div', {}, h('h2', {}, sub || cat.name), h('p', {}, sub ? `${cat.name} · ${list.length ? list.length + ' product' + (list.length > 1 ? 's' : '') : 'Enquire for availability'}` : cat.description))),
+          h('div', {}, h('h2', {}, sub || cat.name), h('p', {}, sub ? `${cat.name} · ${list.length ? list.length + ' product' + (list.length > 1 ? 's' : '') : 'Enquire for availability'}` : `${list.length} product${list.length === 1 ? '' : 's'} · ${cat.subcategories.length} types`))),
           cat.subcategories.length && h('div', { class: 'chip-row filters', role: 'group', 'aria-label': 'Subcategories' },
             h('a', { class: 'chip' + (sub ? '' : ' active'), href: '#/products?cat=' + cat.id }, 'All'),
             cat.subcategories.map(s => h('a', { class: 'chip' + (s === sub ? ' active' : ''), href: `#/products?cat=${cat.id}&sub=${encodeURIComponent(s)}` }, s))));
@@ -1651,7 +1651,7 @@
           h('div', { class: 'pd-info' },
             h('p', { class: 'prod-brand' }, p.brand || placeholder('Brand to be updated')),
             h('h1', {}, p.name),
-            h('p', { class: 'pd-model' }, 'Model: ', p.model ? h('strong', {}, p.model) : placeholder('To be updated')),
+            p.model && h('p', { class: 'pd-model' }, 'Model: ', h('strong', {}, p.model)),
             h('div', { class: 'prod-badges inline' }, p.isNew && h('span', { class: 'pbadge new' }, 'New arrival'), p.isOffer && h('span', { class: 'pbadge offer' }, 'Offer'), p.isBestSeller && h('span', { class: 'pbadge best' }, '★ Best Seller')),
             p.offer && h('p', { class: 'prod-offer big' }, icon('tag'), p.offer),
             p.description ? paragraphs(p.description).map(x => h('p', { class: 'pd-desc' }, x)) : h('p', { class: 'pd-desc' }, placeholder('Product description will be added soon.')),
