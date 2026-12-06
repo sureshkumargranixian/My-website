@@ -441,6 +441,7 @@
             "Water Pump Pliers",
             "Wire Cutters",
             "Bolt Cutters",
+            "Flower Cutters & Pruners",
             "Testers",
             "Measuring Tapes",
             "Measuring Instruments",
@@ -454,9 +455,12 @@
             "Try Squares",
             "C Clamps",
             "Hacksaw Frames",
+            "Files",
             "Plumb Bobs",
             "Tool Boxes",
-            "Oil Cans"
+            "Oil Cans",
+            "Grease Guns",
+            "Air Blow Guns"
           ]
         },
         {
@@ -470,12 +474,14 @@
             "Wall Cutters",
             "Wood Cutters",
             "Drill Bits",
+            "Flat Wood Bits",
             "Screw & Nut Bits",
             "Drill Chucks",
             "Hammering Bits",
             "Masonry Bits",
             "Concrete Hole Saws",
             "Wood Hole Saws",
+            "Bi-Metal Hole Saws",
             "Granite Core Bits",
             "Power Tool Accessories"
           ]
@@ -4224,6 +4230,238 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "jon-bhandari-air-blow-gun-set",
+          "name": "Jon Bhandari Air Blow Gun Set",
+          "category": "hand-tools",
+          "subcategory": "Air Blow Guns",
+          "brand": "Jon Bhandari",
+          "model": "",
+          "description": "Jon Bhandari metal air blow gun set with long and short nozzles and couplers – for blowing dust and chips with compressed air.",
+          "specs": [
+            {
+              "label": "Body",
+              "value": "Metal"
+            },
+            {
+              "label": "Pack",
+              "value": "Gun with nozzles and couplers"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/jon-bhandari-air-blow-gun-set.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "jon-bhandari-hex-key-set",
+          "name": "Jon Bhandari Hex Key Set (10 pcs)",
+          "category": "hand-tools",
+          "subcategory": "Allen Key Sets",
+          "brand": "Jon Bhandari",
+          "model": "",
+          "description": "Jon Bhandari 10-piece hex (Allen) key set on a ring.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 8, 10 mm"
+            },
+            {
+              "label": "Pack",
+              "value": "10 pcs set"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/jon-bhandari-hex-key-set.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "jon-bhandari-bi-metal-hole-saw",
+          "name": "Jon Bhandari Bi-Metal Hole Saw",
+          "category": "power-tools",
+          "subcategory": "Bi-Metal Hole Saws",
+          "brand": "Jon Bhandari",
+          "model": "",
+          "description": "Jon Bhandari bi-metal hole saw with arbor and pilot drill – for metal sheet, wood and plastic. All sizes available.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "All sizes available – tell us the diameter"
+            },
+            {
+              "label": "Type",
+              "value": "Bi-metal, with arbor"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/jon-bhandari-bi-metal-hole-saw.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "jon-bhandari-cut-off-wheel",
+          "name": "Jon Bhandari Cutting Wheel",
+          "category": "abrasives",
+          "subcategory": "Cutting Wheels",
+          "brand": "Jon Bhandari",
+          "model": "",
+          "description": "Jon Bhandari cut-off wheel for fast metal cutting, very long life.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 5\", 7\", 14\""
+            },
+            {
+              "label": "14\" wheel",
+              "value": "355 × 3 × 25.4 mm"
+            }
+          ],
+          "variants": "4\"\n5\"\n7\"\n14\"",
+          "image": "assets/products/jon-bhandari-cut-off-wheel.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "jon-bhandari-guru-flap-disc",
+          "name": "Jon Bhandari Guru Flap Disc",
+          "category": "abrasives",
+          "subcategory": "Flap Discs",
+          "brand": "Jon Bhandari",
+          "model": "",
+          "description": "Jon Bhandari Guru flap disc for grinding, blending and finishing metal.",
+          "specs": [
+            {
+              "label": "Sizes & grits",
+              "value": "4\" – 36, 60, 80, 120 · 5\" – 60, 80"
+            }
+          ],
+          "variants": "4\" – Grit 36\n4\" – Grit 60\n4\" – Grit 80\n4\" – Grit 120\n5\" – Grit 60\n5\" – Grit 80",
+          "image": "assets/products/jon-bhandari-guru-flap-disc.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "jon-bhandari-flat-file",
+          "name": "Jon Bhandari Flat File",
+          "category": "hand-tools",
+          "subcategory": "Files",
+          "brand": "Jon Bhandari",
+          "model": "",
+          "description": "Flat file with cushioned grip handle – for filing and deburring metal.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "6\", 8\", 10\", 12\""
+            }
+          ],
+          "variants": "6\"\n8\"\n10\"\n12\"",
+          "image": "assets/products/jon-bhandari-flat-file.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "jon-bhandari-flat-wood-bit",
+          "name": "Jon Bhandari Flat Wood Bit",
+          "category": "power-tools",
+          "subcategory": "Flat Wood Bits",
+          "brand": "Jon Bhandari",
+          "model": "",
+          "description": "Jon Bhandari flat (spade) wood bit for fast, clean holes in wood and ply.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "6 mm to 32 mm"
+            }
+          ],
+          "variants": "6 mm\n8 mm\n10 mm\n12 mm\n14 mm\n16 mm\n18 mm\n20 mm\n22 mm\n25 mm\n28 mm\n32 mm",
+          "image": "assets/products/jon-bhandari-flat-wood-bit.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "jon-bhandari-flower-cutter",
+          "name": "Jon Bhandari Flower Cutter 8.5\"",
+          "category": "hand-tools",
+          "subcategory": "Flower Cutters & Pruners",
+          "brand": "Jon Bhandari",
+          "model": "",
+          "description": "Jon Bhandari 8.5\" flower cutter (pruning shear) with cushioned grips – for plants, flowers and small branches.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "8.5\""
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/jon-bhandari-flower-cutter.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "grease-gun",
+          "name": "Grease Gun",
+          "category": "hand-tools",
+          "subcategory": "Grease Guns",
+          "brand": "",
+          "model": "",
+          "description": "Lever-type grease gun with flexible nozzle – for greasing vehicles and machinery.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "Small, Big"
+            }
+          ],
+          "variants": "Small\nBig",
+          "image": "assets/products/grease-gun.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -4401,7 +4639,8 @@
           "name": "Jon Bhandari",
           "categories": [
             "power-tools",
-            "hand-tools"
+            "hand-tools",
+            "abrasives"
           ],
           "description": "Drill bits, power tool accessories and hand tools."
         },
@@ -5208,7 +5447,21 @@
       "putty knife",
       "sadha brush",
       "up brush",
-      "set brush"
+      "set brush",
+      "air blow gun",
+      "air gun",
+      "hex key set",
+      "bi metal hole saw",
+      "holesaw",
+      "jon bhandari cutting wheel",
+      "cut off wheel 14 inch",
+      "guru flap disc",
+      "flat file",
+      "flat wood bit",
+      "spade bit",
+      "flower cutter",
+      "pruning shear",
+      "grease gun"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
