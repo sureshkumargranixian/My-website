@@ -590,7 +590,10 @@
         (p.brand || p.subcategory) && h('p', { class: 'prod-brand' }, [p.brand, p.subcategory].filter(Boolean).join(' · ')),
         h('h3', {}, h('a', { href: '#/products/' + encodeURIComponent(p.id) }, p.name)),
         p.model && h('p', { class: 'prod-model' }, 'Model: ' + p.model),
-        (() => { const v = String(p.variants || '').split(/\n|,/).map(x => x.trim()).filter(Boolean); const sizes = v.every(x => /\d/.test(x)); return v.length > 1 ? h('p', { class: 'prod-sizes' }, `${v.length} ${sizes ? 'sizes' : 'options'}: ${v.slice(0, 3).join(', ')}${v.length > 3 ? '…' : ''}`) : null; })(),
+        (() => { const v = String(p.variants || '').split(/\n|,/).map(x => x.trim()).filter(Boolean); const word = v.every(x => /^\d+$/.test(x)) ? 'models' : v.every(x => /\d/.test(x)) ? 'sizes' : 'options';
+          if (v.length > 1) return h('p', { class: 'prod-sizes' }, `${v.length} ${word}: ${v.slice(0, 3).join(', ')}${v.length > 3 ? '…' : ''}`);
+          const sp = (p.specs || []).find(x => x && x.value && /size|range|diameter|length|width/i.test(x.label || ''));
+          return sp ? h('p', { class: 'prod-sizes' }, `${sp.label}: ${sp.value}`) : null; })(),
         p.offer && h('p', { class: 'prod-offer' }, icon('tag'), p.offer),
         tabOn('enquire') && h('div', { class: 'prod-actions' },
           h('button', { type: 'button', class: 'btn gold sm', onclick: () => addAndToast(productCartItem(p), 1, true) }, 'Enquire for Price'),
@@ -1611,9 +1614,12 @@
     const variants = String(p.variants || '').split(/\n|,/).map(x => x.trim()).filter(Boolean);
     const variantSel = variants.length > 0 && h('select', { id: 'pd-variant', 'aria-label': 'Variant' }, variants.map(v => h('option', { value: v }, v)));
     const qty = h('input', { type: 'number', id: 'pd-qty', min: 1, value: 1, inputMode: 'numeric', 'aria-label': 'Quantity' });
-    const item = () => productCartItem(p, variantSel ? variantSel.value : '');
+    const rangeSpec = !variantSel && (p.specs || []).find(x => x && x.value && /range|diameter|length/i.test(x.label || ''));
+    const sizeIn = rangeSpec && h('input', { id: 'pd-size', placeholder: 'e.g. ' + String(rangeSpec.value).split(/\s+to\s+/)[0], 'aria-label': 'Size needed' });
+    const chosen = () => (variantSel ? variantSel.value : sizeIn ? sizeIn.value.trim() : '');
+    const item = () => productCartItem(p, chosen());
     const wa = waNumber();
-    const waText = () => `Hello ${c.siteName}, I would like the price for:\n${p.name}${p.brand ? ' – ' + p.brand : ''}${p.model ? ' (Model ' + p.model + ')' : ''}${variantSel ? '\nVariant: ' + variantSel.value : ''}\nQuantity: ${qty.value}`;
+    const waText = () => `Hello ${c.siteName}, I would like the price for:\n${p.name}${p.brand ? ' – ' + p.brand : ''}${p.model ? ' (Model ' + p.model + ')' : ''}${chosen() ? '\nSize / variant: ' + chosen() : ''}\nQuantity: ${qty.value}`;
     const specs = p.specs.filter(s => s && s.label && s.value);
     const sameType = p.subcategory ? products().filter(x => x.id !== p.id && x.category === p.category && x.subcategory === p.subcategory).sort((a, b) => (a.brand || '').localeCompare(b.brand || '')) : [];
     const related = products().filter(x => x.category === p.category && x.id !== p.id && !sameType.includes(x)).slice(0, 4);
@@ -1646,6 +1652,7 @@
             p.description ? paragraphs(p.description).map(x => h('p', { class: 'pd-desc' }, x)) : h('p', { class: 'pd-desc' }, placeholder('Product description will be added soon.')),
             h('div', { class: 'pd-buy' },
               variantSel && h('div', { class: 'field' }, h('label', { htmlFor: 'pd-variant' }, 'Variant / size'), variantSel),
+              sizeIn && h('div', { class: 'field' }, h('label', { htmlFor: 'pd-size' }, 'Size needed ', h('span', { class: 'opt' }, `(${rangeSpec.value})`)), sizeIn),
               h('div', { class: 'field pd-qty' }, h('label', { htmlFor: 'pd-qty' }, 'Quantity'), qty),
               h('p', { class: 'pd-small' }, icon('box'), 'Small quantity orders are welcome.'),
               c.tabs.contact.dispatchTerms && h('p', { class: 'pd-small' }, icon('truck'), c.tabs.contact.dispatchTerms + '.'),

@@ -1080,7 +1080,12 @@
           "brand": "Taparia",
           "model": "",
           "description": "Taparia Allen key set in a storage case.",
-          "specs": [],
+          "specs": [
+            {
+              "label": "Size range",
+              "value": "1 mm to 17 mm"
+            }
+          ],
           "variants": "",
           "image": "assets/products/taparia-allen-key-set.webp",
           "images": [],
@@ -1099,7 +1104,12 @@
           "brand": "Taparia",
           "model": "",
           "description": "Taparia T-handle Allen key.",
-          "specs": [],
+          "specs": [
+            {
+              "label": "Size range",
+              "value": "1 mm to 10 mm"
+            }
+          ],
           "variants": "",
           "image": "assets/products/taparia-t-allen-key.webp",
           "images": [],
@@ -1118,8 +1128,13 @@
           "brand": "Taparia",
           "model": "",
           "description": "Taparia cutting plier with insulated red handles.",
-          "specs": [],
-          "variants": "",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "6\", 8\""
+            }
+          ],
+          "variants": "6\"\n8\"",
           "image": "assets/products/taparia-cutting-plier.webp",
           "images": [],
           "isNew": true,
@@ -1131,13 +1146,18 @@
         },
         {
           "id": "taparia-wire-cutter",
-          "name": "Taparia Wire Cutter",
+          "name": "Taparia Wire Cutter 6\"",
           "category": "hand-tools",
           "subcategory": "Wire Cutters",
           "brand": "Taparia",
           "model": "",
           "description": "Taparia wire cutter with green cushioned handles.",
-          "specs": [],
+          "specs": [
+            {
+              "label": "Size",
+              "value": "6\""
+            }
+          ],
           "variants": "",
           "image": "assets/products/taparia-wire-cutter.webp",
           "images": [],
@@ -1156,8 +1176,13 @@
           "brand": "Taparia",
           "model": "",
           "description": "Taparia tester screwdriver for checking live wires.",
-          "specs": [],
-          "variants": "",
+          "specs": [
+            {
+              "label": "Models",
+              "value": "813, 816, 818, 819"
+            }
+          ],
+          "variants": "813\n816\n818\n819",
           "image": "assets/products/taparia-tester.webp",
           "images": [],
           "isNew": true,
@@ -1175,7 +1200,12 @@
           "brand": "Taparia",
           "model": "",
           "description": "Taparia chrome socket for use with ratchet, L rod, T rod and extension rod.",
-          "specs": [],
+          "specs": [
+            {
+              "label": "Size range",
+              "value": "8 mm to 32 mm"
+            }
+          ],
           "variants": "",
           "image": "assets/products/taparia-socket.webp",
           "images": [],
@@ -1194,8 +1224,17 @@
           "brand": "Taparia",
           "model": "",
           "description": "Taparia socket drive tools: L rod, T rod, ratchet handle and extension rod.",
-          "specs": [],
-          "variants": "",
+          "specs": [
+            {
+              "label": "L Rod sizes",
+              "value": "8\", 10\", 12\", 15\""
+            },
+            {
+              "label": "T Rod sizes",
+              "value": "10\", 12\""
+            }
+          ],
+          "variants": "L Rod 8\"\nL Rod 10\"\nL Rod 12\"\nL Rod 15\"\nT Rod 10\"\nT Rod 12\"\nRatchet\nExtension Rod",
           "image": "assets/products/taparia-l-rod-t-rod-ratchet-extension-rod.webp",
           "images": [],
           "isNew": true,
@@ -1213,7 +1252,16 @@
           "brand": "Taparia",
           "model": "",
           "description": "Taparia drill bits (hammer drill bits for concrete and masonry), supplied in protective tubes.",
-          "specs": [],
+          "specs": [
+            {
+              "label": "Diameter range",
+              "value": "6 mm to 25 mm"
+            },
+            {
+              "label": "Length range",
+              "value": "4\" to 18\""
+            }
+          ],
           "variants": "",
           "image": "assets/products/taparia-drill-bits.webp",
           "images": [],
