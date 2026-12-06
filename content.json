@@ -462,6 +462,7 @@
             "Plumb Bobs",
             "Tool Boxes",
             "Oil Cans",
+            "Barrel Pumps",
             "Grease Guns",
             "Air Blow Guns"
           ]
@@ -5072,6 +5073,174 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "venus-adjustable-wrench",
+          "name": "Venus Adjustable Wrench",
+          "category": "hand-tools",
+          "subcategory": "Adjustable Wrenches",
+          "brand": "Venus",
+          "model": "",
+          "description": "Venus adjustable wrench with phosphate finish.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "8\", 10\", 12\""
+            }
+          ],
+          "variants": "8\"\n10\"\n12\"",
+          "image": "assets/products/venus-adjustable-wrench.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "venus-barrel-pump",
+          "name": "Venus Barrel Pump",
+          "category": "hand-tools",
+          "subcategory": "Barrel Pumps",
+          "brand": "Venus",
+          "model": "",
+          "description": "Venus rotary hand barrel pump – for transferring oil, diesel and other liquids from drums.",
+          "specs": [
+            {
+              "label": "Type",
+              "value": "Rotary, hand operated"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/venus-barrel-pump.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "venus-cutting-plier",
+          "name": "Venus Cutting Plier",
+          "category": "hand-tools",
+          "subcategory": "Cutting Pliers",
+          "brand": "Venus",
+          "model": "",
+          "description": "Venus combination cutting plier with insulated grips.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "6\", 8\""
+            }
+          ],
+          "variants": "6\"\n8\"",
+          "image": "assets/products/venus-cutting-plier.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "venus-pipe-wrench",
+          "name": "Venus Pipe Wrench",
+          "category": "hand-tools",
+          "subcategory": "Pipe Wrenches",
+          "brand": "Venus",
+          "model": "",
+          "description": "Venus pipe wrench for gripping and turning pipes and fittings.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "10\", 12\", 14\", 18\", 24\""
+            }
+          ],
+          "variants": "10\"\n12\"\n14\"\n18\"\n24\"",
+          "image": "assets/products/venus-pipe-wrench.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "venus-double-ring-spanner",
+          "name": "Venus Double Ring Spanner",
+          "category": "hand-tools",
+          "subcategory": "Spanners",
+          "brand": "Venus",
+          "model": "",
+          "description": "Venus double ring (offset ring) spanner in metric and inch sizes.",
+          "specs": [
+            {
+              "label": "Size range",
+              "value": "6 × 7 mm to 30 × 32 mm; all inch sizes"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/venus-double-ring-spanner.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "venus-doe-spanner",
+          "name": "Venus Double Open End (DOE) Spanner",
+          "category": "hand-tools",
+          "subcategory": "Spanners",
+          "brand": "Venus",
+          "model": "",
+          "description": "Venus double open end spanner in metric and inch sizes.",
+          "specs": [
+            {
+              "label": "Size range",
+              "value": "6 × 7 mm to 30 × 32 mm; all inch sizes"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/venus-doe-spanner.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "venus-wire-cutter",
+          "name": "Venus Wire Cutter",
+          "category": "hand-tools",
+          "subcategory": "Wire Cutters",
+          "brand": "Venus",
+          "model": "",
+          "description": "Venus wire cutter and stripper with spring action and cushioned grips.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "5\""
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/venus-wire-cutter.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -6149,7 +6318,15 @@
       "ultrafast disc emery",
       "fibre disc",
       "pruning saw",
-      "jon bhandari wall cutter"
+      "jon bhandari wall cutter",
+      "venus adjustable wrench",
+      "barrel pump",
+      "drum pump",
+      "venus plier",
+      "venus pipe wrench",
+      "venus ring spanner",
+      "venus doe spanner",
+      "venus wire cutter"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
