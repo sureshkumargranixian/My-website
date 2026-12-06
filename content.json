@@ -67,16 +67,23 @@
       },
       {
         "image": "assets/photos/slide-painting.webp",
-        "link": "#/products?cat=paint",
+        "link": "#/products?brand=Nerolac",
         "newTab": false,
-        "alt": "Nerolac paints, Sumax masking tape and Artist Gold paint – wholesale",
+        "alt": "Nerolac paints, putty, primers and masking tape – wholesale",
         "duration": ""
       },
       {
         "image": "assets/photos/slide-abrasives.webp",
         "link": "#/products?cat=abrasives",
         "newTab": false,
-        "alt": "Norton and Starcke cutting wheels, diamond blades and flap discs – wholesale",
+        "alt": "CUMI, Norton and Starcke cutting wheels, diamond blades and flap discs – wholesale",
+        "duration": ""
+      },
+      {
+        "image": "assets/photos/slide-caltex.webp",
+        "link": "#/products?brand=Caltex",
+        "newTab": false,
+        "alt": "Caltex breakers, chop saws, marble cutters and accessories – wholesale",
         "duration": ""
       },
       {
@@ -279,7 +286,7 @@
         "show": true,
         "heading": "Our Main Brands",
         "intro": "Wholesale stock of these brands is always ready at our Avinashi warehouse.",
-        "brands": "Freemans\nVenus\nNerolac\nSumax\nStarcke\nNorton\nArtist Gold\nBosch"
+        "brands": "Freemans\nVenus\nNerolac\nCUMI\nStarcke\nNorton\nCaltex\nBosch"
       },
       "range": {
         "show": false
