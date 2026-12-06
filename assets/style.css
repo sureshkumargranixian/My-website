@@ -3281,3 +3281,47 @@ body.site { font-size: 15.5px; line-height: 1.5; }
   .site .home-sub { font-size: .86rem !important; }
   .site .btn.lg { padding: 9px 16px !important; font-size: .88rem !important; }
 }
+
+/* Professional heading face: Plus Jakarta Sans, 700, gentle tracking (replaces the quirky display grotesque) */
+:root { --font-head: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif !important; }
+.site h1, .site h2, .site h3, .site h4, .site .home-intro h1, .site .page-head h1, .site .ab-hero h1 { font-family: var(--font-head) !important; font-weight: 700 !important; letter-spacing: -0.022em !important; }
+.site .home-intro h1 { font-weight: 800 !important; letter-spacing: -0.03em !important; line-height: 1.1 !important; }
+.site .home-intro h1 span { background: none !important; -webkit-text-fill-color: currentColor !important; color: var(--plum) !important; }
+.site .home-intro h1 .hl, .site .home-intro h1 em { color: #7A3470 !important; font-style: normal; }
+
+/* ===== UX audit fixes ===== */
+/* Why-us featured tiles: no empty plum block above the text */
+.site .ab-card.featured { min-height: 0 !important; aspect-ratio: auto !important; display: flex; flex-direction: column; justify-content: flex-end; padding: 22px !important; }
+.site .ab-cards { grid-auto-rows: auto !important; }
+/* Map: smaller, so text and map balance */
+.site .tn-map { max-width: 380px !important; }
+.site .tn-map svg { max-height: 420px !important; }
+/* readable minimum sizes */
+.site .prod-brand { font-size: .72rem !important; }
+.site .range-col li a, .site .cat-subs li { font-size: .76rem !important; }
+.site .range-col { padding: 14px 16px !important; }
+/* footer logo smaller */
+.site .ft-brand img, .site .ft-logo img { max-height: 72px !important; width: auto !important; }
+/* phones: comfortable tap targets (min 36-40px) */
+@media (max-width: 640px) {
+  .site .text-link { display: inline-flex; align-items: center; min-height: 38px; }
+  .site .range-col li a { padding: 9px 12px !important; }
+  .site .ct-card a, .site .ct-actions a, .site .ct-link { display: inline-flex; align-items: center; min-height: 40px; }
+  .site .prod-card h3 a, .site .other-opt a { display: inline-block; padding: 4px 0; }
+  .site .az a, .site .az button { min-width: 36px; min-height: 36px; }
+  .site .sec-head .text-link { min-height: 36px; }
+  /* brands page: two logos per row instead of one long column */
+  .site .brand-grid, .site .brands-grid { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+  .site .brand-card { padding: 10px !important; }
+  .site .brand-card p { display: none; }
+  .site .brand-card .btn { padding: 7px 10px !important; font-size: .78rem !important; }
+}
+@media (max-width: 640px) {
+  .site .wa-nudge { display: none !important; }
+  .site .range-col h3 a { display: inline-block; padding: 8px 0; }
+  .site .ab-cards { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+  .site .ab-cards > .ab-card.featured { grid-column: 1 / -1 !important; }
+  .site .ab-cards > .ab-card:not(.featured) { padding: 12px !important; }
+  .site .ab-cards > .ab-card:not(.featured) h3 { font-size: .9rem !important; }
+  .site .ab-cards > .ab-card:not(.featured) p { font-size: .8rem !important; }
+}

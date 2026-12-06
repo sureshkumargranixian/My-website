@@ -844,7 +844,7 @@
       <path d="M48 28 L81 47 V136 a5 5 0 0 1-5 5 H20 a5 5 0 0 1-5-5 V47 Z" fill="none" stroke="url(#tg${n})" stroke-width="1.4" stroke-dasharray="3 2.5"/>
       <circle cx="48" cy="44" r="6" fill="#FBF8F3" stroke="url(#tg${n})" stroke-width="2"/>
       <text x="48" y="74" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-size="10" font-weight="800" letter-spacing="2.5" fill="url(#tg${n})">SPECIAL</text>
-      <text x="48" y="${big.length > 6 ? 104 : 106}" text-anchor="middle" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="${big.length >= 7 ? 13.5 : big.length === 6 ? 15.5 : big.length === 5 ? 18 : 22}" font-weight="800" fill="url(#tg${n})">${big}</text>
+      <text x="48" y="${big.length > 6 ? 104 : 106}" text-anchor="middle" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="${big.length >= 7 ? 13.5 : big.length === 6 ? 15.5 : big.length === 5 ? 18 : 22}" font-weight="800" fill="url(#tg${n})">${big}</text>
       <path d="M26 118 h44" stroke="url(#tg${n})" stroke-width="1.2"/>
       <text x="48" y="132" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-size="7.5" font-weight="800" letter-spacing="1.8" fill="#F9E29A">LIMITED</text></svg>`;
     return el;
