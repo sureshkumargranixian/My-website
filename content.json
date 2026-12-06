@@ -4960,6 +4960,118 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "ultrafast-wall-cutter",
+          "name": "Ultrafast Diamond Blade – Wall Cutter",
+          "category": "abrasives",
+          "subcategory": "Diamond Saw Blades",
+          "brand": "Ultrafast",
+          "model": "",
+          "description": "Ultrafast segmented diamond blade for wall, stone and concrete cutting.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 5\", 6\""
+            },
+            {
+              "label": "Type",
+              "value": "Segmented"
+            }
+          ],
+          "variants": "4\"\n5\"\n6\"",
+          "image": "assets/products/ultrafast-wall-cutter.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "ultrafast-disc-emery",
+          "name": "Ultrafast Disc Emery (Fibre Disc)",
+          "category": "abrasives",
+          "subcategory": "Sanding Discs",
+          "brand": "Ultrafast",
+          "model": "",
+          "description": "Ultrafast aluminium oxide fibre discs – for removing rust and paint, deburring and polishing weld seams.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "4\" (100 × 16 mm)"
+            },
+            {
+              "label": "Grits",
+              "value": "24, 36, 50, 60, 80, 100, 120"
+            },
+            {
+              "label": "Pack",
+              "value": "25 pcs"
+            }
+          ],
+          "variants": "Grit 24\nGrit 36\nGrit 50\nGrit 60\nGrit 80\nGrit 100\nGrit 120",
+          "image": "assets/products/ultrafast-disc-emery.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "ultrafast-pruning-saw",
+          "name": "Ultrafast Pruning Saw",
+          "category": "hand-tools",
+          "subcategory": "Flower Cutters & Pruners",
+          "brand": "Ultrafast",
+          "model": "",
+          "description": "Ultrafast curved pruning saw with cushioned grip and protective cover – for cutting branches and trimming trees.",
+          "specs": [
+            {
+              "label": "Blade",
+              "value": "Curved, with cover"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/ultrafast-pruning-saw.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "jon-bhandari-wall-cutter",
+          "name": "Jon Bhandari Diamond Blade – Wall Cutter",
+          "category": "abrasives",
+          "subcategory": "Diamond Saw Blades",
+          "brand": "Jon Bhandari",
+          "model": "",
+          "description": "Jon Bhandari segmented diamond blade for wall, stone and concrete cutting.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 5\""
+            },
+            {
+              "label": "Type",
+              "value": "Segmented"
+            }
+          ],
+          "variants": "4\"\n5\"",
+          "image": "assets/products/jon-bhandari-wall-cutter.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -5315,6 +5427,18 @@
           "link": "",
           "newTab": true,
           "categories": [
+            "hand-tools"
+          ],
+          "docs": []
+        },
+        {
+          "name": "Ultrafast",
+          "logo": "assets/brands/ultrafast.webp",
+          "description": "Diamond blades, fibre discs and garden tools.",
+          "link": "",
+          "newTab": true,
+          "categories": [
+            "abrasives",
             "hand-tools"
           ],
           "docs": []
@@ -6019,7 +6143,13 @@
       "stedler hacksaw blade",
       "tin cutter",
       "tin snip",
-      "tin man snip"
+      "tin man snip",
+      "ultrafast",
+      "ultra fast wall cutter",
+      "ultrafast disc emery",
+      "fibre disc",
+      "pruning saw",
+      "jon bhandari wall cutter"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
