@@ -7482,13 +7482,18 @@
         },
         {
           "id": "caltex-angle-grinder",
-          "name": "Caltex Angle Grinder",
+          "name": "Caltex Angle Grinder 4\"",
           "category": "machineries",
           "subcategory": "Angle Grinders",
           "brand": "Caltex",
           "model": "",
           "description": "Caltex Gold angle grinder for cutting and grinding metal, tile and stone.",
-          "specs": [],
+          "specs": [
+            {
+              "label": "Size",
+              "value": "4\""
+            }
+          ],
           "variants": "",
           "image": "assets/products/caltex-angle-grinder.webp",
           "images": [],
@@ -7644,14 +7649,14 @@
           "specs": [
             {
               "label": "Sizes",
-              "value": "No. 4; 17 × 280, 17 × 400, 18 × 450, 18 × 600 mm"
+              "value": "14 × 250, 17 × 280, 17 × 400, 18 × 450, 18 × 600 mm"
             },
             {
               "label": "Types",
               "value": "Point, Flat"
             }
           ],
-          "variants": "No. 4 – Point\nNo. 4 – Flat\n17 × 280 mm – Point\n17 × 280 mm – Flat\n17 × 400 mm – Point\n17 × 400 mm – Flat\n18 × 450 mm – Point\n18 × 450 mm – Flat\n18 × 600 mm – Point\n18 × 600 mm – Flat",
+          "variants": "14 × 250 mm – Point\n14 × 250 mm – Flat\n17 × 280 mm – Point\n17 × 280 mm – Flat\n17 × 400 mm – Point\n17 × 400 mm – Flat\n18 × 450 mm – Point\n18 × 450 mm – Flat\n18 × 600 mm – Point\n18 × 600 mm – Flat",
           "image": "assets/products/caltex-breaker-bits.webp",
           "images": [],
           "isNew": true,
@@ -7878,6 +7883,30 @@
           "specs": [],
           "variants": "",
           "image": "assets/products/caltex-paint-mixer.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "caltex-marble-cutter",
+          "name": "Caltex Marble Cutter",
+          "category": "machineries",
+          "subcategory": "Marble Cutters",
+          "brand": "Caltex",
+          "model": "",
+          "description": "Caltex marble cutter for granite, marble, tile and concrete.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 5\""
+            }
+          ],
+          "variants": "4\"\n5\"",
+          "image": "assets/products/caltex-marble-cutter.webp",
           "images": [],
           "isNew": true,
           "isFeatured": false,
@@ -9160,7 +9189,8 @@
       "drill chuck",
       "masonry bit",
       "caltex paint mixer",
-      "caltex drywall sander"
+      "caltex drywall sander",
+      "caltex marble cutter"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
