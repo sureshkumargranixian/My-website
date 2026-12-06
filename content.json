@@ -4124,6 +4124,106 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "altek-putty-blade",
+          "name": "Altek Putty Blade",
+          "category": "hand-tools",
+          "subcategory": "Putty Blades",
+          "brand": "Altek",
+          "model": "",
+          "description": "Altek steel putty blade with plastic handle – for applying and levelling wall putty.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "3\", 4\", 6\", 8\", 10\", 12\", 14\""
+            }
+          ],
+          "variants": "3\"\n4\"\n6\"\n8\"\n10\"\n12\"\n14\"",
+          "image": "assets/products/altek-putty-blade.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "putty-blade",
+          "name": "Putty Blade",
+          "category": "hand-tools",
+          "subcategory": "Putty Blades",
+          "brand": "",
+          "model": "",
+          "description": "Steel putty blade for applying and levelling wall putty.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "2\", 3\", 4\", 6\", 8\", 10\", 12\""
+            }
+          ],
+          "variants": "2\"\n3\"\n4\"\n6\"\n8\"\n10\"\n12\"",
+          "image": "assets/products/putty-blade.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "sadha-brush",
+          "name": "Sadha Brush (UP Make)",
+          "category": "rollers",
+          "subcategory": "Sadha Brushes (UP Make)",
+          "brand": "",
+          "model": "",
+          "description": "Sadha paint brush, Uttar Pradesh make – for primer, distemper and general painting.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "1/2\", 1\", 1.5\", 2\", 2.5\", 3\", 4\""
+            }
+          ],
+          "variants": "1/2\"\n1\"\n1.5\"\n2\"\n2.5\"\n3\"\n4\"",
+          "image": "assets/products/sadha-brush.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "set-brush",
+          "name": "Set Brush",
+          "category": "rollers",
+          "subcategory": "Letter & Artist Brushes",
+          "brand": "",
+          "model": "",
+          "description": "Set of flat brushes in graded sizes – for lettering, touch-up and art work.",
+          "specs": [
+            {
+              "label": "Pack",
+              "value": "Set of brushes in graded sizes"
+            },
+            {
+              "label": "Tip",
+              "value": "Flat"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/set-brush.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -4434,6 +4534,17 @@
           "newTab": true,
           "categories": [
             "abrasives"
+          ],
+          "docs": []
+        },
+        {
+          "name": "Altek",
+          "logo": "",
+          "description": "Putty blades.",
+          "link": "",
+          "newTab": true,
+          "categories": [
+            "hand-tools"
           ],
           "docs": []
         }
@@ -5091,7 +5202,13 @@
       "artist brush",
       "paint tray",
       "extension pole",
-      "trendy brush"
+      "trendy brush",
+      "altek putty blade",
+      "putty blade",
+      "putty knife",
+      "sadha brush",
+      "up brush",
+      "set brush"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
