@@ -546,6 +546,7 @@
             "Water Gold Paints",
             "Putty & Putty Mixtures",
             "Masking Tapes",
+            "Floor Protection Films",
             "Silver Paints",
             "Copper Paints"
           ]
@@ -566,7 +567,8 @@
             "Wood Adhesives",
             "Instant Adhesives",
             "Flashing Tapes",
-            "Packing Tapes"
+            "Packing Tapes",
+            "Double Side Tapes"
           ]
         },
         {
@@ -7176,6 +7178,92 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "roller-masker",
+          "name": "Roller Masker (Pre-taped Masking Film)",
+          "category": "rollers",
+          "subcategory": "Roller Maskers",
+          "brand": "",
+          "model": "",
+          "description": "Pre-taped masking film – masking tape with attached plastic sheet to cover walls, windows, furniture and floors while painting.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "20 m × 10 ft"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/roller-masker.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "double-side-tape",
+          "name": "Double Side Tape",
+          "category": "adhesives-plumbing",
+          "subcategory": "Double Side Tapes",
+          "brand": "",
+          "model": "",
+          "description": "Double side foam tape for mounting name plates, mirrors, decor and light fixing.",
+          "specs": [],
+          "variants": "",
+          "image": "assets/products/double-side-tape.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "double-side-tape-heavy",
+          "name": "Double Side Tape – Heavy",
+          "category": "adhesives-plumbing",
+          "subcategory": "Double Side Tapes",
+          "brand": "",
+          "model": "",
+          "description": "Heavy-duty double side foam mounting tape for stronger bonding on metal, glass and plastic.",
+          "specs": [
+            {
+              "label": "Type",
+              "value": "Heavy duty"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/double-side-tape-heavy.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "floor-protector-tape",
+          "name": "Floor Protector Tape",
+          "category": "paint",
+          "subcategory": "Floor Protection Films",
+          "brand": "",
+          "model": "",
+          "description": "Self-adhesive floor protection film – protects tiles, marble and wooden floors from paint, dust and scratches during painting and construction work.",
+          "specs": [],
+          "variants": "",
+          "image": "assets/products/floor-protector-tape.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -8382,7 +8470,13 @@
       "striking screwdriver",
       "battery screw driver",
       "cordless screwdriver",
-      "battery impact wrench"
+      "battery impact wrench",
+      "roller masker",
+      "masking film",
+      "double side tape",
+      "double sided foam tape",
+      "floor protector tape",
+      "floor protection film"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
