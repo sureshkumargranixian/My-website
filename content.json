@@ -7422,6 +7422,34 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "nector-sledge-hammer",
+          "name": "Nector Sledge Hammer",
+          "category": "hand-tools",
+          "subcategory": "Hammers",
+          "brand": "Nector",
+          "model": "",
+          "description": "Nector sledge (club) hammer with wooden handle – for masonry, chiselling, demolition and heavy striking work.",
+          "specs": [
+            {
+              "label": "Weights",
+              "value": "1 lb, 1.5 lb, 2 lb, 2.5 lb, 3 lb, 4 lb, 5 lb"
+            },
+            {
+              "label": "Handle",
+              "value": "Wood"
+            }
+          ],
+          "variants": "1 lb\n1.5 lb\n2 lb\n2.5 lb\n3 lb\n4 lb\n5 lb",
+          "image": "assets/products/nector-sledge-hammer.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -7838,6 +7866,17 @@
           "name": "PYE",
           "logo": "assets/brands/pye.webp",
           "description": "Hand tools – screwdrivers, cutters and pliers.",
+          "link": "",
+          "newTab": true,
+          "categories": [
+            "hand-tools"
+          ],
+          "docs": []
+        },
+        {
+          "name": "Nector",
+          "logo": "",
+          "description": "Hand tools.",
           "link": "",
           "newTab": true,
           "categories": [
@@ -8665,7 +8704,9 @@
       "pye screwdriver",
       "pye cable cutter",
       "pye wire cutter",
-      "cable cutter"
+      "cable cutter",
+      "nector sledge hammer",
+      "club hammer"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
