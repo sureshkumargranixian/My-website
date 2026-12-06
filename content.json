@@ -2122,6 +2122,78 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "freemans-neo-measuring-tape",
+          "name": "Freemans Neo Measuring Tape",
+          "category": "hand-tools",
+          "subcategory": "Measuring Tapes",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans Neo pocket measuring tape.",
+          "specs": [
+            {
+              "label": "Lengths",
+              "value": "3 m, 5 m"
+            }
+          ],
+          "variants": "3 m\n5 m",
+          "image": "assets/products/freemans-neo-measuring-tape.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-open-reel-measuring-tape-100-m",
+          "name": "Freemans Open Reel Measuring Tape 100 m",
+          "category": "hand-tools",
+          "subcategory": "Measuring Tapes",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans open reel measuring tape with winding handle, for long site measurements.",
+          "specs": [
+            {
+              "label": "Length",
+              "value": "100 m"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/freemans-open-reel-measuring-tape-100-m.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-shox-steel-measuring-tape",
+          "name": "Freemans Shox Steel Measuring Tape",
+          "category": "hand-tools",
+          "subcategory": "Measuring Tapes",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans Shox steel measuring tape with shock-absorbing body.",
+          "specs": [
+            {
+              "label": "Lengths",
+              "value": "3 m, 5 m"
+            }
+          ],
+          "variants": "3 m\n5 m",
+          "image": "assets/products/freemans-shox-steel-measuring-tape.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -3003,7 +3075,8 @@
       "freemans ikon tape",
       "freemans gripp tape",
       "laser line leveler",
-      "laser level"
+      "laser level",
+      "open reel measuring tape"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
