@@ -441,6 +441,8 @@
             "Water Pump Pliers",
             "Wire Cutters",
             "Bolt Cutters",
+            "Tin Snips",
+            "Rivet Guns",
             "Flower Cutters & Pruners",
             "Testers",
             "Measuring Tapes",
@@ -455,6 +457,7 @@
             "Try Squares",
             "C Clamps",
             "Hacksaw Frames",
+            "Hacksaw Blades",
             "Files",
             "Plumb Bobs",
             "Tool Boxes",
@@ -502,6 +505,7 @@
             "Cup Wheels",
             "Polishing Wheels",
             "Polishing Pads",
+            "Backing Pads",
             "Wire Brushes",
             "Emery Sheets",
             "Dry Rolls"
@@ -593,7 +597,8 @@
           "description": "Insulation tapes and electrical accessories.",
           "image": "assets/photos/cat-electrical.webp",
           "subcategories": [
-            "Insulation Tapes"
+            "Insulation Tapes",
+            "Electrical Springs"
           ]
         }
       ],
@@ -4691,6 +4696,270 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "jon-bhandari-pipe-cutter-42mm",
+          "name": "Jon Bhandari PVC Pipe Cutter 42 mm",
+          "category": "hand-tools",
+          "subcategory": "Pipe Cutters",
+          "brand": "Jon Bhandari",
+          "model": "",
+          "description": "Jon Bhandari ratchet pipe cutter (PC-42 mm) for clean cuts on PVC, CPVC and PPR pipes.",
+          "specs": [
+            {
+              "label": "Cutting capacity",
+              "value": "Up to 42 mm"
+            },
+            {
+              "label": "Model",
+              "value": "PC-42 mm"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/jon-bhandari-pipe-cutter-42mm.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "jon-bhandari-hand-riveter",
+          "name": "Jon Bhandari Pop Rivet Gun 10\"",
+          "category": "hand-tools",
+          "subcategory": "Rivet Guns",
+          "brand": "Jon Bhandari",
+          "model": "",
+          "description": "Jon Bhandari 10\" hand riveter (pop rivet gun), supplied with 60 rivets.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "10\""
+            },
+            {
+              "label": "Pack",
+              "value": "Riveter with 60 rivets"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/jon-bhandari-hand-riveter.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "jon-bhandari-pvc-backing-pad",
+          "name": "Jon Bhandari PVC Backing Pad",
+          "category": "abrasives",
+          "subcategory": "Backing Pads",
+          "brand": "Jon Bhandari",
+          "model": "",
+          "description": "Jon Bhandari PVC backing pad for fibre and sanding discs on angle grinders.",
+          "specs": [
+            {
+              "label": "Material",
+              "value": "PVC"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/jon-bhandari-pvc-backing-pad.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "jon-bhandari-round-file",
+          "name": "Jon Bhandari Round File",
+          "category": "hand-tools",
+          "subcategory": "Files",
+          "brand": "Jon Bhandari",
+          "model": "",
+          "description": "Round file with cushioned grip – for enlarging holes and filing curves.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "6\", 8\", 10\", 12\""
+            }
+          ],
+          "variants": "6\"\n8\"\n10\"\n12\"",
+          "image": "assets/products/jon-bhandari-round-file.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "electrical-spring",
+          "name": "Electrical Spring (Wire Pulling)",
+          "category": "electrical",
+          "subcategory": "Electrical Springs",
+          "brand": "",
+          "model": "",
+          "description": "Zinc-coated high-tensile spring steel for pulling wires and cables through electrical conduits.",
+          "specs": [
+            {
+              "label": "Lengths",
+              "value": "15 m, 30 m"
+            },
+            {
+              "label": "Material",
+              "value": "High-tensile spring steel, zinc coated"
+            }
+          ],
+          "variants": "15 m\n30 m",
+          "image": "assets/products/electrical-spring.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "taparia-ss-hacksaw-blade",
+          "name": "Taparia SS Hacksaw Blade",
+          "category": "hand-tools",
+          "subcategory": "Hacksaw Blades",
+          "brand": "Taparia",
+          "model": "",
+          "description": "Taparia hacksaw blade for metal cutting.",
+          "specs": [
+            {
+              "label": "Teeth",
+              "value": "18 TPI"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/taparia-ss-hacksaw-blade.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "stedler-blue-hacksaw-blade",
+          "name": "Stedler Blue Hacksaw Blade",
+          "category": "hand-tools",
+          "subcategory": "Hacksaw Blades",
+          "brand": "Stedler",
+          "model": "",
+          "description": "Stedler carbon steel hacksaw blades.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "1\", 1/2\""
+            },
+            {
+              "label": "Material",
+              "value": "Carbon steel"
+            }
+          ],
+          "variants": "1\"\n1/2\"",
+          "image": "assets/products/stedler-blue-hacksaw-blade.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "stedler-yellow-black-hacksaw-blade",
+          "name": "Stedler Yellow Black Hacksaw Blade",
+          "category": "hand-tools",
+          "subcategory": "Hacksaw Blades",
+          "brand": "Stedler",
+          "model": "",
+          "description": "Stedler low alloy double edge hacksaw blades.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "1\""
+            },
+            {
+              "label": "Type",
+              "value": "Low alloy, double edge"
+            },
+            {
+              "label": "Teeth",
+              "value": "24 TPI"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/stedler-yellow-black-hacksaw-blade.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "jon-bhandari-tin-cutter",
+          "name": "Jon Bhandari Tin Cutter",
+          "category": "hand-tools",
+          "subcategory": "Tin Snips",
+          "brand": "Jon Bhandari",
+          "model": "",
+          "description": "Jon Bhandari tin cutter (tin snip) for cutting sheet metal.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "8\", 10\", 12\""
+            }
+          ],
+          "variants": "8\"\n10\"\n12\"",
+          "image": "assets/products/jon-bhandari-tin-cutter.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "jon-bhandari-tin-man-snip",
+          "name": "Jon Bhandari Tin Man Snip 10\"",
+          "category": "hand-tools",
+          "subcategory": "Tin Snips",
+          "brand": "Jon Bhandari",
+          "model": "",
+          "description": "Compound-action tin man snip for easy cutting of sheet metal.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "10\""
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/jon-bhandari-tin-man-snip.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -5036,6 +5305,17 @@
           "newTab": true,
           "categories": [
             "abrasives"
+          ],
+          "docs": []
+        },
+        {
+          "name": "Stedler",
+          "logo": "",
+          "description": "Hacksaw blades.",
+          "link": "",
+          "newTab": true,
+          "categories": [
+            "hand-tools"
           ],
           "docs": []
         }
@@ -5726,7 +6006,20 @@
       "granite polish pad",
       "diamond polishing pad",
       "norton polish pad",
-      "jem polish pad"
+      "jem polish pad",
+      "pop rivet gun",
+      "hand riveter",
+      "pvc backing pad",
+      "round file",
+      "electrical spring",
+      "wire pulling spring",
+      "hacksaw blade",
+      "axa blade",
+      "taparia hacksaw blade",
+      "stedler hacksaw blade",
+      "tin cutter",
+      "tin snip",
+      "tin man snip"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
