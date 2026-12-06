@@ -3470,3 +3470,13 @@ body.admin .card.sec-off > h2::after { content: "Hidden"; margin-left: 8px; padd
   .site .cg-img { width: 76px !important; height: 76px !important; }
 }
 @media (max-width: 640px) { .site .cg-grid { grid-auto-rows: 1fr !important; } .site .cg-item { height: 100% !important; } }
+/* Catalogue brand jump: show every brand (wraps), no hidden overflow */
+.site .cg-jump { flex-wrap: wrap !important; overflow: visible !important; gap: 5px !important; padding: 8px 10px !important; }
+.site .cg-jump a { padding: 4px 10px !important; font-size: .76rem !important; }
+@media (max-width: 640px) {
+  .site .cg-jump { position: static !important; }
+  .site .cg-jump a { padding: 4px 9px !important; font-size: .72rem !important; }
+  .site .cg-grid { grid-auto-rows: 118px !important; }
+  .site .cg-item { overflow: hidden; }
+}
+@media (max-width: 640px) { .site .cg-head { flex-wrap: wrap; gap: 6px 10px; } .site .cg-head h2 { font-size: 1rem !important; } .site .cg-logo img { max-width: 110px; max-height: 30px; } .site .cg-count { white-space: nowrap; } .site .cg-head .best-tag { order: 5; margin-left: 0; } }
