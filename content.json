@@ -5268,6 +5268,10 @@
             {
               "label": "Teeth",
               "value": "12"
+            },
+            {
+              "label": "5\" blade",
+              "value": "125 × 1.6/1.0 × 20 mm"
             }
           ],
           "variants": "4\"\n5\"",
@@ -5578,6 +5582,58 @@
           ],
           "variants": "4\"\n5\"",
           "image": "assets/products/bosch-marble-cutter.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "bosch-hammer-machine",
+          "name": "Bosch Professional Hammer Machine",
+          "category": "power-tools",
+          "subcategory": "Hammer Machines",
+          "brand": "Bosch",
+          "model": "",
+          "description": "Bosch Professional rotary hammer (SDS plus) for drilling and light chiselling in concrete, brick and stone.",
+          "specs": [
+            {
+              "label": "Type",
+              "value": "Rotary hammer, SDS plus"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/bosch-hammer-machine.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "bosch-diamond-disc-universal",
+          "name": "Bosch Diamond Disc – Standard for Universal",
+          "category": "abrasives",
+          "subcategory": "Diamond Saw Blades",
+          "brand": "Bosch",
+          "model": "",
+          "description": "Bosch Standard for Universal segmented diamond disc for concrete, stone, brick and tile.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 5\""
+            },
+            {
+              "label": "Type",
+              "value": "Segmented"
+            }
+          ],
+          "variants": "4\"\n5\"",
+          "image": "assets/products/bosch-diamond-disc-universal.webp",
           "images": [],
           "isNew": true,
           "isFeatured": false,
@@ -6684,7 +6740,10 @@
       "bosch heat gun",
       "bosch wood cutter",
       "marble cutter",
-      "bosch grey range"
+      "bosch grey range",
+      "bosch hammer machine",
+      "bosch rotary hammer",
+      "bosch diamond disc"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
