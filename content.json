@@ -2756,6 +2756,102 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "freemans-side-cutting-plier-6",
+          "name": "Freemans Side Cutting Plier 6\"",
+          "category": "hand-tools",
+          "subcategory": "Cutting Pliers",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans 6\" side cutting plier with insulated grips.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "6\""
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/freemans-side-cutting-plier-6.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-sledge-hammer",
+          "name": "Freemans Sledge Hammer",
+          "category": "hand-tools",
+          "subcategory": "Hammers",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans sledge hammer with wooden handle.",
+          "specs": [
+            {
+              "label": "Weights",
+              "value": "2 lb, 3 lb, 4 lb"
+            }
+          ],
+          "variants": "2 lb\n3 lb\n4 lb",
+          "image": "assets/products/freemans-sledge-hammer.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-socket-set",
+          "name": "Freemans Socket Set",
+          "category": "hand-tools",
+          "subcategory": "Sockets & Ratchets",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans socket set with ratchet, extension bars and sliding T-bar in a carry case.",
+          "specs": [
+            {
+              "label": "Socket types",
+              "value": "Hex, Bi-hex"
+            }
+          ],
+          "variants": "Hex\nBi-hex",
+          "image": "assets/products/freemans-socket-set.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-double-open-end-doe-spanner",
+          "name": "Freemans Double Open End (DOE) Spanner",
+          "category": "hand-tools",
+          "subcategory": "Spanners",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans double open end (DOE) spanner, chrome finish.",
+          "specs": [
+            {
+              "label": "Size range",
+              "value": "6 × 7 mm to 30 × 32 mm"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/freemans-double-open-end-doe-spanner.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -3659,7 +3755,10 @@
       "scoring blade",
       "cutter knife",
       "screwdriver kit",
-      "double side screwdriver"
+      "double side screwdriver",
+      "side cutting plier",
+      "sledge hammer",
+      "doe spanner"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
