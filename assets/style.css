@@ -3557,3 +3557,10 @@ body:has(.co-fab) .co-fab { right: 16px; }
   .co-panel { top: 104px; width: 368px; }
   body.co-open .cg-jump { top: 100px; }
 }
+/* menu tabs: even spacing (drop-downs removed) */
+@media (min-width: 1200px) {
+  .site #navLinks { gap: 6px !important; }
+  .site #navLinks > li > a { padding: 8px 13px !important; font-size: .9rem; }
+  .site .header-actions { margin-left: 14px !important; }
+}
+@media (min-width: 1500px) { .site #navLinks { gap: 10px !important; } .site #navLinks > li > a { padding: 9px 15px !important; } }
