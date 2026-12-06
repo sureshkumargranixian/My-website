@@ -3455,3 +3455,18 @@ body.admin .card.sec-off > h2::after { content: "Hidden"; margin-left: 8px; padd
 @media (max-width: 640px) { .site .best-tag.corner { top: 8px; right: 8px; font-size: .6rem; padding: 2px 7px 2px 6px; } }
 @media (prefers-reduced-motion: reduce) { .site .best-tag::after { animation: none; display: none; } }
 @media (max-width: 640px) { .site .fb-card .best-tag.corner { position: relative; top: auto; right: auto; align-self: flex-start; order: -1; margin-bottom: -2px; } .site .fb-logo { height: 34px; } }
+/* Catalogue: 3 equal columns, every item the same height */
+.site .cg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px !important; grid-auto-rows: 1fr; }
+.site .cg-item { grid-template-columns: 96px 1fr !important; gap: 12px; padding: 10px; height: 100%; min-height: 128px; align-items: center; }
+.site .cg-img { width: 96px !important; height: 96px !important; }
+.site .cg-txt { align-self: stretch; justify-content: center; }
+.site .cg-txt strong { font-size: .92rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.site .cg-desc { font-size: .8rem; }
+.site .cg-sizes { font-size: .76rem; font-weight: 600; }
+@media (max-width: 979px) { .site .cg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (max-width: 640px) {
+  .site .cg-grid { grid-template-columns: 1fr !important; grid-auto-rows: auto; }
+  .site .cg-item { grid-template-columns: 76px 1fr !important; min-height: 100px; height: auto; }
+  .site .cg-img { width: 76px !important; height: 76px !important; }
+}
+@media (max-width: 640px) { .site .cg-grid { grid-auto-rows: 1fr !important; } .site .cg-item { height: 100% !important; } }
