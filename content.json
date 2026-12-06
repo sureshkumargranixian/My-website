@@ -664,25 +664,6 @@
           "shareLink": ""
         },
         {
-          "id": "freemans-power-cutting-grinding-wheels",
-          "name": "Freemans Power Cutting & Grinding Wheels",
-          "category": "abrasives",
-          "subcategory": "Cutting Wheels",
-          "brand": "Freemans",
-          "model": "",
-          "description": "",
-          "specs": [],
-          "variants": "",
-          "image": "assets/products/freemans-power-cutting-grinding-wheels.webp",
-          "images": [],
-          "isNew": false,
-          "isFeatured": false,
-          "offer": "",
-          "isOffer": false,
-          "isBestSeller": false,
-          "shareLink": ""
-        },
-        {
           "id": "bosch-professional-impact-drill",
           "name": "Bosch Professional Impact Drill",
           "category": "machineries",
