@@ -6897,6 +6897,10 @@
             {
               "label": "Widths",
               "value": "1/2\", 3/4\", 1\", 1.5\", 2\", 3\""
+            },
+            {
+              "label": "Thickness",
+              "value": "145 microns"
             }
           ],
           "variants": "1/2\"\n3/4\"\n1\"\n1.5\"\n2\"\n3\"",
