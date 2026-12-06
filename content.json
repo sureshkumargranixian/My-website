@@ -438,6 +438,7 @@
             "Testers",
             "Measuring Tapes",
             "Measuring Instruments",
+            "Spirit Levels",
             "Hand Saws",
             "Putty Blades",
             "Hammers",
@@ -1751,6 +1752,114 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "freemans-pocket-spirit-level-magnetic",
+          "name": "Freemans Pocket Spirit Level – Magnetic",
+          "category": "hand-tools",
+          "subcategory": "Spirit Levels",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans pocket (torpedo) spirit level with magnetic base and three vials.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "8\", 9\""
+            },
+            {
+              "label": "Base",
+              "value": "Magnetic"
+            }
+          ],
+          "variants": "8\"\n9\"",
+          "image": "assets/products/freemans-pocket-spirit-level-magnetic.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-basik-spirit-level-blue",
+          "name": "Freemans Basik Spirit Level (Blue)",
+          "category": "hand-tools",
+          "subcategory": "Spirit Levels",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans Basik aluminium spirit level, blue, in magnetic and non-magnetic models.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "1 ft"
+            },
+            {
+              "label": "Models",
+              "value": "Magnetic, non-magnetic"
+            }
+          ],
+          "variants": "1 ft – Magnetic\n1 ft – Non-magnetic",
+          "image": "assets/products/freemans-basik-spirit-level-blue.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-digital-spirit-level",
+          "name": "Freemans Digital Spirit Level",
+          "category": "hand-tools",
+          "subcategory": "Spirit Levels",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans Test & Measure digital spirit level with LCD angle display.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "1 ft, 1.5 ft"
+            }
+          ],
+          "variants": "1 ft\n1.5 ft",
+          "image": "assets/products/freemans-digital-spirit-level.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-spirit-level-red",
+          "name": "Freemans Spirit Level (Red)",
+          "category": "hand-tools",
+          "subcategory": "Spirit Levels",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans aluminium spirit level, red, in magnetic and non-magnetic models.",
+          "specs": [
+            {
+              "label": "Magnetic sizes",
+              "value": "1 ft, 1.5 ft, 2 ft, 3 ft, 4 ft, 1 m"
+            },
+            {
+              "label": "Non-magnetic sizes",
+              "value": "1 ft"
+            }
+          ],
+          "variants": "Magnetic 1 ft\nMagnetic 1.5 ft\nMagnetic 2 ft\nMagnetic 3 ft\nMagnetic 4 ft\nMagnetic 1 m\nNon-magnetic 1 ft",
+          "image": "assets/products/freemans-spirit-level-red.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -2618,7 +2727,11 @@
       "reckon lock",
       "rim lock",
       "long shackle padlock",
-      "nova rim lock"
+      "nova rim lock",
+      "spirit level",
+      "magnetic spirit level",
+      "digital spirit level",
+      "freemans spirit level"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
