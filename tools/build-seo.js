@@ -176,6 +176,7 @@ const tabBodies = {
   products: t => `<h1>${esc(t.title)}</h1><p>${esc(t.intro)}</p>${rangeBlock()}${products.length ? `<section><h2>All products</h2>${list(products.map(productLi))}</section>` : ''}`,
   companies: t => `<h1>${esc(t.title)}</h1><p>${esc(t.intro)}</p>${list(brands.map(b => li(`brands/${slug(b.name)}/`, b.name)))}`,
   distributor: t => `<h1>${esc(t.title)}</h1><p>${esc(t.subheading)}</p>${paras(t.body)}<ul>${t.benefits.map(b => `<li>${esc(b.text)}</li>`).join('')}</ul>${contactBlock()}`,
+  catalogue: t => `<h1>${esc(t.title)}</h1><p>${esc(t.intro)}</p>${list(brands.map(b => li(`brands/${slug(b.name)}/`, b.name)))}`,
   gallery: t => `<h1>${esc(t.title)}</h1><p>${esc(t.intro)}</p>`,
   contact: t => `<h1>${esc(t.title)}</h1><p>${esc(t.hero.subheading)}</p><p>${esc(t.hero.description)}</p>${contactBlock()}${c.faq.length ? `<section><h2>${esc(t.faq.heading)}</h2>${c.faq.map(f => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}</section>` : ''}`,
   enquire: t => `<h1>${esc(t.title)}</h1><p>${esc(t.intro)}</p>${trust}`,

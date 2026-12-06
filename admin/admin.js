@@ -157,7 +157,7 @@ function pageLabel(id) {
 const NAV_ICONS = {
   site: 'M4 5h16v4H4zM4 11h10v8H4zM16 11h4v8h-4z', home: 'M4 11 12 4l8 7v9h-5v-6H9v6H4z', about: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5',
   products: 'M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8', companies: 'M20 12l-8 8-8-8V4h8z M8 8h.01', distributor: 'M12 21v-9M12 12c0-4.4 3-7 8-7 0 4.4-3 7-8 7zM12 15c0-3-2-5-7-5 0 3 2 5 7 5',
-  gallery: 'M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4', contact: 'M4 6h16v12H4zM4 7l8 6 8-6', enquire: 'M7 3h10v18H7zM10 8h4M10 12h4M10 16h2',
+  catalogue: 'M5 4h11l3 3v13H5zM9 9h6M9 13h6M9 17h4', gallery: 'M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4', contact: 'M4 6h16v12H4zM4 7l8 6 8-6', enquire: 'M7 3h10v18H7zM10 8h4M10 12h4M10 16h2',
   seo: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4', publish: 'M12 16V4M7 9l5-5 5 5M5 20h14',
 };
 NAV_ICONS.dashboard = 'M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z';
@@ -172,11 +172,12 @@ const PAGE_INFO = {
   products: 'Your catalogue: categories, product types and every product with photos, brand, offers, best sellers and share links.',
   companies: 'The brands you deal in, their logos, product categories and downloadable catalogues / price lists.',
   distributor: 'The "Become a distributor" page: benefits, simple steps and the registration form.',
+  catalogue: 'A view-only catalogue page: every brand one after another with all its products, photos and descriptions. It updates automatically from the Products tab.',
   gallery: 'Photos of your warehouse, stock, packing and dispatch, grouped by category.',
   contact: 'Phone, WhatsApp, email, address, hours, GST, payment & dispatch terms, map, FAQ and the WhatsApp chat button.',
   enquire: 'The enquiry cart / Request Quote page and where enquiries are delivered (WhatsApp, email or form).',
 };
-const NAV_GROUPS = [['Overview', ['dashboard']], ['Catalogue', ['products', 'companies']], ['Website pages', null], ['Settings', ['site', 'seo']], ['', ['publish']]];
+const NAV_GROUPS = [['Overview', ['dashboard']], ['Catalogue', ['products', 'companies', 'catalogue']], ['Website pages', null], ['Settings', ['site', 'seo']], ['', ['publish']]];
 function renderTabsBar() {
   const bar = $('adminTabs');
   bar.innerHTML = '';
@@ -1559,6 +1560,14 @@ const tabContent = {
       hint('"Interested Product Categories" lists your categories from the Products tab automatically.')),
   ],
 
+  catalogue: t => [
+    seoCard(t),
+    card('Page text', field(t, 'intro', { type: 'textarea', label: 'Text under the heading', rows: 3 })),
+    card('What to show',
+      field(t, 'showDescription', { type: 'checkbox', label: 'Show product descriptions' }),
+      field(t, 'showSizes', { type: 'checkbox', label: 'Show sizes / options' }),
+      hint('Brands appear in the "Main brands" order (Home tab), then the rest A–Z. Products and photos come from the Products tab. Visitors can view this page but there is no download or print button.')),
+  ],
   gallery: t => [
     seoCard(t),
     card('Page text', field(t, 'intro', { type: 'textarea', label: 'Text under the heading', rows: 3 })),

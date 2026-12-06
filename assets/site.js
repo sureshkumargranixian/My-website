@@ -1076,6 +1076,39 @@
 
   // ---------- Pages ----------
   const pages = {
+    // CATALOGUE – view-only, brand by brand
+    catalogue(t) {
+      const all = products();
+      const names = [...new Set(all.map(p => p.brand || ''))].sort((a, b) => (!a) - (!b) || byBrandRank(a, b));
+      const groups = names.map(n => ({ name: n || 'Other products', b: c.tabs.companies.items.find(x => x.name === n), list: all.filter(p => (p.brand || '') === n) })).filter(g => g.list.length);
+      const id = g => 'cg-' + slug(g.name);
+      const sizes = p => { const v = String(p.variants || '').split(/\n|,/).map(x => x.trim()).filter(Boolean);
+        if (v.length) return v.length > 8 ? v.slice(0, 8).join(', ') + ` +${v.length - 8} more` : v.join(', ');
+        const sp = (p.specs || []).find(x => x && x.value && /size|range|diameter|length|width|pack|weight/i.test(x.label || '')); return sp ? sp.value : ''; };
+      const lazy = src => h('img', { 'data-src': src, alt: '', width: 300, height: 300, draggable: 'false', decoding: 'async' });
+      const nav = h('nav', { class: 'cg-jump', 'aria-label': 'Jump to brand' }, groups.map(g => h('a', { href: '#' + id(g), onclick: e => { e.preventDefault(); scrollToId(id(g)); } }, g.name)));
+      const body = h('div', { class: 'cg-book', oncontextmenu: e => e.preventDefault(), ondragstart: e => e.preventDefault() },
+        groups.map(g => h('section', { class: 'cg-brand', id: id(g) },
+          h('header', { class: 'cg-head' },
+            g.b?.logo ? h('span', { class: 'cg-logo' }, h('img', { src: g.b.logo, alt: g.name + ' logo', draggable: 'false', loading: 'lazy' })) : null,
+            h('h2', {}, g.name), h('span', { class: 'cg-count' }, g.list.length + ' product' + (g.list.length > 1 ? 's' : ''))),
+          h('div', { class: 'cg-grid' }, g.list.map(p => h('a', { class: 'cg-item', href: '#/products/' + encodeURIComponent(p.id) },
+            h('span', { class: 'cg-img' }, p.image ? lazy(p.image) : icon('box')),
+            h('span', { class: 'cg-txt' },
+              h('strong', {}, p.name),
+              p.subcategory && h('small', { class: 'cg-type' }, p.subcategory),
+              t.showDescription && p.description && h('span', { class: 'cg-desc' }, p.description),
+              t.showSizes && sizes(p) && h('span', { class: 'cg-sizes' }, sizes(p)))))))));
+      // load images well ahead of the viewport so fast scrolling never shows blanks
+      requestAnimationFrame(() => {
+        const imgs = body.querySelectorAll('img[data-src]');
+        const load = img => { img.src = img.dataset.src; img.removeAttribute('data-src'); };
+        if (!('IntersectionObserver' in window)) return imgs.forEach(load);
+        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { load(e.target); io.unobserve(e.target); } }), { rootMargin: '2000px 0px' });
+        imgs.forEach(i => io.observe(i));
+      });
+      return page(t, null, t.intro && null, h('p', { class: 'cg-meta' }, `${all.length} products · ${groups.length} brands`), nav, body);
+    },
     // HOME
     home(t) {
       const out = [];

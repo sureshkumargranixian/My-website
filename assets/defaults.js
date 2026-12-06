@@ -1,7 +1,7 @@
 // Shared content structure and defaults for the site and the admin panel.
 window.SiteDefaults = (function () {
   // Order here is the default menu order. 'enquire' is the Enquiry Cart / Request a Quote page.
-  const TAB_IDS = ['home', 'about', 'products', 'companies', 'distributor', 'gallery', 'contact', 'enquire'];
+  const TAB_IDS = ['home', 'about', 'products', 'catalogue', 'companies', 'distributor', 'gallery', 'contact', 'enquire'];
 
   const field = (key, label, required = false, show = true) => ({ key, label, show, required });
 
@@ -88,6 +88,10 @@ window.SiteDefaults = (function () {
             field('categories', 'Interested Product Categories'), field('requirements', 'Additional Requirements'),
           ],
         },
+      },
+      catalogue: {
+        label: 'Catalogue', enabled: true, title: 'Our Catalogue', intro: 'Every product we stock, brand by brand. Tap a product to see sizes and send an enquiry.', seoTitle: '', metaDescription: '',
+        showDescription: true, showSizes: true,
       },
       gallery: {
         label: 'Gallery', enabled: true, title: 'Gallery', intro: '', seoTitle: '', metaDescription: '',
@@ -251,7 +255,7 @@ window.SiteDefaults = (function () {
   }
 
   // ---------- SEO: clean page addresses, titles and descriptions ----------
-  const TAB_PATHS = { home: '', about: 'about/', products: 'products/', companies: 'brands/', distributor: 'new-distributor/', gallery: 'gallery/', contact: 'contact/', enquire: 'request-quote/' };
+  const TAB_PATHS = { home: '', about: 'about/', products: 'products/', catalogue: 'catalogue/', companies: 'brands/', distributor: 'new-distributor/', gallery: 'gallery/', contact: 'contact/', enquire: 'request-quote/' };
   const clip = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/[\s,.;–-]+\S*$/, '') + '…');
   const lc = s => String(s || '').toLowerCase();
 

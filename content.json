@@ -100,6 +100,7 @@
     "home",
     "about",
     "products",
+    "catalogue",
     "companies",
     "distributor",
     "gallery",
@@ -8633,6 +8634,17 @@
       ],
       "photos": [],
       "headerImage": "assets/photos/warehouse-aisle.webp"
+    },
+    "catalogue": {
+      "label": "Catalogue",
+      "enabled": true,
+      "title": "Our Catalogue",
+      "intro": "Every product we stock, brand by brand. Tap a product to see sizes and send an enquiry.",
+      "seoTitle": "",
+      "metaDescription": "",
+      "showDescription": true,
+      "showSizes": true,
+      "headerImage": ""
     }
   },
   "footerSubtitle": "Wholesale Trading & Distribution",
