@@ -3538,3 +3538,8 @@ body:has(.co-fab) .co-fab { right: 16px; }
   .co-text { font-size: .86rem; padding: 9px; }
   .co-actions .btn { padding: 9px 14px !important; }
 }
+/* hero collage: tiles made at the exact cell shape, nothing cut off */
+.site .hero-media .hm img { object-fit: cover; object-position: center; }
+/* top section always visible straight away (no waiting on scroll animations) */
+.site .home-intro .reveal, .site .home-intro .reveal *, .site .home-intro h1, .site .home-intro h1 span, .site .home-intro .hm, .site .home-intro .tape, .site .home-intro .tape * { opacity: 1 !important; visibility: visible !important; }
+.site .home-intro .hm, .site .home-intro h1 span { animation: none !important; clip-path: none !important; transform: none !important; }
