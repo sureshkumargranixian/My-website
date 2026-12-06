@@ -429,6 +429,7 @@
           "subcategories": [
             "Spanners",
             "Pipe Wrenches",
+            "Pipe Cutters",
             "Adjustable Wrenches",
             "T Spanners",
             "Sockets & Ratchets",
@@ -737,10 +738,10 @@
           "specs": [
             {
               "label": "Sizes",
-              "value": "10\", 12\", 14\", 18\", 24\""
+              "value": "10\", 12\", 14\", 18\", 24\", 36\""
             }
           ],
-          "variants": "10\"\n12\"\n14\"\n18\"\n24\"",
+          "variants": "10\"\n12\"\n14\"\n18\"\n24\"\n36\"",
           "image": "assets/products/freemans-pipe-wrench.webp",
           "images": [],
           "isNew": false,
@@ -2591,6 +2592,78 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "freemans-pvc-pipe-cutter-42-mm",
+          "name": "Freemans PVC Pipe Cutter 42 mm",
+          "category": "hand-tools",
+          "subcategory": "Pipe Cutters",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans PVC pipe cutter for cutting PVC and CPVC pipes up to 42 mm.",
+          "specs": [
+            {
+              "label": "Cutting capacity",
+              "value": "Up to 42 mm"
+            }
+          ],
+          "variants": "",
+          "image": "",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-pvc-tool-box",
+          "name": "Freemans PVC Tool Box",
+          "category": "hand-tools",
+          "subcategory": "Tool Boxes",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans PVC (plastic) tool box with lid trays and carry handle.",
+          "specs": [
+            {
+              "label": "Material",
+              "value": "PVC"
+            }
+          ],
+          "variants": "",
+          "image": "",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-double-ring-spanner",
+          "name": "Freemans Double Ring Spanner",
+          "category": "hand-tools",
+          "subcategory": "Spanners",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans double ring spanner, chrome finish.",
+          "specs": [
+            {
+              "label": "Size range",
+              "value": "6 × 7 mm to 30 × 32 mm"
+            }
+          ],
+          "variants": "",
+          "image": "",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -3486,7 +3559,11 @@
       "tool box",
       "nose plier",
       "soft face hammer",
-      "oil can"
+      "oil can",
+      "pipe cutter",
+      "pvc pipe cutter",
+      "ring spanner",
+      "plastic tool box"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
