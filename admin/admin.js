@@ -167,7 +167,7 @@ const PAGE_INFO = {
   site: 'Settings used on every page: site name and logos, top slider, running offer text, trust tags, watermark and footer.',
   seo: 'Help customers find you on Google: keywords, page titles and descriptions, and a to-do list for each product page.',
   publish: 'Send all your changes to the live website. Changes stay in this browser until you publish.',
-  home: 'The first page visitors see: introduction, facts, offers, best sellers, how ordering works, categories, brands and reviews.',
+  home: 'The first page visitors see, top to bottom: introduction, main brands, categories, new arrivals, how ordering works and closing banner. The scrolling banner images are under Site & top.',
   about: 'Your company story: who you are, mission and vision, why choose you, warehouse photos and the proprietor.',
   products: 'Your catalogue: categories, product types and every product with photos, brand, offers, best sellers and share links.',
   companies: 'The brands you deal in, their logos, product categories and downloadable catalogues / price lists.',
@@ -176,11 +176,12 @@ const PAGE_INFO = {
   contact: 'Phone, WhatsApp, email, address, hours, GST, payment & dispatch terms, map, FAQ and the WhatsApp chat button.',
   enquire: 'The enquiry cart / Request Quote page and where enquiries are delivered (WhatsApp, email or form).',
 };
-const NAV_GROUPS = [['Overview', ['dashboard']], ['Website pages', null], ['Settings', ['site', 'seo']], ['', ['publish']]];
+const NAV_GROUPS = [['Overview', ['dashboard']], ['Catalogue', ['products', 'companies']], ['Website pages', null], ['Settings', ['site', 'seo']], ['', ['publish']]];
 function renderTabsBar() {
   const bar = $('adminTabs');
   bar.innerHTML = '';
-  const ids = pageIds();
+  const groupOf0 = id => NAV_GROUPS.findIndex(([, list]) => (list ? list.includes(id) : TAB_IDS.includes(id)));
+  const ids = pageIds().map((id, i) => [id, i]).sort((a, b) => groupOf0(a[0]) - groupOf0(b[0]) || a[1] - b[1]).map(x => x[0]);
   const groupOf = id => NAV_GROUPS.findIndex(([, list]) => (list ? list.includes(id) : TAB_IDS.includes(id)));
   let lastGroup = -1;
   ids.forEach(id => {
@@ -1185,7 +1186,12 @@ function enquiryStatusCard() {
 }
 
 function sectionCard(title, sec, ...kids) {
-  return card(title, field(sec, 'show', { type: 'checkbox', label: 'Show this section' }), kids);
+  const el = card(title, field(sec, 'show', { type: 'checkbox', label: 'Show this section' }), kids);
+  if (el && el.classList) {
+    el.classList.toggle('sec-off', !sec.show);
+    el.addEventListener('change', () => el.classList.toggle('sec-off', !sec.show));
+  }
+  return el;
 }
 
 const tabContent = {
@@ -1285,23 +1291,29 @@ const tabContent = {
         blank: () => ({ icon: 'check', text: '' }),
         fields: b => grid('two', field(b, 'text', { label: 'Text' }), field(b, 'icon', { type: 'select', label: 'Icon', options: ICON_OPTIONS })),
       })),
-    sectionCard('1a. Facts band (numbers count up)', t.stats,
-      hint('The numbers are counted automatically from your catalogue – categories, product types, brands and products. Leave a label empty to hide that number.'),
-      grid('two', field(t.stats, 'categoriesLabel', { label: 'Label for categories' }), field(t.stats, 'typesLabel', { label: 'Label for product types' })),
-      grid('two', field(t.stats, 'brandsLabel', { label: 'Label for brands' }), field(t.stats, 'productsLabel', { label: 'Label for products' })),
-      field(t.stats, 'extra', { label: 'Extra line (no number)', placeholder: 'Supply across Tamil Nadu' }),
-      sub('Your own figures (shown first)'),
-      hint('Only real figures, e.g. 20 + "Years of family experience". Leave the + sign empty if the number is exact.'),
-      listEditor(t.stats.custom, { name: 'Figure', blank: () => ({ value: '', suffix: '+', label: '' }),
-        fields: x => grid('three', field(x, 'value', { label: 'Number', placeholder: '250' }), field(x, 'suffix', { label: 'After number', placeholder: '+' }), field(x, 'label', { label: 'Label', placeholder: 'Regular customers' })) }),
-      field(t.stats, 'hideCounts', { type: 'checks', label: 'Hide these automatic counts', options: [['categories', 'Categories'], ['types', 'Product types'], ['brands', 'Brands'], ['products', 'Products listed']] })),
-    sectionCard('0. Main brands (shown first, in this order)', t.focus,
+    sectionCard('2. Main brands (shown first, in this order)', t.focus,
       field(t.focus, 'heading', { label: 'Heading' }),
       field(t.focus, 'intro', { label: 'Text (optional)' }),
       field(t.focus, 'brands', { type: 'textarea', rows: 8, label: 'Brand names – one per line, in order', hint: 'These brands are shown first on the home page and come first in brand lists, filters and product lists. Names must match the Brands tab.' })),
-    sectionCard('Full product index (long list of all types)', t.range,
-      hint('Turn on to show every product type grouped by category on the home page.')),
-    sectionCard('1b. How ordering works', t.howto,
+    sectionCard('3. Product categories and "Shop by job"', t.categories,
+      field(t.categories, 'heading', { label: 'Heading' }),
+      field(t.categories, 'intro', { label: 'Text' }),
+      hint('The category cards come from the Products tab.')),
+    sectionCard('4. New arrivals', t.newArrivals,
+      field(t.newArrivals, 'heading', { label: 'Heading' }),
+      hint('Shows products marked "New arrival".')),
+    sectionCard('5. Featured products', t.featured,
+      grid('two', field(t.featured, 'heading', { label: 'Heading' }), field(t.featured, 'count', { type: 'number', min: 1, max: 24, label: 'How many to show' })),
+      hint('Tick "Featured on home page" on products in the Products tab.')),
+    sectionCard('6. Special offers (swipe cards)', t.offers,
+      field(t.offers, 'heading', { label: 'Heading' }),
+      field(t.offers, 'intro', { label: 'Text' }),
+      hint('Shows products ticked "On offer" in the Products tab, with an OFFER ribbon.')),
+    sectionCard('7. Best sellers (swipe cards)', t.bestSellers,
+      field(t.bestSellers, 'heading', { label: 'Heading' }),
+      field(t.bestSellers, 'intro', { label: 'Text' }),
+      hint('Shows products ticked "Best seller" in the Products tab, with a BEST SELLER ribbon.')),
+    sectionCard('8. How ordering works', t.howto,
       field(t.howto, 'heading', { label: 'Heading' }),
       field(t.howto, 'intro', { label: 'Text' }),
       listEditor(t.howto.steps, {
@@ -1310,49 +1322,7 @@ const tabContent = {
         fields: x => [field(x, 'title', { label: 'Title' }), field(x, 'text', { type: 'textarea', rows: 2, label: 'Text' }),
           grid('two', field(x, 'linkText', { label: 'Link text (optional)' }), field(x, 'link', { label: 'Link', hint: LINK_HINT }))],
       })),
-    sectionCard('2. Product categories', t.categories,
-      field(t.categories, 'heading', { label: 'Heading' }),
-      field(t.categories, 'intro', { label: 'Text' }),
-      hint('The category cards come from the Products tab.')),
-    sectionCard('3. Why choose us', t.why,
-      field(t.why, 'heading', { label: 'Heading' }),
-      listEditor(t.why.cards, {
-        name: 'Point',
-        blank: () => ({ icon: 'check', featured: false, title: '', text: '' }),
-        fields: x => [
-          grid('two', field(x, 'title', { label: 'Title' }), field(x, 'icon', { type: 'select', label: 'Icon', options: ICON_OPTIONS })),
-          field(x, 'text', { type: 'textarea', rows: 2, label: 'Description' }),
-          field(x, 'featured', { type: 'checkbox', label: 'Highlight (purple card)' }),
-        ],
-      })),
-    sectionCard('4. New distributor promotion', t.promo,
-      field(t.promo, 'heading', { label: 'Heading' }),
-      field(t.promo, 'body', { type: 'textarea', rows: 4, label: 'Text' }),
-      field(t.promo, 'highlight', { label: 'Highlights', hint: 'Separate with | to show them as gold badges.' }),
-      grid('two', field(t.promo, 'buttonText', { label: 'Button text' }), field(t.promo, 'buttonLink', { label: 'Button link' })),
-      field(t.promo, 'image', { type: 'image', size: 'promo', label: 'Picture' })),
-    sectionCard('5. Tamil Nadu map', t.coverage,
-      field(t.coverage, 'heading', { label: 'Heading' }),
-      field(t.coverage, 'body', { type: 'textarea', rows: 3, label: 'Text' })),
-    sectionCard('6. Brands', t.brands,
-      field(t.brands, 'heading', { label: 'Heading' }),
-      field(t.brands, 'intro', { label: 'Text' }),
-      hint('Shown only when brands are added in the Brands tab.')),
-    sectionCard('7. Featured products', t.featured,
-      grid('two', field(t.featured, 'heading', { label: 'Heading' }), field(t.featured, 'count', { type: 'number', min: 1, max: 24, label: 'How many to show' })),
-      hint('Tick "Featured on home page" on products in the Products tab.')),
-    sectionCard('8. New arrivals', t.newArrivals,
-      field(t.newArrivals, 'heading', { label: 'Heading' }),
-      hint('Shows products marked "New arrival".')),
-    sectionCard('9. Special offers (swipe cards)', t.offers,
-      field(t.offers, 'heading', { label: 'Heading' }),
-      field(t.offers, 'intro', { label: 'Text' }),
-      hint('Shows products ticked "On offer" in the Products tab, with an OFFER ribbon.')),
-    sectionCard('9b. Best sellers (swipe cards)', t.bestSellers,
-      field(t.bestSellers, 'heading', { label: 'Heading' }),
-      field(t.bestSellers, 'intro', { label: 'Text' }),
-      hint('Shows products ticked "Best seller" in the Products tab, with a BEST SELLER ribbon.')),
-    sectionCard('10. Customer reviews', t.testimonials,
+    sectionCard('9. Customer reviews', t.testimonials,
       h('p', { class: 'status-box warn' }, 'Only add genuine reviews, and only with the customer\'s permission. The section stays hidden until you add a permitted review or your Google reviews link.'),
       field(t.testimonials, 'heading', { label: 'Heading' }),
       field(t.testimonials, 'intro', { label: 'Text (optional)' }),
@@ -1366,10 +1336,47 @@ const tabContent = {
           field(r, 'permitted', { type: 'checkbox', label: 'The customer has given permission to publish this' }),
         ],
       })),
-    sectionCard('11. Closing banner', t.cta,
+    sectionCard('10. Closing banner', t.cta,
       field(t.cta, 'heading', { label: 'Heading' }),
       field(t.cta, 'text', { type: 'textarea', rows: 3, label: 'Text' }),
       grid('two', field(t.cta, 'buttonText', { label: 'Button text' }), field(t.cta, 'buttonLink', { label: 'Button link' }))),
+    h('div', { class: 'admin-divider' }, h('strong', {}, 'More sections'), h('span', {}, 'Optional extras. Tick "Show this section" to add one back to the home page.')),
+    sectionCard('Facts band (numbers count up)', t.stats,
+      hint('The numbers are counted automatically from your catalogue – categories, product types, brands and products. Leave a label empty to hide that number.'),
+      grid('two', field(t.stats, 'categoriesLabel', { label: 'Label for categories' }), field(t.stats, 'typesLabel', { label: 'Label for product types' })),
+      grid('two', field(t.stats, 'brandsLabel', { label: 'Label for brands' }), field(t.stats, 'productsLabel', { label: 'Label for products' })),
+      field(t.stats, 'extra', { label: 'Extra line (no number)', placeholder: 'Supply across Tamil Nadu' }),
+      sub('Your own figures (shown first)'),
+      hint('Only real figures, e.g. 20 + "Years of family experience". Leave the + sign empty if the number is exact.'),
+      listEditor(t.stats.custom, { name: 'Figure', blank: () => ({ value: '', suffix: '+', label: '' }),
+        fields: x => grid('three', field(x, 'value', { label: 'Number', placeholder: '250' }), field(x, 'suffix', { label: 'After number', placeholder: '+' }), field(x, 'label', { label: 'Label', placeholder: 'Regular customers' })) }),
+      field(t.stats, 'hideCounts', { type: 'checks', label: 'Hide these automatic counts', options: [['categories', 'Categories'], ['types', 'Product types'], ['brands', 'Brands'], ['products', 'Products listed']] })),
+    sectionCard('Why choose us', t.why,
+      field(t.why, 'heading', { label: 'Heading' }),
+      listEditor(t.why.cards, {
+        name: 'Point',
+        blank: () => ({ icon: 'check', featured: false, title: '', text: '' }),
+        fields: x => [
+          grid('two', field(x, 'title', { label: 'Title' }), field(x, 'icon', { type: 'select', label: 'Icon', options: ICON_OPTIONS })),
+          field(x, 'text', { type: 'textarea', rows: 2, label: 'Description' }),
+          field(x, 'featured', { type: 'checkbox', label: 'Highlight (purple card)' }),
+        ],
+      })),
+    sectionCard('New distributor promotion', t.promo,
+      field(t.promo, 'heading', { label: 'Heading' }),
+      field(t.promo, 'body', { type: 'textarea', rows: 4, label: 'Text' }),
+      field(t.promo, 'highlight', { label: 'Highlights', hint: 'Separate with | to show them as gold badges.' }),
+      grid('two', field(t.promo, 'buttonText', { label: 'Button text' }), field(t.promo, 'buttonLink', { label: 'Button link' })),
+      field(t.promo, 'image', { type: 'image', size: 'promo', label: 'Picture' })),
+    sectionCard('Tamil Nadu map', t.coverage,
+      field(t.coverage, 'heading', { label: 'Heading' }),
+      field(t.coverage, 'body', { type: 'textarea', rows: 3, label: 'Text' })),
+    sectionCard('Brand logo strip (scrolling)', t.brands,
+      field(t.brands, 'heading', { label: 'Heading' }),
+      field(t.brands, 'intro', { label: 'Text' }),
+      hint('Shown only when brands are added in the Brands tab.')),
+    sectionCard('Full product index (long list of all types)', t.range,
+      hint('Turn on to show every product type grouped by category on the home page.')),
   ],
 
   products: t => {

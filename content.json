@@ -42,34 +42,48 @@
     ]
   },
   "slider": {
-    "enabled": false,
+    "enabled": true,
     "interval": 5,
     "aspectDesktop": "4:1",
-    "aspectTablet": "5:2",
-    "aspectMobile": "16:10",
+    "aspectTablet": "3:1",
+    "aspectMobile": "2:1",
     "maxHeight": 0,
     "maxWidth": 0,
     "fit": "cover",
     "slides": [
       {
-        "image": "assets/photos/slide-warehouse-aisle.webp",
-        "link": "#/products",
+        "image": "assets/photos/slide-freemans.webp",
+        "link": "#/products?brand=Freemans",
         "newTab": false,
-        "alt": "Warehouse aisle with stocked racks",
+        "alt": "Freemans hand tools and measuring tapes – wholesale",
         "duration": ""
       },
       {
-        "image": "assets/photos/slide-tools-wall.webp",
-        "link": "#/products?cat=hand-tools",
+        "image": "assets/photos/slide-venus.webp",
+        "link": "#/products?brand=Venus",
         "newTab": false,
-        "alt": "Hand tools arranged on a wall",
+        "alt": "Venus pipe wrenches, spanners and pliers – wholesale",
         "duration": ""
       },
       {
-        "image": "assets/photos/slide-truck.webp",
-        "link": "#/about",
+        "image": "assets/photos/slide-painting.webp",
+        "link": "#/products?cat=paint",
         "newTab": false,
-        "alt": "Goods transport by road",
+        "alt": "Nerolac paints, Sumax masking tape and Artist Gold paint – wholesale",
+        "duration": ""
+      },
+      {
+        "image": "assets/photos/slide-abrasives.webp",
+        "link": "#/products?cat=abrasives",
+        "newTab": false,
+        "alt": "Norton and Starcke cutting wheels, diamond blades and flap discs – wholesale",
+        "duration": ""
+      },
+      {
+        "image": "assets/photos/slide-bosch.webp",
+        "link": "#/products?brand=Bosch",
+        "newTab": false,
+        "alt": "Bosch angle grinders, drills and breakers – wholesale",
         "duration": ""
       }
     ],
@@ -233,13 +247,13 @@
       },
       "heroImages": [
         {
-          "image": "assets/photos/cat-hand-tools.webp"
+          "image": "assets/photos/hero-tools.webp"
         },
         {
-          "image": "assets/photos/cat-paint.webp"
+          "image": "assets/photos/hero-paint.webp"
         },
         {
-          "image": "assets/photos/cat-abrasives.webp"
+          "image": "assets/photos/hero-power.webp"
         }
       ],
       "stats": {
@@ -414,7 +428,7 @@
           "id": "machineries",
           "name": "Machineries",
           "description": "Drilling machines, chop saws, cut-off and mitre saws, angle grinders, breaker machines, battery machines, blowers, heat guns, putty mixers, concrete vibrators, chainsaws and brush cutters.",
-          "image": "assets/photos/cat-machineries.webp",
+          "image": "assets/photos/cover-machineries.webp",
           "subcategories": [
             "Drilling Machines",
             "Chop Saws",
@@ -438,7 +452,7 @@
           "id": "hand-tools",
           "name": "Hand Tools",
           "description": "Spanners, screwdrivers, pliers, cutters, testers, measuring tapes, hammers, hand saws, hacksaw frames, try squares, C clamps, plumb bobs, putty blades, pipe wrenches and measuring instruments.",
-          "image": "assets/photos/cat-hand-tools-freemans.webp",
+          "image": "assets/photos/cover-hand-tools.webp",
           "subcategories": [
             "Spanners",
             "Pipe Wrenches",
@@ -485,7 +499,7 @@
           "id": "power-tools",
           "name": "Power Tools",
           "description": "Hammer machines, impact wrenches, wall cutters, wood cutters and power tool accessories – drill bits, drill chucks, hammering bits, masonry bits, hole saws and granite core bits.",
-          "image": "assets/photos/cat-power-tools-bosch.webp",
+          "image": "assets/photos/cover-power-tools.webp",
           "subcategories": [
             "Hammer Machines",
             "Impact Wrenches",
@@ -508,7 +522,7 @@
           "id": "abrasives",
           "name": "Abrasives",
           "description": "Cutting wheels, diamond saw blades, wall cutter and wood cutting blades, flap discs, sanding and resin discs, grinding wheels, polishing wheels, emery sheets, emery cloth and dry rolls.",
-          "image": "assets/photos/cat-abrasives-freemans.webp",
+          "image": "assets/photos/cover-abrasives.webp",
           "subcategories": [
             "Cutting Wheels",
             "Diamond Saw Blades",
@@ -530,7 +544,7 @@
           "id": "rollers",
           "name": "Rollers & Brushes",
           "description": "Paint rollers, paint brushes, Sadha brushes (Uttar Pradesh make), roller covers, roller maskers, paint trays and extension sticks.",
-          "image": "assets/photos/cat-rollers.webp",
+          "image": "assets/photos/cover-rollers.webp",
           "subcategories": [
             "Paint Rollers",
             "Roller Covers",
@@ -546,7 +560,7 @@
           "id": "paint",
           "name": "Paint",
           "description": "Emulsion, enamel, distemper, primers, spray paints, gold, water gold, silver and copper paints, putty and masking tapes.",
-          "image": "assets/photos/cat-paint-nerolac.webp",
+          "image": "assets/photos/cover-paint.webp",
           "subcategories": [
             "Emulsion Paints",
             "Enamel Paints",
@@ -566,7 +580,7 @@
           "id": "adhesives-plumbing",
           "name": "Adhesives, Sealants & Plumbing",
           "description": "Silicone guns, silicone paste, flashing tapes, PVC and CPVC paste, Teflon tape and wood adhesives.",
-          "image": "assets/photos/cat-adhesives-plumbing.webp",
+          "image": "assets/photos/cover-adhesives-plumbing.webp",
           "subcategories": [
             "Silicone Guns",
             "Silicone Paste",
@@ -586,7 +600,7 @@
           "id": "hardware-cleaning",
           "name": "Hardware, Fasteners & Cleaning",
           "description": "Padlocks, rim locks and Aligarh-make locks, steel nails, drywall screws, self drilling screws, tiles cleaners, sink cleaners and drain cleaners.",
-          "image": "assets/photos/cat-hardware.webp",
+          "image": "assets/photos/cover-hardware-cleaning.webp",
           "subcategories": [
             "Aligarh Locks",
             "Padlocks",
@@ -607,7 +621,7 @@
           "id": "mesh",
           "name": "Mesh",
           "description": "PVC coated welded mesh rolls and fibre mesh.",
-          "image": "assets/photos/cat-mesh.webp",
+          "image": "assets/photos/cover-mesh.webp",
           "subcategories": [
             "PVC Coated Mesh",
             "Fibre Mesh"
@@ -617,7 +631,7 @@
           "id": "electrical",
           "name": "Electrical Items",
           "description": "Insulation tapes and electrical accessories.",
-          "image": "assets/photos/cat-electrical.webp",
+          "image": "assets/photos/cover-electrical.webp",
           "subcategories": [
             "Insulation Tapes",
             "Electrical Springs"
@@ -627,7 +641,7 @@
           "id": "safety",
           "name": "Safety Products",
           "description": "Safety helmets, safety shoes, gum boots, gloves, welding goggles, welding shields and shield glass.",
-          "image": "assets/photos/cat-safety.webp",
+          "image": "assets/photos/cover-safety.webp",
           "subcategories": [
             "Safety Helmets",
             "Safety Shoes",
