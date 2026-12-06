@@ -512,6 +512,7 @@
             "Paint Trays",
             "Extension Sticks",
             "Paint Brushes",
+            "Letter & Artist Brushes",
             "Sadha Brushes (UP Make)"
           ]
         },
@@ -3863,6 +3864,266 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "itzu-cloth-set-roller",
+          "name": "Itzu Cloth Set Roller",
+          "category": "rollers",
+          "subcategory": "Paint Rollers",
+          "brand": "Itzu",
+          "model": "",
+          "description": "Itzu Rollify cloth roller set – combo pack with frame and cloth roller covers.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "2\", 4\", 6\""
+            },
+            {
+              "label": "Pack",
+              "value": "Combo pack (frame + covers)"
+            }
+          ],
+          "variants": "2\"\n4\"\n6\"",
+          "image": "assets/products/itzu-cloth-set-roller.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "itzu-cream-set-roller",
+          "name": "Itzu Cream Set Roller",
+          "category": "rollers",
+          "subcategory": "Paint Rollers",
+          "brand": "Itzu",
+          "model": "",
+          "description": "Itzu Rollify cream roller set for smooth finishing work.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "2\", 4\", 6\""
+            }
+          ],
+          "variants": "2\"\n4\"\n6\"",
+          "image": "assets/products/itzu-cream-set-roller.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "itzu-extension-pole",
+          "name": "Itzu Extension Pole",
+          "category": "rollers",
+          "subcategory": "Extension Sticks",
+          "brand": "Itzu",
+          "model": "",
+          "description": "Itzu extension pole for paint rollers – paint ceilings and high walls without a ladder.",
+          "specs": [
+            {
+              "label": "Length",
+              "value": "3 m"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/itzu-extension-pole.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "itzu-exterior-roller",
+          "name": "Itzu Exterior Roller",
+          "category": "rollers",
+          "subcategory": "Paint Rollers",
+          "brand": "Itzu",
+          "model": "",
+          "description": "Itzu 9\" exterior paint roller, available in 5 varieties – ask us for the variety you need.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "9\""
+            },
+            {
+              "label": "Varieties",
+              "value": "5 varieties"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/itzu-exterior-roller.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "itzu-foam-set-roller",
+          "name": "Itzu Foam Set Roller",
+          "category": "rollers",
+          "subcategory": "Paint Rollers",
+          "brand": "Itzu",
+          "model": "",
+          "description": "Itzu Rollify foam roller set – combo pack with frame and foam roller covers for enamel and smooth finishes.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "2\", 4\", 6\""
+            },
+            {
+              "label": "Pack",
+              "value": "Combo pack (frame + covers)"
+            }
+          ],
+          "variants": "2\"\n4\"\n6\"",
+          "image": "assets/products/itzu-foam-set-roller.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "itzu-interior-roller",
+          "name": "Itzu Interior Roller",
+          "category": "rollers",
+          "subcategory": "Paint Rollers",
+          "brand": "Itzu",
+          "model": "",
+          "description": "Itzu 9\" interior paint roller, available in 5 varieties – ask us for the variety you need.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "9\""
+            },
+            {
+              "label": "Varieties",
+              "value": "5 varieties"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/itzu-interior-roller.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "itzu-letter-brush",
+          "name": "Itzu Letter Brush",
+          "category": "rollers",
+          "subcategory": "Letter & Artist Brushes",
+          "brand": "Itzu",
+          "model": "",
+          "description": "Itzu letter and artist brushes in flat and round tips, for lettering, signboards and art work.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "Flat & Round – No. 2 to 20 (even numbers)"
+            },
+            {
+              "label": "Tips",
+              "value": "Flat, Round"
+            }
+          ],
+          "variants": "Flat – No. 2\nFlat – No. 4\nFlat – No. 6\nFlat – No. 8\nFlat – No. 10\nFlat – No. 12\nFlat – No. 14\nFlat – No. 16\nFlat – No. 18\nFlat – No. 20\nRound – No. 2\nRound – No. 4\nRound – No. 6\nRound – No. 8\nRound – No. 10\nRound – No. 12\nRound – No. 14\nRound – No. 16\nRound – No. 18\nRound – No. 20",
+          "image": "assets/products/itzu-letter-brush.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "itzu-paint-tray",
+          "name": "Itzu Paint Tray",
+          "category": "rollers",
+          "subcategory": "Paint Trays",
+          "brand": "Itzu",
+          "model": "",
+          "description": "Itzu paint tray for 9\" rollers.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "9\""
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/itzu-paint-tray.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "itzu-trendy-brush",
+          "name": "Itzu Trendy Paint Brush",
+          "category": "rollers",
+          "subcategory": "Paint Brushes",
+          "brand": "Itzu",
+          "model": "",
+          "description": "Itzu Trendy paint brush with synthetic bristles.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "1\", 2\", 3\""
+            }
+          ],
+          "variants": "1\"\n2\"\n3\"",
+          "image": "assets/products/itzu-trendy-brush.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "itzu-trendy-milky-white-brush",
+          "name": "Itzu Trendy Milky White Brush",
+          "category": "rollers",
+          "subcategory": "Paint Brushes",
+          "brand": "Itzu",
+          "model": "",
+          "description": "Itzu Trendy wide paint brush with milky white bristles.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "4\""
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/itzu-trendy-milky-white-brush.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -4821,7 +5082,16 @@
       "atlas cutting wheel",
       "atlas norton",
       "cup brush",
-      "wire brush"
+      "wire brush",
+      "itzu roller",
+      "itzu brush",
+      "rollify roller",
+      "foam roller",
+      "letter brush",
+      "artist brush",
+      "paint tray",
+      "extension pole",
+      "trendy brush"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
