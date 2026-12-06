@@ -5641,6 +5641,90 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "artist-gold-metallic-paint-gold",
+          "name": "Artist Gold Metallic Paint – Gold",
+          "category": "paint",
+          "subcategory": "Gold Paints",
+          "brand": "Artist Gold",
+          "model": "",
+          "description": "Artist Gold metallic colour in gold shade – for doors, grills, frames, idols and decorative work.",
+          "specs": [
+            {
+              "label": "Shade",
+              "value": "Gold"
+            },
+            {
+              "label": "Pack sizes",
+              "value": "25 ml, 50 ml, 100 ml, 200 ml, 500 ml, 1000 ml"
+            }
+          ],
+          "variants": "25 ml\n50 ml\n100 ml\n200 ml\n500 ml\n1000 ml",
+          "image": "assets/products/artist-gold-metallic-paint-gold.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "artist-gold-metallic-paint-silver",
+          "name": "Artist Gold Metallic Paint – Silver",
+          "category": "paint",
+          "subcategory": "Silver Paints",
+          "brand": "Artist Gold",
+          "model": "",
+          "description": "Artist Gold metallic colour in silver shade – for doors, grills, frames, idols and decorative work.",
+          "specs": [
+            {
+              "label": "Shade",
+              "value": "Silver"
+            },
+            {
+              "label": "Pack sizes",
+              "value": "25 ml, 50 ml, 100 ml, 200 ml, 500 ml, 1000 ml"
+            }
+          ],
+          "variants": "25 ml\n50 ml\n100 ml\n200 ml\n500 ml\n1000 ml",
+          "image": "assets/products/artist-gold-metallic-paint-silver.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "artist-gold-metallic-paint-copper",
+          "name": "Artist Gold Metallic Paint – Copper",
+          "category": "paint",
+          "subcategory": "Copper Paints",
+          "brand": "Artist Gold",
+          "model": "",
+          "description": "Artist Gold metallic colour in copper shade – for doors, grills, frames, idols and decorative work.",
+          "specs": [
+            {
+              "label": "Shade",
+              "value": "Copper"
+            },
+            {
+              "label": "Pack sizes",
+              "value": "25 ml, 50 ml, 100 ml, 200 ml, 500 ml, 1000 ml"
+            }
+          ],
+          "variants": "25 ml\n50 ml\n100 ml\n200 ml\n500 ml\n1000 ml",
+          "image": "assets/products/artist-gold-metallic-paint-copper.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -6743,7 +6827,12 @@
       "bosch grey range",
       "bosch hammer machine",
       "bosch rotary hammer",
-      "bosch diamond disc"
+      "bosch diamond disc",
+      "artist gold paint",
+      "gold paint",
+      "silver paint",
+      "copper paint",
+      "metallic paint"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
