@@ -3564,3 +3564,13 @@ body:has(.co-fab) .co-fab { right: 16px; }
   .site .header-actions { margin-left: 14px !important; }
 }
 @media (min-width: 1500px) { .site #navLinks { gap: 10px !important; } .site #navLinks > li > a { padding: 9px 15px !important; } }
+@media (min-width: 1200px) {
+  .site #navLinks { gap: clamp(6px, .9vw, 16px) !important; }
+  .site #navLinks > li > a { padding: 8px clamp(11px, 1vw, 16px) !important; }
+}
+/* brand jump: spread evenly over 3 lines (laptop/desktop) */
+@media (min-width: 900px) {
+  .site .cg-jump { display: grid !important; grid-template-columns: repeat(var(--cols, 10), auto); justify-content: space-between; gap: 6px 4px !important; padding: 10px 12px !important; }
+  .site .cg-jump a { text-align: center; padding: 5px 9px !important; font-size: .75rem !important; white-space: nowrap; }
+}
+@media (min-width: 900px) and (max-width: 1299px) { .site .cg-jump { grid-template-columns: repeat(8, auto) !important; } }

@@ -1111,7 +1111,7 @@
         let out = String(name); for (const w of words) { const esc = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); const next = out.replace(new RegExp('^\\s*' + esc + '(?=[\\s\\-–:·(]|$)\\s*[-–:·]?\\s*', 'i'), ''); if (next !== out) { out = next; break; } }
         out = out.trim(); return out ? out.charAt(0).toUpperCase() + out.slice(1) : name; };
       const lazy = src => h('img', { 'data-src': src, alt: '', width: 300, height: 300, draggable: 'false', decoding: 'async' });
-      const nav = h('nav', { class: 'cg-jump', 'aria-label': 'Jump to brand' }, groups.map(g => h('a', { href: '#' + id(g), onclick: e => { e.preventDefault(); scrollToId(id(g)); } }, g.name)));
+      const nav = h('nav', { class: 'cg-jump', 'aria-label': 'Jump to brand', style: `--cols:${Math.ceil(groups.length / 3)}` }, groups.map(g => h('a', { href: '#' + id(g), onclick: e => { e.preventDefault(); scrollToId(id(g)); } }, g.name)));
       const body = h('div', { class: 'cg-book', oncontextmenu: e => e.preventDefault(), ondragstart: e => e.preventDefault() },
         groups.map(g => h('section', { class: 'cg-brand', id: id(g) },
           h('header', { class: 'cg-head' },
