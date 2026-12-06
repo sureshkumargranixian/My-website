@@ -3587,3 +3587,4 @@ body:has(.co-fab) .co-fab { right: 16px; }
 @media (min-width: 1100px) and (max-height: 640px) { .co-hint { display: none; } }
 .site .cg-jump a.on { background: var(--plum) !important; color: #fff !important; box-shadow: 0 4px 12px -4px rgba(69, 40, 63, .55); }
 .site .cg-jump a { transition: background .2s ease, color .2s ease; }
+@media (min-width: 1100px) and (max-height: 640px) { .co-hint { display: block !important; } }

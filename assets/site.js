@@ -1165,7 +1165,7 @@
         const panel = h('aside', { class: 'co-panel', 'aria-label': 'Order on WhatsApp', hidden: true },
           h('div', { class: 'co-head' }, icon('chat'), h('strong', {}, 'Order on WhatsApp'),
             h('button', { type: 'button', class: 'co-close', 'aria-label': 'Close order box', onclick: () => toggle(false) }, icon('x'))),
-          h('p', { class: 'co-hint' }, 'Type your shop name, location and order. Tap any product on the left to add it. Enter starts a new line, ↑ ↓ scroll the catalogue – nothing is sent until you press Send.'),
+          h('p', { class: 'co-hint' }, 'Check our catalogue, fill and send your order.'),
           h('div', { class: 'co-row' }, lbl('Shop name', name), lbl('Location', place)), h('label', { class: 'co-lbl co-grow' }, h('span', {}, 'Your order'), ta),
           h('div', { class: 'co-actions' },
             h('button', { type: 'button', class: 'btn outline sm', onclick: () => { ta.value = ''; store(); ta.focus(); } }, 'Clear'),
