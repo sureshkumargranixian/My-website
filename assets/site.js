@@ -139,7 +139,7 @@
     const nav = $('navLinks');
     nav.innerHTML = '';
     navTabs().forEach(id => {
-      const m = navMenu(id);
+      const m = c.navDropdowns === true ? navMenu(id) : null; // drop-downs off: each tab opens its page
       if (!m) { nav.append(h('li', {}, h('a', { href: '#/' + id, 'data-tab': id }, c.tabs[id].label))); return; }
       const li = h('li', { class: 'has-dd' });
       const panelId = 'dd-' + id;
@@ -1089,6 +1089,10 @@
       const sizes = p => { const v = String(p.variants || '').split(/\n|,/).map(x => x.trim()).filter(Boolean);
         if (v.length) return v.length > 8 ? v.slice(0, 8).join(', ') + ` +${v.length - 8} more` : v.join(', ');
         const sp = (p.specs || []).find(x => x && x.value && /size|range|diameter|length|width|pack|weight/i.test(x.label || '')); return sp ? sp.value : ''; };
+      // brand already shown in the section heading – drop it from each item name
+      const short = (name, brand) => { if (!brand) return name; const words = [brand, brand.split(/\s+/)[0]].filter((x, i, l) => x && l.indexOf(x) === i);
+        let out = String(name); for (const w of words) { const esc = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); const next = out.replace(new RegExp('^\\s*' + esc + '(?=[\\s\\-–:·(]|$)\\s*[-–:·]?\\s*', 'i'), ''); if (next !== out) { out = next; break; } }
+        out = out.trim(); return out ? out.charAt(0).toUpperCase() + out.slice(1) : name; };
       const lazy = src => h('img', { 'data-src': src, alt: '', width: 300, height: 300, draggable: 'false', decoding: 'async' });
       const nav = h('nav', { class: 'cg-jump', 'aria-label': 'Jump to brand' }, groups.map(g => h('a', { href: '#' + id(g), onclick: e => { e.preventDefault(); scrollToId(id(g)); } }, g.name)));
       const body = h('div', { class: 'cg-book', oncontextmenu: e => e.preventDefault(), ondragstart: e => e.preventDefault() },
@@ -1099,9 +1103,9 @@
           h('div', { class: 'cg-grid' }, g.list.map(p => h('a', { class: 'cg-item', href: '#/products/' + encodeURIComponent(p.id) },
             h('span', { class: 'cg-img' }, p.image ? lazy(p.image) : icon('box')),
             h('span', { class: 'cg-txt' },
-              h('strong', {}, p.name),
+              h('strong', {}, short(p.name, g.name)),
               p.subcategory && h('small', { class: 'cg-type' }, p.subcategory),
-              t.showDescription && p.description && h('span', { class: 'cg-desc' }, p.description),
+              t.showDescription && p.description && h('span', { class: 'cg-desc' }, short(p.description, g.name)),
               t.showSizes && sizes(p) && h('span', { class: 'cg-sizes' }, sizes(p)))))))));
       // load images well ahead of the viewport so fast scrolling never shows blanks
       requestAnimationFrame(() => {
