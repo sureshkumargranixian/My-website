@@ -154,6 +154,23 @@
       li.addEventListener('keydown', e => { if (e.key === 'Escape') { li.classList.remove('dd-open'); toggle.setAttribute('aria-expanded', 'false'); toggle.focus(); } });
       nav.append(li);
     });
+    // arrow / page keys keep scrolling the website while someone is typing in the chat or order box
+    if (!window.__arrowBound) {
+      window.__arrowBound = true;
+      document.addEventListener('keydown', e => {
+        const el = e.target;
+        if (!el.closest || !el.closest('#waChat, .co-panel') || e.altKey || e.ctrlKey || e.metaKey) return;
+        const step = { ArrowDown: 80, ArrowUp: -80, PageDown: innerHeight * .85, PageUp: -innerHeight * .85 }[e.key];
+        if (!step) return;
+        if (el.tagName === 'TEXTAREA' && /Arrow/.test(e.key) && el.value) {
+          const atTop = el.selectionStart === 0 || !el.value.slice(0, el.selectionStart).includes('\n');
+          const atEnd = el.selectionEnd === el.value.length || !el.value.slice(el.selectionEnd).includes('\n');
+          if ((e.key === 'ArrowUp' && !atTop) || (e.key === 'ArrowDown' && !atEnd)) return; // let the caret move between lines
+        }
+        e.preventDefault();
+        window.scrollBy({ top: step, behavior: /Page/.test(e.key) ? 'smooth' : 'auto' });
+      });
+    }
     if (!window.__ddBound) {
       window.__ddBound = true;
       document.addEventListener('click', e => { if (!e.target.closest || !e.target.closest('.has-dd')) closeDropdowns(); });
