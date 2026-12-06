@@ -8494,9 +8494,9 @@
       "chat": {
         "enabled": true,
         "title": "Chat on WhatsApp",
-        "subtitle": "Send us your query on WhatsApp",
-        "nudge": "Need help? Chat with us 👋",
-        "greeting": "Hello! 👋 Welcome to Sri Velmurugan Traders.\nHow can we help you today? Please type your query – product names, quantities, anything.",
+        "subtitle": "Send your order on WhatsApp",
+        "nudge": "Drop your order here 👋",
+        "greeting": "Hello! 👋 Welcome to Sri Velmurugan Traders.\nDrop your order here.",
         "askNumber": "Thank you! Please share your mobile number so our team can contact you.",
         "doneText": "WhatsApp has opened with your message. Please press Send there – our team will get back to you."
       },

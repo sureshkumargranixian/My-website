@@ -242,7 +242,7 @@
     fab.innerHTML = WA_LOGO;
     const nudge = h('div', { class: 'wa-nudge', role: 'status' }, chat.nudge || 'Need help? Chat with us');
     const log = h('div', { class: 'wa-log', 'aria-live': 'polite' });
-    const input = h('textarea', { rows: 1, class: 'wa-input', placeholder: 'Type your query…', 'aria-label': 'Your message' });
+    const input = h('textarea', { rows: 1, class: 'wa-input', placeholder: 'Type your order…', 'aria-label': 'Your order' });
     const send = h('button', { type: 'button', class: 'wa-send-btn', 'aria-label': 'Send' });
     send.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6 3.3 10l12.6 2-12.6 2z"/></svg>';
     const err = h('p', { class: 'wa-err', role: 'alert' });
@@ -325,7 +325,7 @@
       log.innerHTML = ''; data.query = data.mobile = data.name = ''; step = 'query';
       input.disabled = false; send.disabled = false;
       bubble('bot', chat.greeting || `Hello! Welcome to ${c.siteName}. How can we help you today? Please type your query.`);
-      setMode('Type your query…', 'text');
+      setMode('Type your order…', 'text');
     }
     const open = yes => {
       panel.hidden = !yes;
