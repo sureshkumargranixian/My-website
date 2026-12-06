@@ -123,7 +123,7 @@
     let t = $('toast');
     if (!t) { t = h('div', { id: 'toast', class: 'toast', role: 'status', 'aria-live': 'polite' }); document.body.append(t); }
     t.innerHTML = '';
-    t.append(icon('check'), h('span', {}, message), action && h('a', { href: action.href, class: 'toast-action' }, action.text));
+    t.append(icon('check'), h('span', {}, message), action ? h('a', { href: action.href, class: 'toast-action' }, action.text) : '');
     t.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
@@ -1115,6 +1115,61 @@
         const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { load(e.target); io.unobserve(e.target); } }), { rootMargin: '2000px 0px' });
         imgs.forEach(i => io.observe(i));
       });
+      // WhatsApp order box – opens beside the list (bottom sheet on phones) so products stay visible
+      const wa = waNumber();
+      let orderUi = null;
+      if (wa) {
+        const KEY = 'svtCatalogueOrder';
+        let saved = ''; try { saved = localStorage.getItem(KEY) || ''; } catch (e) {}
+        const ta = h('textarea', { class: 'co-text', rows: 8, placeholder: 'Type your order here…\nExample:\nFreemans Pipe Wrench 12" – 10 nos\nBosch Angle Grinder 4" – 2 nos', 'aria-label': 'Your order' });
+        ta.value = saved;
+        const store = () => { try { localStorage.setItem(KEY, ta.value); } catch (e) {} };
+        ta.addEventListener('input', store);
+        let who = {}; try { who = JSON.parse(localStorage.getItem(KEY + 'Who') || '{}'); } catch (e) {}
+        const name = h('input', { class: 'co-name', placeholder: 'Your shop name *', 'aria-label': 'Your shop name', autocomplete: 'organization', value: who.shop || '' });
+        const place = h('input', { class: 'co-name', placeholder: 'Your location (town / area) *', 'aria-label': 'Your location', autocomplete: 'address-level2', value: who.place || '' });
+        const keepWho = () => { try { localStorage.setItem(KEY + 'Who', JSON.stringify({ shop: name.value, place: place.value })); } catch (e) {} };
+        [name, place].forEach(i => i.addEventListener('input', () => { keepWho(); i.classList.remove('co-bad'); }));
+        ta.addEventListener('input', () => ta.classList.remove('co-bad'));
+        const lbl = (txt, el) => h('label', { class: 'co-lbl' }, h('span', {}, txt), el);
+        const panel = h('aside', { class: 'co-panel', 'aria-label': 'Order on WhatsApp', hidden: true },
+          h('div', { class: 'co-head' }, icon('chat'), h('strong', {}, 'Order on WhatsApp'),
+            h('button', { type: 'button', class: 'co-close', 'aria-label': 'Close order box', onclick: () => toggle(false) }, icon('x'))),
+          h('p', { class: 'co-hint' }, 'Fill your shop name and location, then tap products to add them and type the quantity. Everything goes as one WhatsApp message.'),
+          h('div', { class: 'co-row' }, lbl('Shop name', name), lbl('Location', place)), h('label', { class: 'co-lbl co-grow' }, h('span', {}, 'Your order'), ta),
+          h('div', { class: 'co-actions' },
+            h('button', { type: 'button', class: 'btn outline sm', onclick: () => { ta.value = ''; store(); ta.focus(); } }, 'Clear'),
+            h('button', { type: 'button', class: 'btn wa co-send', onclick: () => {
+              const miss = [[name, name.value.trim()], [place, place.value.trim()], [ta, ta.value.trim()]].filter(([, v]) => !v).map(([el]) => el);
+              miss.forEach(el => el.classList.add('co-bad'));
+              if (miss.length) { miss[0].focus(); toast('Please fill shop name, location and your order'); return; }
+              const msg = `*New order – ${c.siteName}*\n\n*Shop:* ${name.value.trim()}\n*Location:* ${place.value.trim()}\n\n*Order:*\n${ta.value.trim()}`;
+              window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+              track('whatsapp', 'catalogue-order');
+            } }, icon('chat'), 'Send on WhatsApp')));
+        const fab = h('button', { type: 'button', class: 'co-fab', 'aria-expanded': 'false', onclick: () => toggle(true) }, icon('chat'), h('span', {}, 'Type your order'));
+        const toggle = open => {
+          panel.hidden = !open; fab.hidden = open; fab.setAttribute('aria-expanded', String(open));
+          document.body.classList.toggle('co-open', open);
+          if (open) setTimeout(() => ta.focus({ preventScroll: true }), 50);
+        };
+        // while the box is open, tapping a product adds it to the order instead of opening it
+        body.addEventListener('click', e => {
+          const a = e.target.closest('.cg-item'); if (!a || panel.hidden) return;
+          e.preventDefault();
+          const p = all.find(x => '#/products/' + encodeURIComponent(x.id) === a.getAttribute('href'));
+          if (!p) return;
+          const line = `${p.name} – qty: `;
+          ta.value = (ta.value && !ta.value.endsWith('\n') ? ta.value + '\n' : ta.value) + line;
+          store(); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); ta.scrollTop = ta.scrollHeight;
+          a.classList.add('co-added'); setTimeout(() => a.classList.remove('co-added'), 700);
+        });
+        // tidy up when leaving the page
+        const off = () => { if (!location.hash.startsWith('#/catalogue')) { document.body.classList.remove('co-open'); panel.remove(); fab.remove(); window.removeEventListener('hashchange', off); } };
+        window.addEventListener('hashchange', off);
+        orderUi = [fab, panel];
+        requestAnimationFrame(() => { document.querySelectorAll('.co-fab, .co-panel').forEach(x => x.remove()); document.body.classList.remove('co-open'); document.body.append(fab, panel); });
+      }
       return page(t, null, t.intro && null, h('p', { class: 'cg-meta' }, `${all.length} products · ${groups.length} brands`), nav, body);
     },
     // HOME
