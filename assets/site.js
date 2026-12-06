@@ -593,8 +593,10 @@
         (() => { const v = String(p.variants || '').split(/\n|,/).map(x => x.trim()).filter(Boolean); const grit = v.every(x => /^grit\s/i.test(x));
           const word = grit ? 'grits' : v.every(x => /^\d+$/.test(x)) ? 'models' : v.every(x => /\d/.test(x)) ? 'sizes' : 'options';
           const shown = (grit ? v.map(x => x.replace(/^grit\s*/i, '')) : v).slice(0, grit ? 4 : 3);
+          const specLine = (p.specs || []).filter(x => x && x.value && /size|grit|grade|range|diameter|length|width|pack/i.test(x.label || '')).slice(0, 2).map(x => `${x.label}: ${x.value}`).join(' · ');
+          if (v.length > 8 && specLine) return h('p', { class: 'prod-sizes' }, specLine);
           if (v.length > 1) return h('p', { class: 'prod-sizes' }, `${v.length} ${word}: ${shown.join(', ')}${v.length > shown.length ? '…' : ''}`);
-          const sp = (p.specs || []).find(x => x && x.value && /size|range|diameter|length|width/i.test(x.label || ''));
+          const sp = (p.specs || []).find(x => x && x.value && /size|range|diameter|length|width|pack/i.test(x.label || ''));
           return sp ? h('p', { class: 'prod-sizes' }, `${sp.label}: ${sp.value}`) : null; })(),
         p.offer && h('p', { class: 'prod-offer' }, icon('tag'), p.offer),
         tabOn('enquire') && h('div', { class: 'prod-actions' },
@@ -770,7 +772,7 @@
   const JOBS = [
     ['concrete', 'Concrete & masonry', 'disc', ['Hammer Machines', 'Breaker Machines', 'Drilling Machines', 'Masonry Bits', 'Hammering Bits', 'Concrete Hole Saws', 'Granite Core Bits', 'Concrete Vibrators', 'Diamond Saw Blades', 'Wall Cutters', 'Cut-off Machines', 'Steel Nails']],
     ['wood', 'Woodwork & carpentry', 'hammer', ['Wood Cutters', 'Wood Hole Saws', 'Chop Saws', 'Mitre Saws', 'Hand Saws', 'Chainsaws', 'Wood Adhesives', 'Drill Bits', 'C Clamps', 'Try Squares', 'Hammers', 'Emery Sheets', 'Dry Rolls']],
-    ['metal', 'Metal cutting & grinding', 'spanner', ['Angle Grinders', 'Cut-off Machines', 'Cutting Wheels', 'Grinding Wheels', 'Flap Discs', 'Sanding Discs', 'Polishing Wheels', 'Hacksaw Frames', 'Impact Wrenches', 'Drill Bits', 'Self Drilling Screws']],
+    ['metal', 'Metal cutting & grinding', 'spanner', ['Angle Grinders', 'Cut-off Machines', 'Cutting Wheels', 'Grinding Wheels', 'Flap Discs', 'Sanding Discs', 'Abrasive Pads', 'Polishing Wheels', 'Hacksaw Frames', 'Impact Wrenches', 'Drill Bits', 'Self Drilling Screws']],
     ['painting', 'Painting & finishing', 'roller', ['Emulsion Paints', 'Enamel Paints', 'Distemper', 'Spray Paints', 'Paint Rollers', 'Roller Covers', 'Roller Maskers', 'Paint Trays', 'Extension Sticks', 'Paint Brushes', 'Sadha Brushes (UP Make)', 'Putty & Putty Mixtures', 'Putty Blades', 'Putty Mixer Machines', 'Masking Tapes', 'Emery Sheets', 'Gold Paints', 'Water Gold Paints', 'Silver Paints', 'Copper Paints', 'Heat Guns', 'Fibre Mesh']],
     ['plumbing', 'Plumbing & sealing', 'pipe', ['Pipe Wrenches', 'PVC Paste', 'CPVC Paste', 'Teflon Tape', 'Silicone Paste', 'Paintable Sealants', 'Silicone Guns', 'Flashing Tapes', 'Drain Cleaners', 'Sink Cleaners']],
     ['electrical', 'Electrical work', 'screwdriver', ['Testers', 'Screwdrivers', 'Cutting Pliers', 'Wire Cutters', 'Drilling Machines', 'Battery Machines', 'Masonry Bits']],

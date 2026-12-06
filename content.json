@@ -477,6 +477,7 @@
             "Diamond Saw Blades",
             "Flap Discs",
             "Sanding Discs",
+            "Abrasive Pads",
             "Grinding Wheels",
             "Polishing Wheels",
             "Emery Sheets",
@@ -1500,6 +1501,118 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "starcke-100-mm-dry-roll",
+          "name": "Starcke 100 mm Dry Roll",
+          "category": "abrasives",
+          "subcategory": "Dry Rolls",
+          "brand": "Starcke",
+          "model": "",
+          "description": "Starcke 100 mm sanding (dry) roll.",
+          "specs": [
+            {
+              "label": "Width",
+              "value": "100 mm"
+            },
+            {
+              "label": "Grits",
+              "value": "60, 80, 120, 150, 180, 220, 320"
+            }
+          ],
+          "variants": "Grit 60\nGrit 80\nGrit 120\nGrit 150\nGrit 180\nGrit 220\nGrit 320",
+          "image": "assets/products/starcke-100-mm-dry-roll.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "starcke-flap-disc-4",
+          "name": "Starcke Flap Disc 4\"",
+          "category": "abrasives",
+          "subcategory": "Flap Discs",
+          "brand": "Starcke",
+          "model": "",
+          "description": "Starcke flap disc for grinding and finishing.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "4\""
+            },
+            {
+              "label": "Grits",
+              "value": "60, 80"
+            }
+          ],
+          "variants": "Grit 60\nGrit 80",
+          "image": "assets/products/starcke-flap-disc-4.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "starcke-velcro-sanding-discs",
+          "name": "Starcke Velcro Sanding Discs",
+          "category": "abrasives",
+          "subcategory": "Sanding Discs",
+          "brand": "Starcke",
+          "model": "",
+          "description": "Starcke velcro (hook & loop) sanding discs, made in Germany, in 5\", 6\", 7\" and 9\" sizes.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "5\", 6\", 7\", 9\""
+            },
+            {
+              "label": "Grits (each size)",
+              "value": "60, 80, 100, 120, 150, 180, 220"
+            }
+          ],
+          "variants": "5\" – Grit 60\n5\" – Grit 80\n5\" – Grit 100\n5\" – Grit 120\n5\" – Grit 150\n5\" – Grit 180\n5\" – Grit 220\n6\" – Grit 60\n6\" – Grit 80\n6\" – Grit 100\n6\" – Grit 120\n6\" – Grit 150\n6\" – Grit 180\n6\" – Grit 220\n7\" – Grit 60\n7\" – Grit 80\n7\" – Grit 100\n7\" – Grit 120\n7\" – Grit 150\n7\" – Grit 180\n7\" – Grit 220\n9\" – Grit 60\n9\" – Grit 80\n9\" – Grit 100\n9\" – Grit 120\n9\" – Grit 150\n9\" – Grit 180\n9\" – Grit 220",
+          "image": "assets/products/starcke-velcro-sanding-discs.webp",
+          "images": [
+            {
+              "image": "assets/products/starcke-velcro-sanding-discs-2.webp"
+            }
+          ],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "starcke-non-woven-abrasive-hand-pads",
+          "name": "Starcke Non-Woven Abrasive Hand Pads",
+          "category": "abrasives",
+          "subcategory": "Abrasive Pads",
+          "brand": "Starcke",
+          "model": "",
+          "description": "Starcke non-woven abrasive hand pads, packet of 5.",
+          "specs": [
+            {
+              "label": "Pack",
+              "value": "5 pcs per packet"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/starcke-non-woven-abrasive-hand-pads.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -1578,7 +1691,7 @@
         {
           "name": "Starcke",
           "logo": "assets/brands/starcke.webp",
-          "description": "Abrasives.",
+          "description": "Abrasives – dry rolls, flap discs, velcro sanding discs and non-woven abrasive hand pads.",
           "categories": [
             "abrasives"
           ],
@@ -2312,7 +2425,11 @@
       "resin disc",
       "polishing wheel",
       "wall cutter blade",
-      "zero chipping blade"
+      "zero chipping blade",
+      "starcke velcro disc",
+      "starcke flap disc",
+      "non woven abrasive pad",
+      "sanding roll"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
