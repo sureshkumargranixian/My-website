@@ -420,7 +420,8 @@
             "Drywall Sanders",
             "Concrete Vibrators",
             "Chainsaws",
-            "Brush Cutters"
+            "Brush Cutters",
+            "Car Washers"
           ]
         },
         {
@@ -6912,6 +6913,264 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "mechtec-angle-grinder-4",
+          "name": "Mechtec Angle Grinder 4\"",
+          "category": "machineries",
+          "subcategory": "Angle Grinders",
+          "brand": "Mechtec",
+          "model": "",
+          "description": "Mechtec 4\" angle grinder for cutting and grinding metal, tile and stone.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "4\""
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/mechtec-angle-grinder-4.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "mechtec-battery-brush-cutter",
+          "name": "Mechtec Battery Brush Cutter",
+          "category": "machineries",
+          "subcategory": "Brush Cutters",
+          "brand": "Mechtec",
+          "model": "",
+          "description": "Mechtec brush cutter with cutting blade and guard – for grass, weeds and bushes.",
+          "specs": [],
+          "variants": "",
+          "image": "assets/products/mechtec-battery-brush-cutter.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "mechtec-battery-chain-saw",
+          "name": "Mechtec Battery Chain Saw",
+          "category": "machineries",
+          "subcategory": "Chainsaws",
+          "brand": "Mechtec",
+          "model": "",
+          "description": "Mechtec cordless mini chain saw with Li-ion battery – for pruning branches and cutting small logs.",
+          "specs": [
+            {
+              "label": "Battery",
+              "value": "20 V Li-ion"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/mechtec-battery-chain-saw.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "mechtec-battery-drill-machine",
+          "name": "Mechtec Battery Drill Machine",
+          "category": "machineries",
+          "subcategory": "Battery Machines",
+          "brand": "Mechtec",
+          "model": "",
+          "description": "Mechforce by Mechtec cordless drill driver with Li-ion battery – for drilling and screw driving.",
+          "specs": [
+            {
+              "label": "Battery",
+              "value": "Li-ion"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/mechtec-battery-drill-machine.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "mechtec-battery-impact-wrench",
+          "name": "Mechtec Battery Screw Machine (Impact Wrench)",
+          "category": "machineries",
+          "subcategory": "Battery Machines",
+          "brand": "Mechtec",
+          "model": "",
+          "description": "Mechforce by Mechtec cordless impact wrench for fast tightening and loosening of nuts and bolts.",
+          "specs": [
+            {
+              "label": "Battery",
+              "value": "28 V Li-ion"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/mechtec-battery-impact-wrench.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "mechtec-car-washer",
+          "name": "Mechtec Car Washer",
+          "category": "machineries",
+          "subcategory": "Car Washers",
+          "brand": "Mechtec",
+          "model": "",
+          "description": "Mechtec high pressure car washer with pressure gauge – for cars, bikes, floors and outdoor cleaning.",
+          "specs": [],
+          "variants": "",
+          "image": "assets/products/mechtec-car-washer.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "mechtec-double-side-striking-screwdriver",
+          "name": "Mechtec Double Side Screwdriver – Striking Head",
+          "category": "hand-tools",
+          "subcategory": "Screwdrivers",
+          "brand": "Mechtec",
+          "model": "",
+          "description": "Mechtec two-way (double side) screwdriver with striking head.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 6\", 8\", 10\""
+            }
+          ],
+          "variants": "4\"\n6\"\n8\"\n10\"",
+          "image": "assets/products/mechtec-double-side-striking-screwdriver.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "mechtec-socket-set",
+          "name": "Mechtec Socket Set",
+          "category": "hand-tools",
+          "subcategory": "Sockets & Ratchets",
+          "brand": "Mechtec",
+          "model": "",
+          "description": "Mechtec socket set with ratchet handle, extension bars and sockets in a carry case.",
+          "specs": [
+            {
+              "label": "Drive",
+              "value": "1/4\", 1/2\""
+            }
+          ],
+          "variants": "1/4\"\n1/2\"",
+          "image": "assets/products/mechtec-socket-set.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "mechtec-double-side-t-handle-screwdriver",
+          "name": "Mechtec Double Side T Handle Screwdriver",
+          "category": "hand-tools",
+          "subcategory": "Screwdrivers",
+          "brand": "Mechtec",
+          "model": "",
+          "description": "Mechtec two-way T handle screwdriver for extra turning force.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 6\", 8\", 10\""
+            }
+          ],
+          "variants": "4\"\n6\"\n8\"\n10\"",
+          "image": "assets/products/mechtec-double-side-t-handle-screwdriver.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "mechtec-t-spanner",
+          "name": "Mechtec T Spanner",
+          "category": "hand-tools",
+          "subcategory": "T Spanners",
+          "brand": "Mechtec",
+          "model": "",
+          "description": "Mechtec T spanner (T box spanner) with cushioned grip.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "6 to 18 mm"
+            }
+          ],
+          "variants": "6 mm\n7 mm\n8 mm\n9 mm\n10 mm\n11 mm\n12 mm\n13 mm\n14 mm\n15 mm\n16 mm\n17 mm\n18 mm",
+          "image": "assets/products/mechtec-t-spanner.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "mechtec-battery-drill-machine-heavy",
+          "name": "Mechtec Battery Drill Machine – Heavy",
+          "category": "machineries",
+          "subcategory": "Battery Machines",
+          "brand": "Mechtec",
+          "model": "",
+          "description": "Mechforce by Mechtec heavy-duty brushless cordless drill with 28 V Li-ion battery.",
+          "specs": [
+            {
+              "label": "Battery",
+              "value": "28 V Li-ion"
+            },
+            {
+              "label": "Motor",
+              "value": "Brushless"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/mechtec-battery-drill-machine-heavy.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -7129,7 +7388,8 @@
           "newTab": true,
           "categories": [
             "power-tools",
-            "hand-tools"
+            "hand-tools",
+            "machineries"
           ],
           "docs": []
         },
@@ -8103,7 +8363,18 @@
       "tile cleaner",
       "cement remover",
       "toilet cleaner",
-      "sumax masking tape"
+      "sumax masking tape",
+      "mechtec",
+      "mechforce",
+      "battery drill",
+      "cordless drill",
+      "battery chain saw",
+      "battery brush cutter",
+      "car washer",
+      "pressure washer",
+      "impact wrench",
+      "t spanner",
+      "striking screwdriver"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
