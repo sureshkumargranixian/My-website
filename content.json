@@ -4164,12 +4164,12 @@
         },
         {
           "id": "putty-blade",
-          "name": "Putty Blade",
+          "name": "Ambika Putty Blade",
           "category": "hand-tools",
           "subcategory": "Putty Blades",
           "brand": "",
           "model": "",
-          "description": "Steel putty blade for applying and levelling wall putty.",
+          "description": "Ambika steel putty blade (Ambika Industries, Chennai) for applying and levelling wall putty.",
           "specs": [
             {
               "label": "Sizes",
@@ -6326,7 +6326,8 @@
       "venus pipe wrench",
       "venus ring spanner",
       "venus doe spanner",
-      "venus wire cutter"
+      "venus wire cutter",
+      "ambika putty blade"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
