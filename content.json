@@ -470,6 +470,7 @@
             "Wall Cutters",
             "Wood Cutters",
             "Drill Bits",
+            "Screw & Nut Bits",
             "Drill Chucks",
             "Hammering Bits",
             "Masonry Bits",
@@ -492,6 +493,7 @@
             "Sanding Discs",
             "Abrasive Pads",
             "Grinding Wheels",
+            "Cup Wheels",
             "Polishing Wheels",
             "Emery Sheets",
             "Dry Rolls"
@@ -540,6 +542,7 @@
             "Silicone Guns",
             "Silicone Paste",
             "Paintable Sealants",
+            "PU Foam",
             "PVC Paste",
             "CPVC Paste",
             "Teflon Tape",
@@ -3495,6 +3498,242 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "norton-clipper-diamond-cup-wheel",
+          "name": "Norton Clipper Diamond Cup Wheel",
+          "category": "abrasives",
+          "subcategory": "Cup Wheels",
+          "brand": "Norton",
+          "model": "",
+          "description": "Norton Clipper diamond cup wheel for grinding and moulding, in rim and segmented types.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "3\", 4\""
+            },
+            {
+              "label": "Types",
+              "value": "Rim, segmented"
+            }
+          ],
+          "variants": "3\" – Rim\n3\" – Segmented\n4\" – Rim\n4\" – Segmented",
+          "image": "assets/products/norton-clipper-diamond-cup-wheel.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "norton-champ-cutting-wheel",
+          "name": "Norton Champ Cutting Wheel",
+          "category": "abrasives",
+          "subcategory": "Cutting Wheels",
+          "brand": "Norton",
+          "model": "",
+          "description": "Norton Champ cutting wheel for stainless steel.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 14\""
+            },
+            {
+              "label": "Use",
+              "value": "Stainless steel"
+            }
+          ],
+          "variants": "4\"\n14\"",
+          "image": "assets/products/norton-champ-cutting-wheel.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "norton-clipper-diamond-blade-wall-cutter",
+          "name": "Norton Clipper Diamond Blade – Wall Cutter",
+          "category": "abrasives",
+          "subcategory": "Diamond Saw Blades",
+          "brand": "Norton",
+          "model": "",
+          "description": "Norton Clipper segmented diamond blade for wall cutters – marble and stone cutting.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 5\""
+            }
+          ],
+          "variants": "4\"\n5\"",
+          "image": "assets/products/norton-clipper-diamond-blade-wall-cutter.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "norton-wood-cutter-blade-clipper-xpert-rapid",
+          "name": "Norton Wood Cutter Blade (Clipper / Xpert Rapid)",
+          "category": "abrasives",
+          "subcategory": "Wood Cutting Blades",
+          "brand": "Norton",
+          "model": "",
+          "description": "Norton TCT wood cutter blade in two ranges – Norton Clipper and Norton Xpert Rapid.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 5\""
+            },
+            {
+              "label": "Ranges",
+              "value": "Clipper, Xpert Rapid"
+            }
+          ],
+          "variants": "Clipper 4\"\nClipper 5\"\nXpert Rapid 4\"\nXpert Rapid 5\"",
+          "image": "assets/products/norton-wood-cutter-blade-clipper-xpert-rapid.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "norton-clipper-magnetic-nut-setter-self-bit-8-mm",
+          "name": "Norton Clipper Magnetic Nut Setter (Self Bit) 8 mm",
+          "category": "power-tools",
+          "subcategory": "Screw & Nut Bits",
+          "brand": "Norton",
+          "model": "",
+          "description": "Norton Clipper magnetic nut setter (self drilling screw bit), 8 × 65 mm, pack as shown.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "8 mm (8 × 65 mm)"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/norton-clipper-magnetic-nut-setter-self-bit-8-mm.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "norton-clipper-screw-bit-star-bit-ph2-100-mm",
+          "name": "Norton Clipper Screw Bit (Star Bit) PH2 × 100 mm",
+          "category": "power-tools",
+          "subcategory": "Screw & Nut Bits",
+          "brand": "Norton",
+          "model": "",
+          "description": "Norton Clipper double-ended screw bit (star bit), PH2 × 100 mm.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "PH2 × 100 mm"
+            },
+            {
+              "label": "Types",
+              "value": "Star–star, star–minus"
+            }
+          ],
+          "variants": "Star – Star\nStar – Minus",
+          "image": "assets/products/norton-clipper-screw-bit-star-bit-ph2-100-mm.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "norton-tek-bond-pu-expanding-foam-spray",
+          "name": "Norton Tek Bond PU Expanding Foam Spray",
+          "category": "adhesives-plumbing",
+          "subcategory": "PU Foam",
+          "brand": "Norton",
+          "model": "",
+          "description": "Tek Bond polyurethane expanding foam (Saint-Gobain / Norton) for filling gaps around doors, windows and pipes.",
+          "specs": [
+            {
+              "label": "Pack",
+              "value": "750 ml (as printed)"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/norton-tek-bond-pu-expanding-foam-spray.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "norton-tek-bond-silicone-sealant",
+          "name": "Norton Tek Bond Silicone Sealant",
+          "category": "adhesives-plumbing",
+          "subcategory": "Silicone Paste",
+          "brand": "Norton",
+          "model": "",
+          "description": "Tek Bond general use acetic silicone sealant (Saint-Gobain / Norton).",
+          "specs": [
+            {
+              "label": "Colours",
+              "value": "White, clear, black"
+            },
+            {
+              "label": "Pack",
+              "value": "260 ml cartridge"
+            }
+          ],
+          "variants": "White\nClear\nBlack",
+          "image": "assets/products/norton-tek-bond-silicone-sealant.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "norton-tek-bond-super-color-spray-paint",
+          "name": "Norton Tek Bond Super Color Spray Paint",
+          "category": "paint",
+          "subcategory": "Spray Paints",
+          "brand": "Norton",
+          "model": "",
+          "description": "Tek Bond Super Color general purpose, quick drying spray paint (Saint-Gobain / Norton) – all colours.",
+          "specs": [
+            {
+              "label": "Range",
+              "value": "All colours"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/norton-tek-bond-super-color-spray-paint.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -3520,11 +3759,12 @@
         {
           "name": "Norton",
           "logo": "assets/brands/norton.webp",
-          "description": "Abrasives, spray paints and silicone pastes (Tek Bond range).",
+          "description": "Abrasives (cutting wheels, cup wheels, diamond and wood cutter blades), screw & nut bits, and the Tek Bond range – silicone sealant, PU foam and spray paints.",
           "categories": [
             "abrasives",
+            "adhesives-plumbing",
             "paint",
-            "adhesives-plumbing"
+            "power-tools"
           ],
           "link": "",
           "newTab": true
@@ -4428,7 +4668,16 @@
       "nerofix masking tape",
       "transparent tape",
       "brown packing tape",
-      "cello tape"
+      "cello tape",
+      "norton cutting wheel",
+      "cup wheel",
+      "pu foam",
+      "expanding foam",
+      "tekbond silicone",
+      "tek bond spray paint",
+      "magnetic nut setter",
+      "screw bit",
+      "star bit"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
