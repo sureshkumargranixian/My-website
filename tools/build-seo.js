@@ -38,6 +38,7 @@ if (!/^https?:\/\//.test(siteUrl) && process.env.GITHUB_REPOSITORY) {
 }
 siteUrl = siteUrl ? siteUrl.replace(/\/?$/, '/') : '';
 const basePath = siteUrl ? new URL(siteUrl).pathname : '/';
+const ghPath = '/' + ((process.env.GITHUB_REPOSITORY || 'x/My-website').split('/')[1]) + '/';
 const abs = p => (siteUrl ? siteUrl + p : p);
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -115,6 +116,8 @@ function writePage({ path: p, route, title, description, body, ld = [], priority
   const url = abs(p);
   const head = [
     `<base href="${esc(basePath)}">`,
+    // works on both the own domain and the old github.io/<repo>/ address while DNS switches over
+    `<script>(function(){var g=${JSON.stringify(ghPath)};if(/\\.github\\.io$/.test(location.hostname)&&location.pathname.indexOf(g)===0)document.querySelector('base').href=g;})();</script>`,
     siteUrl && `<link rel="canonical" href="${esc(url)}">`,
     `<meta property="og:type" content="website">`,
     `<meta property="og:site_name" content="${esc(c.siteName)}">`,
