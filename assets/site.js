@@ -162,7 +162,7 @@
         if (!el.closest || !el.closest('#waChat, .co-panel') || e.altKey || e.ctrlKey || e.metaKey) return;
         const step = { ArrowDown: 80, ArrowUp: -80, PageDown: innerHeight * .85, PageUp: -innerHeight * .85 }[e.key];
         if (!step) return;
-        if (el.tagName === 'TEXTAREA' && /Arrow/.test(e.key) && el.value) {
+        if (el.tagName === 'TEXTAREA' && /Arrow/.test(e.key) && el.value && !el.closest('.co-panel')) {
           const atTop = el.selectionStart === 0 || !el.value.slice(0, el.selectionStart).includes('\n');
           const atEnd = el.selectionEnd === el.value.length || !el.value.slice(el.selectionEnd).includes('\n');
           if ((e.key === 'ArrowUp' && !atTop) || (e.key === 'ArrowDown' && !atEnd)) return; // let the caret move between lines
@@ -1154,7 +1154,7 @@
         const panel = h('aside', { class: 'co-panel', 'aria-label': 'Order on WhatsApp', hidden: true },
           h('div', { class: 'co-head' }, icon('chat'), h('strong', {}, 'Order on WhatsApp'),
             h('button', { type: 'button', class: 'co-close', 'aria-label': 'Close order box', onclick: () => toggle(false) }, icon('x'))),
-          h('p', { class: 'co-hint' }, 'Type your shop name, location and order. Tap any product on the left to add it. Enter starts a new line – nothing is sent until you press Send.'),
+          h('p', { class: 'co-hint' }, 'Type your shop name, location and order. Tap any product on the left to add it. Enter starts a new line, ↑ ↓ scroll the catalogue – nothing is sent until you press Send.'),
           h('div', { class: 'co-row' }, lbl('Shop name', name), lbl('Location', place)), h('label', { class: 'co-lbl co-grow' }, h('span', {}, 'Your order'), ta),
           h('div', { class: 'co-actions' },
             h('button', { type: 'button', class: 'btn outline sm', onclick: () => { ta.value = ''; store(); ta.focus(); } }, 'Clear'),
@@ -1183,8 +1183,18 @@
           store(); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); ta.scrollTop = ta.scrollHeight;
           a.classList.add('co-added'); setTimeout(() => a.classList.remove('co-added'), 700);
         });
+        // typing anywhere on the catalogue goes straight into the order box
+        const typeAnywhere = e => {
+          if (panel.hidden || !panel.isConnected || e.ctrlKey || e.metaKey || e.altKey) return;
+          const t = e.target; if (t.closest && t.closest('input, textarea, select, [contenteditable], #waChat, dialog')) return;
+          if (e.key.length !== 1 && e.key !== 'Enter' && e.key !== 'Backspace') return;
+          const box = !name.value.trim() ? name : !place.value.trim() ? place : ta;
+          box.focus({ preventScroll: true });
+          if (box === ta) { const end = ta.value.length; ta.setSelectionRange(end, end); }
+        };
+        document.addEventListener('keydown', typeAnywhere, true);
         // tidy up when leaving the page
-        const off = () => { if (!location.hash.startsWith('#/catalogue')) { document.body.classList.remove('co-open'); panel.remove(); fab.remove(); window.removeEventListener('hashchange', off); } };
+        const off = () => { if (!location.hash.startsWith('#/catalogue')) { document.body.classList.remove('co-open'); panel.remove(); fab.remove(); window.removeEventListener('hashchange', off); document.removeEventListener('keydown', typeAnywhere, true); } };
         window.addEventListener('hashchange', off);
         orderUi = [fab, panel];
         requestAnimationFrame(() => { document.querySelectorAll('.co-fab, .co-panel').forEach(x => x.remove()); document.body.classList.remove('co-open'); document.body.append(fab, panel);
