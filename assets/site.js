@@ -2008,9 +2008,11 @@
         const res = await fetch(e.formUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ ...data, _subject: `${subject} – ${c.siteName}` }),
+          body: JSON.stringify({ ...data, _subject: `${subject} – ${c.siteName}`, _template: 'table', _captcha: 'false' }),
         });
-        return res.ok ? 'sent' : 'error';
+        if (!res.ok) return 'error';
+        const j = await res.json().catch(() => ({}));
+        return String(j.success) === 'false' ? 'error' : 'sent';
       } catch { return 'error'; }
     }
     if (e.method === 'whatsapp' && digits(e.whatsapp)) {
