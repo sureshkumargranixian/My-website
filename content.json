@@ -501,6 +501,7 @@
             "Grinding Wheels",
             "Cup Wheels",
             "Polishing Wheels",
+            "Polishing Pads",
             "Wire Brushes",
             "Emery Sheets",
             "Dry Rolls"
@@ -4642,6 +4643,54 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "norton-polish-pad",
+          "name": "Norton Polish Pad",
+          "category": "abrasives",
+          "subcategory": "Polishing Pads",
+          "brand": "Norton",
+          "model": "",
+          "description": "Norton diamond polish pad for granite, marble and stone polishing – use the numbers in sequence from coarse to fine.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "No. 0, 1, 2, 3, 4, 5, 6"
+            }
+          ],
+          "variants": "No. 0\nNo. 1\nNo. 2\nNo. 3\nNo. 4\nNo. 5\nNo. 6",
+          "image": "assets/products/norton-polish-pad.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "jem-polish-pad",
+          "name": "Jem Polish Pad",
+          "category": "abrasives",
+          "subcategory": "Polishing Pads",
+          "brand": "Jem",
+          "model": "",
+          "description": "Jem diamond polish pad for granite, marble and stone polishing – use the numbers in sequence from coarse to fine.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "No. 0, 1, 2, 3, 4, 5, 6"
+            }
+          ],
+          "variants": "No. 0\nNo. 1\nNo. 2\nNo. 3\nNo. 4\nNo. 5\nNo. 6",
+          "image": "assets/products/jem-polish-pad.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -4976,6 +5025,17 @@
           "newTab": true,
           "categories": [
             "hand-tools"
+          ],
+          "docs": []
+        },
+        {
+          "name": "Jem",
+          "logo": "",
+          "description": "Polish pads.",
+          "link": "",
+          "newTab": true,
+          "categories": [
+            "abrasives"
           ],
           "docs": []
         }
@@ -5661,7 +5721,12 @@
       "hss drill bit",
       "johnson plier",
       "johnson cutting plier",
-      "silicone gun heavy"
+      "silicone gun heavy",
+      "polish pad",
+      "granite polish pad",
+      "diamond polishing pad",
+      "norton polish pad",
+      "jem polish pad"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
