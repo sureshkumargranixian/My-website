@@ -766,12 +766,12 @@
     ['concrete', 'Concrete & masonry', 'disc', ['Hammer Machines', 'Breaker Machines', 'Drilling Machines', 'Masonry Bits', 'Hammering Bits', 'Concrete Hole Saws', 'Granite Core Bits', 'Concrete Vibrators', 'Diamond Saw Blades', 'Wall Cutters', 'Cut-off Machines', 'Steel Nails']],
     ['wood', 'Woodwork & carpentry', 'hammer', ['Wood Cutters', 'Wood Hole Saws', 'Chop Saws', 'Mitre Saws', 'Hand Saws', 'Chainsaws', 'Wood Adhesives', 'Drill Bits', 'C Clamps', 'Try Squares', 'Hammers', 'Emery Sheets', 'Dry Rolls']],
     ['metal', 'Metal cutting & grinding', 'spanner', ['Angle Grinders', 'Cut-off Machines', 'Cutting Wheels', 'Grinding Wheels', 'Flap Discs', 'Hacksaw Frames', 'Impact Wrenches', 'Drill Bits', 'Self Drilling Screws']],
-    ['painting', 'Painting & finishing', 'roller', ['Emulsion Paints', 'Enamel Paints', 'Distemper', 'Spray Paints', 'Paint Rollers', 'Roller Covers', 'Roller Maskers', 'Paint Trays', 'Extension Sticks', 'Paint Brushes', 'Sadha Brushes (UP Make)', 'Putty & Putty Mixtures', 'Putty Blades', 'Putty Mixer Machines', 'Masking Tapes', 'Emery Sheets', 'Gold Paints', 'Water Gold Paints', 'Silver Paints', 'Copper Paints', 'Heat Guns']],
+    ['painting', 'Painting & finishing', 'roller', ['Emulsion Paints', 'Enamel Paints', 'Distemper', 'Spray Paints', 'Paint Rollers', 'Roller Covers', 'Roller Maskers', 'Paint Trays', 'Extension Sticks', 'Paint Brushes', 'Sadha Brushes (UP Make)', 'Putty & Putty Mixtures', 'Putty Blades', 'Putty Mixer Machines', 'Masking Tapes', 'Emery Sheets', 'Gold Paints', 'Water Gold Paints', 'Silver Paints', 'Copper Paints', 'Heat Guns', 'Fibre Mesh']],
     ['plumbing', 'Plumbing & sealing', 'pipe', ['Pipe Wrenches', 'PVC Paste', 'CPVC Paste', 'Teflon Tape', 'Silicone Paste', 'Silicone Guns', 'Flashing Tapes', 'Drain Cleaners', 'Sink Cleaners']],
     ['electrical', 'Electrical work', 'screwdriver', ['Testers', 'Screwdrivers', 'Cutting Pliers', 'Wire Cutters', 'Drilling Machines', 'Battery Machines', 'Masonry Bits']],
     ['fixing', 'Fixing & fastening', 'bolt', ['Drywall Screws', 'Self Drilling Screws', 'Steel Nails', 'Spanners', 'T Spanners', 'Allen Key Sets', 'Screwdrivers', 'Hammers', 'Battery Machines', 'Aligarh Locks']],
     ['measuring', 'Measuring & marking', 'nut', ['Measuring Tapes', 'Measuring Instruments', 'Try Squares', 'Plumb Bobs']],
-    ['outdoor', 'Garden & outdoor', 'sprout', ['Brush Cutters', 'Chainsaws', 'Blowers']],
+    ['outdoor', 'Garden & outdoor', 'sprout', ['Brush Cutters', 'Chainsaws', 'Blowers', 'PVC Coated Mesh']],
     ['cleaning', 'Cleaning & packing', 'box', ['Tiles Cleaners', 'Sink Cleaners', 'Drain Cleaners', 'Packing Tapes', 'Blowers']],
   ];
   // every product type with its category, e.g. [{ cat, sub }]

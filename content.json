@@ -543,6 +543,16 @@
             "Sink Cleaners",
             "Drain Cleaners"
           ]
+        },
+        {
+          "id": "mesh",
+          "name": "Mesh",
+          "description": "PVC coated welded mesh rolls and fibre mesh.",
+          "image": "assets/photos/cat-mesh.webp",
+          "subcategories": [
+            "PVC Coated Mesh",
+            "Fibre Mesh"
+          ]
         }
       ],
       "items": [
@@ -863,6 +873,66 @@
           "image": "assets/products/nerolac-excel-anti-peel.webp",
           "images": [],
           "isNew": false,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "pvc-coated-mesh-green-1-2-x-1-2",
+          "name": "Green PVC Coated Mesh 1/2\" × 1/2\"",
+          "category": "mesh",
+          "subcategory": "PVC Coated Mesh",
+          "brand": "",
+          "model": "",
+          "description": "Green PVC coated welded mesh with 1/2\" × 1/2\" openings, supplied in 10 metre rolls.",
+          "specs": [
+            {
+              "label": "Mesh opening",
+              "value": "1/2\" × 1/2\""
+            },
+            {
+              "label": "Coating",
+              "value": "PVC, green"
+            },
+            {
+              "label": "Roll length",
+              "value": "10 metres"
+            },
+            {
+              "label": "Roll widths",
+              "value": "3 ft, 4 ft, 5 ft"
+            }
+          ],
+          "variants": "3 ft × 10 m\n4 ft × 10 m\n5 ft × 10 m",
+          "image": "assets/products/pvc-coated-mesh-green-half-inch.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "fibre-mesh",
+          "name": "Fibre Mesh",
+          "category": "mesh",
+          "subcategory": "Fibre Mesh",
+          "brand": "",
+          "model": "",
+          "description": "Fibre mesh roll available in 2\", 3\" and 4\" widths.",
+          "specs": [
+            {
+              "label": "Widths",
+              "value": "2\", 3\", 4\""
+            }
+          ],
+          "variants": "2\"\n3\"\n4\"",
+          "image": "assets/products/fibre-mesh.webp",
+          "images": [],
+          "isNew": true,
           "isFeatured": false,
           "offer": "",
           "isOffer": false,
@@ -1651,7 +1721,11 @@
       "concrete vibrator",
       "chainsaw",
       "brush cutter",
-      "putty mixer machine"
+      "putty mixer machine",
+      "pvc coated mesh",
+      "green mesh",
+      "welded mesh",
+      "fibre mesh"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
