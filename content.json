@@ -438,6 +438,7 @@
             "Cutting Pliers",
             "Circlip Pliers",
             "Nose Pliers",
+            "Water Pump Pliers",
             "Wire Cutters",
             "Bolt Cutters",
             "Testers",
@@ -2876,6 +2877,78 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "freemans-tester",
+          "name": "Freemans Tester",
+          "category": "hand-tools",
+          "subcategory": "Testers",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans line tester screwdriver for checking live wires.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "5\", 6\""
+            }
+          ],
+          "variants": "5\"\n6\"",
+          "image": "assets/products/freemans-tester.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-water-pump-plier-10",
+          "name": "Freemans Water Pump Plier 10\"",
+          "category": "hand-tools",
+          "subcategory": "Water Pump Pliers",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans 10\" water pump plier with adjustable jaw and cushioned grips.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "10\""
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/freemans-water-pump-plier-10.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-wire-cutter",
+          "name": "Freemans Wire Cutter",
+          "category": "hand-tools",
+          "subcategory": "Wire Cutters",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans spring-loaded wire cutter and stripper.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "5\", 6\""
+            }
+          ],
+          "variants": "5\"\n6\"",
+          "image": "assets/products/freemans-wire-cutter.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -3783,7 +3856,8 @@
       "side cutting plier",
       "sledge hammer",
       "doe spanner",
-      "tailor tape"
+      "tailor tape",
+      "water pump plier"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
