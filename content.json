@@ -2031,6 +2031,97 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "freemans-laser-line-leveler",
+          "name": "Freemans Laser Line Leveler",
+          "category": "hand-tools",
+          "subcategory": "Measuring Instruments",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans Test & Measure laser line leveler for marking straight level and plumb lines.",
+          "specs": [],
+          "variants": "",
+          "image": "assets/products/freemans-laser-line-leveler.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-levo-measuring-tape-with-spirit-level",
+          "name": "Freemans Levo Measuring Tape (with Spirit Level)",
+          "category": "hand-tools",
+          "subcategory": "Measuring Tapes",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans Levo pocket measuring tape with built-in spirit level.",
+          "specs": [
+            {
+              "label": "Lengths",
+              "value": "3 m, 5 m"
+            }
+          ],
+          "variants": "3 m\n5 m",
+          "image": "assets/products/freemans-levo-measuring-tape-with-spirit-level.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-max-measuring-tape",
+          "name": "Freemans Max Measuring Tape",
+          "category": "hand-tools",
+          "subcategory": "Measuring Tapes",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans Max pocket measuring tape.",
+          "specs": [
+            {
+              "label": "Lengths",
+              "value": "3 m, 5 m"
+            }
+          ],
+          "variants": "3 m\n5 m",
+          "image": "assets/products/freemans-max-measuring-tape.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-nano-measuring-tape-3-m",
+          "name": "Freemans Nano Measuring Tape 3 m",
+          "category": "hand-tools",
+          "subcategory": "Measuring Tapes",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans Nano compact pocket measuring tape.",
+          "specs": [
+            {
+              "label": "Length",
+              "value": "3 m"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/freemans-nano-measuring-tape-3-m.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -2910,7 +3001,9 @@
       "grey magic tape",
       "laser distance meter",
       "freemans ikon tape",
-      "freemans gripp tape"
+      "freemans gripp tape",
+      "laser line leveler",
+      "laser level"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
