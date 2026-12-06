@@ -537,10 +537,12 @@
         {
           "id": "hardware-cleaning",
           "name": "Hardware, Fasteners & Cleaning",
-          "description": "Aligarh-make locks, steel nails, drywall screws, self drilling screws, tiles cleaners, sink cleaners and drain cleaners.",
+          "description": "Padlocks, rim locks and Aligarh-make locks, steel nails, drywall screws, self drilling screws, tiles cleaners, sink cleaners and drain cleaners.",
           "image": "assets/photos/cat-hardware.webp",
           "subcategories": [
             "Aligarh Locks",
+            "Padlocks",
+            "Rim Locks",
             "Steel Nails",
             "Drywall Screws",
             "Self Drilling Screws",
@@ -1613,6 +1615,142 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "globe-padlock",
+          "name": "Globe Padlock",
+          "category": "hardware-cleaning",
+          "subcategory": "Padlocks",
+          "brand": "Globe",
+          "model": "",
+          "description": "Globe brass padlock with keys, in normal and long shackle (LS) models.",
+          "specs": [
+            {
+              "label": "Normal sizes",
+              "value": "1.5\", 2\", 2.5\", 3\""
+            },
+            {
+              "label": "Long shackle (LS) sizes",
+              "value": "2\", 2.5\""
+            }
+          ],
+          "variants": "Normal 1.5\"\nNormal 2\"\nNormal 2.5\"\nNormal 3\"\nLong shackle 2\"\nLong shackle 2.5\"",
+          "image": "assets/products/globe-padlock.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "meibao-padlock",
+          "name": "Meibao Padlock",
+          "category": "hardware-cleaning",
+          "subcategory": "Padlocks",
+          "brand": "Meibao",
+          "model": "",
+          "description": "Meibao padlock in normal and long shackle (LS) models.",
+          "specs": [
+            {
+              "label": "Normal sizes",
+              "value": "20, 25, 32, 38, 50, 63, 75 mm"
+            },
+            {
+              "label": "Long shackle (LS) sizes",
+              "value": "50, 63 mm"
+            }
+          ],
+          "variants": "Normal 20 mm\nNormal 25 mm\nNormal 32 mm\nNormal 38 mm\nNormal 50 mm\nNormal 63 mm\nNormal 75 mm\nLong shackle 50 mm\nLong shackle 63 mm",
+          "image": "assets/products/meibao-padlock.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "reckon-heavier-padlock",
+          "name": "Reckon Heavier Padlock",
+          "category": "hardware-cleaning",
+          "subcategory": "Padlocks",
+          "brand": "Reckon",
+          "model": "",
+          "description": "Reckon Heavier lever padlock with keys, in normal and long shackle (LS) models.",
+          "specs": [
+            {
+              "label": "Normal sizes",
+              "value": "30, 40, 50, 65 mm"
+            },
+            {
+              "label": "Long shackle (LS) sizes",
+              "value": "40, 50, 65 mm"
+            }
+          ],
+          "variants": "Normal 30 mm\nNormal 40 mm\nNormal 50 mm\nNormal 65 mm\nLong shackle 40 mm\nLong shackle 50 mm\nLong shackle 65 mm",
+          "image": "assets/products/reckon-heavier-padlock.webp",
+          "images": [
+            {
+              "image": "assets/products/reckon-heavier-padlock-2.webp"
+            }
+          ],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "reckon-keeper-padlock-67-mm",
+          "name": "Reckon Keeper Padlock 67 mm",
+          "category": "hardware-cleaning",
+          "subcategory": "Padlocks",
+          "brand": "Reckon",
+          "model": "",
+          "description": "Reckon Keeper double locking, semi-cylindrical padlock.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "67 mm"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/reckon-keeper-padlock-67-mm.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "rim-lock",
+          "name": "Rim Lock",
+          "category": "hardware-cleaning",
+          "subcategory": "Rim Locks",
+          "brand": "",
+          "model": "",
+          "description": "Round rim lock with keys.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "75 mm, 90 mm"
+            }
+          ],
+          "variants": "75 mm\n90 mm",
+          "image": "assets/products/rim-lock.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -1867,6 +2005,39 @@
           "newTab": true,
           "categories": [
             "hand-tools"
+          ],
+          "docs": []
+        },
+        {
+          "name": "Globe",
+          "logo": "",
+          "description": "Padlocks.",
+          "link": "",
+          "newTab": true,
+          "categories": [
+            "hardware-cleaning"
+          ],
+          "docs": []
+        },
+        {
+          "name": "Meibao",
+          "logo": "",
+          "description": "Padlocks.",
+          "link": "",
+          "newTab": true,
+          "categories": [
+            "hardware-cleaning"
+          ],
+          "docs": []
+        },
+        {
+          "name": "Reckon",
+          "logo": "",
+          "description": "Padlocks.",
+          "link": "",
+          "newTab": true,
+          "categories": [
+            "hardware-cleaning"
           ],
           "docs": []
         }
@@ -2429,7 +2600,13 @@
       "starcke velcro disc",
       "starcke flap disc",
       "non woven abrasive pad",
-      "sanding roll"
+      "sanding roll",
+      "padlock",
+      "globe lock",
+      "meibao lock",
+      "reckon lock",
+      "rim lock",
+      "long shackle padlock"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {

@@ -594,7 +594,7 @@
           const word = grit ? 'grits' : v.every(x => /^\d+$/.test(x)) ? 'models' : v.every(x => /\d/.test(x)) ? 'sizes' : 'options';
           const shown = (grit ? v.map(x => x.replace(/^grit\s*/i, '')) : v).slice(0, grit ? 4 : 3);
           const specLine = (p.specs || []).filter(x => x && x.value && /size|grit|grade|range|diameter|length|width|pack/i.test(x.label || '')).slice(0, 2).map(x => `${x.label}: ${x.value}`).join(' · ');
-          if (v.length > 8 && specLine) return h('p', { class: 'prod-sizes' }, specLine);
+          if (v.length > 5 && specLine) return h('p', { class: 'prod-sizes' }, specLine);
           if (v.length > 1) return h('p', { class: 'prod-sizes' }, `${v.length} ${word}: ${shown.join(', ')}${v.length > shown.length ? '…' : ''}`);
           const sp = (p.specs || []).find(x => x && x.value && /size|range|diameter|length|width|pack/i.test(x.label || ''));
           return sp ? h('p', { class: 'prod-sizes' }, `${sp.label}: ${sp.value}`) : null; })(),
@@ -776,7 +776,7 @@
     ['painting', 'Painting & finishing', 'roller', ['Emulsion Paints', 'Enamel Paints', 'Distemper', 'Spray Paints', 'Paint Rollers', 'Roller Covers', 'Roller Maskers', 'Paint Trays', 'Extension Sticks', 'Paint Brushes', 'Sadha Brushes (UP Make)', 'Putty & Putty Mixtures', 'Putty Blades', 'Putty Mixer Machines', 'Masking Tapes', 'Emery Sheets', 'Gold Paints', 'Water Gold Paints', 'Silver Paints', 'Copper Paints', 'Heat Guns', 'Fibre Mesh']],
     ['plumbing', 'Plumbing & sealing', 'pipe', ['Pipe Wrenches', 'PVC Paste', 'CPVC Paste', 'Teflon Tape', 'Silicone Paste', 'Paintable Sealants', 'Silicone Guns', 'Flashing Tapes', 'Drain Cleaners', 'Sink Cleaners']],
     ['electrical', 'Electrical work', 'screwdriver', ['Testers', 'Screwdrivers', 'Cutting Pliers', 'Wire Cutters', 'Drilling Machines', 'Battery Machines', 'Masonry Bits']],
-    ['fixing', 'Fixing & fastening', 'bolt', ['Drywall Screws', 'Self Drilling Screws', 'Steel Nails', 'Spanners', 'T Spanners', 'Sockets & Ratchets', 'Allen Key Sets', 'Screwdrivers', 'Hammers', 'Battery Machines', 'Aligarh Locks']],
+    ['fixing', 'Fixing & fastening', 'bolt', ['Drywall Screws', 'Self Drilling Screws', 'Steel Nails', 'Spanners', 'T Spanners', 'Sockets & Ratchets', 'Allen Key Sets', 'Screwdrivers', 'Hammers', 'Battery Machines', 'Aligarh Locks', 'Padlocks', 'Rim Locks']],
     ['measuring', 'Measuring & marking', 'nut', ['Measuring Tapes', 'Measuring Instruments', 'Try Squares', 'Plumb Bobs']],
     ['outdoor', 'Garden & outdoor', 'sprout', ['Brush Cutters', 'Chainsaws', 'Blowers', 'PVC Coated Mesh']],
     ['cleaning', 'Cleaning & packing', 'box', ['Tiles Cleaners', 'Sink Cleaners', 'Drain Cleaners', 'Packing Tapes', 'Blowers']],
