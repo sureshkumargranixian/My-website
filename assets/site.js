@@ -208,8 +208,8 @@
         h('div', { class: 'ft-col' },
           h('h2', {}, 'Contact'),
           contactLines.length ? h('ul', { class: 'ft-contact' }, contactLines) : null)),
-      c.trust.onFooter && trustTags('footer'),
-      socialRow(),
+      (c.trust.onFooter && trustTags('footer')) || '',
+      socialRow() || '',
       h('div', { class: 'ft-bottom' },
         h('span', {}, `© ${new Date().getFullYear()} ${c.siteName}. All rights reserved. · `, h('a', { class: 'ft-admin', href: 'admin/' }, icon('padlock'), 'Admin login'))));
   }
@@ -769,7 +769,7 @@
     ['painting', 'Painting & finishing', 'roller', ['Emulsion Paints', 'Enamel Paints', 'Distemper', 'Spray Paints', 'Paint Rollers', 'Roller Covers', 'Roller Maskers', 'Paint Trays', 'Extension Sticks', 'Paint Brushes', 'Sadha Brushes (UP Make)', 'Putty & Putty Mixtures', 'Putty Blades', 'Putty Mixer Machines', 'Masking Tapes', 'Emery Sheets', 'Gold Paints', 'Water Gold Paints', 'Silver Paints', 'Copper Paints', 'Heat Guns', 'Fibre Mesh']],
     ['plumbing', 'Plumbing & sealing', 'pipe', ['Pipe Wrenches', 'PVC Paste', 'CPVC Paste', 'Teflon Tape', 'Silicone Paste', 'Paintable Sealants', 'Silicone Guns', 'Flashing Tapes', 'Drain Cleaners', 'Sink Cleaners']],
     ['electrical', 'Electrical work', 'screwdriver', ['Testers', 'Screwdrivers', 'Cutting Pliers', 'Wire Cutters', 'Drilling Machines', 'Battery Machines', 'Masonry Bits']],
-    ['fixing', 'Fixing & fastening', 'bolt', ['Drywall Screws', 'Self Drilling Screws', 'Steel Nails', 'Spanners', 'T Spanners', 'Allen Key Sets', 'Screwdrivers', 'Hammers', 'Battery Machines', 'Aligarh Locks']],
+    ['fixing', 'Fixing & fastening', 'bolt', ['Drywall Screws', 'Self Drilling Screws', 'Steel Nails', 'Spanners', 'T Spanners', 'Sockets & Ratchets', 'Allen Key Sets', 'Screwdrivers', 'Hammers', 'Battery Machines', 'Aligarh Locks']],
     ['measuring', 'Measuring & marking', 'nut', ['Measuring Tapes', 'Measuring Instruments', 'Try Squares', 'Plumb Bobs']],
     ['outdoor', 'Garden & outdoor', 'sprout', ['Brush Cutters', 'Chainsaws', 'Blowers', 'PVC Coated Mesh']],
     ['cleaning', 'Cleaning & packing', 'box', ['Tiles Cleaners', 'Sink Cleaners', 'Drain Cleaners', 'Packing Tapes', 'Blowers']],
