@@ -728,8 +728,13 @@
           "brand": "Freemans",
           "model": "",
           "description": "",
-          "specs": [],
-          "variants": "",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "10\", 12\", 14\", 18\", 24\""
+            }
+          ],
+          "variants": "10\"\n12\"\n14\"\n18\"\n24\"",
           "image": "assets/products/freemans-pipe-wrench.webp",
           "images": [],
           "isNew": false,
@@ -766,8 +771,13 @@
           "brand": "Freemans",
           "model": "",
           "description": "",
-          "specs": [],
-          "variants": "",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 6\", 8\", 10\""
+            }
+          ],
+          "variants": "4\"\n6\"\n8\"\n10\"",
           "image": "assets/products/freemans-flat-screwdriver.webp",
           "images": [],
           "isNew": false,
