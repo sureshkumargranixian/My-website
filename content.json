@@ -583,7 +583,10 @@
             "Wall Plugs",
             "Tiles Cleaners",
             "Sink Cleaners",
-            "Drain Cleaners"
+            "Drain Cleaners",
+            "Toilet Cleaners",
+            "Glass Cleaners",
+            "Septic Tank Cleaners"
           ]
         },
         {
@@ -6766,6 +6769,121 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "tee-dronn-drain-cleaner",
+          "name": "Tee Dronn Drain Cleaner",
+          "category": "hardware-cleaning",
+          "subcategory": "Drain Cleaners",
+          "brand": "Tee Industries",
+          "model": "",
+          "description": "Tee Dronn drainage block cleaning powder – clears blocked drains and pipes.",
+          "specs": [
+            {
+              "label": "Form",
+              "value": "Powder"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/tee-dronn-drain-cleaner.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "tee-glass-cleaner",
+          "name": "Tee Glass Cleaner",
+          "category": "hardware-cleaning",
+          "subcategory": "Glass Cleaners",
+          "brand": "Tee Industries",
+          "model": "",
+          "description": "Tee eco-friendly glass cleaner spray – spray directly on glass and wipe with a clean cloth. Can also be used in car wiper tanks.",
+          "specs": [
+            {
+              "label": "Pack",
+              "value": "Spray bottle"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/tee-glass-cleaner.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "tee-septicleen",
+          "name": "Tee Septicleen Septic Tank Cleaner",
+          "category": "hardware-cleaning",
+          "subcategory": "Septic Tank Cleaners",
+          "brand": "Tee Industries",
+          "model": "",
+          "description": "Tee Septicleen eco-friendly, ready-to-use septic tank cleaning liquid – removes odour and breaks down waste.",
+          "specs": [
+            {
+              "label": "Pack",
+              "value": "1 L"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/tee-septicleen.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "tee-tile-cleaner",
+          "name": "Tee High Power Tile Cleaner",
+          "category": "hardware-cleaning",
+          "subcategory": "Tiles Cleaners",
+          "brand": "Tee Industries",
+          "model": "",
+          "description": "Tee high power, corrosion-free tile cleaner and cement remover for floors and wall tiles.",
+          "specs": [
+            {
+              "label": "Use",
+              "value": "Tile cleaning, cement removal"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/tee-tile-cleaner.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "tee-green-toilet-cleaner",
+          "name": "Tee Green Toilet Bowl Cleaner",
+          "category": "hardware-cleaning",
+          "subcategory": "Toilet Cleaners",
+          "brand": "Tee Industries",
+          "model": "",
+          "description": "Tee Green toilet bowl cleaner with angled nozzle for under-rim cleaning.",
+          "specs": [],
+          "variants": "",
+          "image": "assets/products/tee-green-toilet-cleaner.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -7152,6 +7270,17 @@
           "newTab": true,
           "categories": [
             "hand-tools"
+          ],
+          "docs": []
+        },
+        {
+          "name": "Tee Industries",
+          "logo": "assets/brands/tee-industries.webp",
+          "description": "Cleaning chemicals – drain, tile, glass, toilet and septic tank cleaners.",
+          "link": "",
+          "newTab": true,
+          "categories": [
+            "hardware-cleaning"
           ],
           "docs": []
         }
@@ -7936,7 +8065,16 @@
       "polymak safety shoe",
       "drywall sander",
       "wall sander",
-      "polymak drywall sander"
+      "polymak drywall sander",
+      "tee industries",
+      "dronn drain cleaner",
+      "drain cleaner",
+      "glass cleaner",
+      "septicleen",
+      "septic tank cleaner",
+      "tile cleaner",
+      "cement remover",
+      "toilet cleaner"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {

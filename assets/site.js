@@ -780,7 +780,7 @@
     ['measuring', 'Measuring & marking', 'nut', ['Measuring Tapes', 'Measuring Instruments', 'Spirit Levels', 'Try Squares', 'Plumb Bobs']],
     ['outdoor', 'Garden & outdoor', 'sprout', ['Brush Cutters', 'Chainsaws', 'Blowers', 'PVC Coated Mesh', 'Flower Cutters & Pruners']],
     ['safety', 'Safety & welding', 'helmet', ['Safety Helmets', 'Safety Shoes', 'Gum Boots', 'Welding Goggles', 'Welding Shields', 'Shield Glass', 'Gloves']],
-    ['cleaning', 'Cleaning & packing', 'box', ['Tiles Cleaners', 'Sink Cleaners', 'Drain Cleaners', 'Packing Tapes', 'Blowers', 'Air Blow Guns', 'Gloves']],
+    ['cleaning', 'Cleaning & packing', 'box', ['Tiles Cleaners', 'Sink Cleaners', 'Drain Cleaners', 'Packing Tapes', 'Blowers', 'Air Blow Guns', 'Gloves', 'Toilet Cleaners', 'Glass Cleaners', 'Septic Tank Cleaners']],
   ];
   // every product type with its category, e.g. [{ cat, sub }]
   function allTypes() { return cats().flatMap(k => k.subcategories.map(sub => ({ cat: k, sub }))); }
