@@ -5725,6 +5725,158 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "sony-wood-hacksaw-frame",
+          "name": "Sony Wood Handle Hacksaw Frame",
+          "category": "hand-tools",
+          "subcategory": "Hacksaw Frames",
+          "brand": "Sony",
+          "model": "",
+          "description": "Sony hacksaw (axa) frame with wooden handle.",
+          "specs": [
+            {
+              "label": "Handle",
+              "value": "Wood"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/sony-wood-hacksaw-frame.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "sony-g-clamp",
+          "name": "Sony G Clamp",
+          "category": "hand-tools",
+          "subcategory": "C Clamps",
+          "brand": "Sony",
+          "model": "",
+          "description": "Sony G (C) clamp with screw spindle – for holding work pieces while gluing, welding or drilling.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 6\", 8\", 10\", 12\""
+            }
+          ],
+          "variants": "4\"\n6\"\n8\"\n10\"\n12\"",
+          "image": "assets/products/sony-g-clamp.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "sony-claw-hammer-pipe-grip",
+          "name": "Sony Claw Hammer – Pipe Handle with Grip",
+          "category": "hand-tools",
+          "subcategory": "Hammers",
+          "brand": "Sony",
+          "model": "",
+          "description": "Sony claw hammer with steel pipe handle and rubber grip.",
+          "specs": [
+            {
+              "label": "Weights",
+              "value": "3/4 lb, 1 lb"
+            },
+            {
+              "label": "Handle",
+              "value": "Steel pipe with rubber grip"
+            }
+          ],
+          "variants": "3/4 lb\n1 lb",
+          "image": "assets/products/sony-claw-hammer-pipe-grip.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "sony-claw-hammer-pipe",
+          "name": "Sony Claw Hammer – Pipe Handle",
+          "category": "hand-tools",
+          "subcategory": "Hammers",
+          "brand": "Sony",
+          "model": "",
+          "description": "Sony claw hammer with steel pipe handle.",
+          "specs": [
+            {
+              "label": "Weights",
+              "value": "3/4 lb, 1 lb"
+            },
+            {
+              "label": "Handle",
+              "value": "Steel pipe"
+            }
+          ],
+          "variants": "3/4 lb\n1 lb",
+          "image": "assets/products/sony-claw-hammer-pipe.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "sony-try-square",
+          "name": "Sony Try Square",
+          "category": "hand-tools",
+          "subcategory": "Try Squares",
+          "brand": "Sony",
+          "model": "",
+          "description": "Sony steel try square with marked blade – for marking and checking right angles.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "6\", 8\", 10\", 12\""
+            }
+          ],
+          "variants": "6\"\n8\"\n10\"\n12\"",
+          "image": "assets/products/sony-try-square.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "sony-tubular-hacksaw-frame",
+          "name": "Sony Tubular Hacksaw Frame",
+          "category": "hand-tools",
+          "subcategory": "Hacksaw Frames",
+          "brand": "Sony",
+          "model": "",
+          "description": "Sony tubular hacksaw (axa) frame with plastic grip handle.",
+          "specs": [
+            {
+              "label": "Frame",
+              "value": "Tubular steel"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/sony-tubular-hacksaw-frame.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -6094,6 +6246,17 @@
           "newTab": true,
           "categories": [
             "abrasives",
+            "hand-tools"
+          ],
+          "docs": []
+        },
+        {
+          "name": "Sony",
+          "logo": "",
+          "description": "Hand tools.",
+          "link": "",
+          "newTab": true,
+          "categories": [
             "hand-tools"
           ],
           "docs": []
@@ -6832,7 +6995,13 @@
       "gold paint",
       "silver paint",
       "copper paint",
-      "metallic paint"
+      "metallic paint",
+      "sony hacksaw frame",
+      "axa frame",
+      "sony g clamp",
+      "g clamp",
+      "sony claw hammer",
+      "sony try square"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
