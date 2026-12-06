@@ -515,12 +515,13 @@
         {
           "id": "paint",
           "name": "Paint",
-          "description": "Emulsion, enamel, distemper, spray paints, gold, water gold, silver and copper paints, putty and masking tapes.",
+          "description": "Emulsion, enamel, distemper, primers, spray paints, gold, water gold, silver and copper paints, putty and masking tapes.",
           "image": "assets/photos/cat-paint-nerolac.webp",
           "subcategories": [
             "Emulsion Paints",
             "Enamel Paints",
             "Distemper",
+            "Primers",
             "Spray Paints",
             "Gold Paints",
             "Water Gold Paints",
@@ -3286,6 +3287,162 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "nerolac-exterior-roller-913",
+          "name": "Nerolac Exterior Roller 913",
+          "category": "rollers",
+          "subcategory": "Paint Rollers",
+          "brand": "Nerolac",
+          "model": "",
+          "description": "Nerolac painting tools roller 913 for exterior walls – quality fabric for a smoother finish and high coverage.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "9\""
+            },
+            {
+              "label": "Use",
+              "value": "Exterior"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/nerolac-exterior-roller-913.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "nerolac-interior-roller-911",
+          "name": "Nerolac Interior Roller 911",
+          "category": "rollers",
+          "subcategory": "Paint Rollers",
+          "brand": "Nerolac",
+          "model": "",
+          "description": "Nerolac painting tools roller 911 for interior walls – quality fabric for a smoother finish and high coverage.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "9\""
+            },
+            {
+              "label": "Use",
+              "value": "Interior"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/nerolac-interior-roller-911.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "nerolac-nerofix-masking-tape",
+          "name": "Nerolac Nerofix Masking Tape",
+          "category": "paint",
+          "subcategory": "Masking Tapes",
+          "brand": "Nerolac",
+          "model": "",
+          "description": "Nerolac Nerofix masking tape for clean paint edges.",
+          "specs": [
+            {
+              "label": "Widths",
+              "value": "3/4\", 1\", 2\""
+            }
+          ],
+          "variants": "3/4\"\n1\"\n2\"",
+          "image": "assets/products/nerolac-nerofix-masking-tape.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "nerolac-primer-all-ranges",
+          "name": "Nerolac Primer (All Ranges)",
+          "category": "paint",
+          "subcategory": "Primers",
+          "brand": "Nerolac",
+          "model": "",
+          "description": "Nerolac primers – all ranges, including water-thinnable economy primer.",
+          "specs": [
+            {
+              "label": "Pack sizes",
+              "value": "1 L, 4 L, 10 L, 20 L"
+            },
+            {
+              "label": "Range",
+              "value": "All Nerolac primer ranges"
+            }
+          ],
+          "variants": "1 L\n4 L\n10 L\n20 L",
+          "image": "assets/products/nerolac-primer-all-ranges.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "nerolac-cement-putty",
+          "name": "Nerolac Cement Putty",
+          "category": "paint",
+          "subcategory": "Putty & Putty Mixtures",
+          "brand": "Nerolac",
+          "model": "",
+          "description": "Nerolac cement putty for a superior smooth finish.",
+          "specs": [
+            {
+              "label": "Pack sizes",
+              "value": "5 kg, 40 kg"
+            }
+          ],
+          "variants": "5 kg\n40 kg",
+          "image": "assets/products/nerolac-cement-putty.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "nerolac-wall-putty-acrylic",
+          "name": "Nerolac Wall Putty (Acrylic)",
+          "category": "paint",
+          "subcategory": "Putty & Putty Mixtures",
+          "brand": "Nerolac",
+          "model": "",
+          "description": "Nerolac acrylic wall putty, water thinnable.",
+          "specs": [
+            {
+              "label": "Pack sizes",
+              "value": "1 kg, 5 kg, 10 kg, 20 kg"
+            }
+          ],
+          "variants": "1 kg\n5 kg\n10 kg\n20 kg",
+          "image": "assets/products/nerolac-wall-putty-acrylic.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -4210,7 +4367,13 @@
       "plumb bob",
       "pincer",
       "rawl plug bit",
-      "rawal bit"
+      "rawal bit",
+      "nerolac primer",
+      "nerolac putty",
+      "cement putty",
+      "acrylic wall putty",
+      "nerolac roller",
+      "nerofix masking tape"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
