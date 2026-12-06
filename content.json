@@ -7288,6 +7288,140 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "pye-cable-cutter",
+          "name": "PYE Cable Cutter",
+          "category": "hand-tools",
+          "subcategory": "Wire Cutters",
+          "brand": "PYE",
+          "model": "",
+          "description": "PYE cable cutter with spring action and cushioned grips – for clean cuts on copper and aluminium cables.",
+          "specs": [],
+          "variants": "",
+          "image": "assets/products/pye-cable-cutter.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "pye-screwdriver-flat-tip",
+          "name": "PYE Screwdriver – Flat (Minus) Tip",
+          "category": "hand-tools",
+          "subcategory": "Screwdrivers",
+          "brand": "PYE",
+          "model": "",
+          "description": "PYE screwdriver with flat (minus) tip and transparent grip handle.",
+          "specs": [
+            {
+              "label": "Size range",
+              "value": "All sizes available"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/pye-screwdriver-flat-tip.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "pye-screwdriver-star-tip",
+          "name": "PYE Screwdriver – Star (Phillips) Tip",
+          "category": "hand-tools",
+          "subcategory": "Screwdrivers",
+          "brand": "PYE",
+          "model": "",
+          "description": "PYE screwdriver with star (Phillips) tip and transparent grip handle.",
+          "specs": [
+            {
+              "label": "Size range",
+              "value": "All sizes available"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/pye-screwdriver-star-tip.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "pye-double-side-screwdriver",
+          "name": "PYE Double Side Screwdriver",
+          "category": "hand-tools",
+          "subcategory": "Screwdrivers",
+          "brand": "PYE",
+          "model": "",
+          "description": "PYE two-way (double side) screwdriver with reversible star and flat blade.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 6\", 8\", 10\""
+            }
+          ],
+          "variants": "4\"\n6\"\n8\"\n10\"",
+          "image": "assets/products/pye-double-side-screwdriver.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "pye-striking-double-side-screwdriver",
+          "name": "PYE Double Side Screwdriver – Striking Type",
+          "category": "hand-tools",
+          "subcategory": "Screwdrivers",
+          "brand": "PYE",
+          "model": "",
+          "description": "PYE two-way screwdriver with striking-type handle that takes light hammer blows.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 6\", 8\", 10\""
+            }
+          ],
+          "variants": "4\"\n6\"\n8\"\n10\"",
+          "image": "assets/products/pye-striking-double-side-screwdriver.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "pye-wire-cutter",
+          "name": "PYE Wire Cutter",
+          "category": "hand-tools",
+          "subcategory": "Wire Cutters",
+          "brand": "PYE",
+          "model": "",
+          "description": "PYE wire cutter and stripper (950) with spring action and cushioned grips.",
+          "specs": [],
+          "variants": "",
+          "image": "assets/products/pye-wire-cutter.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -7697,6 +7831,17 @@
           "newTab": true,
           "categories": [
             "power-tools"
+          ],
+          "docs": []
+        },
+        {
+          "name": "PYE",
+          "logo": "assets/brands/pye.webp",
+          "description": "Hand tools – screwdrivers, cutters and pliers.",
+          "link": "",
+          "newTab": true,
+          "categories": [
+            "hand-tools"
           ],
           "docs": []
         }
@@ -8514,7 +8659,13 @@
       "floor protection film",
       "addison",
       "addison drill bit",
-      "addison hss drill bit"
+      "addison hss drill bit",
+      "pye",
+      "pye hand tools",
+      "pye screwdriver",
+      "pye cable cutter",
+      "pye wire cutter",
+      "cable cutter"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
