@@ -3443,6 +3443,34 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "wonder-packing-tape",
+          "name": "Wonder Packing Tape",
+          "category": "adhesives-plumbing",
+          "subcategory": "Packing Tapes",
+          "brand": "Wonder",
+          "model": "",
+          "description": "Wonder packing tape in brown and transparent, for carton sealing and parcel packing.",
+          "specs": [
+            {
+              "label": "Brown widths",
+              "value": "1\", 2\", 3\""
+            },
+            {
+              "label": "Transparent widths",
+              "value": "1\", 2\", 3\""
+            }
+          ],
+          "variants": "Brown 1\"\nBrown 2\"\nBrown 3\"\nTransparent 1\"\nTransparent 2\"\nTransparent 3\"",
+          "image": "assets/products/wonder-packing-tape.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -4373,7 +4401,10 @@
       "cement putty",
       "acrylic wall putty",
       "nerolac roller",
-      "nerofix masking tape"
+      "nerofix masking tape",
+      "transparent tape",
+      "brown packing tape",
+      "cello tape"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
