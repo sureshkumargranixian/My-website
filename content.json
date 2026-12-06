@@ -806,17 +806,26 @@
           "shareLink": ""
         },
         {
-          "id": "freemans-ikon-5-m-measuring-tape",
-          "name": "Freemans Ikon 5 m Measuring Tape",
+          "id": "freemans-ikon-measuring-tape",
+          "name": "Freemans Ikon Measuring Tape",
           "category": "hand-tools",
           "subcategory": "Measuring Tapes",
           "brand": "Freemans",
           "model": "",
-          "description": "",
-          "specs": [],
-          "variants": "",
-          "image": "assets/products/freemans-ikon-5-m-measuring-tape.webp",
-          "images": [],
+          "description": "Freemans Ikon pocket measuring tape with rubber grip.",
+          "specs": [
+            {
+              "label": "Lengths",
+              "value": "3 m, 5 m, 7.5 m, 10 m"
+            }
+          ],
+          "variants": "3 m\n5 m\n7.5 m\n10 m",
+          "image": "assets/products/freemans-ikon-measuring-tape.webp",
+          "images": [
+            {
+              "image": "assets/products/freemans-ikon-measuring-tape-2.webp"
+            }
+          ],
           "isNew": false,
           "isFeatured": false,
           "offer": "",
@@ -1950,6 +1959,78 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "freemans-gripp-measuring-tape",
+          "name": "Freemans Gripp Measuring Tape",
+          "category": "hand-tools",
+          "subcategory": "Measuring Tapes",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans Gripp pocket measuring tape with soft grip.",
+          "specs": [
+            {
+              "label": "Lengths",
+              "value": "3 m, 5 m"
+            }
+          ],
+          "variants": "3 m\n5 m",
+          "image": "assets/products/freemans-gripp-measuring-tape.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-indi-16-measuring-tape",
+          "name": "Freemans INDi-16 Measuring Tape",
+          "category": "hand-tools",
+          "subcategory": "Measuring Tapes",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans INDi-16 pocket measuring tape, made in India.",
+          "specs": [
+            {
+              "label": "Lengths",
+              "value": "3 m, 5 m"
+            }
+          ],
+          "variants": "3 m\n5 m",
+          "image": "assets/products/freemans-indi-16-measuring-tape.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-laser-distance-meter",
+          "name": "Freemans Laser Distance Meter",
+          "category": "hand-tools",
+          "subcategory": "Measuring Instruments",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans laser distance meter with backlit display for quick distance, area and volume measurement.",
+          "specs": [
+            {
+              "label": "Ranges",
+              "value": "40 m, 60 m, 100 m"
+            }
+          ],
+          "variants": "40 m\n60 m\n100 m",
+          "image": "assets/products/freemans-laser-distance-meter.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -2826,7 +2907,10 @@
       "fibreglass measuring tape",
       "digital measuring tape",
       "digital vernier caliper",
-      "grey magic tape"
+      "grey magic tape",
+      "laser distance meter",
+      "freemans ikon tape",
+      "freemans gripp tape"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
