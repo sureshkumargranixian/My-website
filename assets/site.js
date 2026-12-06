@@ -228,7 +228,7 @@
       h('div', { class: 'ft-bottom' },
         h('span', {}, `© ${new Date().getFullYear()} ${c.siteName}. All rights reserved.`),
         ct.gst && h('span', {}, 'GSTIN ' + ct.gst),
-        h('a', { class: 'ft-admin', href: 'admin/' }, icon('padlock'), 'Admin login')));
+        ''));
   }
 
   // Sticky quick-contact bar on phones (Call · WhatsApp · Cart · Quote)
