@@ -4178,7 +4178,7 @@
           "name": "Altek Putty Blade",
           "category": "hand-tools",
           "subcategory": "Putty Blades",
-          "brand": "Altek",
+          "brand": "Other Items",
           "model": "",
           "description": "Altek steel putty blade with plastic handle – for applying and levelling wall putty.",
           "specs": [
@@ -4638,7 +4638,7 @@
           "name": "Johnson Cutting Plier",
           "category": "hand-tools",
           "subcategory": "Cutting Pliers",
-          "brand": "Johnson",
+          "brand": "Other Items",
           "model": "",
           "description": "Johnson CRV combination cutting plier with insulated grips.",
           "specs": [
@@ -4714,7 +4714,7 @@
           "name": "Jem Polish Pad",
           "category": "abrasives",
           "subcategory": "Polishing Pads",
-          "brand": "Jem",
+          "brand": "Other Items",
           "model": "",
           "description": "Jem diamond polish pad for granite, marble and stone polishing – use the numbers in sequence from coarse to fine.",
           "specs": [
@@ -4894,7 +4894,7 @@
           "name": "Stedler Blue Hacksaw Blade",
           "category": "hand-tools",
           "subcategory": "Hacksaw Blades",
-          "brand": "Stedler",
+          "brand": "Other Items",
           "model": "",
           "description": "Stedler carbon steel hacksaw blades.",
           "specs": [
@@ -4922,7 +4922,7 @@
           "name": "Stedler Yellow Black Hacksaw Blade",
           "category": "hand-tools",
           "subcategory": "Hacksaw Blades",
-          "brand": "Stedler",
+          "brand": "Other Items",
           "model": "",
           "description": "Stedler low alloy double edge hacksaw blades.",
           "specs": [
@@ -5756,7 +5756,7 @@
           "name": "Sony Wood Handle Hacksaw Frame",
           "category": "hand-tools",
           "subcategory": "Hacksaw Frames",
-          "brand": "Sony",
+          "brand": "Other Items",
           "model": "",
           "description": "Sony hacksaw (axa) frame with wooden handle.",
           "specs": [
@@ -5780,7 +5780,7 @@
           "name": "Sony G Clamp",
           "category": "hand-tools",
           "subcategory": "C Clamps",
-          "brand": "Sony",
+          "brand": "Other Items",
           "model": "",
           "description": "Sony G (C) clamp with screw spindle – for holding work pieces while gluing, welding or drilling.",
           "specs": [
@@ -5804,7 +5804,7 @@
           "name": "Sony Claw Hammer – Pipe Handle with Grip",
           "category": "hand-tools",
           "subcategory": "Hammers",
-          "brand": "Sony",
+          "brand": "Other Items",
           "model": "",
           "description": "Sony claw hammer with steel pipe handle and rubber grip.",
           "specs": [
@@ -5832,7 +5832,7 @@
           "name": "Sony Claw Hammer – Pipe Handle",
           "category": "hand-tools",
           "subcategory": "Hammers",
-          "brand": "Sony",
+          "brand": "Other Items",
           "model": "",
           "description": "Sony claw hammer with steel pipe handle.",
           "specs": [
@@ -5860,7 +5860,7 @@
           "name": "Sony Try Square",
           "category": "hand-tools",
           "subcategory": "Try Squares",
-          "brand": "Sony",
+          "brand": "Other Items",
           "model": "",
           "description": "Sony steel try square with marked blade – for marking and checking right angles.",
           "specs": [
@@ -5884,7 +5884,7 @@
           "name": "Sony Tubular Hacksaw Frame",
           "category": "hand-tools",
           "subcategory": "Hacksaw Frames",
-          "brand": "Sony",
+          "brand": "Other Items",
           "model": "",
           "description": "Sony tubular hacksaw (axa) frame with plastic grip handle.",
           "specs": [
@@ -7429,7 +7429,7 @@
           "name": "Nector Sledge Hammer",
           "category": "hand-tools",
           "subcategory": "Hammers",
-          "brand": "Nector",
+          "brand": "Other Items",
           "model": "",
           "description": "Nector sledge (club) hammer with wooden handle – for masonry, chiselling, demolition and heavy striking work.",
           "specs": [
@@ -8207,50 +8207,6 @@
           "docs": []
         },
         {
-          "name": "Altek",
-          "logo": "",
-          "description": "Putty blades.",
-          "link": "",
-          "newTab": true,
-          "categories": [
-            "hand-tools"
-          ],
-          "docs": []
-        },
-        {
-          "name": "Johnson",
-          "logo": "",
-          "description": "Hand tools.",
-          "link": "",
-          "newTab": true,
-          "categories": [
-            "hand-tools"
-          ],
-          "docs": []
-        },
-        {
-          "name": "Jem",
-          "logo": "",
-          "description": "Polish pads.",
-          "link": "",
-          "newTab": true,
-          "categories": [
-            "abrasives"
-          ],
-          "docs": []
-        },
-        {
-          "name": "Stedler",
-          "logo": "",
-          "description": "Hacksaw blades.",
-          "link": "",
-          "newTab": true,
-          "categories": [
-            "hand-tools"
-          ],
-          "docs": []
-        },
-        {
           "name": "Ultrafast",
           "logo": "assets/brands/ultrafast.webp",
           "description": "Diamond blades, fibre discs and garden tools.",
@@ -8258,17 +8214,6 @@
           "newTab": true,
           "categories": [
             "abrasives",
-            "hand-tools"
-          ],
-          "docs": []
-        },
-        {
-          "name": "Sony",
-          "logo": "",
-          "description": "Hand tools.",
-          "link": "",
-          "newTab": true,
-          "categories": [
             "hand-tools"
           ],
           "docs": []
@@ -8307,13 +8252,14 @@
           "docs": []
         },
         {
-          "name": "Nector",
-          "logo": "",
-          "description": "Hand tools.",
+          "name": "Other Items",
+          "logo": "assets/brands/other-items.webp",
+          "description": "Altek, Jem, Johnson, Nector, Sony and Stedler – hand tools, hacksaw blades, hammers, clamps, putty blades and polish pads.",
           "link": "",
           "newTab": true,
           "categories": [
-            "hand-tools"
+            "hand-tools",
+            "abrasives"
           ],
           "docs": []
         }
@@ -9157,7 +9103,10 @@
       "masonry bit",
       "caltex paint mixer",
       "caltex drywall sander",
-      "caltex marble cutter"
+      "caltex marble cutter",
+      "sony hammer",
+      "stedler blade",
+      "nector hammer"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
