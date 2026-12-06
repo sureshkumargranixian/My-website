@@ -1724,7 +1724,7 @@
           "name": "Globe Padlock",
           "category": "hardware-cleaning",
           "subcategory": "Padlocks",
-          "brand": "Globe",
+          "brand": "Locks",
           "model": "",
           "description": "Globe brass padlock with keys, in normal and long shackle (LS) models.",
           "specs": [
@@ -1752,7 +1752,7 @@
           "name": "Meibao Padlock",
           "category": "hardware-cleaning",
           "subcategory": "Padlocks",
-          "brand": "Meibao",
+          "brand": "Locks",
           "model": "",
           "description": "Meibao padlock in normal and long shackle (LS) models.",
           "specs": [
@@ -1780,7 +1780,7 @@
           "name": "Reckon Heavier Padlock",
           "category": "hardware-cleaning",
           "subcategory": "Padlocks",
-          "brand": "Reckon",
+          "brand": "Locks",
           "model": "",
           "description": "Reckon Heavier lever padlock with keys, in normal and long shackle (LS) models.",
           "specs": [
@@ -1812,7 +1812,7 @@
           "name": "Reckon Keeper Padlock 67 mm",
           "category": "hardware-cleaning",
           "subcategory": "Padlocks",
-          "brand": "Reckon",
+          "brand": "Locks",
           "model": "",
           "description": "Reckon Keeper double locking, semi-cylindrical padlock.",
           "specs": [
@@ -1836,7 +1836,7 @@
           "name": "Nova Rim Lock",
           "category": "hardware-cleaning",
           "subcategory": "Rim Locks",
-          "brand": "Nova",
+          "brand": "Locks",
           "model": "",
           "description": "Nova round rim lock with keys.",
           "specs": [
@@ -8185,42 +8185,9 @@
           "docs": []
         },
         {
-          "name": "Globe",
-          "logo": "",
-          "description": "Padlocks.",
-          "link": "",
-          "newTab": true,
-          "categories": [
-            "hardware-cleaning"
-          ],
-          "docs": []
-        },
-        {
-          "name": "Meibao",
-          "logo": "",
-          "description": "Padlocks.",
-          "link": "",
-          "newTab": true,
-          "categories": [
-            "hardware-cleaning"
-          ],
-          "docs": []
-        },
-        {
-          "name": "Reckon",
-          "logo": "",
-          "description": "Padlocks.",
-          "link": "",
-          "newTab": true,
-          "categories": [
-            "hardware-cleaning"
-          ],
-          "docs": []
-        },
-        {
-          "name": "Nova",
-          "logo": "",
-          "description": "Rim locks.",
+          "name": "Locks",
+          "logo": "assets/brands/locks.webp",
+          "description": "Globe, Meibao, Reckon and Nova – padlocks and rim locks.",
           "link": "",
           "newTab": true,
           "categories": [
