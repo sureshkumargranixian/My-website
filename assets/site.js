@@ -1127,15 +1127,17 @@
         ta.addEventListener('input', store);
         let who = {}; try { who = JSON.parse(localStorage.getItem(KEY + 'Who') || '{}'); } catch (e) {}
         const name = h('input', { class: 'co-name', placeholder: 'Your shop name *', 'aria-label': 'Your shop name', autocomplete: 'organization', value: who.shop || '' });
-        const place = h('input', { class: 'co-name', placeholder: 'Your location (town / area) *', 'aria-label': 'Your location', autocomplete: 'address-level2', value: who.place || '' });
+        const place = h('input', { class: 'co-name', placeholder: 'Town / area / address *', 'aria-label': 'Your location', autocomplete: 'address-level2', value: who.place || '' });
         const keepWho = () => { try { localStorage.setItem(KEY + 'Who', JSON.stringify({ shop: name.value, place: place.value })); } catch (e) {} };
         [name, place].forEach(i => i.addEventListener('input', () => { keepWho(); i.classList.remove('co-bad'); }));
         ta.addEventListener('input', () => ta.classList.remove('co-bad'));
+        name.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); place.focus(); } });
+        place.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ta.focus(); } });
         const lbl = (txt, el) => h('label', { class: 'co-lbl' }, h('span', {}, txt), el);
         const panel = h('aside', { class: 'co-panel', 'aria-label': 'Order on WhatsApp', hidden: true },
           h('div', { class: 'co-head' }, icon('chat'), h('strong', {}, 'Order on WhatsApp'),
             h('button', { type: 'button', class: 'co-close', 'aria-label': 'Close order box', onclick: () => toggle(false) }, icon('x'))),
-          h('p', { class: 'co-hint' }, 'Fill your shop name and location, then tap products to add them and type the quantity. Everything goes as one WhatsApp message.'),
+          h('p', { class: 'co-hint' }, 'Type your shop name, location and order. Tap any product on the left to add it. Enter starts a new line – nothing is sent until you press Send.'),
           h('div', { class: 'co-row' }, lbl('Shop name', name), lbl('Location', place)), h('label', { class: 'co-lbl co-grow' }, h('span', {}, 'Your order'), ta),
           h('div', { class: 'co-actions' },
             h('button', { type: 'button', class: 'btn outline sm', onclick: () => { ta.value = ''; store(); ta.focus(); } }, 'Clear'),
@@ -1151,7 +1153,7 @@
         const toggle = open => {
           panel.hidden = !open; fab.hidden = open; fab.setAttribute('aria-expanded', String(open));
           document.body.classList.toggle('co-open', open);
-          if (open) setTimeout(() => ta.focus({ preventScroll: true }), 50);
+          if (open) setTimeout(() => (name.value ? (place.value ? ta : place) : name).focus({ preventScroll: true }), 50);
         };
         // while the box is open, tapping a product adds it to the order instead of opening it
         body.addEventListener('click', e => {
@@ -1168,7 +1170,9 @@
         const off = () => { if (!location.hash.startsWith('#/catalogue')) { document.body.classList.remove('co-open'); panel.remove(); fab.remove(); window.removeEventListener('hashchange', off); } };
         window.addEventListener('hashchange', off);
         orderUi = [fab, panel];
-        requestAnimationFrame(() => { document.querySelectorAll('.co-fab, .co-panel').forEach(x => x.remove()); document.body.classList.remove('co-open'); document.body.append(fab, panel); });
+        requestAnimationFrame(() => { document.querySelectorAll('.co-fab, .co-panel').forEach(x => x.remove()); document.body.classList.remove('co-open'); document.body.append(fab, panel);
+          // desktop: open the order box straight away, beside the catalogue
+          if (window.matchMedia('(min-width: 1100px)').matches) { panel.hidden = false; fab.hidden = true; document.body.classList.add('co-open'); } });
       }
       return page(t, null, t.intro && null, h('p', { class: 'cg-meta' }, `${all.length} products · ${groups.length} brands`), nav, body);
     },
