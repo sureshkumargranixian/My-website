@@ -411,6 +411,7 @@
             "Cut-off Machines",
             "Mitre Saws",
             "Angle Grinders",
+            "Marble Cutters",
             "Breaker Machines",
             "Battery Machines",
             "Blowers",
@@ -686,17 +687,26 @@
         },
         {
           "id": "bosch-professional-impact-drill",
-          "name": "Bosch Professional Impact Drill",
+          "name": "Bosch Professional Drill Machine",
           "category": "machineries",
           "subcategory": "Drilling Machines",
           "brand": "Bosch",
           "model": "",
-          "description": "",
-          "specs": [],
-          "variants": "",
-          "image": "assets/products/bosch-professional-impact-drill.webp",
-          "images": [],
-          "isNew": false,
+          "description": "Bosch Professional impact drill for drilling in brick, wood and metal, with side handle and depth rod.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "10 mm, 13 mm"
+            }
+          ],
+          "variants": "10 mm\n13 mm",
+          "image": "assets/products/bosch-drill-machine.webp",
+          "images": [
+            {
+              "image": "assets/products/bosch-professional-impact-drill.webp"
+            }
+          ],
+          "isNew": true,
           "isFeatured": false,
           "offer": "",
           "isOffer": false,
@@ -5241,6 +5251,340 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "bosch-tct-wood-cutter-12t",
+          "name": "Bosch TCT Wood Cutter – 12 Teeth",
+          "category": "abrasives",
+          "subcategory": "Wood Cutting Blades",
+          "brand": "Bosch",
+          "model": "",
+          "description": "Bosch eco for Wood tungsten carbide circular saw blade, 12 teeth – fast cutting in wood.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 5\""
+            },
+            {
+              "label": "Teeth",
+              "value": "12"
+            }
+          ],
+          "variants": "4\"\n5\"",
+          "image": "assets/products/bosch-tct-wood-cutter-12t.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "bosch-tct-wood-cutter-40t",
+          "name": "Bosch TCT Wood Cutter – 40 Teeth",
+          "category": "abrasives",
+          "subcategory": "Wood Cutting Blades",
+          "brand": "Bosch",
+          "model": "",
+          "description": "Bosch eco for Wood tungsten carbide circular saw blade, 40 teeth – smoother cuts in wood and ply.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 5\""
+            },
+            {
+              "label": "Teeth",
+              "value": "40"
+            }
+          ],
+          "variants": "4\"\n5\"",
+          "image": "assets/products/bosch-tct-wood-cutter-40t.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "bosch-angle-grinder",
+          "name": "Bosch Professional Angle Grinder",
+          "category": "machineries",
+          "subcategory": "Angle Grinders",
+          "brand": "Bosch",
+          "model": "",
+          "description": "Bosch Professional angle grinder for cutting and grinding metal, tile and stone.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 5\", 7\""
+            }
+          ],
+          "variants": "4\"\n5\"\n7\"",
+          "image": "assets/products/bosch-angle-grinder.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "bosch-blower",
+          "name": "Bosch Professional Blower",
+          "category": "machineries",
+          "subcategory": "Blowers",
+          "brand": "Bosch",
+          "model": "",
+          "description": "Bosch Professional electric air blower for cleaning dust from machines, workshops and computers.",
+          "specs": [],
+          "variants": "",
+          "image": "assets/products/bosch-blower.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "bosch-breaker",
+          "name": "Bosch Professional Breaker",
+          "category": "machineries",
+          "subcategory": "Breaker Machines",
+          "brand": "Bosch",
+          "model": "",
+          "description": "Bosch Professional demolition breaker for chiselling concrete, brick and tiles.",
+          "specs": [
+            {
+              "label": "Weight classes",
+              "value": "5 kg, 7 kg, 11 kg, 16 kg"
+            }
+          ],
+          "variants": "5 kg\n7 kg\n11 kg\n16 kg",
+          "image": "assets/products/bosch-breaker.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "bosch-grey-breaker-5kg",
+          "name": "Bosch Breaker 5 kg (Grey Range)",
+          "category": "machineries",
+          "subcategory": "Breaker Machines",
+          "brand": "Bosch",
+          "model": "",
+          "description": "Bosch grey range 5 kg demolition breaker, with side handle, spanner and grease.",
+          "specs": [
+            {
+              "label": "Weight class",
+              "value": "5 kg"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/bosch-grey-breaker-5kg.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "bosch-chop-saw-14",
+          "name": "Bosch Professional Chop Saw 14\"",
+          "category": "machineries",
+          "subcategory": "Chop Saws",
+          "brand": "Bosch",
+          "model": "",
+          "description": "Bosch Professional 14\" metal cut-off (chop) saw for pipes, rods and sections.",
+          "specs": [
+            {
+              "label": "Wheel size",
+              "value": "14\""
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/bosch-chop-saw-14.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "bosch-cutting-wheel",
+          "name": "Bosch Cutting Wheel – Standard for Metal",
+          "category": "abrasives",
+          "subcategory": "Cutting Wheels",
+          "brand": "Bosch",
+          "model": "",
+          "description": "Bosch Standard for Metal cutting wheel.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 14\""
+            }
+          ],
+          "variants": "4\"\n14\"",
+          "image": "assets/products/bosch-cutting-wheel.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "bosch-grey-angle-grinder-4",
+          "name": "Bosch Angle Grinder 4\" (Grey Range)",
+          "category": "machineries",
+          "subcategory": "Angle Grinders",
+          "brand": "Bosch",
+          "model": "",
+          "description": "Bosch grey range 4\" angle grinder for cutting and grinding.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "4\""
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/bosch-grey-angle-grinder-4.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "bosch-grey-chop-saw-14",
+          "name": "Bosch Chop Saw 14\" (Grey Range)",
+          "category": "machineries",
+          "subcategory": "Chop Saws",
+          "brand": "Bosch",
+          "model": "",
+          "description": "Bosch grey range 14\" metal cut-off (chop) saw.",
+          "specs": [
+            {
+              "label": "Wheel size",
+              "value": "14\""
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/bosch-grey-chop-saw-14.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "bosch-grey-drill-machine",
+          "name": "Bosch Drill Machine (Grey Range)",
+          "category": "machineries",
+          "subcategory": "Drilling Machines",
+          "brand": "Bosch",
+          "model": "",
+          "description": "Bosch grey range impact drill with side handle and depth rod.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "10 mm, 13 mm"
+            }
+          ],
+          "variants": "10 mm\n13 mm",
+          "image": "assets/products/bosch-grey-drill-machine.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "bosch-grey-marble-cutter-4",
+          "name": "Bosch Marble Cutter 4\" (Grey Range)",
+          "category": "machineries",
+          "subcategory": "Marble Cutters",
+          "brand": "Bosch",
+          "model": "",
+          "description": "Bosch grey range 4\" marble and tile cutter.",
+          "specs": [
+            {
+              "label": "Size",
+              "value": "4\""
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/bosch-grey-marble-cutter-4.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "bosch-heat-gun",
+          "name": "Bosch Professional Heat Gun",
+          "category": "machineries",
+          "subcategory": "Heat Guns",
+          "brand": "Bosch",
+          "model": "",
+          "description": "Bosch Professional heat gun for paint stripping, shrinking, bending PVC and drying.",
+          "specs": [],
+          "variants": "",
+          "image": "assets/products/bosch-heat-gun.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "bosch-marble-cutter",
+          "name": "Bosch Professional Marble Cutter",
+          "category": "machineries",
+          "subcategory": "Marble Cutters",
+          "brand": "Bosch",
+          "model": "",
+          "description": "Bosch Professional marble cutter for granite, marble, tile and concrete.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "4\", 5\""
+            }
+          ],
+          "variants": "4\"\n5\"",
+          "image": "assets/products/bosch-marble-cutter.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -5258,7 +5602,9 @@
           "logo": "assets/brands/bosch.webp",
           "description": "Power tools.",
           "categories": [
-            "power-tools"
+            "power-tools",
+            "machineries",
+            "abrasives"
           ],
           "link": "",
           "newTab": true
@@ -6327,7 +6673,18 @@
       "venus ring spanner",
       "venus doe spanner",
       "venus wire cutter",
-      "ambika putty blade"
+      "ambika putty blade",
+      "bosch angle grinder",
+      "bosch blower",
+      "bosch breaker",
+      "bosch chop saw",
+      "bosch cutting wheel",
+      "bosch drill machine",
+      "bosch marble cutter",
+      "bosch heat gun",
+      "bosch wood cutter",
+      "marble cutter",
+      "bosch grey range"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
