@@ -7264,6 +7264,30 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "addison-hss-drill-bit",
+          "name": "Addison HSS Drill Bit",
+          "category": "power-tools",
+          "subcategory": "Drill Bits",
+          "brand": "Addison",
+          "model": "",
+          "description": "Addison HSS (high speed steel) drill bit for drilling metal, wood and plastic.",
+          "specs": [
+            {
+              "label": "Diameter range",
+              "value": "1 mm to 14 mm · 1/8\" to 1/2\""
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/addison-hss-drill-bit.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -7662,6 +7686,17 @@
           "newTab": true,
           "categories": [
             "hardware-cleaning"
+          ],
+          "docs": []
+        },
+        {
+          "name": "Addison",
+          "logo": "assets/brands/addison.webp",
+          "description": "HSS drill bits and cutting tools.",
+          "link": "",
+          "newTab": true,
+          "categories": [
+            "power-tools"
           ],
           "docs": []
         }
@@ -8476,7 +8511,10 @@
       "double side tape",
       "double sided foam tape",
       "floor protector tape",
-      "floor protection film"
+      "floor protection film",
+      "addison",
+      "addison drill bit",
+      "addison hss drill bit"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
