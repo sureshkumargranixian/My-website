@@ -3172,3 +3172,112 @@ body.site { font-size: 15.5px; line-height: 1.5; }
   .site .ft-col ul { grid-template-columns: repeat(2, 1fr); font-size: .88rem; }
   .site .ft-contact ul, .site .ft-col.ft-contact ul { grid-template-columns: 1fr !important; }
 }
+
+/* ===== Crisp type scale (desktop ~1366px): body 15, lead 16.5, h1 44, h2 28, h3 16-17 ===== */
+.site main, .site .about, .site .page { font-size: 15px; }
+.site p, .site li { line-height: 1.5; }
+/* home hero */
+.site .home-intro h1 { font-size: clamp(1.7rem, 3.4vw, 2.75rem) !important; line-height: 1.08 !important; margin-bottom: 10px !important; }
+.site .home-lead { font-size: clamp(.98rem, 1.15vw, 1.05rem) !important; line-height: 1.5 !important; margin: 0 0 8px !important; max-width: 52ch; }
+.site .home-sub { font-size: .92rem !important; line-height: 1.55 !important; margin: 0 0 14px !important; max-width: 56ch; }
+.site .hero-pill { font-size: .8rem !important; padding: 5px 12px !important; margin-bottom: 12px !important; }
+.site .hero-pill .since { font-size: .8rem !important; }
+.site .btn.lg { padding: 10px 20px !important; font-size: .92rem !important; }
+.site .btn.sm { padding: 7px 12px !important; font-size: .8rem !important; }
+.site .hero-media { aspect-ratio: 1 / .72 !important; gap: 10px !important; max-height: 400px; }
+.site .hero-media .hm1 { border-radius: 90px var(--r-lg) var(--r-lg) var(--r-lg) !important; }
+.site .hero-media .hm2 { border-radius: var(--r-lg) 90px var(--r-lg) var(--r-lg) !important; }
+/* tape ribbon */
+.site .tape { padding-top: 14px !important; padding-bottom: 8px !important; margin-top: 18px !important; }
+.site .tape-mark span { font-size: .9rem !important; }
+.site .tape-mark .icon, .site .tape-mark .icon.round { width: 30px !important; height: 30px !important; }
+.site .tape-mark .icon svg { width: 16px !important; height: 16px !important; }
+/* trust strip */
+.site .trust-head { font-size: .72rem !important; margin-bottom: 8px !important; }
+.site .trust-tags.strip { gap: 8px !important; }
+.site .trust-tag { padding: 7px 10px !important; gap: 8px !important; }
+.site .trust-tag strong { font-size: .84rem !important; }
+.site .trust-tag small { font-size: .7rem !important; }
+.site .trust-tag .icon, .site .trust-tag .icon.round { width: 28px !important; height: 28px !important; }
+.site .trust-tag .icon svg { width: 15px !important; height: 15px !important; }
+/* facts */
+.site .facts { padding: 6px 0 !important; }
+.site .facts-row .count, .site .facts-row strong { font-size: clamp(1.5rem, 2.4vw, 2.1rem) !important; line-height: 1.05 !important; }
+.site .facts-row span, .site .facts-row li > span { font-size: .84rem !important; line-height: 1.35 !important; }
+.site .facts-row li { padding: 4px 12px !important; }
+/* section heads */
+.site .sec-head h2, .site .about h2, .site .page h2 { font-size: clamp(1.3rem, 2.15vw, 1.75rem) !important; line-height: 1.18 !important; }
+.site .sec-intro { font-size: .88rem !important; }
+.site h3 { font-size: clamp(1rem, 1.25vw, 1.08rem); }
+/* how ordering works */
+.site .howto-steps { gap: 12px !important; }
+.site .howto-steps li { padding: 16px !important; }
+.site .howto-steps h3 { font-size: 1rem !important; margin: 0 0 4px !important; }
+.site .howto-steps p { font-size: .87rem !important; margin: 0 0 6px !important; }
+.site .howto-no { width: 38px !important; height: 38px !important; font-size: 1.05rem !important; flex: 0 0 38px; }
+.site .text-link { font-size: .88rem !important; }
+/* cards in ab sections */
+.site .ab-card { padding: 16px !important; }
+.site .ab-card h3 { font-size: 1.02rem !important; }
+.site .ab-card.featured h3 { font-size: clamp(1.2rem, 2vw, 1.5rem) !important; }
+.site .ab-card p { font-size: .88rem !important; }
+.site .ab-philosophy h2, .site .home-cta h2 { font-size: clamp(1.3rem, 2.4vw, 1.85rem) !important; }
+.site .ab-philosophy p, .site .home-cta p { font-size: .95rem !important; }
+.site .ab-philosophy { padding: clamp(28px, 4vw, 52px) 0 !important; }
+.site .ab-eyebrow, .site .kicker { font-size: .72rem !important; }
+/* jobs, range index */
+.site .job-card { padding: 10px 12px !important; gap: 10px !important; border-radius: 16px !important; }
+.site .job-card strong { font-size: .92rem !important; }
+.site .job-card small { font-size: .74rem !important; }
+.site .range-name { font-size: .95rem !important; }
+/* header and ticker */
+.site .ticker-item { font-size: .78rem !important; }
+.site .hdr-quote { padding: 9px 16px !important; font-size: .86rem !important; }
+/* about / contact / brands text blocks */
+.site .page p, .site .ab-section p { font-size: .92rem; }
+.site .brand-card { padding: 14px !important; }
+.site .brand-card h3 { font-size: 1.02rem !important; }
+.site .brand-card p { font-size: .85rem !important; }
+@media (max-width: 640px) {
+  .site .home-intro h1 { font-size: clamp(1.5rem, 7vw, 1.85rem) !important; }
+  .site .hero-media { aspect-ratio: 4 / 3 !important; max-height: 280px; }
+  .site .sec-head h2, .site .about h2, .site .page h2 { font-size: 1.25rem !important; }
+}
+.site .tt-ico { width: 30px !important; height: 30px !important; flex: 0 0 30px !important; }
+.site .tt-ico .icon svg { width: 15px !important; height: 15px !important; }
+.site .trust-tag { min-height: 0 !important; }
+.site .tape-mark > .icon { width: 28px !important; height: 28px !important; }
+/* section rhythm: 32-40px between blocks on desktop */
+.site .ab-section { padding: clamp(18px, 2.6vw, 36px) 0 !important; }
+.site .ab-philosophy { padding: clamp(22px, 3vw, 40px) 0 !important; }
+.site .home-intro { padding-top: clamp(14px, 2vw, 26px) !important; }
+.site .cat-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)) !important; gap: 12px !important; }
+.site .cat-media { aspect-ratio: 2 / 1 !important; }
+.site .ct-promo { padding: clamp(20px, 3.2vw, 36px) !important; }
+.site .ct-promo h2 { font-size: clamp(1.3rem, 2.4vw, 1.8rem) !important; }
+.site .ct-promo p { font-size: .92rem !important; }
+.site .slider { max-height: 300px; }
+.site .slider .slide, .site .slider img { max-height: 300px; }
+@media (max-width: 640px) { .site .cat-grid { grid-template-columns: 1fr 1fr !important; gap: 8px !important; } .site .cat-body p { display: none; } .site .cat-subs { display: none !important; } .site .slider, .site .slider .slide, .site .slider img { max-height: 200px; } }
+@media (min-width: 1100px) { .site .cat-grid { grid-template-columns: repeat(4, 1fr) !important; } }
+@media (min-width: 641px) and (max-width: 1099px) { .site .cat-grid { grid-template-columns: repeat(3, 1fr) !important; } }
+.site .cat-subs li:nth-child(n+4):not(:last-child) { display: none; }
+.site .cat-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+/* about hero and phone home blocks */
+.site .ab-hero { padding: clamp(28px, 4.5vw, 64px) 0 clamp(56px, 6vw, 84px) !important; min-height: 0 !important; }
+.site .ab-hero .ab-lead { font-size: .98rem !important; margin-bottom: 16px !important; }
+.site .ab-hero .btn { padding: 9px 18px !important; font-size: .9rem !important; }
+.site .ab-highlights li, .site .ab-hl { padding: 10px 14px !important; font-size: .9rem; }
+@media (max-width: 640px) {
+  .site .tape { padding: 10px 10px 6px !important; }
+  .site .tape-mark { padding: 6px 4px !important; }
+  .site .tape-mark span { font-size: .82rem !important; }
+  .site .trust-tags.strip { gap: 6px !important; }
+  .site .trust-tag { padding: 6px 8px !important; }
+  .site .trust-tag strong { font-size: .78rem !important; line-height: 1.25 !important; }
+  .site .tt-ico { width: 26px !important; height: 26px !important; flex-basis: 26px !important; }
+  .site .hero-pill { font-size: .72rem !important; }
+  .site .home-lead { font-size: .92rem !important; }
+  .site .home-sub { font-size: .86rem !important; }
+  .site .btn.lg { padding: 9px 16px !important; font-size: .88rem !important; }
+}
