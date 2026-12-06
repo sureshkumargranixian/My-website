@@ -778,17 +778,26 @@
           "shareLink": ""
         },
         {
-          "id": "freemans-basik-5-m-measuring-tape",
-          "name": "Freemans Basik 5 m Measuring Tape",
+          "id": "freemans-basik-measuring-tape",
+          "name": "Freemans Basik Measuring Tape",
           "category": "hand-tools",
           "subcategory": "Measuring Tapes",
           "brand": "Freemans",
           "model": "",
-          "description": "",
-          "specs": [],
-          "variants": "",
-          "image": "assets/products/freemans-basik-5-m-measuring-tape.webp",
-          "images": [],
+          "description": "Freemans Basik pocket measuring tape.",
+          "specs": [
+            {
+              "label": "Lengths",
+              "value": "3 m, 5 m, 7.5 m, 10 m"
+            }
+          ],
+          "variants": "3 m\n5 m\n7.5 m\n10 m",
+          "image": "assets/products/freemans-basik-measuring-tape.webp",
+          "images": [
+            {
+              "image": "assets/products/freemans-basik-measuring-tape-2.webp"
+            }
+          ],
           "isNew": false,
           "isFeatured": false,
           "offer": "",
@@ -816,17 +825,26 @@
           "shareLink": ""
         },
         {
-          "id": "freemans-reel-measuring-tape",
-          "name": "Freemans Reel Measuring Tape",
+          "id": "freemans-fibreglass-measuring-tape",
+          "name": "Freemans Fibreglass Measuring Tape",
           "category": "hand-tools",
           "subcategory": "Measuring Tapes",
           "brand": "Freemans",
           "model": "",
-          "description": "",
-          "specs": [],
-          "variants": "",
-          "image": "assets/products/freemans-reel-measuring-tape.webp",
-          "images": [],
+          "description": "Freemans fibreglass reel measuring tape for long measurements on site.",
+          "specs": [
+            {
+              "label": "Lengths",
+              "value": "10 m, 15 m, 20 m, 30 m, 50 m"
+            }
+          ],
+          "variants": "10 m\n15 m\n20 m\n30 m\n50 m",
+          "image": "assets/products/freemans-fibreglass-measuring-tape.webp",
+          "images": [
+            {
+              "image": "assets/products/freemans-fibreglass-measuring-tape-2.webp"
+            }
+          ],
           "isNew": false,
           "isFeatured": false,
           "offer": "",
@@ -1860,6 +1878,78 @@
           "isOffer": false,
           "isBestSeller": false,
           "shareLink": ""
+        },
+        {
+          "id": "freemans-grey-magic-measuring-tape",
+          "name": "Freemans Grey Magic Measuring Tape",
+          "category": "hand-tools",
+          "subcategory": "Measuring Tapes",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans Grey Magic reel measuring tape.",
+          "specs": [
+            {
+              "label": "Lengths",
+              "value": "10 m, 15 m, 20 m, 30 m, 50 m"
+            }
+          ],
+          "variants": "10 m\n15 m\n20 m\n30 m\n50 m",
+          "image": "assets/products/freemans-grey-magic-measuring-tape.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-digital-measuring-tape-5-m",
+          "name": "Freemans Digital Measuring Tape 5 m",
+          "category": "hand-tools",
+          "subcategory": "Measuring Tapes",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans Test & Measure digital measuring tape with LCD display, hold and unit buttons.",
+          "specs": [
+            {
+              "label": "Length",
+              "value": "5 m"
+            }
+          ],
+          "variants": "",
+          "image": "assets/products/freemans-digital-measuring-tape-5-m.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
+        },
+        {
+          "id": "freemans-digital-vernier-caliper",
+          "name": "Freemans Digital Vernier Caliper",
+          "category": "hand-tools",
+          "subcategory": "Measuring Instruments",
+          "brand": "Freemans",
+          "model": "",
+          "description": "Freemans stainless steel digital vernier caliper with LCD display.",
+          "specs": [
+            {
+              "label": "Sizes",
+              "value": "6\", 8\", 10\""
+            }
+          ],
+          "variants": "6\"\n8\"\n10\"",
+          "image": "assets/products/freemans-digital-vernier-caliper.webp",
+          "images": [],
+          "isNew": true,
+          "isFeatured": false,
+          "offer": "",
+          "isOffer": false,
+          "isBestSeller": false,
+          "shareLink": ""
         }
       ],
       "headerImage": "assets/photos/head-products.webp"
@@ -2731,7 +2821,12 @@
       "spirit level",
       "magnetic spirit level",
       "digital spirit level",
-      "freemans spirit level"
+      "freemans spirit level",
+      "freemans measuring tape",
+      "fibreglass measuring tape",
+      "digital measuring tape",
+      "digital vernier caliper",
+      "grey magic tape"
     ],
     "pages": {
       "sub:power-tools/hammer-machines": {
