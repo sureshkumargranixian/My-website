@@ -72,7 +72,8 @@ const orgLd = () => {
     '@context': 'https://schema.org', '@type': 'HardwareStore', name: c.siteName, url: siteUrl || undefined,
     description: 'Wholesale trading and distribution of power tools, hand tools, abrasives, rollers, paint, adhesives and hardware across Tamil Nadu.',
     address: postalAddress(ct.address),
-    areaServed: 'Tamil Nadu',
+    areaServed: [...new Set(['Avinashi', 'Tiruppur', 'Coimbatore', ...String(c.seo.areas || '').split(',').map(x => x.trim()).filter(Boolean)])]
+      .map(n => ({ '@type': 'City', name: n })).concat({ '@type': 'State', name: 'Tamil Nadu' }),
   };
   if (ct.phone) d.telephone = ct.phone;
   if (ct.email) d.email = ct.email;
@@ -135,7 +136,7 @@ function writePage({ path: p, route, title, description, body, ld = [], priority
   const nav = Object.keys(TAB_PATHS).filter(id => id !== 'enquire' && on(id))
     .sort((a, b) => c.tabOrder.indexOf(a) - c.tabOrder.indexOf(b))
     .map(id => `<li><a href="${TAB_PATHS[id]}">${esc(c.tabs[id].label)}</a></li>`).join('');
-  const footer = `<div class="ft-inner"><div><p class="ft-name">${esc(c.siteName)}</p><p>${esc(c.footerSubtitle)} · ${esc(c.footerLocation)}</p><p>${esc(c.footerText)}</p></div>
+  const footer = `<div class="ft-inner"><div><p class="ft-name">${esc(c.siteName)}</p><p>${esc(c.footerSubtitle)} · ${esc(c.footerLocation)}</p><p>${esc(c.footerText)}</p><p>Serving ${esc(c.seo.mainAreas || 'Avinashi, Tiruppur, Coimbatore')} and all of Tamil Nadu.</p>${c.seo.tamilText ? `<p lang="ta">${esc(c.seo.tamilText)}</p>` : ''}</div>
     <nav aria-label="Product categories">${list(cats.map(k => li(`products/${k.id}/`, k.name)))}</nav></div>`;
   let html = template
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)

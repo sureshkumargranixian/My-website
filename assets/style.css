@@ -3603,3 +3603,7 @@ body:has(.co-fab) .co-fab { right: 16px; }
 .site .enq-card .form-actions { justify-content: center; flex-wrap: wrap; }
 .site .enq-card .form-note, .site .enq-card .form-actions + p { text-align: center; }
 .site .enq-card .ct-form-card { background: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important; }
+
+/* Footer service areas (English + Tamil) */
+.site .ft-neat .ft-areas { margin: 0 0 14px; font-size: .84rem; line-height: 1.55; opacity: .85; }
+.site .ft-neat .ft-areas span { display: block; margin-top: 4px; font-size: .8rem; }

@@ -18,7 +18,7 @@ window.SiteDefaults = (function () {
     analytics: { goatcounter: '' },
     trust: { show: true, heading: 'Why businesses trust us', onHome: true, onProduct: true, onFooter: true, onEnquire: true, items: [] },
     share: { enabled: true, linkType: 'product', baseUrl: '', customLink: '', message: 'Have a look at {product}{brand} from {site}.', whatsapp: true, facebook: true, telegram: true, email: true, copy: true },
-    seo: { siteUrl: '', googleVerification: '', bingVerification: '', keywords: [], areas: 'Tiruppur, Coimbatore, Erode', pages: {} },
+    seo: { siteUrl: '', googleVerification: '', bingVerification: '', keywords: [], areas: 'Tiruppur, Coimbatore, Erode', mainAreas: 'Avinashi, Tiruppur, Coimbatore', tamilText: '', pages: {} },
     ticker: { enabled: true, speed: 60, background: '#1d2433', textColor: '#ffffff', items: [] },
     slider: {
       enabled: true, showOn: 'home', interval: 5,
@@ -264,6 +264,9 @@ window.SiteDefaults = (function () {
     const site = c.siteName;
     const areas = (c.seo && c.seo.areas) || '';
     const reach = areas ? `across Tamil Nadu – ${areas} and more` : 'across Tamil Nadu';
+    const loc = 'Tiruppur, Coimbatore';
+    // first title that fits in Google's ~70 characters
+    const fit = (...ts) => ts.find(t => t.length <= 70) || ts[ts.length - 1];
     const P = c.tabs.products;
     let key, path, title, description, h1, intro;
     if (kind === 'tab') {
@@ -275,33 +278,32 @@ window.SiteDefaults = (function () {
     } else if (kind === 'cat') {
       const brands = [...new Set(P.items.filter(p => p.category === x.id && p.brand).map(p => p.brand))];
       key = 'cat:' + x.id; path = `products/${x.id}/`;
-      title = `${x.name} Wholesale Supplier in Tamil Nadu | ${site}`;
-      description = `${x.name} wholesale from ${site}, Avinashi${x.subcategories.length ? ': ' + x.subcategories.slice(0, 6).join(', ').toLowerCase() : ''}${brands.length ? '. Brands: ' + brands.slice(0, 5).join(', ') : ''}. Supply to shops, dealers and distributors ${reach}. Small orders welcome.`;
-      h1 = `${x.name} – Wholesale Supplier`;
+      title = fit(`${x.name} Wholesale in ${loc}, Tamil Nadu | ${site}`, `${x.name} Wholesale – ${loc} | ${site}`, `${x.name} Wholesale Supplier in Tamil Nadu | ${site}`);
+      description = `${x.name} wholesale from ${site}, Avinashi (Tiruppur)${x.subcategories.length ? ': ' + x.subcategories.slice(0, 6).join(', ').toLowerCase() : ''}${brands.length ? '. Brands: ' + brands.slice(0, 5).join(', ') : ''}. Supply to shops, dealers and distributors ${reach}. Small orders welcome.`;
+      h1 = `${x.name} – Wholesale Supplier in ${loc} & Tamil Nadu`;
       intro = `${x.description ? x.description + ' ' : ''}${site} supplies ${lc(x.name)} wholesale from our warehouse in Avinashi to hardware shops, dealers and distributors ${reach}. Small quantity orders are welcome and new distributors are supported.`;
     } else if (kind === 'sub') {
       const { cat, sub } = x;
       const items = P.items.filter(p => p.category === cat.id && p.subcategory === sub);
       const brands = [...new Set(items.map(p => p.brand).filter(Boolean))];
       key = `sub:${cat.id}/${slug(sub)}`; path = `products/${cat.id}/${slug(sub)}/`;
-      title = `${sub} Wholesale Supplier in Tamil Nadu | ${site}`;
-      if (title.length > 70) title = `${sub} Wholesale – Tamil Nadu | ${site}`;
-      description = `Buy ${sub} wholesale from ${site}, Avinashi${brands.length ? ' – ' + brands.slice(0, 4).join(', ') : ''}. Supply to hardware shops, dealers and distributors ${reach}. Small quantity orders welcome.`;
-      h1 = `${sub} – Wholesale Supplier in Tamil Nadu`;
+      title = fit(`${sub} Wholesale Supplier – ${loc}, Tamil Nadu | ${site}`, `${sub} Wholesale – ${loc} | ${site}`, `${sub} Wholesale – Tamil Nadu | ${site}`, `${sub} Wholesale | ${site}`);
+      description = `Buy ${sub} wholesale from ${site}, Avinashi (Tiruppur)${brands.length ? ' – ' + brands.slice(0, 4).join(', ') : ''}. Supply to hardware shops, dealers and distributors ${reach}. Small quantity orders welcome.`;
+      h1 = `${sub} – Wholesale Supplier in ${loc} & Tamil Nadu`;
       intro = `Looking for ${sub} at wholesale? ${site} supplies ${sub}${brands.length ? ' from brands such as ' + brands.join(', ') : ''} from our warehouse in Avinashi to retailers, hardware shops, dealers and distributors ${reach}. You don't have to buy in bulk – small quantity orders are welcome. Add the items you need to your enquiry cart or call us for prices.`;
     } else if (kind === 'brand') {
       const cats = (x.categories || []).map(id => P.categories.find(k => k.id === id)).filter(Boolean).map(k => k.name);
       key = 'brand:' + slug(x.name); path = `brands/${slug(x.name)}/`;
-      title = `${x.name} Products Wholesale in Tamil Nadu | ${site}`;
+      title = fit(`${x.name} Products Wholesale – ${loc} | ${site}`, `${x.name} Wholesale – ${loc} | ${site}`, `${x.name} Products Wholesale in Tamil Nadu | ${site}`);
       const what = x.description ? lc(x.description).replace(/\.\s*$/, '') : cats.length ? cats.join(', ').toLowerCase() : 'products';
-      description = `${x.name} ${what} available wholesale from ${site}, Avinashi. Supply ${reach}. Small quantity orders welcome.`;
-      h1 = `${x.name} Products – Wholesale`;
+      description = `${x.name} ${what} available wholesale from ${site}, Avinashi (Tiruppur). Supply ${reach}. Small quantity orders welcome.`;
+      h1 = `${x.name} Products – Wholesale in ${loc}`;
       intro = `${x.description ? x.description + ' ' : ''}Enquire with ${site}, Avinashi, for ${x.name} products${cats.length ? ' – ' + cats.join(', ').toLowerCase() : ''}. We supply retailers, hardware shops, dealers and distributors ${reach}.`;
     } else {
       const cat = P.categories.find(k => k.id === x.category);
       key = 'product:' + x.id; path = `product/${x.id}/`;
-      title = `${x.name}${x.model ? ' ' + x.model : ''}${x.brand ? ' – ' + x.brand : ''} | Wholesale | ${site}`;
-      description = x.description || `${x.name}${x.brand ? ' by ' + x.brand : ''}${x.model ? ', model ' + x.model : ''} – available wholesale from ${site}, Avinashi. ${cat ? cat.name + '. ' : ''}Supply ${reach}. Small quantity orders welcome.`;
+      { const nm = `${x.name}${x.model ? ' ' + x.model : ''}${x.brand ? ' – ' + x.brand : ''}`; title = fit(`${nm} | Wholesale ${loc} | ${site}`, `${nm} | Wholesale | ${site}`); }
+      description = x.description || `${x.name}${x.brand ? ' by ' + x.brand : ''}${x.model ? ', model ' + x.model : ''} – available wholesale from ${site}, Avinashi (Tiruppur). ${cat ? cat.name + '. ' : ''}Supply ${reach}. Small quantity orders welcome.`;
       h1 = x.name; intro = x.description || '';
     }
     const o = (c.seo && c.seo.pages && c.seo.pages[key]) || {};

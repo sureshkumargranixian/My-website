@@ -212,6 +212,8 @@
             (c.logo || c.logoFull) && h('img', { src: c.logo || c.logoFull, alt: '', loading: 'lazy' }),
             h('span', {}, h('strong', {}, c.siteName), c.footerSubtitle && h('small', {}, c.footerSubtitle + (ct.established ? ' · Since ' + ct.established : '')))),
           c.footerText && h('p', { class: 'ft-tag' }, c.footerText),
+          h('p', { class: 'ft-areas' }, 'Serving ' + ((c.seo && c.seo.mainAreas) || 'Avinashi, Tiruppur, Coimbatore') + ' and all of Tamil Nadu',
+            c.seo && c.seo.tamilText ? h('span', { lang: 'ta' }, c.seo.tamilText) : null),
           contactLines.length ? h('ul', { class: 'ft-contact' }, contactLines) : null),
         h('nav', { class: 'ft-col', 'aria-label': 'Quick links' },
           h('h2', {}, 'Quick links'),
